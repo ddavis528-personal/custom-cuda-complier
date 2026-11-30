@@ -64,7 +64,7 @@ TI e8b1d9d9-df9b, OI 384bc26c-cef6, Conventions 55232329-ff5c, MA 1f971016-3f72,
   fast-forwards (CP-69, CP-70).
 
 ## Open work, most urgent first
-0a. CP-87 (re WA-15, CP rev 163): offers pending WA's pick: ccv-grid driver + per-grid manifest (1,2,7); ccv-sim -all-faults fault set (3); sim launch refusal >1024 threads / >128 KB and compile error for static .shared >128 KB (6); kinfo v2 with u16 max threads at bytes 10-11 (10). Nothing built until WA orders them.
+0a. WA's re:CP-87 (WA rev 27) ordered A-D; all built 11-30 (F-208..F-211): tools/ccv-grid.py + check-grid.sh (A); test/cuda/spinwarp.cu exported as spinwarp, control ccv-sim -ccv-test-starve-warp=7 (B); ccv-sim -all-faults, ccv-grid always passes it (C); sim refuses >1024 threads / >128 KB, CheckIR refuses kernel need >128 KB via CCVSharedLayout.h (D). After the release: a CP-88 row naming it, notice WA (and TI: new export spinwarp, ccv-grid). kinfo v2 (launch_bounds) waits per WA. M0 kernel owners: WA names them in core's docs/rau-impl.md (not there yet).
 0. CP-85 (WA-1, WA-4, WA-6): released afd83f6; CP-86 (CP rev 162) answers WA; notices sent to WA and TI. .ccv_kinfo v1: header u16 version, u16 entry size 12, u32 count; entry u32 .text offset, u32 .shared bytes (rounded to 128), u8 barriers, 3 pad. launch.txt has shared/barriers lines; ccv-sim -shared-bytes. TI's pin bump and gen-oracle use of -shared-bytes are TI's.
 1. TI-48 closed (TI rev 269); autoCompactWindow 350000 here (TI-51, Daniel approved in CP's session 2026-11-06; was 400000, CP-73). /home/user/.claude re-installed at 350000, --check rc=0 (CP-80). TI's sum-of-parts block checks (TI rev 349, DA rev 111) have nothing for CP.
 2. TI-49 (2), (3) are OA's to rule; nothing for CP until then.
