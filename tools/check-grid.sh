@@ -11,6 +11,9 @@
 #   the same two grids listed the other way round give the same final memory;
 #   a grid whose out lies in context-private space (O-69, O-83) leaves the
 #     grid's memory empty, since that space is a context's, not the grid's.
+#   a grid of test/kinfo/shared-bound.ll, 2 CTAs of 96 threads in 128 bytes
+#     of .shared, lists F-SHARED for warps 1 and 2 of each CTA and none for
+#     warp 0, whose words are still the grid's (ccv-sim -all-faults).
 # And it must refuse what would depend on the order a core dispatches in:
 #   gridclash, two CTAs writing one word differently;
 #   gridpeek, a grid reading the words another grid writes.
@@ -33,6 +36,8 @@ build/ccv-llc "$TMP/g.low.ll" -o "$TMP/g.o" -obj 2>"$TMP/err" ||
   { echo "  FAIL  grid.cu did not compile: $(head -1 "$TMP/err")"; exit 1; }
 llvm-objcopy -O binary --only-section=.text "$TMP/g.o" "$TMP/g.bin"
 llvm-nm "$TMP/g.o" > "$TMP/g.nm"
+build/ccv-llc test/kinfo/shared-bound.ll -o "$TMP/sb.o" -obj &&
+  llvm-objcopy -O binary --only-section=.text "$TMP/sb.o" "$TMP/sb.bin" || exit 1
 
 python3 - "$TMP" <<'PY'
 import json, os, subprocess, sys
@@ -101,7 +106,7 @@ else:
 lt = open(f"{tmp}/ab/a/launch.txt").read().splitlines()
 args = [tok for l in lt if l.startswith("arg ") for tok in l[4:].split(" ")]
 T = next(l.split()[1] for l in lt if l.startswith("threads "))
-subprocess.run(["build/ccv-sim", f"{tmp}/g.bin", "-threads", T, "-cta", "-ctaid", "9",
+subprocess.run(["build/ccv-sim", f"{tmp}/g.bin", "-threads", T, "-cta", "-all-faults", "-ctaid", "9",
                 "-oracle", f"{tmp}/re.jsonl", *args], capture_output=True)
 same = open(f"{tmp}/re.2.jsonl").read() == open(f"{tmp}/ab/a/cta9/oracle.2.jsonl").read()
 print(f"  {'PASS' if same else 'FAIL'}  grid a's launch.txt alone reproduces CTA 9's warp 2 "
@@ -121,6 +126,19 @@ if rc or mem("priv"):
 else:
     print("  PASS  a grid writing only context-private space (window local_base + "
           "CCV_LANE_CONTEXTS) leaves the grid's memory empty")
+
+fg = {"name": "f", "kernel": "sb.bin", "threads": 96, "ctas": 2, "args": ["-shared-bytes", "128"]}
+rc, err = run("fault", [fg])
+if rc:
+    print(f"  FAIL  a faulting grid: rc {rc} {err}"); fail = 1
+else:
+    ws = json.load(open(f"{tmp}/fault/f/grid.json"))["warps"]
+    got = {(w["ctaid"], w["warp_in_cta"]): (w["fault"] or {}).get("addr") for w in ws}
+    want_f = {(c, w): (None, 128, 256)[w] for c in range(2) for w in range(3)}
+    print(f"  {'PASS' if got == want_f else 'FAIL'}  a grid in 128 .shared bytes: F-SHARED for "
+          f"warps 1 and 2 of each CTA, at 128 and 256, none for warp 0"
+          + ("" if got == want_f else f": {got}"))
+    fail |= got != want_f
 
 clash = [grid("c", "gridclash", 32, 2, 3)]
 rc, err = run("clash", clash)

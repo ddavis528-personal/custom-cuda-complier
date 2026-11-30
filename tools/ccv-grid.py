@@ -15,8 +15,9 @@ Input, a JSON spec:
   {"grids": [{"name": "a", "kernel": "kernel.bin", "threads": 96, "ctas": 12,
               "args": ["-entry", "0x40", "-poke", "0x20018=256", ...]}, ...]}
 
-"args" are ccv-sim's, as for one CTA, less -threads, -cta, -ctaid and -oracle,
-which ccv-grid supplies. Output, under -o DIR:
+"args" are ccv-sim's, as for one CTA, less -threads, -cta, -ctaid, -oracle and
+-all-faults, which ccv-grid supplies: a fault ends its warp's context, not the
+CTA, so every warp that faults has a record, and the others run on. Output, under -o DIR:
 
   DIR/<name>/launch.txt        the grid's launch: kernel, threads, warps, ctas
                                and its ccv-sim arguments, a line each (WA-15 (7))
@@ -44,7 +45,7 @@ import argparse, json, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIM = os.path.join(ROOT, "build", "ccv-sim")
 LAUNCH = 0x20000          # the launch block (ccv-sim's kLaunchBase)
-OWN = {"-threads", "-cta", "-ctaid", "-oracle"}
+OWN = {"-threads", "-cta", "-ctaid", "-oracle", "-all-faults"}
 
 
 def die(msg):
@@ -77,7 +78,9 @@ def pairs(args):
 def run_cta(g, cta, d):
     os.makedirs(d, exist_ok=True)
     o = os.path.join(d, "oracle.jsonl")
-    cmd = [SIM, g["kernel"], "-threads", str(g["threads"]), "-cta",
+    # -all-faults: a fault ends its warp's context, not the CTA (§12.6), so
+    # every warp that faults has its record (WA-15 (3)).
+    cmd = [SIM, g["kernel"], "-threads", str(g["threads"]), "-cta", "-all-faults",
            "-ctaid", str(cta), "-oracle", o, *g.get("args", [])]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode not in (0, 3):           # 3: a fault the ISA defines
@@ -157,7 +160,7 @@ def main():
         manifest["mem"] = sorted([w, v] for w, v in mine.items())
         open(os.path.join(gd, "grid.json"), "w").write(json.dumps(manifest, indent=1) + "\n")
         with open(os.path.join(gd, "launch.txt"), "w") as f:
-            f.write(f"# {g['name']}: ccv-sim kernel.bin -threads {g['threads']} -cta -ctaid <c>,\n"
+            f.write(f"# {g['name']}: ccv-sim kernel.bin -threads {g['threads']} -cta -all-faults -ctaid <c>,\n"
                     f"# for c in 0..{g['ctas'] - 1}, followed by the args below; each CTA's\n"
                     "# records are cta<c>/oracle.jsonl and oracle.<w>.jsonl (tools/ccv-grid.py).\n")
             f.write(f"kernel {g['given']}\nthreads {g['threads']}\nwarps {warps}\n"

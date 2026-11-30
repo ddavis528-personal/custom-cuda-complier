@@ -17,6 +17,9 @@
 # "warp": 2 in the record and no fault in warps 0 and 1. At 320 bytes, warp
 # 2's lanes 16 to 31 alone fault, at 320.
 #
+# -all-faults (WA-15 (3)): the same kernel, 96 threads in 128 bytes, faults in
+# warps 1 and 2, each with its own record, and not in warp 0.
+#
 # Controls, each of which must fail the check it controls:
 #   ccv-llc -ccv-test-shared-no-reach, the .shared need of a kernel's own
 #     objects only (kernel ka's 384 becomes 256);
@@ -141,6 +144,38 @@ if rc == 0 and f is None:
     print("  PASS  control: unbounded (no -shared-bytes), the same run is clean")
 else:
     print(f"  FAIL  control: unbounded still faults: rc {rc}, {f}"); fail = 1
+
+# WA-15 (3): -all-faults runs every warp to its own end or fault. At 128
+# bytes, warps 1 and 2 each fault, at 128 and 256, and warp 0 does not. Its
+# control, -ccv-test-all-faults-stop, ends the CTA at the first fault, which
+# must leave warp 2 with no record; and without -cta it is refused.
+def faults(*extra):
+    o = f"{tmp}/af.jsonl"
+    r = subprocess.run(["build/ccv-sim", f"{tmp}/s.bin", "-threads", "96", "-cta",
+                        "-shared-bytes", "128", "-all-faults", "-oracle", o, *extra],
+                       capture_output=True, text=True)
+    got = {}
+    for w in range(3):
+        for l in open(o if w == 0 else f"{tmp}/af.{w}.jsonl"):
+            if l.startswith('{"fault"'):
+                got[w] = json.loads(l)["fault"]["addr"]
+    return r.returncode, got
+rc, got = faults()
+if rc == 3 and got == {1: 128, 2: 256}:
+    print("  PASS  -all-faults: warps 1 and 2 each raise F-SHARED, at 128 and 256, and warp 0 runs clean")
+else:
+    print(f"  FAIL  -all-faults: rc {rc}, faults {got}"); fail = 1
+rc, got = faults("-ccv-test-all-faults-stop")
+if got != {1: 128, 2: 256}:
+    print(f"  PASS  control -ccv-test-all-faults-stop is caught: faults {got}")
+else:
+    print("  FAIL  control -ccv-test-all-faults-stop still gives both faults"); fail = 1
+r = subprocess.run(["build/ccv-sim", f"{tmp}/s.bin", "-threads", "96", "-all-faults"],
+                   capture_output=True, text=True)
+if r.returncode == 1 and "needs -cta" in r.stderr:
+    print("  PASS  -all-faults without -cta is refused")
+else:
+    print(f"  FAIL  -all-faults without -cta: rc {r.returncode}"); fail = 1
 
 rc, f = sim(64, "-shared-bytes", "128")
 if rc == 3 and f and f[0] == "F-SHARED":

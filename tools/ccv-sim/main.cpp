@@ -141,6 +141,18 @@ static cl::opt<bool> TestWarpBarrier("ccv-test-cta-warp-barrier", cl::Hidden,
 static cl::opt<bool> NoopWidthPCs("noop-width-pcs", cl::Hidden,
     cl::desc("with -counters, list the PCs of chwidths that set a register to "
              "the width it already had (TI-45)"));
+// WA-15 (3): with -cta, a fault ends only the faulting warp's context (§12.6),
+// and the others run on to their own exit or fault. Each faulting warp's
+// record is in its own file, and together they are the set of records the
+// hardware may report, whichever warp it reaches first. The run exits 3 if
+// any warp faulted.
+static cl::opt<bool> AllFaults("all-faults",
+    cl::desc("with -cta, run every warp to its own exit or first fault"));
+// Its control: stop at the first fault, as without -all-faults, but still
+// exit 0 if one warp faulted, so a check that counts records sees one.
+static cl::opt<bool> TestAllFaultsStop("ccv-test-all-faults-stop", cl::Hidden,
+    cl::desc("with -all-faults, end the CTA at its first fault, to test that "
+             "the other warps' faults are caught"));
 // WA-16 (3)'s control for test/cuda/spinwarp.cu: with -cta, never issue warp
 // N while another warp has a runnable lane, as a core with no fallback
 // demotion never issues a queued warp behind warps that never yield.
@@ -564,6 +576,11 @@ int main(int argc, char **argv) {
 
   // The warp issuing, an index into Warps: always 0 without -cta.
   unsigned Cur = NumWarps - 1;
+  unsigned Faults = 0;                         // -all-faults: warps ended so
+  if (AllFaults && !WholeCta) {
+    errs() << "error: -all-faults needs -cta\n";
+    return 1;
+  }
   auto fault = [&](const char *Cause, uint64_t PC, uint32_t Lanes,
                    uint64_t Addr) {
     // The faulting warp's index in its CTA: the issuing one under -cta, the
@@ -580,7 +597,22 @@ int main(int argc, char **argv) {
                              "\"addr\":%llu,\"cta\":%u,\"warp\":%u}}\n",
                    Cause, (unsigned long long)PC, Lanes,
                    (unsigned long long)Addr, unsigned(CtaId), FaultWarp);
-      emitFinals();
+      if (!AllFaults)
+        emitFinals();
+    }
+    if (AllFaults) {
+      // The context ends; the CTA does not. A lane that has left never
+      // arrives at a barrier, so re-check them as an exit does.
+      ++Faults;
+      Warps[Cur].Active = 0;
+      Warps[Cur].Stalled = 0;
+      if (TestAllFaultsStop)
+        for (Warp &X : Warps) X.Active = 0;
+      for (unsigned Id = 0; Id != kBarriers; ++Id)
+        if (std::any_of(Warps.begin(), Warps.end(),
+                        [&](const Warp &X) { return X.Bar[Id].Arrived; }))
+          I.retireIfComplete(Warps[Cur], Id);
+      return -1;
     }
     I.Mem.Log = nullptr;
     for (const auto &P : Peeks) {
@@ -671,7 +703,7 @@ int main(int argc, char **argv) {
     // or not 16-bit aligned -- a ret to an odd offset among them.
     uint64_t Off = Target - CodeBase;
     if (Target < CodeBase || Off >= Code.size() || (Target & 1))
-      return fault("F-FETCH", Target, Mask, 0);
+      { int Rc = fault("F-FETCH", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
     ArrayRef<uint8_t> Bytes(reinterpret_cast<const uint8_t *>(Code.data()) + Off,
                             Code.size() - Off);
 
@@ -680,7 +712,7 @@ int main(int argc, char **argv) {
     // F-ILLEGAL: an encoding that names no operation (§12.3).
     if (DisAsm->getInstruction(MI, Size, Bytes, Target, nulls()) !=
         MCDisassembler::Success)
-      return fault("F-ILLEGAL", Target, Mask, 0);
+      { int Rc = fault("F-ILLEGAL", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
 
     if (Trace) {
       std::string S; raw_string_ostream OS(S);
@@ -928,7 +960,7 @@ int main(int argc, char **argv) {
       std::fprintf(OF, "]}\n");
     }
     if (Faulted)
-      return fault(R.Cause, Target, R.TakenMask, R.FaultAddr);
+      { int Rc = fault(R.Cause, Target, R.TakenMask, R.FaultAddr); if (Rc >= 0) return Rc; continue; }
 
     // --- counters -------------------------------------------------------
     ++C.IssueGroups;
@@ -1153,5 +1185,5 @@ int main(int argc, char **argv) {
   for (auto [PC, N] : NoopPCs)
     outs() << format("  no-op width at %#llx: %llu\n", (unsigned long long)PC,
                      (unsigned long long)N);
-  return 0;
+  return Faults && !TestAllFaultsStop ? 3 : 0;
 }
