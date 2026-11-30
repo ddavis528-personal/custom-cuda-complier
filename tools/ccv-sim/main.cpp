@@ -153,6 +153,10 @@ static cl::opt<bool> AllFaults("all-faults",
 static cl::opt<bool> TestAllFaultsStop("ccv-test-all-faults-stop", cl::Hidden,
     cl::desc("with -all-faults, end the CTA at its first fault, to test that "
              "the other warps' faults are caught"));
+// The control for WA-15 (6)'s refusals: simulate the launch anyway.
+static cl::opt<bool> TestNoLaunchLimits("ccv-test-no-launch-limits", cl::Hidden,
+    cl::desc("accept a launch over 1024 threads or 128 KB of .shared, to test "
+             "that the refusal is caught"));
 // WA-16 (3)'s control for test/cuda/spinwarp.cu: with -cta, never issue warp
 // N while another warp has a runnable lane, as a core with no fallback
 // demotion never issues a queued warp behind warps that never yield.
@@ -353,12 +357,25 @@ int main(int argc, char **argv) {
   I.PrivWindows = PrivWindows;
   I.Mem.AddrLimit = 1ull << 48;            // F-ADDR (O-75)
   if (SharedBytes >= 0) {                   // F-SHARED (WA-6)
+    // WA-15 (6): RAU gives a CTA at most 128 KB of .shared; a launch asking
+    // more can never be admitted, so it is no launch to simulate.
+    if (SharedBytes > 128 * 1024 && !TestNoLaunchLimits) {
+      errs() << "error: -shared-bytes " << SharedBytes << " is past a CTA's "
+             << "128 KB of .shared; no core can admit this launch\n";
+      return 1;
+    }
     if (SharedBytes > (int64_t(1) << 32)) {
       errs() << "error: -shared-bytes is past .shared's 32-bit space\n";
       return 1;
     }
     I.Shared.Bounded = true;
     I.Shared.AddrLimit = uint64_t(SharedBytes);
+  }
+  // WA-15 (6): a CTA holds at most 1024 threads.
+  if (NumThreads > 1024 && !TestNoLaunchLimits) {
+    errs() << "error: -threads " << NumThreads << " is past a CTA's 1024 "
+           << "threads; no core can admit this launch\n";
+    return 1;
   }
   if (WholeCta && WarpInCta) {
     errs() << "error: -cta runs every warp; -warp names one\n";

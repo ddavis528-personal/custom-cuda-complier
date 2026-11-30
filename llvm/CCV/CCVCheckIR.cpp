@@ -19,6 +19,7 @@
 
 #include "CCVCheckIR.h"
 #include "CCVFrameLowering.h"
+#include "CCVSharedLayout.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/IntrinsicsNVPTX.h"
@@ -365,6 +366,26 @@ bool llvm::checkCCVModule(Module &M, raw_ostream &Err) {
              "nothing coarser (WA-4), and the object's offset is fixed at "
              "compile time; align it to 128 bytes or less",
              Problems);
+  }
+
+  // --- a kernel whose .shared no CTA can hold (WA-15 (6), CP-87) ----------
+  // RAU gives a CTA at most 128 KB of .shared. A kernel's need is fixed at
+  // compile time, the furthest object its code or calls reach in the
+  // module's one layout (CCVSharedLayout.h), so a kernel past it could never
+  // be admitted and is refused here. Reported at the kernel's first
+  // instruction.
+  {
+    CCVSharedLayout L = ccvLayoutShared(M);
+    for (Function &F : M) {
+      uint64_t Need = L.Need.lookup(&F);
+      if (F.isDeclaration() || !ccvIsKernel(F) || Need <= CCVMaxSharedBytes)
+        continue;
+      report(F.getEntryBlock().front(), ".shared past 128 KB",
+             "the kernel reaches " + std::to_string(Need) + " bytes of .shared "
+             "through its code and calls, and RAU gives a CTA at most 131072 "
+             "(WA-15 (6)), so it could never be launched",
+             Problems);
+    }
   }
 
   if (Problems.empty())

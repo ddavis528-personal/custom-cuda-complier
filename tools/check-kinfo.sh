@@ -20,6 +20,10 @@
 # -all-faults (WA-15 (3)): the same kernel, 96 threads in 128 bytes, faults in
 # warps 1 and 2, each with its own record, and not in warp 0.
 #
+# Launch limits (WA-15 (6)): ccv-sim refuses over 1024 threads or over 128 KB
+# of .shared and runs the limits themselves; the compiler's half, a kernel
+# needing over 128 KB, is test/reject/shared-over-128k.ll (run-tests.sh).
+#
 # Controls, each of which must fail the check it controls:
 #   ccv-llc -ccv-test-shared-no-reach, the .shared need of a kernel's own
 #     objects only (kernel ka's 384 becomes 256);
@@ -27,6 +31,7 @@
 #     own code only (ka's 4 becomes 0);
 #   the 96-thread run with no -shared-bytes, which must run clean, since
 #     .shared is unbounded without it;
+#   ccv-sim -ccv-test-no-launch-limits, which must run both refused launches;
 #   the 64-thread run at one granule less, 128 bytes, which must fault, so the
 #     entry's 256 is no larger than the kernel needs.
 set -uo pipefail
@@ -176,6 +181,32 @@ if r.returncode == 1 and "needs -cta" in r.stderr:
     print("  PASS  -all-faults without -cta is refused")
 else:
     print(f"  FAIL  -all-faults without -cta: rc {r.returncode}"); fail = 1
+
+# WA-15 (6): a launch no core can admit is refused, not simulated: over 1024
+# threads, or over 128 KB of .shared. The limits themselves are accepted. Its
+# control, -ccv-test-no-launch-limits, must run both.
+def launch(threads, shared, *extra):
+    r = subprocess.run(["build/ccv-sim", f"{tmp}/s.bin", "-threads", str(threads), "-cta",
+                        "-shared-bytes", str(shared), "-max-steps", "1000000", *extra],
+                       capture_output=True, text=True)
+    return r.returncode, r.stderr
+bad = []
+for T, S, ok in ((1025, 256, False), (64, 131073, False), (1024, 131072, True)):
+    rc, err = launch(T, S)
+    if ok != (rc == 0) or (not ok and "no core can admit" not in err):
+        bad.append(f"{T} threads, {S} bytes: rc {rc} {err.strip()[:60]}")
+if bad:
+    print(f"  FAIL  launch limits: {bad[0]}"); fail = 1
+else:
+    print("  PASS  ccv-sim refuses 1025 threads and 131073 .shared bytes, and runs "
+          "1024 threads in 131072")
+# Admitted, either runs or faults (1025 threads overrun 256 bytes), but is
+# not refused.
+if all(r[0] in (0, 3) and "no core can admit" not in r[1]
+       for r in (launch(T, S, "-ccv-test-no-launch-limits") for T, S in ((1025, 256), (64, 131073)))):
+    print("  PASS  control -ccv-test-no-launch-limits runs both, so the refusals are live")
+else:
+    print("  FAIL  control -ccv-test-no-launch-limits still refuses"); fail = 1
 
 rc, f = sim(64, "-shared-bytes", "128")
 if rc == 3 and f and f[0] == "F-SHARED":
