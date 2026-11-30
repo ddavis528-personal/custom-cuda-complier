@@ -950,6 +950,94 @@ def export_colwalk(out, tmp):
     return bad
 
 
+# WA-16 (3), WA's re:CP-87 (B): forward progress across warps. One CTA of
+# eight warps; warp 7 sets a .global flag after its own work, and warps 0 to
+# 6 spin on it, 1 to 6 after computing in registers. A core with four warps in
+# tier 1 and no fallback demotion never issues warp 7, so the run hits its
+# cycle cap; with one it finishes. ccv-sim issues the warps in turn, so it
+# finishes, and every result is checked exactly, warp 0's lanes each saying
+# they saw the flag clear. The control is ccv-sim -ccv-test-starve-warp=7,
+# which issues warp 7 only when no other warp can, and must hit the step limit.
+SPINWARP_STEPS = 2000000
+
+
+def lcg(x, n):
+    for _ in range(n):
+        x = (x * 1664525 + 1013904223) & 0xffffffff
+    return x
+
+
+def export_spinwarp(out, tmp):
+    name, src_path, T = "spinwarp", "test/cuda/spinwarp.cu", 256
+    dis, image = build128(name, tmp, (src_path, "", "p32,p40", None))
+    want = [1 if t < 32 else lcg(t, 64 if t >> 5 == 7 else 256 * (t >> 5)) for t in range(T)]
+    at = WC << 16
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    open(f"{d}/kernel.s", "w").write(
+        f"# {name}: {src_path}, compiled; ccv-as source,\n"
+        "# reassembled byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's\n"
+        "# -code-base; entry at offset 0.\n" + dis)
+    open(f"{d}/kernel.bin", "wb").write(image)
+    L = Launch(T)
+    L.ptr(32, WA); L.ptr(40, WC)
+
+    def go(extra, oracle=None):
+        args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-cta", "-ctaid", "0",
+                "-max-steps", str(SPINWARP_STEPS), "-dump", f"{at:#x},{4 * T},{tmp}/sw.bin", *extra]
+        if oracle:
+            args += ["-oracle", oracle]
+        for addr, v in L.pokes:
+            args += ["-poke", f"{addr:#x}={v}"]
+        r = subprocess.run(args, capture_output=True, text=True)
+        if r.returncode:
+            return None, (r.stderr or r.stdout).strip()
+        got = array.array("I")
+        with open(f"{tmp}/sw.bin", "rb") as f:
+            got.fromfile(f, T)
+        return list(got), ""
+
+    ops, issued, wrong = collections.Counter(), 0, []
+    got, err = go([], f"{tmp}/sw.jsonl")
+    if got is None:
+        wrong.append(f"the CTA did not run: {err}")
+    else:
+        for w in range(T // 32):
+            for line in open(f"{tmp}/sw.jsonl" if w == 0 else f"{tmp}/sw.{w}.jsonl"):
+                if line.startswith('{"seq"'):
+                    issued += 1
+                    ops[json.loads(line)["op"]] += 1
+        bad_at = next((t for t in range(T) if got[t] != want[t]), None)
+        if bad_at is not None:
+            wrong.append(f"[{at + 4 * bad_at:#x}] = {got[bad_at]}, want {want[bad_at]}")
+    got0, err0 = go(["-ccv-test-starve-warp=7"])
+    if got0 is not None or "step limit" not in err0:
+        wrong.append(f"control: with warp 7 starved it did not hit the step limit ({err0 or 'ran'})")
+    with open(f"{d}/launch.txt", "w") as f:
+        f.write(f"# {name}: {src_path}: one CTA of eight warps (WA-16 (3)). Warps 0-6 spin\n"
+                f"# on flag ({WA << 16:#x}), 1-6 after computing in registers, until warp 7\n"
+                "# sets it after its own work. Without a fallback demotion a core that holds four\n"
+                "# warps in tier 1 never issues warp 7, and the run hits its cycle cap.\n"
+                "# ccv-sim kernel.bin -threads 256 -cta -ctaid 0, then the pokes; the eight\n"
+                "# warps' records are oracle.jsonl and oracle.<w>.jsonl. out is at "
+                f"{at:#x}, 256 words,\n# checked exactly (export-kernels.py); under "
+                "ccv-sim -ccv-test-starve-warp=7 it never ends.\n")
+        f.write(f"threads {T}\nwarps {T // 32}\nctas 1\n" + frame_line())
+        f.write("cta 0\n")
+        f.writelines(f"-poke {addr:#x}={v}\n" for addr, v in L.pokes)
+    with open(f"{d}/ops.txt", "w") as f:
+        f.write(f"# {name}: opcodes issued by the launch's one CTA of eight warps, "
+                f"by ccv-sim's names; {issued} issue groups\n")
+        f.writelines(f"{o:<18} {c}\n" for o, c in sorted(ops.items()))
+    if wrong:
+        print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+        return 1
+    print(f"  PASS  {name}: one CTA of eight warps, seven spinning on warp 7's flag, every "
+          f"result exact; {len(ops)} opcodes, {issued} issue groups; with warp 7 starved it "
+          "hits the step limit")
+    return 0
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -962,6 +1050,7 @@ def main():
         bad |= export128(out, tmp)
         bad |= export_l1(out, tmp)
         bad |= export_colwalk(out, tmp)
+        bad |= export_spinwarp(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)
             threads, ctas = fn()

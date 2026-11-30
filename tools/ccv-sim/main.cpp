@@ -141,6 +141,12 @@ static cl::opt<bool> TestWarpBarrier("ccv-test-cta-warp-barrier", cl::Hidden,
 static cl::opt<bool> NoopWidthPCs("noop-width-pcs", cl::Hidden,
     cl::desc("with -counters, list the PCs of chwidths that set a register to "
              "the width it already had (TI-45)"));
+// WA-16 (3)'s control for test/cuda/spinwarp.cu: with -cta, never issue warp
+// N while another warp has a runnable lane, as a core with no fallback
+// demotion never issues a queued warp behind warps that never yield.
+static cl::opt<int> TestStarveWarp("ccv-test-starve-warp", cl::init(-1), cl::Hidden,
+    cl::desc("with -cta, issue warp N only when no other warp can issue, to "
+             "test that a spin-wait needs it"));
 static cl::opt<bool> TestIgnoreCount("ccv-test-bar-ignore-count", cl::Hidden,
     cl::desc("make bar.init a no-op, as before O-74, to test that it is "
              "caught"));
@@ -603,6 +609,11 @@ int main(int argc, char **argv) {
       if (Warps[Cur].Active & ~Warps[Cur].Stalled)
         break;
     }
+    if (int(Cur) == TestStarveWarp)
+      for (unsigned K = 1; K != NumWarps; ++K) {
+        unsigned O = (Cur + K) % NumWarps;
+        if (Warps[O].Active & ~Warps[O].Stalled) { Cur = O; break; }
+      }
     Warp &W = Warps[Cur];
     if (OF)
       OF = OFs[Cur];
