@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"fused.cu"
 	.globl	_Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi
 	.type	_Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi,@function
@@ -43,3 +44,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi, Lfunc_end0-_Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

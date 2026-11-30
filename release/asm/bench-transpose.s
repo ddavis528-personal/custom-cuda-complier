@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"transpose.cu"
 	.globl	_Z9transposePfPKfi
 	.type	_Z9transposePfPKfi,@function
@@ -69,3 +70,12 @@ _Z9transposePfPKfi:
 Lfunc_end0:
 	.size	_Z9transposePfPKfi, Lfunc_end0-_Z9transposePfPKfi
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z9transposePfPKfi-.Lccv_text
+	.long	1152
+	.byte	1
+	.zero	3

@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"ptrlist.cu"
 	.type	_Z7reverseP4node,@function
 _Z7reverseP4node:
@@ -369,3 +370,12 @@ LBB3_2:
 Lfunc_end3:
 	.size	_Z7ptrlistP4nodePi, Lfunc_end3-_Z7ptrlistP4nodePi
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z7ptrlistP4nodePi-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

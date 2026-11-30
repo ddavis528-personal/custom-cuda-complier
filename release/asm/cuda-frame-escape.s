@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"frame-escape.cu"
 	.type	_Z4bumpPj,@function
 _Z4bumpPj:
@@ -135,3 +136,12 @@ _Z12frame_escapePjPS_:
 Lfunc_end2:
 	.size	_Z12frame_escapePjPS_, Lfunc_end2-_Z12frame_escapePjPS_
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z12frame_escapePjPS_-.Lccv_text
+	.long	256
+	.byte	1
+	.zero	3

@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"ptrmem.cu"
 	.globl	_Z6ptrmemPPfS0_S_
 	.type	_Z6ptrmemPPfS0_S_,@function
@@ -45,3 +46,12 @@ _Z6ptrmemPPfS0_S_:
 Lfunc_end0:
 	.size	_Z6ptrmemPPfS0_S_, Lfunc_end0-_Z6ptrmemPPfS0_S_
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z6ptrmemPPfS0_S_-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

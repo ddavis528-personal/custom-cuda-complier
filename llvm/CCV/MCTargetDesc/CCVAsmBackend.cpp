@@ -139,6 +139,15 @@ void CCVAsmBackend::applyFixup(const MCAssembler &, const MCFixup &Fixup,
     return;
   }
 
+  // A 32-bit datum: .ccv_kinfo's kernel entries, each a distance within
+  // .text, which the image's layout fixes with no relocation (CP-85).
+  if (Kind == FK_Data_4) {
+    if (!IsResolved || !isUInt<32>(Value))
+      report_fatal_error("CCV: a 32-bit datum is not resolved within the image");
+    write32le(Data, Off, uint32_t(Value));
+    return;
+  }
+
   if (Kind == CCV::fixup_ccv_abs17) {
     if (!IsResolved || !isUInt<17>(Value))
       report_fatal_error("CCV: a function's code address does not fit movi's "

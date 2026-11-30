@@ -137,6 +137,10 @@ ctas 1
 entry 0x332c
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 148
+# The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of
+# 128 (ccv-sim -shared-bytes bounds .shared to it, F-SHARED), and its barriers.
+shared 0
+barriers 0
 const 0x2000000:0x2000100
 cta 0
 -poke 0x2000000=33554560

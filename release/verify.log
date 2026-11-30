@@ -114,6 +114,15 @@ checked 446 instructions
   PASS  __syncthreads() needs no bar.init: count 0 is the launch's
   PASS  barcount.cu: producers, consumers and a bystander warp on five counted barriers, all 96 words right (327 issue groups)
   PASS  control -ccv-test-bar-ignore-count is caught: deadlock -- 160 lanes blocked at a barrier with no lane able to...
+  kernel admission record and F-SHARED (CP-85)
+  PASS  .ccv_kinfo: version 1, one 12-byte entry per kernel at its .text offset; .shared bytes and barriers through calls (ka 384/4, kb 512/1, kc 0/0)
+  PASS  control -ccv-test-shared-no-reach is caught: ka (256, 4) not (384, 4)
+  PASS  control -ccv-test-kinfo-barriers-no-reach is caught: ka (384, 0) not (384, 4)
+  PASS  64 threads inside 256 .shared bytes run clean
+  PASS  96 threads in 256 bytes: warp 2 raises F-SHARED, every lane, at 256; its record says warp 2, and warps 0 and 1 run clean
+  PASS  96 threads in 320 bytes: warp 2's lanes 16-31 alone fault, at 320
+  PASS  control: unbounded (no -shared-bytes), the same run is clean
+  PASS  control: one granule less than the entry asks (128) faults
   16-bit truncations (F-195)
   PASS  trunc16: a truncation read at 32 bits has its high half clear, 32 lanes
   PASS  trunc16 on the 16-bit-legal path, no narrow kernel, too
@@ -238,7 +247,7 @@ checked 446 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 210 findings and 86 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 211 findings and 86 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -373,6 +382,7 @@ checked 446 instructions
   PASS  accepts predicate-true-phi.ll
   PASS  accepts select-predicated.ll
   PASS  accepts select.ll
+  PASS  accepts shared-align-128.ll
   PASS  accepts shared-memory.ll
   PASS  accepts shift-i64.ll
   PASS  accepts sqrt-rcp.ll
@@ -388,6 +398,7 @@ checked 446 instructions
   PASS  diagnoses ptr-in-call.ll: pointer passed across a call
   PASS  diagnoses ptr-loaded.ll: pointer loaded from memory
   PASS  diagnoses ptr-stored.ll: pointer stored to memory
+  PASS  diagnoses shared-align-256.ll: .shared object aligned past 128 bytes
   PASS  diagnoses store-to-const.ll: store to constant memory
 
   --- CUDA source to executed result ---

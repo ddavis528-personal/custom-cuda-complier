@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"argorder.cu"
 	.globl	_Z8argorderPfiPKffS1_
 	.type	_Z8argorderPfiPKffS1_,@function
@@ -28,3 +29,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z8argorderPfiPKffS1_, Lfunc_end0-_Z8argorderPfiPKffS1_
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z8argorderPfiPKffS1_-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

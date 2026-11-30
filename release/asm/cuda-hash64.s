@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"hash64.cu"
 	.globl	_Z6hash64PKjPKhPji
 	.type	_Z6hash64PKjPKhPji,@function
@@ -618,3 +619,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z6hash64PKjPKhPji, Lfunc_end0-_Z6hash64PKjPKhPji
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z6hash64PKjPKhPji-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

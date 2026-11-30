@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"transpose32.cu"
 	.globl	_Z11transpose32PfPKfi
 	.type	_Z11transpose32PfPKfi,@function
@@ -93,3 +94,12 @@ LBB0_6:
 Lfunc_end0:
 	.size	_Z11transpose32PfPKfi, Lfunc_end0-_Z11transpose32PfPKfi
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z11transpose32PfPKfi-.Lccv_text
+	.long	4224
+	.byte	1
+	.zero	3

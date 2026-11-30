@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"globals.cu"
 	.type	_Z10via_calleei,@function
 _Z10via_calleei:
@@ -85,3 +86,12 @@ __ccv_reloc:
 	.long	56
 	.size	__ccv_reloc, 8
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z7globalsPi-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

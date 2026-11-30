@@ -10,6 +10,10 @@ resident 4
 ctas 8
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 0
+# The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of
+# 128 (ccv-sim -shared-bytes bounds .shared to it, F-SHARED), and its barriers.
+shared 128
+barriers 1
 load 0x200000 W.bin 131072
 load 0x600000 x.bin 512
 cta 0

@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"vadd16_loop.cu"
 	.globl	_Z11vadd16_loopPsPKsS1_i
 	.type	_Z11vadd16_loopPsPKsS1_i,@function
@@ -36,3 +37,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z11vadd16_loopPsPKsS1_i, Lfunc_end0-_Z11vadd16_loopPsPKsS1_i
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z11vadd16_loopPsPKsS1_i-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

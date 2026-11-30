@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"reduce.cu"
 	.globl	_Z6reducePfPKfi
 	.type	_Z6reducePfPKfi,@function
@@ -60,3 +61,12 @@ LBB0_8:
 Lfunc_end0:
 	.size	_Z6reducePfPKfi, Lfunc_end0-_Z6reducePfPKfi
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z6reducePfPKfi-.Lccv_text
+	.long	1024
+	.byte	1
+	.zero	3

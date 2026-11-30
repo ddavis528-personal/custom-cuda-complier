@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"byval.cu"
 	.globl	_Z5byvalPfPKf6Params
 	.type	_Z5byvalPfPKf6Params,@function
@@ -24,3 +25,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z5byvalPfPKf6Params, Lfunc_end0-_Z5byvalPfPKf6Params
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z5byvalPfPKf6Params-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

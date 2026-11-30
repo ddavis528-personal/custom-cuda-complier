@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"atomics.cu"
 	.globl	_Z7atomicsPKjPKfPjPfPii
 	.type	_Z7atomicsPKjPKfPjPfPii,@function
@@ -133,3 +134,12 @@ LBB0_8:
 Lfunc_end0:
 	.size	_Z7atomicsPKjPKfPjPfPii, Lfunc_end0-_Z7atomicsPKjPKfPjPfPii
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z7atomicsPKjPKfPjPfPii-.Lccv_text
+	.long	128
+	.byte	1
+	.zero	3

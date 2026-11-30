@@ -482,3 +482,12 @@ LBB14_2:
 Lfunc_end14:
 	.size	_Z5callsPKiPii, Lfunc_end14-_Z5callsPKiPii
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z5callsPKiPii-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

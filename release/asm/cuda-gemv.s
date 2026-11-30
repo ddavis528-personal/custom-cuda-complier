@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"gemv.cu"
 	.globl	_Z4gemvPfPKfS1_i
 	.type	_Z4gemvPfPKfS1_i,@function
@@ -212,3 +213,12 @@ LBB0_2:
 Lfunc_end0:
 	.size	_Z4gemvPfPKfS1_i, Lfunc_end0-_Z4gemvPfPKfS1_i
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z4gemvPfPKfS1_i-.Lccv_text
+	.long	128
+	.byte	1
+	.zero	3

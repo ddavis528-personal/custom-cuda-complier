@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"cta-reduce.cu"
 	.globl	_Z10cta_reducePKjPj
 	.type	_Z10cta_reducePKjPj,@function
@@ -115,3 +116,12 @@ LBB0_17:
 Lfunc_end0:
 	.size	_Z10cta_reducePKjPj, Lfunc_end0-_Z10cta_reducePKjPj
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z10cta_reducePKjPj-.Lccv_text
+	.long	512
+	.byte	1
+	.zero	3

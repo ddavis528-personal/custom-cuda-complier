@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"privbase.cu"
 	.globl	_Z8privbasePjj
 	.type	_Z8privbasePjj,@function
@@ -99,3 +100,12 @@ LBB0_4:
 Lfunc_end0:
 	.size	_Z8privbasePjj, Lfunc_end0-_Z8privbasePjj
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	1
+	.long	_Z8privbasePjj-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3

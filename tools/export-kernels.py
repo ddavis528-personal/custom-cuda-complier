@@ -34,19 +34,41 @@ LAUNCH = 0x20000
 # bottom of the thread's O-83 region, from the compile that built it. launch.txt
 # carries it as 'frame <F>', and the launch sets the region up from it.
 FRAME = [0]
+KINFO = [(0, 0)]                   # the last compile's kernel: .shared bytes, barriers
+
+
+def kinfo(o):
+    """The kernels' .ccv_kinfo entries in object o (CP-85): (entry, .shared
+    bytes, barrier count) each, from a version-1 header."""
+    subprocess.run(["llvm-objcopy", "-O", "binary", "--only-section=.ccv_kinfo",
+                    o, o + ".kinfo"], check=True)
+    raw = open(o + ".kinfo", "rb").read()
+    version, esize, n = struct.unpack_from("<HHI", raw)
+    if version != 1 or esize < 12 or len(raw) < 8 + n * esize:
+        sys.exit(f"export-kernels: {o}'s .ccv_kinfo is not version 1 as written")
+    return [struct.unpack_from("<IIB", raw, 8 + i * esize) for i in range(n)]
 
 
 def llc(ll, o, *flags):
-    """ccv-llc, as every export compiles, keeping the kernel's frame extent."""
+    """ccv-llc, as every export compiles, keeping the kernel's frame extent and
+    its .ccv_kinfo entry (an export is one kernel)."""
     r = subprocess.run([f"{ROOT}/build/ccv-llc", ll, "-o", o, "-obj", "-ccv-frame-stats",
                         *flags], check=True, capture_output=True, text=True)
     sizes = [int(n) for n in re.findall(r"^  frame \S+: (\d+) bytes", r.stderr, re.M)]
     FRAME[0] = max(sizes, default=0)
+    ks = kinfo(o)
+    if len(ks) != 1:
+        sys.exit(f"export-kernels: {o} has {len(ks)} kernels in .ccv_kinfo, not one")
+    KINFO[0] = ks[0][1:]
 
 
 def frame_line():
+    shared, barriers = KINFO[0]
     return (f"# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).\n"
-            f"frame {FRAME[0]}\n")
+            f"frame {FRAME[0]}\n"
+            f"# The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of\n"
+            f"# 128 (ccv-sim -shared-bytes bounds .shared to it, F-SHARED), and its barriers.\n"
+            f"shared {shared}\nbarriers {barriers}\n")
 
 
 def f2u(x):

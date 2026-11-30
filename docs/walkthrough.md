@@ -126,6 +126,7 @@ one-register form arrives from `instcombine`, not from a backend special case.
 ## 4. Native assembly
 
 ```
+.Lccv_text:
 _Z4vaddPfPKfS1_i:
 	movi r1, 2
 	ld.global r0, [r1]
@@ -185,6 +186,7 @@ folded into the index — a fourth addend the three-input AGU cannot take — so
 scale-enable stays clear and the index carries bytes rather than elements:
 
 ```
+.Lccv_text:
 _Z4vaddPfPKfS1_i:
 	movi r0, 2
 	ld.global r1, [r0]
@@ -504,6 +506,7 @@ That is why the narrow data above is in `r14`/`r13` while the addresses stay low
 ### What the mode switch costs when it is right
 
 ```
+.Lccv_text:
 _Z11vadd16_loopPsPKsS1_i:
 	chwidth.multi 24576, 1
 	movi r2, 2

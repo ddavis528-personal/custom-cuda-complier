@@ -1,4 +1,5 @@
 	.text
+.Lccv_text:
 	.file	"scatter.cu"
 	.globl	_Z9scatter_fPKjPKfPfi
 	.type	_Z9scatter_fPKjPKfPfi,@function
@@ -162,3 +163,16 @@ LBB1_2:
 Lfunc_end1:
 	.size	_Z9scatter_iPKjS0_Pji, Lfunc_end1-_Z9scatter_iPKjS0_Pji
 
+	.section	.ccv_kinfo,"a",@progbits
+	.p2align	2, 0x0
+	.short	1
+	.short	12
+	.long	2
+	.long	_Z9scatter_fPKjPKfPfi-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3
+	.long	_Z9scatter_iPKjS0_Pji-.Lccv_text
+	.long	0
+	.byte	0
+	.zero	3
