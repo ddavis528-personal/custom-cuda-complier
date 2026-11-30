@@ -122,7 +122,23 @@ checked 446 instructions
   PASS  96 threads in 256 bytes: warp 2 raises F-SHARED, every lane, at 256; its record says warp 2, and warps 0 and 1 run clean
   PASS  96 threads in 320 bytes: warp 2's lanes 16-31 alone fault, at 320
   PASS  control: unbounded (no -shared-bytes), the same run is clean
+  PASS  -all-faults: warps 1 and 2 each raise F-SHARED, at 128 and 256, and warp 0 runs clean
+  PASS  control -ccv-test-all-faults-stop is caught: faults {1: 128}
+  PASS  -all-faults without -cta is refused
+  PASS  ccv-sim refuses 1025 threads and 131073 .shared bytes, and runs 1024 threads in 131072
+  PASS  control -ccv-test-no-launch-limits runs both, so the refusals are live
   PASS  control: one granule less than the entry asks (128) faults
+  grid oracles and manifests (WA-15, CP-87)
+  PASS  two grids in flight, 12 CTAs of 96 threads and 10 of 64: all 1792 words exact
+  PASS  each grid's manifest lists every warp once: its ctaid, its index in the CTA, its threads and a record file whose init agrees
+  PASS  grid a's launch.txt alone reproduces CTA 9's warp 2 record exactly
+  PASS  the same grids listed the other way round give the same memory
+  PASS  a grid writing only context-private space (window local_base + CCV_LANE_CONTEXTS) leaves the grid's memory empty
+  PASS  a grid in 128 .shared bytes: F-SHARED for warps 1 and 2 of each CTA, at 128 and 256, none for warp 0
+  PASS  gridclash is refused: order-dependent: word 0x30000 is written differently (c CTA 0 leaves 0x1, c CTA 1 leaves 0
+  PASS  control --ccv-test-first-wins lets gridclash through, so the check is live
+  PASS  gridpeek over grid a's output is refused: order-dependent: q CTA 0 reads word 0x30000, which a CTA 0 writes
+  PASS  control --ccv-test-no-read-check lets gridpeek through, so the check is live
   16-bit truncations (F-195)
   PASS  trunc16: a truncation read at 32 bits has its high half clear, 32 lanes
   PASS  trunc16 on the 16-bit-legal path, no narrow kernel, too
@@ -149,7 +165,7 @@ checked 446 instructions
   PASS  IS-25: with 2048 bytes of frame at the region's bottom, size 63488 runs with the frame intact, 63504 gives null and as a constant does not compile (control: a floor of 0 overwrites the frame)
   PASS  CoreMark-derived in the region, frames too (IS-25): 32 lanes give the host's e714 e714 1fd7 8e3a, 1.00 lines a load memop (contiguous control: 27.9; frames in O-64's windows: 1.46)
   PASS  frame-escape.cu: its two escapes, to .shared and .global, are warned and its private uses are not (control: off without IS-25)
-  PASS  no corpus kernel hands a frame pointer to another thread (30 CUDA kernels and CoreMark-derived; CP-67)
+  PASS  no corpus kernel hands a frame pointer to another thread (31 CUDA kernels and CoreMark-derived; CP-67)
   byte memory access (F-161, F-164)
   PASS  bytes.cu: signed and unsigned bytes, a string, .shared, the frame, and 32 packed byte stores on 32 lanes (492 issue groups)
   PASS  control -ccv-test-bytes-at-32 is caught: did not run: FAULT F-ALIGN  pc=0x1086  lanes=eeeeeeee  addr=0x30001  cta=0 warp=0
@@ -183,6 +199,7 @@ checked 446 instructions
   PASS  colwalk-p16k: one CTA of 128 threads, pitch 16384 B, 1048576 B of input, matches the reference bit for bit; 18 opcodes, 1936 issue groups; without in.bin it fails
   PASS  colwalk-p32k: one CTA of 128 threads, pitch 32768 B, 2097152 B of input, matches the reference bit for bit; 18 opcodes, 1936 issue groups; without in.bin it fails
   PASS  colwalk-p128b: one CTA of 128 threads, pitch 128 B, 8576 B of input, matches the reference bit for bit; 18 opcodes, 1904 issue groups; without in.bin it fails
+  PASS  spinwarp: one CTA of eight warps, seven spinning on warp 7's flag, every result exact; 20 opcodes, 3053 issue groups; with warp 7 starved it hits the step limit
   PASS  rope: 2 CTAs of 32 threads match the reference; 32 opcodes, 354 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
   PASS  rope-diverged: 2 CTAs of 32 threads match the reference; 32 opcodes, 406 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
   PASS  layernorm: 2 CTAs of 32 threads match the reference; 37 opcodes, 536 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
@@ -247,7 +264,7 @@ checked 446 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 211 findings and 86 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 215 findings and 86 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -382,6 +399,7 @@ checked 446 instructions
   PASS  accepts predicate-true-phi.ll
   PASS  accepts select-predicated.ll
   PASS  accepts select.ll
+  PASS  accepts shared-128k.ll
   PASS  accepts shared-align-128.ll
   PASS  accepts shared-memory.ll
   PASS  accepts shift-i64.ll
@@ -399,6 +417,7 @@ checked 446 instructions
   PASS  diagnoses ptr-loaded.ll: pointer loaded from memory
   PASS  diagnoses ptr-stored.ll: pointer stored to memory
   PASS  diagnoses shared-align-256.ll: .shared object aligned past 128 bytes
+  PASS  diagnoses shared-over-128k.ll: .shared past 128 KB
   PASS  diagnoses store-to-const.ll: store to constant memory
 
   --- CUDA source to executed result ---

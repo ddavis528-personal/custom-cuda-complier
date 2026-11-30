@@ -1,0 +1,21 @@
+# spinwarp: opcodes issued by the launch's one CTA of eight warps, by ccv-sim's names; 3053 issue groups
+ADD                8
+ADDI               698
+ADDI_P             7
+BRA_PRED           721
+C_EXIT             8
+C_MOV              38
+C_SHLI             16
+C_SHRI             8
+LD_GLOBAL          16
+LD_GLOBAL_SLOT     18
+MADLO              680
+MOVI               46
+MOVI48             14
+MOV_P              15
+SETP_EQ_NPI        721
+SETP_LT_U_NP       7
+SETP_LT_U_NPI      8
+SETP_NE_NPI        7
+SRD                8
+ST_GLOBAL_SLOT     9

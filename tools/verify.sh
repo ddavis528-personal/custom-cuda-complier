@@ -158,6 +158,9 @@ fi
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   echo "  kernel admission record and F-SHARED (CP-85)"
   ./tools/check-kinfo.sh || fail=1
+  # WA-15 (1), (2), (7): a grid's oracle and manifest, one -cta run per CTA.
+  echo "  grid oracles and manifests (WA-15, CP-87)"
+  ./tools/check-grid.sh || fail=1
 fi
 
 # F-195: a truncation to 16 bits read back at 32 bits, with two controls.
