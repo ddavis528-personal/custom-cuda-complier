@@ -5520,8 +5520,10 @@ be given meaning, because code that happened to set it would change behaviour.
 
 **`F-WIDTH`, `F-FORMAT` and `F-BARRIER` are the well-formed instructions whose state names
 nothing.** `F-BARRIER` checks the barrier ID, an immediate, against the CTA's allocated count,
-which OOE holds per tier-1 slot from RAU; the barrier instructions are unpredicated, so the
-dispatch check is exact, and a faulting reference never reaches SYU (AR's IS-16 response). A memory access has no 4-bit transfer (§1). A format code that is reserved at its
+which OOE holds per tier-1 slot from RAU. `bar.arrive`, `bar.wait` and `bar.init` carry no
+predicate, and `bar.wait.phase`'s predicate does not gate the check, since a dispatch-stage
+fault is predicate-independent (§12.2) (WA-14 (11)). So the dispatch check is exact, and a
+faulting reference never reaches SYU (AR's IS-16 response). A memory access has no 4-bit transfer (§1). A format code that is reserved at its
 register's width (codes `10`/`11` at every width in the FP block; `01` at 32 and 4 bits) means
 nothing there, and O-34 names `01` at 32 bits as TF32's home if it is ever wanted, so faulting
 keeps it open. Distinct from a format *mismatch*: a defined code against differently formatted
