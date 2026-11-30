@@ -339,6 +339,34 @@ bool llvm::checkCCVModule(Module &M, raw_ostream &Err) {
     }
   }
 
+  // --- a .shared object aligned past the 128-byte granule (WA-4, CP-85) -----
+  // CCVLowerShared bakes each .shared object's offset into the code, counted
+  // from the CTA's allocation base, so the code assumes that base is aligned
+  // to every object's alignment. RAU places a CTA's region on a 128-byte
+  // granule (one row of the 32 four-byte banks) and promises nothing more, so
+  // a larger alignment (__align__(256), alignas(256)) would hold only by luck.
+  // Reported at the object's first use in code; an unused one is laid out by
+  // no one.
+  for (GlobalVariable &G : M.globals()) {
+    if (G.getAddressSpace() != 3 || !G.getAlign() || G.getAlign()->value() <= 128)
+      continue;
+    SmallVector<const User *, 8> Work(G.users());
+    const Instruction *At = nullptr;
+    while (!Work.empty() && !At) {
+      const User *U = Work.pop_back_val();
+      if ((At = dyn_cast<Instruction>(U)))
+        break;
+      if (isa<ConstantExpr>(U))
+        Work.append(U->user_begin(), U->user_end());
+    }
+    if (At)
+      report(*At, ".shared object aligned past 128 bytes",
+             "a CTA's .shared allocation starts on a 128-byte granule and on "
+             "nothing coarser (WA-4), and the object's offset is fixed at "
+             "compile time; align it to 128 bytes or less",
+             Problems);
+  }
+
   if (Problems.empty())
     return true;
   Err << "ccv: this module cannot be lowered for the CCV target:\n";

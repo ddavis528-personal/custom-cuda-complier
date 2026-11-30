@@ -111,10 +111,12 @@ public:
   /// F-ADDR (O-75): a .global effective address is the exact sum, and one
   /// below 0 or at or above 2^48 maps nothing. Refused per lane and recorded,
   /// as F-ALIGN is; Interp::step raises it after F-ALIGN and before F-RO
-  /// (§12.5). 0 is no limit: .shared wraps at 2^32 instead (O-75), and its
-  /// own fault, F-SHARED, needs the CTA's allocation, which ccv-sim does not
-  /// take.
+  /// (§12.5). 0 is no limit. .shared wraps at 2^32 instead (O-75), and the
+  /// wrapped address is held to the CTA's allocation, [0, AddrLimit) when
+  /// Bounded is set (-shared-bytes, from the kernel's .ccv_kinfo; WA-6), its
+  /// lanes recorded the same way and raised as F-SHARED.
   uint64_t AddrLimit = 0;
+  bool Bounded = false;
   uint32_t AddrLanes = 0;
   uint64_t AddrAddr = 0;
   /// O-83 (§5.9): the run's own windows [UnmapLo, UnmapHi) name logical
@@ -123,10 +125,11 @@ public:
   /// lies outside [0, L) is refused at the address it would otherwise form.
   uint64_t UnmapLo = 0, UnmapHi = 0;
   bool Refuse = false;
-  bool addrOK(uint64_t Addr) {
+  bool addrOK(uint64_t Addr, unsigned Bytes = 1) {
     bool Bad = Refuse || (Addr >= UnmapLo && Addr < UnmapHi);
     Refuse = false;
-    if (!Bad && (!AddrLimit || Addr < AddrLimit))
+    if (!Bad && (Bounded ? Addr + Bytes <= AddrLimit   // every byte inside
+                         : !AddrLimit || Addr < AddrLimit))
       return true;
     if (!AddrLanes)
       AddrAddr = Addr;
@@ -172,7 +175,7 @@ public:
   /// field." So a load is 4, 2 or 1 bytes depending on the destination
   /// register's current width, and the 4-bit width has no byte transfer at all.
   uint32_t readN(uint64_t Addr, unsigned Bytes) {
-    if (!alignOK(Addr, Bytes) || !addrOK(Addr)) {
+    if (!alignOK(Addr, Bytes) || !addrOK(Addr, Bytes)) {
       if (Log) Log->push_back({Addr, Bytes, 0, false, true});
       return 0;
     }
@@ -183,7 +186,7 @@ public:
     return V;
   }
   void writeN(uint64_t Addr, uint32_t V, unsigned Bytes) {
-    if (!alignOK(Addr, Bytes) || !addrOK(Addr) || !roOK(Addr, Bytes)) {
+    if (!alignOK(Addr, Bytes) || !addrOK(Addr, Bytes) || !roOK(Addr, Bytes)) {
       if (Log) Log->push_back({Addr, Bytes, V, true, true});
       return;
     }

@@ -196,6 +196,14 @@ static cl::opt<std::string> DataInfo(
 static cl::opt<std::string> ConstRange(
     "const-range", cl::desc("the .const range, base:limit (F-RO, O-51)"),
     cl::value_desc("base:limit"));
+// WA-6: the CTA's .shared allocation, in bytes; a .shared access any byte of
+// which lies at or past it raises F-SHARED (§12.3). From the kernel's
+// .ccv_kinfo entry (CP-85), which tools/export-kernels.py writes into
+// launch.txt. Without it .shared is unbounded, as before.
+static cl::opt<int64_t> SharedBytes(
+    "shared-bytes", cl::init(-1),
+    cl::desc("the CTA's .shared allocation in bytes (F-SHARED); default "
+             "unbounded"));
 static cl::list<std::string> Pokes("poke", cl::desc("addr=value, before run"),
                                    cl::value_desc("hex=hex"));
 // AR-24's L1 traces carry megabytes of input, which -poke words would turn
@@ -325,7 +333,15 @@ int main(int argc, char **argv) {
     return 1;
   }
   I.PrivWindows = PrivWindows;
-  I.Mem.AddrLimit = 1ull << 48;            // F-ADDR (O-75); .shared has none
+  I.Mem.AddrLimit = 1ull << 48;            // F-ADDR (O-75)
+  if (SharedBytes >= 0) {                   // F-SHARED (WA-6)
+    if (SharedBytes > (int64_t(1) << 32)) {
+      errs() << "error: -shared-bytes is past .shared's 32-bit space\n";
+      return 1;
+    }
+    I.Shared.Bounded = true;
+    I.Shared.AddrLimit = uint64_t(SharedBytes);
+  }
   if (WholeCta && WarpInCta) {
     errs() << "error: -cta runs every warp; -warp names one\n";
     return 1;
@@ -544,17 +560,20 @@ int main(int argc, char **argv) {
   unsigned Cur = NumWarps - 1;
   auto fault = [&](const char *Cause, uint64_t PC, uint32_t Lanes,
                    uint64_t Addr) {
+    // The faulting warp's index in its CTA: the issuing one under -cta, the
+    // one -warp names otherwise. Both the line and the record say it (WA-6:
+    // the record said 0 whichever warp faulted).
+    const unsigned FaultWarp = WholeCta ? Cur : unsigned(WarpInCta);
     outs() << format("  FAULT %s  pc=%#llx  lanes=%08x  addr=%#llx  cta=%u warp=%u\n",
                      Cause, (unsigned long long)PC, Lanes,
-                     (unsigned long long)Addr, unsigned(CtaId),
-                     unsigned(WholeCta ? Cur : 0));
+                     (unsigned long long)Addr, unsigned(CtaId), FaultWarp);
     if (OF) {
       // In the faulting warp's file; a fault ends the run, so every file
       // then gets its final state.
       std::fprintf(OFs[Cur], "{\"fault\":{\"cause\":\"%s\",\"pc\":%llu,\"lanes\":%u,"
-                             "\"addr\":%llu,\"cta\":%u,\"warp\":0}}\n",
+                             "\"addr\":%llu,\"cta\":%u,\"warp\":%u}}\n",
                    Cause, (unsigned long long)PC, Lanes,
-                   (unsigned long long)Addr, unsigned(CtaId));
+                   (unsigned long long)Addr, unsigned(CtaId), FaultWarp);
       emitFinals();
     }
     I.Mem.Log = nullptr;
