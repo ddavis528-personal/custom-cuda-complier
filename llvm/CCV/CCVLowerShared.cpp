@@ -10,61 +10,56 @@
 // ordinary base+index arithmetic against a constant it can materialise with one
 // `movi`. No relocation kind, no .shared section, no linker step.
 //
-// The total is recorded as a function attribute so the launch mechanism knows
-// how much shared memory the kernel needs. That is an ABI fact, not an encoding
-// one, and it belongs in the launch block's companion document; the attribute
-// is where it lives until that exists.
+// Each kernel's need is recorded as a function attribute, ccv-shared-bytes:
+// the end of the last object the kernel can reach, through its calls, in the
+// module's one layout (WA-1, CP-85). The AsmPrinter carries it to the host in
+// .ccv_kinfo, rounded up to RAU's 128-byte granule. A kernel that reaches an
+// indirect call is given the whole layout, since the call could reach any of it.
 //
 //===----------------------------------------------------------------------===//
 
+#include "CCVSharedLayout.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Pass.h"
+#include "llvm/Support/CommandLine.h"
 
 using namespace llvm;
 
 #define DEBUG_TYPE "ccv-lower-shared"
 
+// Mutation control for tools/check-kinfo.sh: a kernel's need is only the
+// objects it names itself, not those its calls reach.
+static cl::opt<bool> TestNoReach(
+    "ccv-test-shared-no-reach", cl::init(false), cl::Hidden,
+    cl::desc("count only a kernel's own .shared objects, to test that it is "
+             "caught"));
+
 namespace {
 
-constexpr unsigned AS_SHARED = 3;
-
 bool runOnMod(Module &M) {
-  const DataLayout &DL = M.getDataLayout();
-
-  SmallVector<GlobalVariable *, 4> Shared;
-  for (GlobalVariable &GV : M.globals())
-    if (GV.getAddressSpace() == AS_SHARED)
-      Shared.push_back(&GV);
-  if (Shared.empty())
+  // The layout and each function's need, computed before any object is
+  // replaced, since a need is found from the objects' users (CCVSharedLayout.h).
+  CCVSharedLayout L = ccvLayoutShared(M, TestNoReach);
+  if (L.Offsets.empty())
     return false;
 
-  // Module order, each object at its own natural alignment. Deterministic and
-  // stable, which matters because the offsets end up baked into the code.
-  uint64_t Offset = 0;
-  for (GlobalVariable *GV : Shared) {
-    Align A = GV->getAlign().value_or(DL.getPrefTypeAlign(GV->getValueType()));
-    Offset = alignTo(Offset, A);
-
-    Type *PtrTy = GV->getType();
+  // Deterministic and stable, which matters because the offsets end up baked
+  // into the code.
+  for (auto [GV, Offset] : L.Offsets) {
     Constant *Addr = ConstantExpr::getIntToPtr(
-        ConstantInt::get(Type::getInt32Ty(M.getContext()), Offset), PtrTy);
+        ConstantInt::get(Type::getInt32Ty(M.getContext()), Offset), GV->getType());
     GV->replaceAllUsesWith(Addr);
-
-    Offset += DL.getTypeAllocSize(GV->getValueType());
   }
-
-  for (GlobalVariable *GV : Shared)
+  for (auto [GV, Offset] : L.Offsets)
     GV->eraseFromParent();
 
-  // Every kernel in the module shares one static allocation, which is what a
-  // module-scope layout means. Per-kernel accounting needs a call graph and
-  // belongs with dynamic shared memory, which is not specified yet.
-  for (Function &F : M)
-    if (!F.isDeclaration())
-      F.addFnAttr("ccv-shared-bytes", std::to_string(Offset));
+  // Every function gets the attribute; only a kernel's is carried out, in
+  // .ccv_kinfo.
+  for (auto [F, Need] : L.Need)
+    const_cast<Function *>(F)->addFnAttr("ccv-shared-bytes", std::to_string(Need));
   return true;
 }
 

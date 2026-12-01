@@ -19,6 +19,7 @@
 
 #include "CCVCheckIR.h"
 #include "CCVFrameLowering.h"
+#include "CCVSharedLayout.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/IntrinsicsNVPTX.h"
@@ -336,6 +337,54 @@ bool llvm::checkCCVModule(Module &M, raw_ostream &Err) {
           }
         }
       }
+    }
+  }
+
+  // --- a .shared object aligned past the 128-byte granule (WA-4, CP-85) -----
+  // CCVLowerShared bakes each .shared object's offset into the code, counted
+  // from the CTA's allocation base, so the code assumes that base is aligned
+  // to every object's alignment. RAU places a CTA's region on a 128-byte
+  // granule (one row of the 32 four-byte banks) and promises nothing more, so
+  // a larger alignment (__align__(256), alignas(256)) would hold only by luck.
+  // Reported at the object's first use in code; an unused one is laid out by
+  // no one.
+  for (GlobalVariable &G : M.globals()) {
+    if (G.getAddressSpace() != 3 || !G.getAlign() || G.getAlign()->value() <= 128)
+      continue;
+    SmallVector<const User *, 8> Work(G.users());
+    const Instruction *At = nullptr;
+    while (!Work.empty() && !At) {
+      const User *U = Work.pop_back_val();
+      if ((At = dyn_cast<Instruction>(U)))
+        break;
+      if (isa<ConstantExpr>(U))
+        Work.append(U->user_begin(), U->user_end());
+    }
+    if (At)
+      report(*At, ".shared object aligned past 128 bytes",
+             "a CTA's .shared allocation starts on a 128-byte granule and on "
+             "nothing coarser (WA-4), and the object's offset is fixed at "
+             "compile time; align it to 128 bytes or less",
+             Problems);
+  }
+
+  // --- a kernel whose .shared no CTA can hold (WA-15 (6), CP-87) ----------
+  // RAU gives a CTA at most 128 KB of .shared. A kernel's need is fixed at
+  // compile time, the furthest object its code or calls reach in the
+  // module's one layout (CCVSharedLayout.h), so a kernel past it could never
+  // be admitted and is refused here. Reported at the kernel's first
+  // instruction.
+  {
+    CCVSharedLayout L = ccvLayoutShared(M);
+    for (Function &F : M) {
+      uint64_t Need = L.Need.lookup(&F);
+      if (F.isDeclaration() || !ccvIsKernel(F) || Need <= CCVMaxSharedBytes)
+        continue;
+      report(F.getEntryBlock().front(), ".shared past 128 KB",
+             "the kernel reaches " + std::to_string(Need) + " bytes of .shared "
+             "through its code and calls, and RAU gives a CTA at most 131072 "
+             "(WA-15 (6)), so it could never be launched",
+             Problems);
     }
   }
 

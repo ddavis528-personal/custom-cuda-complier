@@ -898,7 +898,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
 
   // CurLane lets the memories attribute an F-ALIGN to its lane.
   Mem.AlignLanes = Shared.AlignLanes = 0;
-  Mem.RoLanes = Mem.AddrLanes = 0;
+  Mem.RoLanes = Mem.AddrLanes = Shared.AddrLanes = 0;
   Mem.Refuse = false;
   syncPriv();
   auto forEachLane = [&](auto &&Fn) {
@@ -2314,6 +2314,17 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     F.Cause = "F-ADDR";
     F.TakenMask = Mem.AddrLanes;
     F.FaultAddr = Mem.AddrAddr;
+    return F;
+  }
+  // ---- F-SHARED: execute stage, per lane, F-ADDR's rank (§12.5) -----------
+  // A .shared access outside the CTA's allocation (§12.3), when the run is
+  // given it (-shared-bytes; WA-6). One instruction addresses one space, so
+  // F-ADDR and F-SHARED never meet.
+  if (Shared.AddrLanes) {
+    Result F{Result::Fault, 0};
+    F.Cause = "F-SHARED";
+    F.TakenMask = Shared.AddrLanes;
+    F.FaultAddr = Shared.AddrAddr;
     return F;
   }
   // ---- F-RO (O-51, O-61): execute stage, per lane, after F-ADDR ----------
