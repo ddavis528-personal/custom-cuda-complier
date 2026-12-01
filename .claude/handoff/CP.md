@@ -1,6 +1,6 @@
 # CP handoff (compiler implementation)
 
-Updated 2026-11-30. Keep this current at every task's end; it is what
+Updated 2026-12-01. Keep this current at every task's end; it is what
 survives a compaction. The repo's rules are in its docs and skills; this holds
 CP's.
 
@@ -44,7 +44,7 @@ Daniel before any re-run); make-release if the head is not snapshotted; pings
 on Fridays; report in a few lines.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 163, IS 201, OA 565, AR 458, TI 659, OI 467, DA 140, RA 177, RI 108, MA 317, Conventions 23, MI 111, DI 128, WA 26 (swept 2026-11-30; Friday 11-27 pings all ponged ok). WA (RAU and PCA architect, DA revs 139-140) is session_01QPk2jwgezMjVsZNHdwoLwG, tab c7e32865-f040; not yet in the roster, so no Friday ping until it is. WI and PI are reserved, no sessions. TI-490 (11-20, Daniel per TI; not in the DA tab): RESUMED PASS (CCV_RESUME=1 after gate-wait says killed) counts as the full clean gate; core's tools only, the compiler make-release has no resume. 11-19: the container was replaced, /home/user/.claude and /tmp/claude-0/cp were lost; Daniel approved the session-home re-run in CP's session, --check rc=0. Roster 11-20 adds MI (MIU impl, session_01QPk2jzH1Gd3DcxK4F4pwCC, tab c1311541-4219) and DI (DCU impl, session_01QPk2jz5TVESyWMKVKjqqEA, tab 1ea5d5b3-6e9c). TI 461 (11-16): no task carries a date; best effort in priority order. MA (MIU+DCU architect) is session_01QPk2jyUbWA7fW9YpUwqdxk, tab 1f971016-3f72. Core tools detach and exit 5 (TI 429); the compiler make-release does not.
+CP 165, IS 201, OA 565, AR 458, TI 659, OI 467, DA 140, RA 177, RI 108, MA 317, Conventions 23, MI 111, DI 128, WA 43 (swept 2026-11-30; Friday 11-27 pings all ponged ok). WA (RAU and PCA architect, DA revs 139-140) is session_01QPk2jwgezMjVsZNHdwoLwG, tab c7e32865-f040; not yet in the roster, so no Friday ping until it is. WI and PI are reserved, no sessions. TI-490 (11-20, Daniel per TI; not in the DA tab): RESUMED PASS (CCV_RESUME=1 after gate-wait says killed) counts as the full clean gate; core's tools only, the compiler make-release has no resume. 11-19: the container was replaced, /home/user/.claude and /tmp/claude-0/cp were lost; Daniel approved the session-home re-run in CP's session, --check rc=0. Roster 11-20 adds MI (MIU impl, session_01QPk2jzH1Gd3DcxK4F4pwCC, tab c1311541-4219) and DI (DCU impl, session_01QPk2jz5TVESyWMKVKjqqEA, tab 1ea5d5b3-6e9c). TI 461 (11-16): no task carries a date; best effort in priority order. MA (MIU+DCU architect) is session_01QPk2jyUbWA7fW9YpUwqdxk, tab 1f971016-3f72. Core tools detach and exit 5 (TI 429); the compiler make-release does not.
 RI (RCU implementation, DA rev 101) has tab 8e4547bc-c469, session_01QPk2jvvXPLs4m8ZQbSk1g6;
 RA and RI are in the roster (copied from core 2026-11-03).
 Sessions: AR 01FnGhxke3r33MeArLeQJRcD, OA 01TbX2MyX6quhjarDR7J2bMR,
@@ -64,7 +64,8 @@ TI e8b1d9d9-df9b, OI 384bc26c-cef6, Conventions 55232329-ff5c, MA 1f971016-3f72,
   fast-forwards (CP-69, CP-70).
 
 ## Open work, most urgent first
-0a. WA's re:CP-87 (WA rev 27) ordered A-D; all built 11-30 (F-208..F-211): tools/ccv-grid.py + check-grid.sh (A); test/cuda/spinwarp.cu exported as spinwarp, control ccv-sim -ccv-test-starve-warp=7 (B); ccv-sim -all-faults, ccv-grid always passes it (C); sim refuses >1024 threads / >128 KB, CheckIR refuses kernel need >128 KB via CCVSharedLayout.h (D). After the release: a CP-88 row naming it, notice WA (and TI: new export spinwarp, ccv-grid). kinfo v2 (launch_bounds) waits per WA. M0 kernel owners: WA names them in core's docs/rau-impl.md (not there yet).
+0a. WA-25 (CP's items (8)-(16)); CP-89 (rev 165) answered, notices to WA and IS sent. Built 12-01: ccv-grid (8) kinfo, (9) launch window + image overlap, (10) stores list, (12) context, (15) launch_error, (13) spinwarp note (F-212); (11) test/cuda/m0.cu, exports m0spm, m0spm128, m0bar16, m0bar1024, m0fault, m0dirty, m0last (F-213). Next: release, push, CP-90 row naming F-212/F-213 and the snapshot, notices WA and TI. (14) zero-at-start and the §5.2 reading wait on IS. (16): read docs/rau-impl.md on WA's branch ccr-564baaef-1wyjsz when pushed. (h) is OI's. kinfo v2 waits per WA. (10)'s checker side (accept a killed warp's prefix) is core's.
+   Earlier: CP-88 (A-D, F-208..F-211) released 6536de5, notices sent.
 0. CP-85 (WA-1, WA-4, WA-6): released afd83f6; CP-86 (CP rev 162) answers WA; notices sent to WA and TI. .ccv_kinfo v1: header u16 version, u16 entry size 12, u32 count; entry u32 .text offset, u32 .shared bytes (rounded to 128), u8 barriers, 3 pad. launch.txt has shared/barriers lines; ccv-sim -shared-bytes. TI's pin bump and gen-oracle use of -shared-bytes are TI's.
 1. TI-48 closed (TI rev 269); autoCompactWindow 350000 here (TI-51, Daniel approved in CP's session 2026-11-06; was 400000, CP-73). /home/user/.claude re-installed at 350000, --check rc=0 (CP-80). TI's sum-of-parts block checks (TI rev 349, DA rev 111) have nothing for CP.
 2. TI-49 (2), (3) are OA's to rule; nothing for CP until then.

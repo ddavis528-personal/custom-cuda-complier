@@ -1,7 +1,8 @@
 # spinwarp: test/cuda/spinwarp.cu: one CTA of eight warps (WA-16 (3)). Warps 0-6 spin
 # on flag (0x200000), 1-6 after computing in registers, until warp 7
 # sets it after its own work. Without a fallback demotion a core that holds four
-# warps in tier 1 never issues warp 7, and the run hits its cycle cap.
+# warps in tier 1 never issues warp 7, and the run hits its cycle cap. The hang
+# needs MLC demotion off as well (CCV_RAU_DEMOTE=off; WA-25 (13)).
 # ccv-sim kernel.bin -threads 256 -cta -ctaid 0, then the pokes; the eight
 # warps' records are oracle.jsonl and oracle.<w>.jsonl. out is at 0xa00000, 256 words,
 # checked exactly (export-kernels.py); under ccv-sim -ccv-test-starve-warp=7 it never ends.

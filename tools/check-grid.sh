@@ -11,17 +11,30 @@
 #   the same two grids listed the other way round give the same final memory;
 #   a grid whose out lies in context-private space (O-69, O-83) leaves the
 #     grid's memory empty, since that space is a context's, not the grid's.
-#   a grid of test/kinfo/shared-bound.ll, 2 CTAs of 96 threads in 128 bytes
-#     of .shared, lists F-SHARED for warps 1 and 2 of each CTA and none for
-#     warp 0, whose words are still the grid's (ccv-sim -all-faults).
+#   a grid of test/kinfo/shared-bound.ll, 2 CTAs of 96 threads, takes its
+#     256 bytes of .shared from the object's .ccv_kinfo (WA-25 (8)) and lists
+#     F-SHARED at 256 for warp 2 of each CTA, none for warps 0 and 1
+#     (ccv-sim -all-faults); shared_bytes 384 raises it and nothing faults;
+#     shared_bytes 128, below the kernel's need, is refused;
+#   each manifest gives every warp its context (WA-25 (12)), and grids.json
+#     lists every store once, (grid, ctaid, warp, seq, addr, bytes, value)
+#     (WA-25 (10));
+#   a grid writing only the launch block's window leaves the grid's memory
+#     empty: §5.2 makes that block CTA-private (WA-25 (9));
+#   a grid marked "expect": "launch_error threads" of 2048 threads is not run
+#     and its manifest names the cause (WA-25 (15)); one that fits is refused.
 # And it must refuse what would depend on the order a core dispatches in:
 #   gridclash, two CTAs writing one word differently;
-#   gridpeek, a grid reading the words another grid writes.
+#   gridpeek, a grid reading the words another grid writes;
+#   two grids whose code images overlap with different contents (WA-25 (9)).
 #
 # Controls, each of which must fail the check it controls:
 #   --ccv-test-first-wins, which keeps one CTA's value where two differ, must
 #     let gridclash through;
-#   --ccv-test-no-read-check must let gridpeek through.
+#   --ccv-test-no-read-check must let gridpeek through;
+#   --ccv-test-no-image-check must let the overlapping grids through;
+#   --ccv-test-no-kinfo, which drops kinfo's -shared-bytes, must lose warp 2's
+#     F-SHARED.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -54,7 +67,7 @@ def launch(*ptrs):
     return a
 
 def grid(name, kern, T, N, *ptrs):
-    return {"name": name, "kernel": "g.bin", "threads": T, "ctas": N,
+    return {"name": name, "kernel": "g.bin", "object": "g.o", "threads": T, "ctas": N,
             "args": ["-entry", E(kern), *launch(*ptrs)]}
 
 def run(tag, grids, *flags):
@@ -105,13 +118,29 @@ else:
 # launch.txt alone reproduces a CTA: grid a's CTA 9, warp 2's records.
 lt = open(f"{tmp}/ab/a/launch.txt").read().splitlines()
 args = [tok for l in lt if l.startswith("arg ") for tok in l[4:].split(" ")]
-T = next(l.split()[1] for l in lt if l.startswith("threads "))
-subprocess.run(["build/ccv-sim", f"{tmp}/g.bin", "-threads", T, "-cta", "-all-faults", "-ctaid", "9",
+key = lambda k: next(l.split()[1] for l in lt if l.startswith(k + " "))
+want_lt = ("shared", "barriers", "text_base", "launch_base")
+if [l.split()[0] for l in lt if l.split()[0] in want_lt] != list(want_lt) \
+        or key("text_base") != "0x1000" or key("launch_base") != "0x20000":
+    print(f"  FAIL  grid a's launch.txt lacks {want_lt}: {lt}"); fail = 1
+subprocess.run(["build/ccv-sim", f"{tmp}/g.bin", "-threads", key("threads"), "-cta", "-all-faults",
+                "-ctaid", "9", "-shared-bytes", key("shared"), "-barriers", key("barriers"),
                 "-oracle", f"{tmp}/re.jsonl", *args], capture_output=True)
 same = open(f"{tmp}/re.2.jsonl").read() == open(f"{tmp}/ab/a/cta9/oracle.2.jsonl").read()
-print(f"  {'PASS' if same else 'FAIL'}  grid a's launch.txt alone reproduces CTA 9's warp 2 "
-      "record exactly")
+print(f"  {'PASS' if same else 'FAIL'}  grid a's launch.txt alone (shared, barriers, text_base, "
+      "launch_base, args) reproduces CTA 9's warp 2 record exactly")
 fail |= not same
+
+g = json.load(open(f"{tmp}/ab/grids.json"))
+ctx = all(w["context"] == w["warp_in_cta"] for n in ("a", "b")
+          for w in json.load(open(f"{tmp}/ab/{n}/grid.json"))["warps"])
+st = {(s[4], s[6]) for s in g["stores"]}
+keys = {(s[0], s[1], s[2], s[3], s[4]) for s in g["stores"]}
+ok = ctx and len(g["stores"]) == len(want) and st == set(want.items()) and len(keys) == len(want) \
+    and all(s[5] == 4 for s in g["stores"])
+print(f"  {'PASS' if ok else 'FAIL'}  every warp's context is recorded, and grids.json lists "
+      f"each of the {len(want)} stores once with its grid, CTA, warp, seq, bytes and value")
+fail |= not ok
 
 rc, err = run("ba", [B, A])
 if rc or mem("ba") != want:
@@ -127,18 +156,70 @@ else:
     print("  PASS  a grid writing only context-private space (window local_base + "
           "CCV_LANE_CONTEXTS) leaves the grid's memory empty")
 
-fg = {"name": "f", "kernel": "sb.bin", "threads": 96, "ctas": 2, "args": ["-shared-bytes", "128"]}
-rc, err = run("fault", [fg])
-if rc:
-    print(f"  FAIL  a faulting grid: rc {rc} {err}"); fail = 1
+rc, err = run("w2", [grid("l", "gridtag", 32, 2, 2)])
+if rc or mem("w2"):
+    print(f"  FAIL  the launch block's window: rc {rc} {err}, {len(mem('w2')) if not rc else '-'} words")
+    fail = 1
 else:
-    ws = json.load(open(f"{tmp}/fault/f/grid.json"))["warps"]
-    got = {(w["ctaid"], w["warp_in_cta"]): (w["fault"] or {}).get("addr") for w in ws}
-    want_f = {(c, w): (None, 128, 256)[w] for c in range(2) for w in range(3)}
-    print(f"  {'PASS' if got == want_f else 'FAIL'}  a grid in 128 .shared bytes: F-SHARED for "
-          f"warps 1 and 2 of each CTA, at 128 and 256, none for warp 0"
-          + ("" if got == want_f else f": {got}"))
-    fail |= got != want_f
+    print("  PASS  a grid writing only the launch block's window (2, CTA-private by §5.2) "
+          "leaves the grid's memory empty")
+
+def faults(tag, *flags, **extra):
+    fg = {"name": "f", "kernel": "sb.bin", "object": "sb.o", "threads": 96, "ctas": 2, **extra}
+    rc, err = run(tag, [fg], *flags)
+    if rc:
+        return rc, err
+    m = json.load(open(f"{tmp}/{tag}/f/grid.json"))
+    return m["shared"], {(w["ctaid"], w["warp_in_cta"]): (w["fault"] or {}).get("addr")
+                         for w in m["warps"]}
+
+none = {(c, w): None for c in range(2) for w in range(3)}
+want_f = {**none, (0, 2): 256, (1, 2): 256}
+got = faults("fault")
+print(f"  {'PASS' if got == (256, want_f) else 'FAIL'}  a grid of shared-bound takes 256 .shared "
+      "bytes from its .ccv_kinfo: F-SHARED at 256 for warp 2 of each CTA, none for warps 0 and 1"
+      + ("" if got == (256, want_f) else f": {got}"))
+fail |= got != (256, want_f)
+got = faults("fault-up", shared_bytes=384)
+print(f"  {'PASS' if got == (384, none) else 'FAIL'}  shared_bytes 384 raises the allocation "
+      "and no warp faults" + ("" if got == (384, none) else f": {got}"))
+fail |= got != (384, none)
+rc, err = faults("fault-down", shared_bytes=128)
+if rc == 1 and "may only raise" in err:
+    print(f"  PASS  shared_bytes 128, below the kernel's need, is refused")
+else:
+    print(f"  FAIL  shared_bytes 128: {rc} {err}"); fail = 1
+got = faults("fault-c", "--ccv-test-no-kinfo")
+if got[1] == want_f:
+    print(f"  FAIL  control --ccv-test-no-kinfo still faults warp 2"); fail = 1
+else:
+    print("  PASS  control --ccv-test-no-kinfo loses warp 2's F-SHARED, so kinfo is what bounds it")
+
+big = {"name": "big", "expect": "launch_error threads", "threads": 2048, "ctas": 1}
+rc, err = run("lerr", [grid("a", "gridtag", 32, 1, 3), big])
+m = json.load(open(f"{tmp}/lerr/big/grid.json")) if rc == 0 else {}
+if rc or m.get("launch_error") != "threads" or m.get("warps") != [] or len(mem("lerr")) != 32:
+    print(f"  FAIL  launch_error threads: rc {rc} {err} {m}"); fail = 1
+else:
+    print("  PASS  a 2048-thread grid marked launch_error threads is not run; its manifest names the cause")
+rc, err = run("lerr-c", [{**big, "threads": 1024}])
+if rc == 1 and "the launch fits" in err:
+    print("  PASS  launch_error threads on a 1024-thread grid, which fits, is refused")
+else:
+    print(f"  FAIL  launch_error on a grid that fits: rc {rc} {err}"); fail = 1
+
+over = [grid("a", "gridtag", 32, 1, 3),
+        {"name": "f", "kernel": "sb.bin", "object": "sb.o", "threads": 32, "ctas": 1}]
+rc, err = run("img", over)
+if rc == 1 and "images overlap" in err:
+    print(f"  PASS  two kernels at one text base are refused: {err.removeprefix('ccv-grid: ')[:80]}")
+else:
+    print(f"  FAIL  overlapping images: rc {rc} {err}"); fail = 1
+rc, err = run("img-c", over, "--ccv-test-no-image-check")
+if rc == 0:
+    print("  PASS  control --ccv-test-no-image-check lets them through, so the check is live")
+else:
+    print(f"  FAIL  control --ccv-test-no-image-check still refused: {err}"); fail = 1
 
 clash = [grid("c", "gridclash", 32, 2, 3)]
 rc, err = run("clash", clash)

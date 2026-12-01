@@ -1,0 +1,21 @@
+{
+ "grids": [
+  {
+   "name": "m0spm128",
+   "kernel": "kernel.bin",
+   "object": "kernel.o",
+   "threads": 256,
+   "ctas": 2,
+   "args": [
+    "-poke",
+    "0x20000=256",
+    "-poke",
+    "0x20018=256",
+    "-poke",
+    "0x20020=160",
+    "-poke",
+    "0x20024=0"
+   ]
+  }
+ ]
+}

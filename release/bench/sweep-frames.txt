@@ -36,6 +36,7 @@
   test/cuda/hash64.cu                     0         0          0
   test/cuda/igemm.cu                      0         0          0
   test/cuda/int64.cu                      0         0          0
+  test/cuda/m0.cu                         0         0          0
   test/cuda/privbase.cu                   0         0          0
   test/cuda/ptrlist.cu                    2         9          9
   test/cuda/ptrmem.cu                     0         0          0
@@ -49,7 +50,7 @@
   test/cuda/vadd-aligned.cu               0         0          0
   test/cuda/vadd.cu                       0         0          0
   test/coremark-derived                  37       109         97
-  frame words: 0: 40, 1-32: 4, 33-64: 1, >64: 0 of 45 kernels
+  frame words: 0: 41, 1-32: 4, 33-64: 1, >64: 0 of 46 kernels
 
   frame instructions by kind (static), and functions with a frame object
   kernel                              spill  args  object  fns  w/obj

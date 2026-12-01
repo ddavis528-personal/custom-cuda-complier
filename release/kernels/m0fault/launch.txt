@@ -1,0 +1,16 @@
+# m0fault: ccv-sim kernel.bin -threads 128 -cta -all-faults -ctaid <c>
+# -shared-bytes <shared> -barriers <barriers>, for c in 0..1, followed by the args below;
+# each CTA's records are cta<c>/oracle.jsonl and oracle.<w>.jsonl (tools/ccv-grid.py).
+kernel kernel.bin
+threads 128
+warps 4
+ctas 2
+shared 128
+barriers 0
+text_base 0x1000
+launch_base 0x20000
+arg -poke 0x20000=128
+arg -poke 0x20018=256
+arg -poke 0x20020=160
+arg -poke 0x20024=0
+arg -poke 0x20028=1024

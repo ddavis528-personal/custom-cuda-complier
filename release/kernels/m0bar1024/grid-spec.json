@@ -1,0 +1,21 @@
+{
+ "grids": [
+  {
+   "name": "m0bar1024",
+   "kernel": "kernel.bin",
+   "object": "kernel.o",
+   "threads": 1024,
+   "ctas": 1,
+   "args": [
+    "-poke",
+    "0x20000=1024",
+    "-poke",
+    "0x20018=256",
+    "-poke",
+    "0x20020=160",
+    "-poke",
+    "0x20024=0"
+   ]
+  }
+ ]
+}
