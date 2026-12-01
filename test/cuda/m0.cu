@@ -24,8 +24,8 @@
 // m0dirty (M0_F): a CTA that reads .shared before writing it. 128 threads,
 //   16 KB, 9 CTAs, so the ninth lands in an SPM another CTA wrote. Thread t
 //   reads buf[32 t] into out[c * 128 + t] and then writes the whole of its
-//   column. The ISA's reading (WA-25 (14), IS-28 (A)) decides what the first
-//   read sees; ccv-sim's .shared starts at zero, so the reference is 0.
+//   column. A CTA starts clean (O-88, ISA §5.10): its first read sees 0,
+//   never what an earlier CTA left, and ccv-sim's .shared starts at zero.
 // m0last (M0_G): a .shared store as each warp's last instruction before exit
 //   (WA-19). 128 threads, 2 CTAs: out[c * 128 + t] = t + 1, then a volatile
 //   s[t] = t, which nothing reads, so nothing may drop it.

@@ -249,6 +249,16 @@ live. §1 now says: every warp of an admitted CTA, resident or parked, so a read
 eventually resumed. Nothing is promised to an unadmitted CTA or between grids. It binds the
 implementation (RAU's demotion fallback), not the encoding.
 
+### A CTA's and a grid's lifecycle are written (O-88 to O-94; IS-28, WA-14, WA-16, WA-25)
+
+Adopted by DA on 2026-12-01, (C) by DA rev 141 (7). New §5.10. A CTA starts with `.shared` zero
+and its barriers empty (O-88). Its `.shared` allocation is the 128 B-rounded size its kinfo
+records, which `F-SHARED` checks (O-89). The fault record names `%ctaid`, the warp's index in its
+CTA and the grid's launch tag (O-90). A host kill of a grid has bounded nondeterminism (O-91). A
+lane past the thread count is never live and reads zero (O-92). `.shared` has no architectural
+maximum, and a CTA that can never fit is a launch error (O-93). A grid's completion, and its
+kill, is a scope-2 release to the host (O-94). No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -3052,6 +3062,46 @@ runtime places the regions apart from every allocation, so no pointer formed fro
 reaches them, and the hardware does not check. This is the same exposure as a stray pointer into
 the spill space. Containment between contexts is O-38's.
 
+### 5.10 A CTA's and a grid's lifecycle — normative (O-88 to O-94)
+
+What a CTA finds when it starts, which lanes it has, what it may address, and what the host
+learns when its grid ends. IS-28 collected these from WA's RAU and PCA review (WA-14, WA-16,
+WA-25). The ISA had left each unsaid, which invariant 12 forbids.
+
+- **A CTA starts clean (O-88).** At a CTA's start every byte of its `.shared` allocation reads
+  zero, and each of its barriers has no arrivals pending and is at phase 0, with the default
+  count (O-74). This is the `.shared` half of §5.2's entry register state, and of §12.7 (3): a
+  CTA never sees what an earlier CTA, of its own grid or any other, left in `.shared`.
+- **The `.shared` allocation is the size the kernel's object records (O-89).** That is the
+  kernel's declared `.shared` size rounded up to 128 bytes, the size `.ccv_kinfo` carries
+  (CP-86). `F-SHARED` (§12.3) checks against it, so an access in the rounding tail does not
+  fault. It reads the tail's bytes, zero unless the CTA wrote them. The allocation is
+  CTA-private, so the tail exposes nothing of another CTA. v1 has no dynamic shared memory.
+- **The fault record names the warp in the program's terms (O-90).** §12.6's "CTA ID, warp ID"
+  are `%ctaid` and the warp's index in its CTA (`%ctatid >> 5` of its lanes, §5.3). A third field
+  holds the grid's launch tag, the host's name for the launch, since one context may run
+  several grids. A core-wide `F-MACHINE` marks all three not applicable (O-86).
+- **A host kill of a grid has bounded nondeterminism (O-91).** It ends as §12.6 ends a context,
+  for that grid alone. Stores its warps retired before stopping are visible, stores they did not
+  retire are not, and stores already handed to the memory side stay. Its CTAs' `.shared` is
+  lost. The host learns that the grid was killed, never that it completed. The context and its
+  other grids continue.
+- **A lane past the CTA's thread count is never live (O-92).** When the thread count is not a
+  multiple of 32, the last warp's lanes from that count up never exist: they are in no issue
+  mask, no barrier's count of live lanes (O-74) and no fault record's lane mask. Their registers
+  read zero, so a lane-crossing read from one (a shuffle) reads zero.
+- **No architectural `.shared` maximum (O-93).** A CTA's `.shared` size is bounded only by the
+  32-bit `.shared` space. A launch whose CTA can never fit the implementation's capacity, in
+  `.shared`, barriers or warps, is a launch error reported to the host when it is launched. It
+  starts no CTA, and is never undefined.
+- **A grid's end is a release to the host (O-94).** A grid's completion, as the host observes
+  it, is a release at fence scope 2 (§3 Format E's fence codes) of every store the grid made.
+  So a host that sees the grid complete, then reads, reads every value the grid stored. This is
+  CUDA's contract for a synchronize followed by a host read. A store is released when it is
+  visible to the host; host reads are coherent with the core's caches (AR 484 (3)), so
+  completion waits for no writeback. A killed grid (O-91) likewise releases the stores that
+  survived, so none of them lands after the host sees it killed.
+
 ---
 
 ## 6. Encoding density
@@ -3566,6 +3616,34 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-94 — A grid's completion and kill are scope-2 releases to the host — decided in 1.9.** IS-28 (G), from WA-16 (2) and WA-25 (5); AR 484 (3). Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." The ISA said nothing of what the host may read once a grid is done, and RAU's done could overtake MIU's draining stores. Adopted (§5.10): completion, as the host observes it, is a release at fence scope 2 of every store the grid made, and a kill releases the stores that survived. Host reads are coherent with the core's caches (AR 484 (3)), so a store is released once visible to the host and completion waits for no writeback. Cost: done waits for the store drain RAU already tracks. What lost: a done that may precede its stores, which no CUDA program could use safely.
+
+---
+
+**O-93 — No architectural `.shared` maximum; a CTA that can never fit is a launch error — decided in 1.9.** IS-28 (F), from WA-14 (12). Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." Adopted (§5.10): `.shared` per CTA is bounded only by the 32-bit space. A launch whose CTA can never fit the implementation's `.shared`, barriers or warps is a launch error reported to the host, and starts no CTA. What lost: an architectural maximum, which would fix an implementation's capacity into the ISA.
+
+---
+
+**O-92 — A lane past the CTA's thread count is never live — decided in 1.9.** IS-28 (E), from WA-14 (10). Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." Adopted (§5.10): such a lane is in no issue mask, no barrier's live-lane count and no fault lane mask, and its registers read zero, so a shuffle from it reads zero. What lost: nothing; this is what RAU's live mask already does, now stated.
+
+---
+
+**O-91 — A host kill of a grid has bounded nondeterminism — decided in 1.9.** IS-28 (D), from WA-14 (7). Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." Adopted (§5.10): the kill ends the grid as §12.6 ends a context, for that grid alone. Retired stores are visible, unretired ones are not, and stores already handed to the memory side stay. Its `.shared` is lost, and the host learns it was killed, never that it completed. What lost: a precise kill, which would need every in-flight store drained or squashed at a defined point.
+
+---
+
+**O-90 — The fault record names `%ctaid`, the warp's index in its CTA and the grid tag — decided in 1.9.** IS-28 (C), from WA-14 (4) and WA-20 (7). Daniel decided it in AR's session on 2026-12-01 (DA tab rev 141 (7), recorded by AR), adopting RAU's fault-identity register with these fields: "Agree (Recommended)". §12.6's "CTA ID, warp ID" named no encoding. Adopted (§5.10, §12.6): `%ctaid`, the warp's index in its CTA (`%ctatid >> 5`), and the grid's launch tag, since a context may run several grids. What lost: hardware ids (slot, warp id) in the record, which a program cannot map back.
+
+---
+
+**O-89 — The `.shared` allocation is the 128 B-rounded size the kernel's object records — decided in 1.9.** IS-28 (B), from WA-14 (3); CP-86. Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." §12.3's "the CTA's allocation" had no size. Adopted (§5.10, §12.3): the size `.ccv_kinfo` records, the declared size rounded up to 128 B, so an access in the rounding tail does not fault; the allocation is CTA-private, so the tail exposes nothing. v1 has no dynamic shared memory. What lost: a fault at the exact declared size, which kinfo v1 cannot carry and RAU's granules cannot check.
+
+---
+
+**O-88 — A CTA starts with `.shared` zero and its barriers empty — decided in 1.9.** IS-28 (A), from WA-14 (2). Daniel decided it in WA's session on 2026-12-01 (recorded verbatim by WA in its tab, rev 58), on IS-28 as IS's tab read at rev 209: "I agree to all six as written." Invariant 12 forbids undefined initial state, yet §12.7 (3) cleared only registers, predicates and barrier entries, and said nothing of `.shared`. Adopted (§5.10): every byte of a CTA's `.shared` reads zero at its start, and every barrier has no arrivals at phase 0. Cost: RAU zeroes a CTA's interval on free (spm_zero), off the critical path. What lost: leaving `.shared` uninitialized, which would leak one CTA's data to the next.
 
 ---
 
@@ -5536,7 +5614,7 @@ raises an execute-stage fault, whatever its operand values.
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58) |
 | `F-ADDR` | Execute | Effective address not mapped, or not permitted for the context; an interleaved access whose per-thread offset *b* lies outside [0, *L*) (O-83) |
-| `F-SHARED` | Execute | `.shared` access outside the CTA's allocation |
+| `F-SHARED` | Execute | `.shared` access outside the CTA's allocation, the size its kernel's object records (O-89) |
 | `F-RO` | Execute | Store or atomic any byte of which lies in read-only memory: the launch block and `.const` (§5.2, O-51) |
 | `F-BARRIER` | Dispatch | Barrier ID (`bar.arrive`, `bar.wait`, `bar.init`, `bar.wait.phase`) at or above the CTA's allocated barrier count (O-59) |
 | `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load, store merge or atomic read; or core-wide, owned by no single context (§12.7) |
@@ -5616,7 +5694,7 @@ faults do not overwrite it.
 | PC | The faulting instruction's address |
 | Lane mask | Fetch, decode, dispatch: the issue mask. Execute: issue mask ∩ predicate ∩ faulting lanes |
 | Address | Execute-stage memory causes: the address of the lowest lane raising the reported cause, as generated, in full — including any bits above 48 that made it non-canonical (`F-ADDR`) |
-| CTA ID, warp ID | The faulting warp's location |
+| CTA ID, warp ID, grid tag | The faulting warp's location: `%ctaid`, its index in its CTA, and its grid's launch tag (O-90) |
 
 A core-wide `F-MACHINE` (§12.7) has no instruction: its record holds the cause, and its other
 fields are marked not applicable, in a way the driver interface defines (O-86).
