@@ -14,6 +14,10 @@ Python reference written from the source. Then it writes, per kernel:
   launch.txt   threads, the CTAs, and per CTA the -poke lines
   ops.txt      every opcode the kernel issues, with its dynamic count
 
+The M0 grids (WA-25 (11), test/cuda/m0.cu) are exported for tools/ccv-grid.py
+instead: kernel.s, kernel.bin, kernel.o (its .ccv_kinfo), grid-spec.json, the
+spec ccv-grid runs, and the launch.txt ccv-grid writes from it.
+
 Each CTA is its own run (`-ctaid i`): the kernels are one warp a CTA and the
 CTAs share nothing. The CoreMark-derived workload (AR-20) is exported the same
 way, with its entry, its module data among the pokes and its .const range, and
@@ -22,7 +26,7 @@ rsqrt and the fused multiply-adds round differently from Python's doubles.
 
 Usage: export-kernels.py <out-dir>   (exit 1 if any kernel's results are wrong)
 """
-import collections, json, math, os, re, struct, subprocess, sys, tempfile
+import collections, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSON = os.path.join(ROOT, "build/generated/CCV.json")
@@ -1039,6 +1043,142 @@ def export_spinwarp(out, tmp):
     return 0
 
 
+# WA-25 (11): the M0 bins no other export reaches, each a grid run through
+# tools/ccv-grid.py from a spec exported beside it (grid-spec.json, naming
+# kernel.bin and kernel.o, whose .ccv_kinfo gives the grid its .shared bytes
+# and barriers). Every .global word the grid leaves is checked exactly against
+# a reference from test/cuda/m0.cu, each warp's fault against the one the
+# kernel means, and the .ccv_kinfo entry against the bin it is for.
+def m0_refs():
+    def spm(c, t):
+        return sum(c * 65536 + i * 128 + (127 - t) for i in range(32)) & 0xffffffff
+
+    def spm128(c, t):
+        return sum((i ^ (3 * (255 - t))) + c for i in range(128)) & 0xffffffff
+
+    def bar16(c, t):
+        x = [u + 100 * c for u in range(64)]
+        for _ in range(16):
+            x = [(3 * x[u] + x[63 - u]) & 0xffffffff for u in range(64)]
+        return x[t]
+
+    def fault_want(c, t):
+        out = {c * 256 + t: t + 1}
+        if t >> 5 != 1:
+            out[c * 256 + 128 + t] = t + 2
+        return out
+
+    # name: (flags, layout, threads, ctas, shared, barriers, {word: value} for
+    #        CTA c and thread t, the faulting warps, extra launch words)
+    return {
+        "m0spm": ("-DM0_A", "p32", 128, 9, 16384, 1,
+                  lambda c, t: {c * 128 + t: spm(c, t)}, set(), []),
+        "m0spm128": ("-DM0_B", "p32", 256, 2, 131072, 1,
+                     lambda c, t: {c * 256 + t: spm128(c, t)}, set(), []),
+        "m0bar16": ("-DM0_C", "p32", 64, 5, 512, 16,
+                    lambda c, t: {c * 64 + t: bar16(c, t)}, set(), []),
+        "m0bar1024": ("-DM0_D", "p32", 1024, 1, 4096, 1,
+                      lambda c, t: {c * 1024 + t: (7 * (1023 - t) + c) + (7 * ((t + 1) & 1023) + c)},
+                      set(), []),
+        "m0fault": ("-DM0_E", "p32,s40", 128, 2, 128, 0, fault_want, {1}, [(40, 1024)]),
+        "m0dirty": ("-DM0_F", "p32", 128, 9, 16384, 0,
+                    lambda c, t: {c * 128 + t: 0}, set(), []),
+        "m0last": ("-DM0_G", "p32", 128, 2, 512, 0,
+                   lambda c, t: {c * 128 + t: t + 1}, set(), []),
+    }
+
+
+def last_is_shared(dis):
+    """Whether every exit in dis comes right after a .shared store."""
+    ops = [l.split()[0].upper() for l in dis.splitlines()
+           if l.strip() and not l.lstrip().startswith(("#", ".")) and not l.rstrip().endswith(":")]
+    ex = [i for i, op in enumerate(ops) if "EXIT" in op.split("_")]
+    return bool(ex) and all(i and "SHARED" in ops[i - 1] and "ST" in ops[i - 1].split("_")
+                            for i in ex)
+
+
+def run_grid(spec, outdir, *flags):
+    r = subprocess.run([sys.executable, f"{ROOT}/tools/ccv-grid.py", spec, "-o", outdir, *flags],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return None, (r.stderr or r.stdout).strip()
+    g = json.load(open(f"{outdir}/grids.json"))
+    return g, ""
+
+
+def export_m0(out, tmp):
+    bad = 0
+    src_path = "test/cuda/m0.cu"
+    dises = {}
+    for name, (flags, layout, T, N, shared, bars, ref, faulting, words) in m0_refs().items():
+        dis, image = build128(name, tmp, (src_path, flags, layout, None))
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        open(f"{d}/kernel.s", "w").write(
+            f"# {name}: {src_path} {flags}, compiled; ccv-as source,\n"
+            "# reassembled byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's\n"
+            "# -code-base; entry at offset 0.\n" + dis)
+        open(f"{d}/kernel.bin", "wb").write(image)
+        shutil.copyfile(f"{tmp}/{name}.o", f"{d}/kernel.o")
+        L = Launch(T)
+        L.ptr(32, WC)
+        for off, v in words:
+            L.word(off, v)
+        args = [x for a, v in L.pokes for x in ("-poke", f"{a:#x}={v}")]
+        spec = {"grids": [{"name": name, "kernel": "kernel.bin", "object": "kernel.o",
+                           "threads": T, "ctas": N, "args": args}]}
+        open(f"{d}/grid-spec.json", "w").write(json.dumps(spec, indent=1) + "\n")
+        wrong = []
+        if KINFO[0] != (shared, bars):
+            wrong.append(f".ccv_kinfo says {KINFO[0]}, not ({shared}, {bars})")
+        g, err = run_grid(f"{d}/grid-spec.json", f"{tmp}/{name}-grid")
+        if g is None:
+            wrong.append(f"ccv-grid: {err}")
+        else:
+            want = {}
+            for c in range(N):
+                for t in range(T):
+                    want.update({(WC << 16) + 4 * w: v & 0xffffffff for w, v in ref(c, t).items()})
+            got = dict(map(tuple, g["mem"]))
+            if got != want:
+                diff = sorted(set(got.items()) ^ set(want.items()))[:1]
+                wrong.append(f"{len(got)} words, want {len(want)}; first difference {diff}")
+            m = json.load(open(f"{tmp}/{name}-grid/{name}/grid.json"))
+            fw = {(w["ctaid"], w["warp_in_cta"]) for w in m["warps"] if w["fault"]}
+            if fw != {(c, w) for c in range(N) for w in faulting}:
+                wrong.append(f"faults in {sorted(fw)}, want warps {sorted(faulting)} of each CTA")
+            shutil.copyfile(f"{tmp}/{name}-grid/{name}/launch.txt", f"{d}/launch.txt")
+        dises[name] = dis
+        if name == "m0last":
+            # WA-19: the .shared store is the last instruction before each exit;
+            # control: m0bar1024, whose last store is .global, fails the same test.
+            if not last_is_shared(dis):
+                wrong.append("an exit is not right after a .shared store")
+            if last_is_shared(dises["m0bar1024"]):
+                wrong.append("control: m0bar1024 passes the last-store test too")
+        if name == "m0fault":
+            # Control: with off -32 the same warp stores inside the 128 bytes,
+            # and no warp faults, so the fault is the kernel's, not the harness's.
+            c = json.loads(json.dumps(spec))
+            c["grids"][0]["args"] = [x.replace(f"{LAUNCH + 40:#x}=1024", f"{LAUNCH + 40:#x}={0xffffffe0}")
+                                     for x in args]
+            open(f"{tmp}/m0fault-c.json", "w").write(json.dumps(c))
+            shutil.copyfile(f"{d}/kernel.bin", f"{tmp}/kernel.bin")
+            shutil.copyfile(f"{d}/kernel.o", f"{tmp}/kernel.o")
+            gc, err = run_grid(f"{tmp}/m0fault-c.json", f"{tmp}/m0fault-cg")
+            mc = json.load(open(f"{tmp}/m0fault-cg/m0fault/grid.json")) if gc else {"warps": []}
+            if gc is None or any(w["fault"] for w in mc["warps"]):
+                wrong.append(f"control: with off -32 a warp still faults ({err})")
+        if wrong:
+            bad = 1
+            print(f"  FAIL  {name}: {wrong[0]}")
+        else:
+            print(f"  PASS  {name}: {N} CTA{'s' if N > 1 else ''} of {T} threads, {shared} B of .shared and {bars} "
+                  f"barrier{'s' if bars != 1 else ''} by .ccv_kinfo; every word exact"
+                  + (f", warp {min(faulting)} of each CTA faults" if faulting else ""))
+    return bad
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1052,6 +1192,7 @@ def main():
         bad |= export_l1(out, tmp)
         bad |= export_colwalk(out, tmp)
         bad |= export_spinwarp(out, tmp)
+        bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)
             threads, ctas = fn()
