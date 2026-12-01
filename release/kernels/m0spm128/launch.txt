@@ -5,6 +5,7 @@ kernel kernel.bin
 threads 256
 warps 8
 ctas 2
+tag 0
 shared 131072
 barriers 1
 text_base 0x1000
