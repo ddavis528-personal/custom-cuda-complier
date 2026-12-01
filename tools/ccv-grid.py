@@ -29,6 +29,11 @@ allocation past the kernel's need, for over-size controls, never lower it.
 a fault ends its warp's context, not the CTA (§12.6), so every warp that faults
 has a record and the others run on.
 
+"tag" is the grid's launch tag, the host's name for the launch (O-90; default
+the grid's position in the spec), unique among the run's grids. ccv-sim runs
+one CTA and knows no grid, so ccv-grid stamps the tag onto each warp's fault
+in grid.json as "grid_tag", beside the ctaid and warp_in_cta the record names.
+
 "expect": "launch_error <cause>" marks a launch no core can admit (WA-25
 (15)): ccv-sim is not run, and grid.json names the cause and holds no warps.
 For the causes ccv-grid can judge -- threads (over 1024) and shared (over
@@ -74,6 +79,7 @@ Test controls, for tools/check-grid.sh:
   --ccv-test-first-wins       keep the first CTA's value where two differ
   --ccv-test-no-image-check   skip the check that grids' images agree
   --ccv-test-no-kinfo         run without the kernel's -shared-bytes
+  --ccv-test-no-tag-check     let two grids share a launch tag
 """
 import argparse, json, os, shutil, struct, subprocess, sys
 
@@ -178,7 +184,7 @@ def launch_error(g, gd):
     if cause in over and not over[cause]:
         die(f"grid {g['name']}: expects launch_error {cause}, but the launch fits")
     os.makedirs(gd)
-    manifest = {"grid": g["name"], "threads": g["threads"], "ctas": g["ctas"],
+    manifest = {"grid": g["name"], "tag": g["tag"], "threads": g["threads"], "ctas": g["ctas"],
                 "launch_error": cause, "warps": []}
     open(os.path.join(gd, "grid.json"), "w").write(json.dumps(manifest, indent=1) + "\n")
 
@@ -187,7 +193,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("spec")
     ap.add_argument("-o", required=True, dest="out")
-    for c in ("no-read-check", "first-wins", "no-image-check", "no-kinfo"):
+    for c in ("no-read-check", "first-wins", "no-image-check", "no-kinfo", "no-tag-check"):
         ap.add_argument(f"--ccv-test-{c}", action="store_true")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
@@ -197,6 +203,13 @@ def main():
         die("every grid needs a name of its own")
     here = os.path.dirname(os.path.abspath(a.spec))
     path = lambda p: p if os.path.isabs(p) else os.path.join(here, p)
+    for i, g in enumerate(grids):
+        g["tag"] = int(g.get("tag", i))
+        if not 0 <= g["tag"] < 1 << 32:
+            die(f"grid {g['name']}: tag must be a 32-bit unsigned value")
+    tags = [g["tag"] for g in grids]
+    if len(set(tags)) != len(tags) and not a.ccv_test_no_tag_check:
+        die("two grids share a launch tag; a fault record could not say whose it is (O-90)")
     for g in grids:
         if not (1 <= int(g["threads"]) and int(g["ctas"]) >= 1):
             die(f"grid {g['name']}: threads and ctas must be at least 1")
@@ -245,7 +258,7 @@ def main():
         code += b"\0" * (-len(code) % 4)
         for i in range(0, len(code), 4):
             place(g["text_base"] + i, struct.unpack_from("<I", code, i)[0], g["name"])
-        manifest = {"grid": g["name"], "kernel": g["given"], "object": g["object"],
+        manifest = {"grid": g["name"], "tag": g["tag"], "kernel": g["given"], "object": g["object"],
                     "threads": g["threads"], "warps_per_cta": warps, "ctas": g["ctas"],
                     "shared": g["shared"], "barriers": g["barriers"],
                     "text_base": g["text_base"], "text_bytes": len(code),
@@ -271,6 +284,8 @@ def main():
                     die(f"grid {g['name']} CTA {cta} warp {w}: its record says "
                         f"CTA {init['ctaid']} warp {init.get('warp_in_cta', 0)}")
                 fault = next((r["fault"] for r in rs if "fault" in r), None)
+                if fault is not None:            # O-90: the record names the grid too
+                    fault = {**fault, "grid_tag": g["tag"]}
                 lo = 32 * w
                 manifest["warps"].append({
                     "ctaid": cta, "warp_in_cta": w,
@@ -301,7 +316,7 @@ def main():
                     f"0..{g['ctas'] - 1}, followed by the args below;\n# each CTA's records are "
                     "cta<c>/oracle.jsonl and oracle.<w>.jsonl (tools/ccv-grid.py).\n")
             f.write(f"kernel {g['given']}\nthreads {g['threads']}\nwarps {warps}\n"
-                    f"ctas {g['ctas']}\nshared {g['shared']}\nbarriers {g['barriers']}\n"
+                    f"ctas {g['ctas']}\ntag {g['tag']}\nshared {g['shared']}\nbarriers {g['barriers']}\n"
                     f"text_base {g['text_base']:#x}\nlaunch_base {LAUNCH:#x}\n")
             f.writelines(f"arg {x}\n" for x in pairs(g.get("args", [])))
 

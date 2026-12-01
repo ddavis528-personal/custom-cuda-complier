@@ -21,6 +21,8 @@
 #     (WA-25 (10));
 #   a grid writing only the launch block's window leaves the grid's memory
 #     empty: §5.2 makes that block CTA-private (WA-25 (9));
+#   every fault in grid.json carries its grid's launch tag (O-90), and two
+#     grids sharing a tag are refused;
 #   a grid marked "expect": "launch_error threads" of 2048 threads is not run
 #     and its manifest names the cause (WA-25 (15)); one that fits is refused.
 # And it must refuse what would depend on the order a core dispatches in:
@@ -33,6 +35,7 @@
 #     let gridclash through;
 #   --ccv-test-no-read-check must let gridpeek through;
 #   --ccv-test-no-image-check must let the overlapping grids through;
+#   --ccv-test-no-tag-check must let two grids share a tag;
 #   --ccv-test-no-kinfo, which drops kinfo's -shared-bytes, must lose warp 2's
 #     F-SHARED.
 set -uo pipefail
@@ -189,6 +192,30 @@ if rc == 1 and "may only raise" in err:
     print(f"  PASS  shared_bytes 128, below the kernel's need, is refused")
 else:
     print(f"  FAIL  shared_bytes 128: {rc} {err}"); fail = 1
+m = json.load(open(f"{tmp}/fault/f/grid.json"))
+tagged = m["tag"] == 0 and all(w["fault"]["grid_tag"] == 0 for w in m["warps"] if w["fault"])
+two = [{**grid("a", "gridtag", 32, 1, 3), "tag": 7},
+       {"name": "f", "kernel": "sb.bin", "object": "sb.o", "threads": 96, "ctas": 1,
+        "args": ["-code-base", "0x8000"], "tag": 0x9abc}]
+rc, err = run("tags", two)
+mf = json.load(open(f"{tmp}/tags/f/grid.json")) if rc == 0 else {"warps": []}
+lt = open(f"{tmp}/tags/f/launch.txt").read() if rc == 0 else ""
+tagged &= rc == 0 and [w["fault"]["grid_tag"] for w in mf["warps"] if w["fault"]] == [0x9abc] \
+    and f"tag {0x9abc}" in lt.splitlines()
+print(f"  {'PASS' if tagged else 'FAIL'}  every fault carries its grid's launch tag (O-90), "
+      "the spec's or the grid's position, and launch.txt names it" + ("" if tagged else f": {rc} {err}"))
+fail |= not tagged
+dup = [{**grid("a", "gridtag", 32, 1, 3), "tag": 5}, {**grid("b", "gridtag", 32, 1, 5), "tag": 5}]
+rc, err = run("dup", dup)
+if rc == 1 and "share a launch tag" in err:
+    print("  PASS  two grids sharing a launch tag are refused")
+else:
+    print(f"  FAIL  a shared launch tag: rc {rc} {err}"); fail = 1
+rc, err = run("dup-c", dup, "--ccv-test-no-tag-check")
+if rc == 0:
+    print("  PASS  control --ccv-test-no-tag-check lets them through, so the check is live")
+else:
+    print(f"  FAIL  control --ccv-test-no-tag-check still refused: {err}"); fail = 1
 got = faults("fault-c", "--ccv-test-no-kinfo")
 if got[1] == want_f:
     print(f"  FAIL  control --ccv-test-no-kinfo still faults warp 2"); fail = 1
