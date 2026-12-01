@@ -242,6 +242,13 @@ context on the core, the one exception to §12.7's containment, and each context
 `F-MACHINE`. Corrected errors and the recovered clean-line case are never faults. No encoding
 changes.
 
+### Forward progress covers every warp of an admitted CTA (O-87; WA-20 (9), IS-28)
+
+Adopted by DA on 2026-12-01. O-60's guarantee said "a live warp" without saying which warps are
+live. §1 now says: every warp of an admitted CTA, resident or parked, so a ready parked warp is
+eventually resumed. Nothing is promised to an unadmitted CTA or between grids. It binds the
+implementation (RAU's demotion fallback), not the encoding.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -365,6 +372,15 @@ groups: every PC group of a live warp that is not waiting at a barrier (`bar.wai
 `bar.wait.phase`) eventually issues, whatever the warp's other groups do.** This is CUDA's
 guarantee since Volta's independent thread scheduling. Intra-warp locks, spin-waits and
 producer–consumer code depend on it.
+
+**Which warps the guarantee covers — normative (O-87).** A live warp is a warp of an admitted
+CTA, one the implementation has started and given its resources, whether its warp is resident
+or parked. The guarantee above holds for every PC group of every such warp: a parked warp that
+is not waiting at a barrier is eventually resumed, however long other warps run without
+stalling. Nothing is promised to a CTA not yet admitted, nor between grids. A warp that spins
+on a value only an unadmitted CTA or another grid will write may wait forever. That is defined
+behaviour, a hang, as for a barrier count no phase can reach (O-74). CUDA makes the same
+promise: only co-resident threads are guaranteed to progress together.
 
 The guarantee is the ISA's; the mechanism is the implementation's. Two natural mechanisms do
 not meet it alone. Always issuing the lowest-PC group fails, because a group spinning at a lower
@@ -3550,6 +3566,21 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-87 — Forward progress covers every warp of an admitted CTA — decided in 1.9.** WA-20 (9),
+from WA-16 (3) and IS-28. Daniel decided it in AR's session on 2026-12-01 (DA tab rev 141,
+recorded by AR), choosing among AR's options: "Agree (Recommended)". O-60 promised progress to
+"every PC group of a live warp" without saying which warps are live. RAU demotes on an MLC miss
+or a barrier wait. So a ready parked warp could wait forever behind resident warps that never
+stall, and RAU could not tell whether it must also preempt whole CTAs or grids. Adopted (§1):
+live means a warp of an admitted CTA, resident or parked. Every PC group of such a warp that is
+not waiting at a barrier eventually issues, so a ready parked warp is resumed with a finite
+bound, which RAU meets with a time-based demotion fallback (WA-16 (3)). Nothing is promised to
+an unadmitted CTA or between grids, and a spin on their writes may hang, as defined behaviour.
+Cost: RAU's fallback timer, no encoding. What lost: an admission-fairness promise to queued CTAs
+and grids, which would need CTA-level preemption.
 
 ---
 
