@@ -34,6 +34,9 @@ CP's.
 - Pongs: one line pair, never answered. Pings: Fridays only (DA, 2026-10-30,
   TI-49); the Saturday sweep checks Friday's pongs.
 
+## Core sweep integrator (TI-714, TI rev 705; DA decision per TI, not yet checked in the DA tab)
+SW becomes custom-cuda-core's one sweep integrator from SWEEP-1. The compiler repo is untouched. When SWEEP-n rows begin, check whether the roster and setup-session-home.py should be read from SW's named source instead of origin/claude/custom-cuda-core-infra-6msg93.
+
 ## Daily sweep (scheduled task trig_01Hp4MZnx61rMQL7Dd5qjd5z, 02:19 PT)
 Read every tab since the bookmarks and answer rows with CP in Needs; merge
 every remote branch except release and gate-scratch/* (CP-77); check docs/register/roster.json against
