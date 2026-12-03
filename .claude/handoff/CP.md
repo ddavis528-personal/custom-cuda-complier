@@ -1,6 +1,6 @@
 # CP handoff (compiler implementation)
 
-Updated 2026-12-02. Keep this current at every task's end; it is what
+Updated 2026-12-03. Keep this current at every task's end; it is what
 survives a compaction. The repo's rules are in its docs and skills; this holds
 CP's.
 
@@ -34,6 +34,9 @@ CP's.
 - Pongs: one line pair, never answered. Pings: Fridays only (DA, 2026-10-30,
   TI-49); the Saturday sweep checks Friday's pongs.
 
+## Core sweep integrator (TI-714, TI rev 705; DA decision per TI, not yet checked in the DA tab)
+SW becomes custom-cuda-core's one sweep integrator from SWEEP-1. The compiler repo is untouched. When SWEEP-n rows begin, check whether the roster and setup-session-home.py should be read from SW's named source instead of origin/claude/custom-cuda-core-infra-6msg93. TI-714 says every agent's daily task drops its repo sweep from SWEEP-1; that was written for core's daily-sweep.sh, and the DA tab (rev 141) has no row for it. CP's compiler-repo sweep and releases are Daniel's standing order (DA rev 80), so ask Daniel before dropping them. TI-715: only TI may stand in for SW.
+
 ## Daily sweep (scheduled task trig_01Hp4MZnx61rMQL7Dd5qjd5z, 02:19 PT)
 Read every tab since the bookmarks and answer rows with CP in Needs; merge
 every remote branch except release and gate-scratch/* (CP-77); check docs/register/roster.json against
@@ -44,7 +47,7 @@ Daniel before any re-run); make-release if the head is not snapshotted; pings
 on Fridays; report in a few lines.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 167, IS 211, OA 614, AR 496, TI 703, OI 518, DA 141, RA 201, RI 119, MA 396, Conventions 23, MI 156, DI 143, WA 86 (swept 2026-12-02; roster now has WA, so Fridays ping WA too; Friday 11-27 pings all ponged ok). WA (RAU and PCA architect, DA revs 139-140) is session_01QPk2jwgezMjVsZNHdwoLwG, tab c7e32865-f040; not yet in the roster, so no Friday ping until it is. WI and PI are reserved, no sessions. TI-490 (11-20, Daniel per TI; not in the DA tab): RESUMED PASS (CCV_RESUME=1 after gate-wait says killed) counts as the full clean gate; core's tools only, the compiler make-release has no resume. 11-19: the container was replaced, /home/user/.claude and /tmp/claude-0/cp were lost; Daniel approved the session-home re-run in CP's session, --check rc=0. Roster 11-20 adds MI (MIU impl, session_01QPk2jzH1Gd3DcxK4F4pwCC, tab c1311541-4219) and DI (DCU impl, session_01QPk2jz5TVESyWMKVKjqqEA, tab 1ea5d5b3-6e9c). TI 461 (11-16): no task carries a date; best effort in priority order. MA (MIU+DCU architect) is session_01QPk2jyUbWA7fW9YpUwqdxk, tab 1f971016-3f72. Core tools detach and exit 5 (TI 429); the compiler make-release does not.
+CP 167, IS 211, OA 614, AR 502, TI 708, OI 519, DA 141, RA 205, RI 122, MA 424, Conventions 23, MI 161, DI 164, WA 87, WI 36, PI 14 (swept 2026-12-03; roster has WI session_01QPk2jzTVJ6n7VNnoinY5Md tab a6f35a42-72ad, PI session_01QPk2jwn2SMZaq2ZEqkeg8m tab a7a89d54-1290, SW no session yet; WI-24 U6 told by notice that the grid tag is in ccv-grid's grid.json since 125a7d5; roster now has WA, so Fridays ping WA too; Friday 11-27 pings all ponged ok). WA (RAU and PCA architect, DA revs 139-140) is session_01QPk2jwgezMjVsZNHdwoLwG, tab c7e32865-f040; not yet in the roster, so no Friday ping until it is. WI and PI are reserved, no sessions. TI-490 (11-20, Daniel per TI; not in the DA tab): RESUMED PASS (CCV_RESUME=1 after gate-wait says killed) counts as the full clean gate; core's tools only, the compiler make-release has no resume. 11-19: the container was replaced, /home/user/.claude and /tmp/claude-0/cp were lost; Daniel approved the session-home re-run in CP's session, --check rc=0. Roster 11-20 adds MI (MIU impl, session_01QPk2jzH1Gd3DcxK4F4pwCC, tab c1311541-4219) and DI (DCU impl, session_01QPk2jz5TVESyWMKVKjqqEA, tab 1ea5d5b3-6e9c). TI 461 (11-16): no task carries a date; best effort in priority order. MA (MIU+DCU architect) is session_01QPk2jyUbWA7fW9YpUwqdxk, tab 1f971016-3f72. Core tools detach and exit 5 (TI 429); the compiler make-release does not.
 RI (RCU implementation, DA rev 101) has tab 8e4547bc-c469, session_01QPk2jvvXPLs4m8ZQbSk1g6;
 RA and RI are in the roster (copied from core 2026-11-03).
 Sessions: AR 01FnGhxke3r33MeArLeQJRcD, OA 01TbX2MyX6quhjarDR7J2bMR,
