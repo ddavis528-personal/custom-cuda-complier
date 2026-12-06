@@ -259,6 +259,13 @@ lane past the thread count is never live and reads zero (O-92). `.shared` has no
 maximum, and a CTA that can never fit is a launch error (O-93). A grid's completion, and its
 kill, is a scope-2 release to the host (O-94). No encoding changes.
 
+### A barrier orders its CTA's memory (O-95; AR 505, MA-68)
+
+Adopted by DA on 2026-12-06. Format K said fences were emitted around every barrier, and the
+compiler emitted none, so a `.shared` store could be read stale across `bar.arrive`/`bar.wait`.
+Now an arrival is a CTA-scope release and leaving a wait is an acquire of that phase, so a
+fence around a barrier is redundant. No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -1786,9 +1793,26 @@ has completed. `bar.wait.phase` holds its guarded lanes until the barrier's phas
 lanes may have arrivals pending at several IDs at once, converged or diverged, and its groups
 may wait at different IDs. O-27's double buffer does the first in every iteration.
 
+**Barrier memory ordering — normative (O-95).** A barrier orders memory for its CTA without a
+fence.
+
+- **An arrival is a release at fence scope 0, the issuing CTA.** Every `.shared` and `.global`
+  access the arriving lane made before its arrival, in program order, is visible to every thread
+  of the CTA before the arrival counts toward its phase. A warp's lanes are one instruction
+  stream, so this covers every older access of the arriving warp.
+- **Leaving a wait is an acquire of the phase waited on.** A lane leaving `bar.wait` or
+  `bar.wait.phase` observes, in every access it makes afterwards, every store released by the
+  arrivals of the phase it waited for.
+- **An exit is not an arrival and releases nothing.** An exit that completes a phase orders none
+  of the exiting lane's stores.
+
+Together these are CUDA's `__syncthreads()` contract: an arrive followed by a wait orders the
+CTA's `.shared` and `.global` accesses across the barrier. A fence around a barrier is redundant
+and the compiler emits none. Ordering wider than the CTA (scope 1 or 2) still takes a fence.
+
 **Fence:** no 32-bit form. Scope (3 bits) plus ordering (2 bits) is 5 bits of content,
-fully expressed in Format K. Fences are emitted around every barrier and atomic sequence,
-so this is one of the higher-frequency compressions in the set.
+fully expressed in Format K. Fences bracket atomic sequences that need ordering; a barrier
+needs none, since it orders its CTA's memory itself (O-95).
 
 **Fence codes — normative (O-73).** Format K point 56:
 
@@ -3616,6 +3640,10 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-95 — A barrier arrival is a CTA-scope release, and leaving a wait an acquire — decided in 1.9.** AR 505 (A) and (6), from MA-68; priced in MA-68 (5). Daniel decided it in IS's session on 2026-12-06, answering IS's two questions. On the cost: "Accept, add cheaper fence to the performance register". On the wording: "Release + acquire (Recommended)". Format K said "Fences are emitted around every barrier", but the compiler emitted none and no block gave `bar.arrive` release semantics, so `.shared` read stale across a barrier once a store's drain ran past about 30 cycles (MA-68). Adopted (§3, beside Format E's barriers: "Barrier memory ordering"): each arrival releases, at scope 0, every older access of the arriving lane before it counts. A lane leaving `bar.wait` or `bar.wait.phase` acquires every store that phase's arrivals released. An exit releases nothing. A fence around a barrier is redundant. Cost (MA-68 (5)): S1 +0.00%; barrier kernels +0.66% to +2.55% (transp4, lnorm1, gemv-128, sgemm-128, cta-reduce-128, layernorm-128), which Daniel accepted. A cheaper fence, waiting only for the CTA's own stores at their bank, goes to the performance register. The acquire costs nothing today, since `bar.wait` releases at fetch, and is written so no implementation may lose it. What lost: (B), a compiler-emitted `fence` before every arrive, which costs an instruction more and leaves correctness to every code generator; and a release-only text, which would leave the acquire side to the microarchitecture.
 
 ---
 
