@@ -266,6 +266,12 @@ compiler emitted none, so a `.shared` store could be read stale across `bar.arri
 Now an arrival is a CTA-scope release and leaving a wait is an acquire of that phase, so a
 fence around a barrier is redundant. No encoding changes.
 
+### A prefetcher's knobs are host-only (O-96; PF-62, MA-73)
+
+Adopted by DA on 2026-12-12. PF-62 adds a hardware prefetcher to the DCU, with knobs and
+counters for post-silicon tuning. They are reached through a select and data register pair on
+the host's privileged driver path (§5.11), not by an instruction. No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -3126,6 +3132,25 @@ WA-25). The ISA had left each unsaid, which invariant 12 forbids.
   completion waits for no writeback. A killed grid (O-91) likewise releases the stores that
   survived, so none of them lands after the host sees it killed.
 
+### 5.11 Host-only configuration — normative (O-96)
+
+Some core state is configuration for the hardware, not data for a program. It is reached only
+through the host's privileged driver path, never by an instruction. The ISA has no privilege
+level and no control-register instruction, and gains neither: a kernel is never privileged.
+
+- **The DCU prefetcher (O-96; PF-62).** Its knobs and counters are reached through an indirect
+  pair of registers on the core's configuration fabric: `dcu_pf_sel`, which holds a 6-bit
+  prefetcher register address, and `dcu_pf_data`, which reads or writes the register `dcu_pf_sel`
+  selects. The pair's addresses belong to the core's register map, not to the ISA, since no
+  instruction names them. The prefetcher's register map is the DCU's (MA-73).
+- **A prefetcher setting never changes a result.** Prefetched lines are cacheable data, coherent
+  like any fill, so every setting, enabled or not, leaves every program's results as §12.1
+  defines them. A setting may change only timing.
+- **No kernel reads the counters.** They count across every context on the core, so a kernel
+  that read them would learn another context's access pattern, which O-86's error state is
+  kept from for the same reason.
+- **Machine-error state (O-86)** is the other host-only state, as §12.7 states.
+
 ---
 
 ## 6. Encoding density
@@ -3640,6 +3665,10 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-96 — The DCU prefetcher's knobs and counters are host-only — decided in 1.9.** PF-62, adopted by Daniel (DA tab rev 144, AR 511); MA-73 asked IS for "an indirect privileged CSR pair (select, data)", its numbering and wording IS's. Daniel decided where the pair lives in IS's session on 2026-12-12, answering IS's question: "Host-only (Recommended)". The ISA has no control-register instruction and no privilege level, and a kernel is never privileged. Adopted (§5.11): a pair of registers on the core's configuration fabric, `dcu_pf_sel` (a 6-bit prefetcher register address) and `dcu_pf_data` (that register's value), reached only through the host's privileged driver path, as O-86's error state is. Their addresses are the core's register map's, the prefetcher's register map the DCU's (MA rev 520). A setting changes only timing, never a result, since prefetched lines are cacheable and coherent like any fill (AR 510). No kernel reads the counters, which count across every context. Cost: no encoding change; a kernel cannot tune or measure the prefetcher itself. What lost: `csrr`/`csrw` instructions with a privilege flag the host sets at launch, which would spend two Format K points, add a privilege model and a fault cause, and break the configuration fabric's rule that a register changes only while the blocks it controls are idle (core Q-59); and kernel-readable counters through new `srd` selectors, which would expose other contexts' access patterns.
 
 ---
 
