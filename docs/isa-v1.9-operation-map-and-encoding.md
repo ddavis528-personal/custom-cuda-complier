@@ -272,6 +272,16 @@ Adopted by DA on 2026-12-12. PF-62 adds a hardware prefetcher to the DCU, with k
 counters for post-silicon tuning. They are reached through a select and data register pair on
 the host's privileged driver path (§5.11), not by an instruction. No encoding changes.
 
+### Waiting on time and on memory (O-97; PF-63, PF-64, PF-65, AR-515)
+
+Adopted by DA on 2026-12-15. Three Format E opcodes are added: `nanowait rs` (`00101`) parks the
+executing lanes for at most `rs` cycles; `monitor rbase, rindex` (`00110`) arms a watch on one
+`.global` line; `mwait rs` (`00111`) parks them until that line is written, or `rs` cycles pass
+(0: no bound). All three are hints: a wake may come early and software re-checks. Four `srd`
+selectors are defined: 4 and 5 are the core clock's low and high halves (`%clock`,
+`%clock_hi`), 6 and 7 the global timer's (`%globaltimer`, `%globaltimer_hi`). Normative text in
+§5.12; Format E `01000`+ and `srd` selectors 8–15 stay reserved.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -1834,6 +1844,23 @@ These are C++'s and PTX's meanings of the same names. A CUDA `__threadfence_bloc
 `seq_cst` atomic is the access bracketed by ordering-0 fences. A warp is not a scope, because
 a warp's lanes are one instruction stream and are ordered by program order.
 
+**Timed and memory waits (O-97, §5.12):**
+
+| Bits | Width | `nanowait rs` | `monitor rbase, rindex` | `mwait rs` |
+|---|---|---|---|---|
+| `[1:0]` | 2 | length = `00` | length = `00` | length = `00` |
+| `[5:2]` | 4 | fmt = `1010` | fmt = `1010` | fmt = `1010` |
+| `[10:6]` | 5 | opcode = `00101` | opcode = `00110` | opcode = `00111` |
+| `[14:11]` | 4 | `rs` — cycle count | `rbase` | `rs` — cycle bound, 0 = none |
+| `[18:15]` | 4 | reserved | `rindex` | reserved |
+| `[26:19]` | 8 | reserved | reserved | reserved |
+| `[29:27]` | 3 | **predicate qualifier** | **predicate qualifier** | **predicate qualifier** |
+| `[31:30]` | 2 | reserved | reserved | reserved |
+
+Each operand is read from the lowest lane the qualifier leaves active, so the instruction is
+warp-uniform whatever the other lanes hold. `rs` and `rbase` sit where `call` puts `rd`, and
+`rindex` where Format B puts `rs0`, so decode reads them from fields it already has.
+
 **Opcode map (5 bits):**
 
 | Opcode | Mnemonic | Notes |
@@ -1843,7 +1870,10 @@ a warp's lanes are one instruction stream and are ordered by program order.
 | `00010` | `call` | explicit link-register destination |
 | `00011` | `bar.init` | barrier ID + expected arrival count |
 | `00100` | `bar.wait.phase` | barrier ID + predicate-sourced phase (O-27) |
-| `00101`+ | reserved | |
+| `00101` | `nanowait` | wait at most `rs` cycles (O-97) |
+| `00110` | `monitor` | arm a watch on one `.global` line (O-97) |
+| `00111` | `mwait` | wait for the watched line, at most `rs` cycles (O-97) |
+| `01000`+ | reserved | |
 
 `ret`, `exit`, `reconv.hint`, `fence`, `bar.arrive` and the implicit-phase `bar.wait` have
 no 32-bit encoding — all six are fully expressed in Format K.
@@ -2715,7 +2745,7 @@ putting it in the block would mean materializing one block per CTA, a hundred th
 them for a hundred-thousand-CTA grid. Thread index is per-lane by definition and no single
 location can hold it.
 
-`srd rd, #sel` is specified in §3 under Format K. Four selectors are allocated:
+`srd rd, #sel` is specified in §3 under Format K. Eight selectors are allocated:
 
 | Selector | Value |
 |---|---|
@@ -2723,7 +2753,14 @@ location can hold it.
 | `1` | `%ctaid` — flat CTA index within grid |
 | `2` | `%lanectx` — the lane's hardware context: unique among all lanes live on the device at once, constant for the warp's lifetime, below `CCV_LANE_CONTEXTS` (O-64) |
 | `3` | `%privoff` — the private run's window offset from `local_base`, `3·CCV_LANE_CONTEXTS`: a device constant, the same in every lane, warp and CTA (O-83, §5.9) |
-| `4–15` | reserved — `%smid`, `%clock`, `%globaltimer` if a workload forces them |
+| `4` | `%clock` — the low 32 bits of the core's cycle counter (O-97, §5.12) |
+| `5` | `%clock_hi` — its high 32 bits |
+| `6` | `%globaltimer` — the low 32 bits of the device's nanosecond timer (O-97, §5.12) |
+| `7` | `%globaltimer_hi` — its high 32 bits |
+| `8–15` | reserved — `%smid` if a workload forces it |
+
+Selectors 4 to 7 are the same in every lane. A 64-bit value is read high, low, high: if the two
+high reads differ, the low half wrapped between them, and software reads again.
 
 **Everything else derives**, using dimensions the block already carries:
 
@@ -3150,6 +3187,41 @@ level and no control-register instruction, and gains neither: a kernel is never 
   that read them would learn another context's access pattern, which O-86's error state is
   kept from for the same reason.
 - **Machine-error state (O-86)** is the other host-only state, as §12.7 states.
+
+### 5.12 Waiting on time and on memory — normative (O-97)
+
+A spin loop costs issue slots and memory bandwidth that other warps could use. Three Format E
+instructions let a warp wait without issuing, and two counters let it measure time. Each
+instruction acts on the lanes its qualifier leaves active (the executing lanes) and reads its
+operands from the lowest of them (§3, Format E).
+
+- **`nanowait rs`.** The executing lanes issue nothing more until about `rs` cycles of the core
+  clock (`%clock`) have passed, `rs` read as an unsigned 32-bit count; 0 waits for nothing. It is
+  a hint: a wake may come earlier or later than the count, and code that needs a time re-reads
+  `%clock`. It changes no register, flag or memory.
+- **`monitor rbase, rindex`.** Arms the warp's monitor on the line holding the `.global` address
+  `(rbase << 16) + rindex` (§1). A warp has one monitor; a second `monitor` replaces the first.
+  `monitor` is a memory operation in program order: it is ordered after the warp's older loads
+  and stores as a load would be. An address a load would fault on raises `F-ADDR` (§12.3), and
+  one a load would fault on for alignment does not, since only the line is watched.
+- **`mwait rs`.** The executing lanes issue nothing more until the monitor is triggered or `rs`
+  cycles pass (`rs` = 0: no bound). If the monitor has triggered since the `monitor` that armed
+  it, `mwait` returns at once. A store to the line from any warp or the host, or any event that
+  takes the line from the warp's view (a probe or an eviction), triggers it. `mwait` with no
+  monitor armed returns at once. It disarms the monitor on return.
+- **Every wake may be spurious.** `nanowait` and `mwait` may return for no reason, and an
+  implementation that treats both as no-ops is correct. Software waits in a loop that re-reads
+  the value it waits on, which is what `monitor` and `mwait` make cheap, not what they replace.
+- **Forward progress holds (§1, O-87).** A PC group waiting in `nanowait` or `mwait` is not
+  waiting at a barrier, so §1's guarantee covers it: it eventually issues again, whether or not
+  the line is written, since an implementation must wake it at its count, or after a bound of its
+  own when there is none. Other PC groups of the warp are never held by the wait.
+- **`%clock` and `%clock_hi` (selectors 4 and 5)** read a 64-bit count of the core's cycles. It
+  is per core: two warps on different cores may read different values at the same moment.
+  `%globaltimer` and `%globaltimer_hi` (6 and 7) read a 64-bit count of nanoseconds, the same
+  on every core of the device. Within a warp, each counter never goes backwards between two
+  reads in program order. Both are time, not another context's data, so a kernel reads them
+  freely: §5.11's rule keeps counters of other contexts' accesses from kernels, not clocks.
 
 ---
 
@@ -3665,6 +3737,10 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points, which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz.
 
 ---
 
@@ -5677,9 +5753,9 @@ raises an execute-stage fault, whatever its operand values.
 | `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load, store merge or atomic read; or core-wide, owned by no single context (§12.7) |
 
 **`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points (Format K
-29–31, §4 integer 26–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `00101`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
+29–31, §4 integer 26–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `01000`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
 has no form for); reserved field bits nonzero (Format I `[47:37]`, `bar.wait`'s `[14:15]`, and
-every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 4–15, `fence` scopes 3–7,
+every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 8–15, `fence` scopes 3–7,
 the meaningless-rounding points of the conversion product); and non-canonical encodings (A′ long
 with `opcode[9:7]` = `000`, O-37). Must-be-zero rather than ignored: an ignored field can never
 be given meaning, because code that happened to set it would change behaviour.
