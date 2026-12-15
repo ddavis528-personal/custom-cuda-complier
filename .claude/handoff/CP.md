@@ -30,7 +30,7 @@ CP 172, IS 219, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, 
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
-0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. Open: TI may want MONITOR load:0 or a mem entry; IS may name monitor in invariant 8; intrinsics (__nanosleep, clock, clock64) offered to Daniel.
+0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. Open: TI may want MONITOR load:0 or a mem entry; IS may name monitor in invariant 8. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
 1. Nothing asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
