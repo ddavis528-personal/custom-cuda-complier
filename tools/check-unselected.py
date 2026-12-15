@@ -156,6 +156,12 @@ UNREACHABLE = {
                    SHFL_UP SHFL_DOWN SHFL_BFLY
                    SHFL_IDX_R SHFL_UP_R SHFL_DOWN_R SHFL_BFLY_R
                    BAR_WAIT_PHASE PMOV LD_PRED_S ST_PRED_S""".split()},
+    # O-97 (§5.12; PF-63..65, TI-802): the waits are reached from assembly;
+    # ccv-sim runs them as the hints they are (test/wait.s). A __nanosleep or
+    # monitored-wait intrinsic waits on a workload asking for one. F-215.
+    **{n: ("todo", "no PTX intrinsic lowering yet; ccv-sim runs them "
+                   "(test/wait.s); F-215")
+       for n in "NANOWAIT MONITOR MWAIT".split()},
     # Format J's second FP format code is BF16/E5M2, and the backend has no
     # bfloat type, so nothing can produce a contract-flagged bf16 multiply-add
     # for CCVCompress to fold. F-121.

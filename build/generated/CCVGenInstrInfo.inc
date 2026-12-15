@@ -571,184 +571,187 @@ namespace CCV {
     MIN_S_W16	= 556,
     MIN_U	= 557,
     MIN_U_P	= 558,
-    MOVI	= 559,
-    MOVI48	= 560,
-    MOV_P	= 561,
-    MULI	= 562,
-    MULI_P	= 563,
-    MUL_HI_S	= 564,
-    MUL_HI_S_P	= 565,
-    MUL_HI_U	= 566,
-    MUL_HI_U_P	= 567,
-    MUL_LO	= 568,
-    NEG	= 569,
-    OR	= 570,
-    ORI	= 571,
-    ORI_P	= 572,
-    OR_P	= 573,
-    OR_W16	= 574,
-    PACKI	= 575,
-    PACKI_Z	= 576,
-    PAND	= 577,
-    PMOV	= 578,
-    PMOV_IMM	= 579,
-    POPC	= 580,
-    POR	= 581,
-    PXOR	= 582,
-    RCP_F32	= 583,
-    RCP_F32_P	= 584,
-    RCP_U32	= 585,
-    RSQRT_F32	= 586,
-    SEL	= 587,
-    SETP_EQ	= 588,
-    SETP_EQ_F	= 589,
-    SETP_EQ_F1	= 590,
-    SETP_EQ_F1_NP	= 591,
-    SETP_EQ_F_I	= 592,
-    SETP_EQ_F_NP	= 593,
-    SETP_EQ_F_NPI	= 594,
-    SETP_EQ_I	= 595,
-    SETP_EQ_NP	= 596,
-    SETP_EQ_NPI	= 597,
-    SETP_GE	= 598,
-    SETP_GE_F	= 599,
-    SETP_GE_F1	= 600,
-    SETP_GE_F1_NP	= 601,
-    SETP_GE_F_I	= 602,
-    SETP_GE_F_NP	= 603,
-    SETP_GE_F_NPI	= 604,
-    SETP_GE_I	= 605,
-    SETP_GE_NP	= 606,
-    SETP_GE_NPI	= 607,
-    SETP_GE_U	= 608,
-    SETP_GE_U_I	= 609,
-    SETP_GE_U_NP	= 610,
-    SETP_GE_U_NPI	= 611,
-    SETP_GT	= 612,
-    SETP_GT_F	= 613,
-    SETP_GT_F1	= 614,
-    SETP_GT_F1_NP	= 615,
-    SETP_GT_F_I	= 616,
-    SETP_GT_F_NP	= 617,
-    SETP_GT_F_NPI	= 618,
-    SETP_GT_I	= 619,
-    SETP_GT_NP	= 620,
-    SETP_GT_NPI	= 621,
-    SETP_GT_U	= 622,
-    SETP_GT_U_I	= 623,
-    SETP_GT_U_NP	= 624,
-    SETP_GT_U_NPI	= 625,
-    SETP_LE	= 626,
-    SETP_LE_F	= 627,
-    SETP_LE_F1	= 628,
-    SETP_LE_F1_NP	= 629,
-    SETP_LE_F_I	= 630,
-    SETP_LE_F_NP	= 631,
-    SETP_LE_F_NPI	= 632,
-    SETP_LE_I	= 633,
-    SETP_LE_NP	= 634,
-    SETP_LE_NPI	= 635,
-    SETP_LE_U	= 636,
-    SETP_LE_U_I	= 637,
-    SETP_LE_U_NP	= 638,
-    SETP_LE_U_NPI	= 639,
-    SETP_LT	= 640,
-    SETP_LT_F	= 641,
-    SETP_LT_F1	= 642,
-    SETP_LT_F1_NP	= 643,
-    SETP_LT_F_I	= 644,
-    SETP_LT_F_NP	= 645,
-    SETP_LT_F_NPI	= 646,
-    SETP_LT_I	= 647,
-    SETP_LT_NP	= 648,
-    SETP_LT_NPI	= 649,
-    SETP_LT_U	= 650,
-    SETP_LT_U_I	= 651,
-    SETP_LT_U_NP	= 652,
-    SETP_LT_U_NPI	= 653,
-    SETP_NE	= 654,
-    SETP_NE_F	= 655,
-    SETP_NE_F1	= 656,
-    SETP_NE_F1_NP	= 657,
-    SETP_NE_F_I	= 658,
-    SETP_NE_F_NP	= 659,
-    SETP_NE_F_NPI	= 660,
-    SETP_NE_I	= 661,
-    SETP_NE_NP	= 662,
-    SETP_NE_NPI	= 663,
-    SHFL_BFLY	= 664,
-    SHFL_BFLY_R	= 665,
-    SHFL_DOWN	= 666,
-    SHFL_DOWN_R	= 667,
-    SHFL_IDX	= 668,
-    SHFL_IDX_R	= 669,
-    SHFL_UP	= 670,
-    SHFL_UP_R	= 671,
-    SHL	= 672,
-    SHLI	= 673,
-    SHLI_P	= 674,
-    SHL_P	= 675,
-    SHR	= 676,
-    SHRI	= 677,
-    SHRI_P	= 678,
-    SHR_P	= 679,
-    SIN_F32	= 680,
-    SQRT_F32	= 681,
-    SRA	= 682,
-    SRAI	= 683,
-    SRAI_P	= 684,
-    SRA_P	= 685,
-    SRD	= 686,
-    ST_GLOBAL	= 687,
-    ST_GLOBAL_IDX	= 688,
-    ST_GLOBAL_IDX_W16	= 689,
-    ST_GLOBAL_IDX_W8	= 690,
-    ST_GLOBAL_SLOT	= 691,
-    ST_GLOBAL_SLOT_W16	= 692,
-    ST_GLOBAL_SLOT_W8	= 693,
-    ST_GLOBAL_W16	= 694,
-    ST_GLOBAL_W8	= 695,
-    ST_LOCAL	= 696,
-    ST_PRED_G	= 697,
-    ST_PRED_LOCAL	= 698,
-    ST_PRED_S	= 699,
-    ST_SHARED	= 700,
-    ST_SHARED_IDX	= 701,
-    ST_SHARED_W16	= 702,
-    ST_SHARED_W8	= 703,
-    SUB	= 704,
-    SUBI	= 705,
-    SUBI_P	= 706,
-    SUB_P	= 707,
-    SUB_W16	= 708,
-    SZ_GLOBAL_LD_S16	= 709,
-    SZ_GLOBAL_LD_S16_W16	= 710,
-    SZ_GLOBAL_LD_S8	= 711,
-    SZ_GLOBAL_LD_S8_W16	= 712,
-    SZ_GLOBAL_LD_U16	= 713,
-    SZ_GLOBAL_LD_U16_W16	= 714,
-    SZ_GLOBAL_LD_U8	= 715,
-    SZ_GLOBAL_LD_U8_W16	= 716,
-    SZ_GLOBAL_ST_16	= 717,
-    SZ_GLOBAL_ST_16_W16	= 718,
-    SZ_GLOBAL_ST_8	= 719,
-    SZ_GLOBAL_ST_8_W16	= 720,
-    SZ_SHARED_LD_S16	= 721,
-    SZ_SHARED_LD_S8	= 722,
-    SZ_SHARED_LD_U16	= 723,
-    SZ_SHARED_LD_U8	= 724,
-    SZ_SHARED_ST_16	= 725,
-    SZ_SHARED_ST_8	= 726,
-    UNBALLOT	= 727,
-    UNPACKI	= 728,
-    VOTE_ALL	= 729,
-    VOTE_ANY	= 730,
-    XOR	= 731,
-    XORI	= 732,
-    XORI_P	= 733,
-    XOR_P	= 734,
-    XOR_W16	= 735,
-    INSTRUCTION_LIST_END = 736
+    MONITOR	= 559,
+    MOVI	= 560,
+    MOVI48	= 561,
+    MOV_P	= 562,
+    MULI	= 563,
+    MULI_P	= 564,
+    MUL_HI_S	= 565,
+    MUL_HI_S_P	= 566,
+    MUL_HI_U	= 567,
+    MUL_HI_U_P	= 568,
+    MUL_LO	= 569,
+    MWAIT	= 570,
+    NANOWAIT	= 571,
+    NEG	= 572,
+    OR	= 573,
+    ORI	= 574,
+    ORI_P	= 575,
+    OR_P	= 576,
+    OR_W16	= 577,
+    PACKI	= 578,
+    PACKI_Z	= 579,
+    PAND	= 580,
+    PMOV	= 581,
+    PMOV_IMM	= 582,
+    POPC	= 583,
+    POR	= 584,
+    PXOR	= 585,
+    RCP_F32	= 586,
+    RCP_F32_P	= 587,
+    RCP_U32	= 588,
+    RSQRT_F32	= 589,
+    SEL	= 590,
+    SETP_EQ	= 591,
+    SETP_EQ_F	= 592,
+    SETP_EQ_F1	= 593,
+    SETP_EQ_F1_NP	= 594,
+    SETP_EQ_F_I	= 595,
+    SETP_EQ_F_NP	= 596,
+    SETP_EQ_F_NPI	= 597,
+    SETP_EQ_I	= 598,
+    SETP_EQ_NP	= 599,
+    SETP_EQ_NPI	= 600,
+    SETP_GE	= 601,
+    SETP_GE_F	= 602,
+    SETP_GE_F1	= 603,
+    SETP_GE_F1_NP	= 604,
+    SETP_GE_F_I	= 605,
+    SETP_GE_F_NP	= 606,
+    SETP_GE_F_NPI	= 607,
+    SETP_GE_I	= 608,
+    SETP_GE_NP	= 609,
+    SETP_GE_NPI	= 610,
+    SETP_GE_U	= 611,
+    SETP_GE_U_I	= 612,
+    SETP_GE_U_NP	= 613,
+    SETP_GE_U_NPI	= 614,
+    SETP_GT	= 615,
+    SETP_GT_F	= 616,
+    SETP_GT_F1	= 617,
+    SETP_GT_F1_NP	= 618,
+    SETP_GT_F_I	= 619,
+    SETP_GT_F_NP	= 620,
+    SETP_GT_F_NPI	= 621,
+    SETP_GT_I	= 622,
+    SETP_GT_NP	= 623,
+    SETP_GT_NPI	= 624,
+    SETP_GT_U	= 625,
+    SETP_GT_U_I	= 626,
+    SETP_GT_U_NP	= 627,
+    SETP_GT_U_NPI	= 628,
+    SETP_LE	= 629,
+    SETP_LE_F	= 630,
+    SETP_LE_F1	= 631,
+    SETP_LE_F1_NP	= 632,
+    SETP_LE_F_I	= 633,
+    SETP_LE_F_NP	= 634,
+    SETP_LE_F_NPI	= 635,
+    SETP_LE_I	= 636,
+    SETP_LE_NP	= 637,
+    SETP_LE_NPI	= 638,
+    SETP_LE_U	= 639,
+    SETP_LE_U_I	= 640,
+    SETP_LE_U_NP	= 641,
+    SETP_LE_U_NPI	= 642,
+    SETP_LT	= 643,
+    SETP_LT_F	= 644,
+    SETP_LT_F1	= 645,
+    SETP_LT_F1_NP	= 646,
+    SETP_LT_F_I	= 647,
+    SETP_LT_F_NP	= 648,
+    SETP_LT_F_NPI	= 649,
+    SETP_LT_I	= 650,
+    SETP_LT_NP	= 651,
+    SETP_LT_NPI	= 652,
+    SETP_LT_U	= 653,
+    SETP_LT_U_I	= 654,
+    SETP_LT_U_NP	= 655,
+    SETP_LT_U_NPI	= 656,
+    SETP_NE	= 657,
+    SETP_NE_F	= 658,
+    SETP_NE_F1	= 659,
+    SETP_NE_F1_NP	= 660,
+    SETP_NE_F_I	= 661,
+    SETP_NE_F_NP	= 662,
+    SETP_NE_F_NPI	= 663,
+    SETP_NE_I	= 664,
+    SETP_NE_NP	= 665,
+    SETP_NE_NPI	= 666,
+    SHFL_BFLY	= 667,
+    SHFL_BFLY_R	= 668,
+    SHFL_DOWN	= 669,
+    SHFL_DOWN_R	= 670,
+    SHFL_IDX	= 671,
+    SHFL_IDX_R	= 672,
+    SHFL_UP	= 673,
+    SHFL_UP_R	= 674,
+    SHL	= 675,
+    SHLI	= 676,
+    SHLI_P	= 677,
+    SHL_P	= 678,
+    SHR	= 679,
+    SHRI	= 680,
+    SHRI_P	= 681,
+    SHR_P	= 682,
+    SIN_F32	= 683,
+    SQRT_F32	= 684,
+    SRA	= 685,
+    SRAI	= 686,
+    SRAI_P	= 687,
+    SRA_P	= 688,
+    SRD	= 689,
+    ST_GLOBAL	= 690,
+    ST_GLOBAL_IDX	= 691,
+    ST_GLOBAL_IDX_W16	= 692,
+    ST_GLOBAL_IDX_W8	= 693,
+    ST_GLOBAL_SLOT	= 694,
+    ST_GLOBAL_SLOT_W16	= 695,
+    ST_GLOBAL_SLOT_W8	= 696,
+    ST_GLOBAL_W16	= 697,
+    ST_GLOBAL_W8	= 698,
+    ST_LOCAL	= 699,
+    ST_PRED_G	= 700,
+    ST_PRED_LOCAL	= 701,
+    ST_PRED_S	= 702,
+    ST_SHARED	= 703,
+    ST_SHARED_IDX	= 704,
+    ST_SHARED_W16	= 705,
+    ST_SHARED_W8	= 706,
+    SUB	= 707,
+    SUBI	= 708,
+    SUBI_P	= 709,
+    SUB_P	= 710,
+    SUB_W16	= 711,
+    SZ_GLOBAL_LD_S16	= 712,
+    SZ_GLOBAL_LD_S16_W16	= 713,
+    SZ_GLOBAL_LD_S8	= 714,
+    SZ_GLOBAL_LD_S8_W16	= 715,
+    SZ_GLOBAL_LD_U16	= 716,
+    SZ_GLOBAL_LD_U16_W16	= 717,
+    SZ_GLOBAL_LD_U8	= 718,
+    SZ_GLOBAL_LD_U8_W16	= 719,
+    SZ_GLOBAL_ST_16	= 720,
+    SZ_GLOBAL_ST_16_W16	= 721,
+    SZ_GLOBAL_ST_8	= 722,
+    SZ_GLOBAL_ST_8_W16	= 723,
+    SZ_SHARED_LD_S16	= 724,
+    SZ_SHARED_LD_S8	= 725,
+    SZ_SHARED_LD_U16	= 726,
+    SZ_SHARED_LD_U8	= 727,
+    SZ_SHARED_ST_16	= 728,
+    SZ_SHARED_ST_8	= 729,
+    UNBALLOT	= 730,
+    UNPACKI	= 731,
+    VOTE_ALL	= 732,
+    VOTE_ANY	= 733,
+    XOR	= 734,
+    XORI	= 735,
+    XORI_P	= 736,
+    XOR_P	= 737,
+    XOR_W16	= 738,
+    INSTRUCTION_LIST_END = 739
   };
 
 } // end namespace CCV
@@ -774,9 +777,9 @@ namespace Sched {
 namespace llvm {
 
 struct CCVInstrTable {
-  MCInstrDesc Insts[736];
+  MCInstrDesc Insts[739];
   static_assert(alignof(MCInstrDesc) >= alignof(MCOperandInfo), "Unwanted padding between Insts and OperandInfo");
-  MCOperandInfo OperandInfo[362];
+  MCOperandInfo OperandInfo[367];
   static_assert(alignof(MCOperandInfo) >= alignof(MCPhysReg), "Unwanted padding between OperandInfo and ImplicitOps");
   MCPhysReg ImplicitOps[1];
 };
@@ -793,183 +796,186 @@ static constexpr unsigned CCVImpOpBase = sizeof CCVInstrTable::OperandInfo / (si
 
 extern const CCVInstrTable CCVDescs = {
   {
-    { 735,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #735 = XOR_W16
-    { 734,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #734 = XOR_P
-    { 733,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #733 = XORI_P
-    { 732,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #732 = XORI
-    { 731,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #731 = XOR
-    { 730,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	359,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #730 = VOTE_ANY
-    { 729,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	359,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #729 = VOTE_ALL
-    { 728,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #728 = UNPACKI
-    { 727,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	356,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #727 = UNBALLOT
-    { 726,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #726 = SZ_SHARED_ST_8
-    { 725,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #725 = SZ_SHARED_ST_16
-    { 724,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #724 = SZ_SHARED_LD_U8
-    { 723,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #723 = SZ_SHARED_LD_U16
-    { 722,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #722 = SZ_SHARED_LD_S8
-    { 721,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #721 = SZ_SHARED_LD_S16
-    { 720,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #720 = SZ_GLOBAL_ST_8_W16
-    { 719,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #719 = SZ_GLOBAL_ST_8
-    { 718,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #718 = SZ_GLOBAL_ST_16_W16
-    { 717,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #717 = SZ_GLOBAL_ST_16
-    { 716,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #716 = SZ_GLOBAL_LD_U8_W16
-    { 715,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #715 = SZ_GLOBAL_LD_U8
-    { 714,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #714 = SZ_GLOBAL_LD_U16_W16
-    { 713,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #713 = SZ_GLOBAL_LD_U16
-    { 712,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #712 = SZ_GLOBAL_LD_S8_W16
-    { 711,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #711 = SZ_GLOBAL_LD_S8
-    { 710,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #710 = SZ_GLOBAL_LD_S16_W16
-    { 709,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #709 = SZ_GLOBAL_LD_S16
-    { 708,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #708 = SUB_W16
-    { 707,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #707 = SUB_P
-    { 706,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #706 = SUBI_P
-    { 705,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #705 = SUBI
-    { 704,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #704 = SUB
-    { 703,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	311,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #703 = ST_SHARED_W8
-    { 702,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	308,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #702 = ST_SHARED_W16
-    { 701,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #701 = ST_SHARED_IDX
-    { 700,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #700 = ST_SHARED
-    { 699,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	314,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #699 = ST_PRED_S
-    { 698,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	317,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #698 = ST_PRED_LOCAL
-    { 697,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	314,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #697 = ST_PRED_G
-    { 696,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #696 = ST_LOCAL
-    { 695,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	311,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #695 = ST_GLOBAL_W8
-    { 694,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	308,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #694 = ST_GLOBAL_W16
-    { 693,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	303,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #693 = ST_GLOBAL_SLOT_W8
-    { 692,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	298,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #692 = ST_GLOBAL_SLOT_W16
-    { 691,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	293,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #691 = ST_GLOBAL_SLOT
-    { 690,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	288,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #690 = ST_GLOBAL_IDX_W8
-    { 689,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #689 = ST_GLOBAL_IDX_W16
-    { 688,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #688 = ST_GLOBAL_IDX
-    { 687,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #687 = ST_GLOBAL
-    { 686,	2,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #686 = SRD
-    { 685,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #685 = SRA_P
-    { 684,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #684 = SRAI_P
-    { 683,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #683 = SRAI
-    { 682,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #682 = SRA
-    { 681,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #681 = SQRT_F32
-    { 680,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #680 = SIN_F32
-    { 679,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #679 = SHR_P
-    { 678,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #678 = SHRI_P
-    { 677,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #677 = SHRI
-    { 676,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #676 = SHR
-    { 675,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #675 = SHL_P
-    { 674,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #674 = SHLI_P
-    { 673,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #673 = SHLI
-    { 672,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #672 = SHL
-    { 671,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	352,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #671 = SHFL_UP_R
-    { 670,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #670 = SHFL_UP
-    { 669,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	352,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #669 = SHFL_IDX_R
-    { 668,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #668 = SHFL_IDX
-    { 667,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	352,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #667 = SHFL_DOWN_R
-    { 666,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #666 = SHFL_DOWN
-    { 665,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	352,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #665 = SHFL_BFLY_R
-    { 664,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #664 = SHFL_BFLY
-    { 663,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #663 = SETP_NE_NPI
-    { 662,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #662 = SETP_NE_NP
-    { 661,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #661 = SETP_NE_I
-    { 660,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #660 = SETP_NE_F_NPI
-    { 659,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #659 = SETP_NE_F_NP
-    { 658,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #658 = SETP_NE_F_I
-    { 657,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #657 = SETP_NE_F1_NP
-    { 656,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #656 = SETP_NE_F1
-    { 655,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #655 = SETP_NE_F
-    { 654,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #654 = SETP_NE
-    { 653,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #653 = SETP_LT_U_NPI
-    { 652,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #652 = SETP_LT_U_NP
-    { 651,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #651 = SETP_LT_U_I
-    { 650,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #650 = SETP_LT_U
-    { 649,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #649 = SETP_LT_NPI
-    { 648,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #648 = SETP_LT_NP
-    { 647,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #647 = SETP_LT_I
-    { 646,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #646 = SETP_LT_F_NPI
-    { 645,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #645 = SETP_LT_F_NP
-    { 644,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #644 = SETP_LT_F_I
-    { 643,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #643 = SETP_LT_F1_NP
-    { 642,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #642 = SETP_LT_F1
-    { 641,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #641 = SETP_LT_F
-    { 640,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #640 = SETP_LT
-    { 639,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #639 = SETP_LE_U_NPI
-    { 638,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #638 = SETP_LE_U_NP
-    { 637,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #637 = SETP_LE_U_I
-    { 636,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #636 = SETP_LE_U
-    { 635,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #635 = SETP_LE_NPI
-    { 634,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #634 = SETP_LE_NP
-    { 633,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #633 = SETP_LE_I
-    { 632,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #632 = SETP_LE_F_NPI
-    { 631,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #631 = SETP_LE_F_NP
-    { 630,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #630 = SETP_LE_F_I
-    { 629,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #629 = SETP_LE_F1_NP
-    { 628,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #628 = SETP_LE_F1
-    { 627,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #627 = SETP_LE_F
-    { 626,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #626 = SETP_LE
-    { 625,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #625 = SETP_GT_U_NPI
-    { 624,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #624 = SETP_GT_U_NP
-    { 623,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #623 = SETP_GT_U_I
-    { 622,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #622 = SETP_GT_U
-    { 621,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #621 = SETP_GT_NPI
-    { 620,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #620 = SETP_GT_NP
-    { 619,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #619 = SETP_GT_I
-    { 618,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #618 = SETP_GT_F_NPI
-    { 617,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #617 = SETP_GT_F_NP
-    { 616,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #616 = SETP_GT_F_I
-    { 615,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #615 = SETP_GT_F1_NP
-    { 614,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #614 = SETP_GT_F1
-    { 613,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #613 = SETP_GT_F
-    { 612,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #612 = SETP_GT
-    { 611,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #611 = SETP_GE_U_NPI
-    { 610,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #610 = SETP_GE_U_NP
-    { 609,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #609 = SETP_GE_U_I
-    { 608,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #608 = SETP_GE_U
-    { 607,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #607 = SETP_GE_NPI
-    { 606,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #606 = SETP_GE_NP
-    { 605,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #605 = SETP_GE_I
-    { 604,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #604 = SETP_GE_F_NPI
-    { 603,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #603 = SETP_GE_F_NP
-    { 602,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #602 = SETP_GE_F_I
-    { 601,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #601 = SETP_GE_F1_NP
-    { 600,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #600 = SETP_GE_F1
-    { 599,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #599 = SETP_GE_F
-    { 598,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #598 = SETP_GE
-    { 597,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #597 = SETP_EQ_NPI
-    { 596,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #596 = SETP_EQ_NP
-    { 595,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #595 = SETP_EQ_I
-    { 594,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #594 = SETP_EQ_F_NPI
-    { 593,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #593 = SETP_EQ_F_NP
-    { 592,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	343,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #592 = SETP_EQ_F_I
-    { 591,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #591 = SETP_EQ_F1_NP
-    { 590,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #590 = SETP_EQ_F1
-    { 589,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #589 = SETP_EQ_F
-    { 588,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #588 = SETP_EQ
-    { 587,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #587 = SEL
-    { 586,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #586 = RSQRT_F32
-    { 585,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #585 = RCP_U32
-    { 584,	5,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #584 = RCP_F32_P
-    { 583,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #583 = RCP_F32
-    { 582,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	329,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #582 = PXOR
-    { 581,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	329,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #581 = POR
-    { 580,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #580 = POPC
-    { 579,	2,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	332,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #579 = PMOV_IMM
-    { 578,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	329,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #578 = PMOV
-    { 577,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	329,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #577 = PAND
-    { 576,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #576 = PACKI_Z
-    { 575,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	325,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #575 = PACKI
-    { 574,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #574 = OR_W16
-    { 573,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #573 = OR_P
-    { 572,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #572 = ORI_P
-    { 571,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #571 = ORI
-    { 570,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #570 = OR
-    { 569,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #569 = NEG
-    { 568,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #568 = MUL_LO
-    { 567,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #567 = MUL_HI_U_P
-    { 566,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #566 = MUL_HI_U
-    { 565,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #565 = MUL_HI_S_P
-    { 564,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #564 = MUL_HI_S
-    { 563,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #563 = MULI_P
-    { 562,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #562 = MULI
-    { 561,	6,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	319,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #561 = MOV_P
-    { 560,	2,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::CheapAsAMove)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #560 = MOVI48
-    { 559,	2,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::CheapAsAMove)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #559 = MOVI
+    { 738,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #738 = XOR_W16
+    { 737,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #737 = XOR_P
+    { 736,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #736 = XORI_P
+    { 735,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #735 = XORI
+    { 734,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #734 = XOR
+    { 733,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	364,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #733 = VOTE_ANY
+    { 732,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	364,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #732 = VOTE_ALL
+    { 731,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #731 = UNPACKI
+    { 730,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	361,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #730 = UNBALLOT
+    { 729,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #729 = SZ_SHARED_ST_8
+    { 728,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #728 = SZ_SHARED_ST_16
+    { 727,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #727 = SZ_SHARED_LD_U8
+    { 726,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #726 = SZ_SHARED_LD_U16
+    { 725,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #725 = SZ_SHARED_LD_S8
+    { 724,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #724 = SZ_SHARED_LD_S16
+    { 723,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #723 = SZ_GLOBAL_ST_8_W16
+    { 722,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #722 = SZ_GLOBAL_ST_8
+    { 721,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #721 = SZ_GLOBAL_ST_16_W16
+    { 720,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #720 = SZ_GLOBAL_ST_16
+    { 719,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #719 = SZ_GLOBAL_LD_U8_W16
+    { 718,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #718 = SZ_GLOBAL_LD_U8
+    { 717,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #717 = SZ_GLOBAL_LD_U16_W16
+    { 716,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #716 = SZ_GLOBAL_LD_U16
+    { 715,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #715 = SZ_GLOBAL_LD_S8_W16
+    { 714,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #714 = SZ_GLOBAL_LD_S8
+    { 713,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #713 = SZ_GLOBAL_LD_S16_W16
+    { 712,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #712 = SZ_GLOBAL_LD_S16
+    { 711,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #711 = SUB_W16
+    { 710,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #710 = SUB_P
+    { 709,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #709 = SUBI_P
+    { 708,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #708 = SUBI
+    { 707,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #707 = SUB
+    { 706,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	311,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #706 = ST_SHARED_W8
+    { 705,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	308,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #705 = ST_SHARED_W16
+    { 704,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #704 = ST_SHARED_IDX
+    { 703,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #703 = ST_SHARED
+    { 702,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	314,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #702 = ST_PRED_S
+    { 701,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	317,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #701 = ST_PRED_LOCAL
+    { 700,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	314,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #700 = ST_PRED_G
+    { 699,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #699 = ST_LOCAL
+    { 698,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	311,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #698 = ST_GLOBAL_W8
+    { 697,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	308,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #697 = ST_GLOBAL_W16
+    { 696,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	303,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #696 = ST_GLOBAL_SLOT_W8
+    { 695,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	298,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #695 = ST_GLOBAL_SLOT_W16
+    { 694,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	293,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #694 = ST_GLOBAL_SLOT
+    { 693,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	288,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #693 = ST_GLOBAL_IDX_W8
+    { 692,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	283,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #692 = ST_GLOBAL_IDX_W16
+    { 691,	5,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	278,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #691 = ST_GLOBAL_IDX
+    { 690,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::MayStore)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #690 = ST_GLOBAL
+    { 689,	2,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #689 = SRD
+    { 688,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #688 = SRA_P
+    { 687,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #687 = SRAI_P
+    { 686,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #686 = SRAI
+    { 685,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #685 = SRA
+    { 684,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #684 = SQRT_F32
+    { 683,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #683 = SIN_F32
+    { 682,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #682 = SHR_P
+    { 681,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #681 = SHRI_P
+    { 680,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #680 = SHRI
+    { 679,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #679 = SHR
+    { 678,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #678 = SHL_P
+    { 677,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #677 = SHLI_P
+    { 676,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #676 = SHLI
+    { 675,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #675 = SHL
+    { 674,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	357,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #674 = SHFL_UP_R
+    { 673,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #673 = SHFL_UP
+    { 672,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	357,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #672 = SHFL_IDX_R
+    { 671,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #671 = SHFL_IDX
+    { 670,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	357,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #670 = SHFL_DOWN_R
+    { 669,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #669 = SHFL_DOWN
+    { 668,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	357,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #668 = SHFL_BFLY_R
+    { 667,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #667 = SHFL_BFLY
+    { 666,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #666 = SETP_NE_NPI
+    { 665,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #665 = SETP_NE_NP
+    { 664,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #664 = SETP_NE_I
+    { 663,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #663 = SETP_NE_F_NPI
+    { 662,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #662 = SETP_NE_F_NP
+    { 661,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #661 = SETP_NE_F_I
+    { 660,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #660 = SETP_NE_F1_NP
+    { 659,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #659 = SETP_NE_F1
+    { 658,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #658 = SETP_NE_F
+    { 657,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #657 = SETP_NE
+    { 656,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #656 = SETP_LT_U_NPI
+    { 655,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #655 = SETP_LT_U_NP
+    { 654,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #654 = SETP_LT_U_I
+    { 653,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #653 = SETP_LT_U
+    { 652,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #652 = SETP_LT_NPI
+    { 651,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #651 = SETP_LT_NP
+    { 650,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #650 = SETP_LT_I
+    { 649,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #649 = SETP_LT_F_NPI
+    { 648,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #648 = SETP_LT_F_NP
+    { 647,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #647 = SETP_LT_F_I
+    { 646,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #646 = SETP_LT_F1_NP
+    { 645,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #645 = SETP_LT_F1
+    { 644,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #644 = SETP_LT_F
+    { 643,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #643 = SETP_LT
+    { 642,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #642 = SETP_LE_U_NPI
+    { 641,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #641 = SETP_LE_U_NP
+    { 640,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #640 = SETP_LE_U_I
+    { 639,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #639 = SETP_LE_U
+    { 638,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #638 = SETP_LE_NPI
+    { 637,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #637 = SETP_LE_NP
+    { 636,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #636 = SETP_LE_I
+    { 635,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #635 = SETP_LE_F_NPI
+    { 634,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #634 = SETP_LE_F_NP
+    { 633,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #633 = SETP_LE_F_I
+    { 632,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #632 = SETP_LE_F1_NP
+    { 631,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #631 = SETP_LE_F1
+    { 630,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #630 = SETP_LE_F
+    { 629,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #629 = SETP_LE
+    { 628,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #628 = SETP_GT_U_NPI
+    { 627,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #627 = SETP_GT_U_NP
+    { 626,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #626 = SETP_GT_U_I
+    { 625,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #625 = SETP_GT_U
+    { 624,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #624 = SETP_GT_NPI
+    { 623,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #623 = SETP_GT_NP
+    { 622,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #622 = SETP_GT_I
+    { 621,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #621 = SETP_GT_F_NPI
+    { 620,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #620 = SETP_GT_F_NP
+    { 619,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #619 = SETP_GT_F_I
+    { 618,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #618 = SETP_GT_F1_NP
+    { 617,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #617 = SETP_GT_F1
+    { 616,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #616 = SETP_GT_F
+    { 615,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #615 = SETP_GT
+    { 614,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #614 = SETP_GE_U_NPI
+    { 613,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #613 = SETP_GE_U_NP
+    { 612,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #612 = SETP_GE_U_I
+    { 611,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #611 = SETP_GE_U
+    { 610,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #610 = SETP_GE_NPI
+    { 609,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #609 = SETP_GE_NP
+    { 608,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #608 = SETP_GE_I
+    { 607,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #607 = SETP_GE_F_NPI
+    { 606,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #606 = SETP_GE_F_NP
+    { 605,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #605 = SETP_GE_F_I
+    { 604,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #604 = SETP_GE_F1_NP
+    { 603,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #603 = SETP_GE_F1
+    { 602,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #602 = SETP_GE_F
+    { 601,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #601 = SETP_GE
+    { 600,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #600 = SETP_EQ_NPI
+    { 599,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #599 = SETP_EQ_NP
+    { 598,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #598 = SETP_EQ_I
+    { 597,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	353,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #597 = SETP_EQ_F_NPI
+    { 596,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #596 = SETP_EQ_F_NP
+    { 595,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	348,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #595 = SETP_EQ_F_I
+    { 594,	4,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	344,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #594 = SETP_EQ_F1_NP
+    { 593,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #593 = SETP_EQ_F1
+    { 592,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #592 = SETP_EQ_F
+    { 591,	5,	2,	4,	0,	0,	0,	CCVImpOpBase + 0,	339,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #591 = SETP_EQ
+    { 590,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #590 = SEL
+    { 589,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #589 = RSQRT_F32
+    { 588,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #588 = RCP_U32
+    { 587,	5,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #587 = RCP_F32_P
+    { 586,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #586 = RCP_F32
+    { 585,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #585 = PXOR
+    { 584,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #584 = POR
+    { 583,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #583 = POPC
+    { 582,	2,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	337,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #582 = PMOV_IMM
+    { 581,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #581 = PMOV
+    { 580,	3,	1,	2,	0,	0,	0,	CCVImpOpBase + 0,	334,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #580 = PAND
+    { 579,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #579 = PACKI_Z
+    { 578,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	330,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #578 = PACKI
+    { 577,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #577 = OR_W16
+    { 576,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #576 = OR_P
+    { 575,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #575 = ORI_P
+    { 574,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #574 = ORI
+    { 573,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #573 = OR
+    { 572,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #572 = NEG
+    { 571,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	328,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #571 = NANOWAIT
+    { 570,	2,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	328,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #570 = MWAIT
+    { 569,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #569 = MUL_LO
+    { 568,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #568 = MUL_HI_U_P
+    { 567,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #567 = MUL_HI_U
+    { 566,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #566 = MUL_HI_S_P
+    { 565,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #565 = MUL_HI_S
+    { 564,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	182,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #564 = MULI_P
+    { 563,	3,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	179,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #563 = MULI
+    { 562,	6,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	322,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #562 = MOV_P
+    { 561,	2,	1,	6,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::CheapAsAMove)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #561 = MOVI48
+    { 560,	2,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	223,	0|(1ULL<<MCID::Rematerializable)|(1ULL<<MCID::CheapAsAMove)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #560 = MOVI
+    { 559,	3,	0,	4,	0,	0,	0,	CCVImpOpBase + 0,	319,	0|(1ULL<<MCID::MayLoad)|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #559 = MONITOR
     { 558,	5,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	194,	0|(1ULL<<MCID::UnmodeledSideEffects)|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #558 = MIN_U_P
     { 557,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	175,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #557 = MIN_U
     { 556,	4,	1,	4,	0,	0,	0,	CCVImpOpBase + 0,	205,	0|(1ULL<<MCID::ExtraSrcRegAllocReq)|(1ULL<<MCID::ExtraDefRegAllocReq), 0x0ULL },  // Inst #556 = MIN_S_W16
@@ -1621,17 +1627,19 @@ extern const CCVInstrTable CCVDescs = {
     /* 311 */ { CCV::GPR8RegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
     /* 314 */ { -1, 0, CCVOp::OPERAND_PMASK4, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
     /* 317 */ { -1, 0, CCVOp::OPERAND_PMASK4, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
-    /* 319 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, MCOI_TIED_TO(0) }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
-    /* 325 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, MCOI_TIED_TO(0) }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
-    /* 329 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 },
-    /* 332 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
-    /* 334 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
-    /* 339 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
-    /* 343 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
-    /* 348 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
-    /* 352 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
-    /* 356 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
-    /* 359 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 },
+    /* 319 */ { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 322 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, MCOI_TIED_TO(0) }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 328 */ { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 330 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, MCOI_TIED_TO(0) }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
+    /* 334 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 },
+    /* 337 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
+    /* 339 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 344 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 348 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
+    /* 353 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, MCOI::OPERAND_UNKNOWN, 0 },
+    /* 357 */ { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 361 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { CCV::GPRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 },
+    /* 364 */ { CCV::PRRegClassID, 0, MCOI::OPERAND_REGISTER, 0 }, { -1, 0, CCVOp::OPERAND_PQUAL, 0 }, { -1, 0, CCVOp::OPERAND_PSRC, 0 },
   }, {
     /* 0 */
     /* 0 */ CCV::R14,
@@ -2180,155 +2188,158 @@ extern const char CCVInstrNameData[] = {
   /* 6472 */ "PSEUDO_POR\0"
   /* 6483 */ "G_BUILD_VECTOR\0"
   /* 6498 */ "G_SHUFFLE_VECTOR\0"
-  /* 6515 */ "PSEUDO_PXOR\0"
-  /* 6527 */ "C_XOR\0"
-  /* 6533 */ "G_VECREDUCE_XOR\0"
-  /* 6549 */ "G_XOR\0"
-  /* 6555 */ "G_ATOMICRMW_XOR\0"
-  /* 6571 */ "C_OR\0"
-  /* 6576 */ "G_VECREDUCE_OR\0"
-  /* 6591 */ "G_OR\0"
-  /* 6596 */ "G_ATOMICRMW_OR\0"
-  /* 6611 */ "G_ROTR\0"
-  /* 6618 */ "G_INTTOPTR\0"
-  /* 6629 */ "SHFL_DOWN_R\0"
-  /* 6641 */ "SHFL_UP_R\0"
-  /* 6651 */ "SHFL_IDX_R\0"
-  /* 6662 */ "SHFL_BFLY_R\0"
-  /* 6674 */ "G_FABS\0"
-  /* 6681 */ "C_ABS\0"
-  /* 6687 */ "G_ABS\0"
-  /* 6693 */ "G_UNMERGE_VALUES\0"
-  /* 6710 */ "G_MERGE_VALUES\0"
-  /* 6725 */ "G_FCOS\0"
-  /* 6732 */ "G_CONCAT_VECTORS\0"
-  /* 6749 */ "COPY_TO_REGCLASS\0"
-  /* 6766 */ "G_IS_FPCLASS\0"
-  /* 6779 */ "G_ATOMIC_CMPXCHG_WITH_SUCCESS\0"
-  /* 6809 */ "DP4_SS\0"
-  /* 6816 */ "G_INTRINSIC_W_SIDE_EFFECTS\0"
-  /* 6843 */ "G_INTRINSIC_CONVERGENT_W_SIDE_EFFECTS\0"
-  /* 6881 */ "ATOM_ADD_S\0"
-  /* 6892 */ "LD_PRED_S\0"
-  /* 6902 */ "ST_PRED_S\0"
-  /* 6912 */ "ATOM_AND_S\0"
-  /* 6923 */ "ATOM_ADD_F_S\0"
-  /* 6936 */ "ATOM_EXCH_S\0"
-  /* 6948 */ "MUL_HI_S\0"
-  /* 6957 */ "C_MIN_S\0"
-  /* 6965 */ "ATOM_XOR_S\0"
-  /* 6976 */ "ATOM_OR_S\0"
-  /* 6986 */ "PSEUDO_CAS_S\0"
-  /* 6999 */ "ATOM_MIN_S_S\0"
-  /* 7012 */ "ATOM_MAX_S_S\0"
-  /* 7025 */ "ATOM_MIN_U_S\0"
-  /* 7038 */ "ATOM_MAX_U_S\0"
-  /* 7051 */ "C_MAX_S\0"
-  /* 7059 */ "G_SSUBSAT\0"
-  /* 7069 */ "G_USUBSAT\0"
-  /* 7079 */ "G_SADDSAT\0"
-  /* 7089 */ "G_UADDSAT\0"
-  /* 7099 */ "G_SSHLSAT\0"
-  /* 7109 */ "G_USHLSAT\0"
-  /* 7119 */ "G_SMULFIXSAT\0"
-  /* 7132 */ "G_UMULFIXSAT\0"
-  /* 7145 */ "G_SDIVFIXSAT\0"
-  /* 7158 */ "G_UDIVFIXSAT\0"
-  /* 7171 */ "G_EXTRACT\0"
-  /* 7181 */ "G_SELECT\0"
-  /* 7190 */ "G_BRINDIRECT\0"
-  /* 7203 */ "C_RET\0"
-  /* 7209 */ "PATCHABLE_RET\0"
-  /* 7223 */ "PSEUDO_RET\0"
-  /* 7234 */ "G_MEMSET\0"
-  /* 7243 */ "SETP_GT\0"
-  /* 7251 */ "C_BAR_WAIT\0"
-  /* 7262 */ "BAR_INIT\0"
-  /* 7271 */ "C_EXIT\0"
-  /* 7278 */ "PATCHABLE_FUNCTION_EXIT\0"
-  /* 7302 */ "G_BRJT\0"
-  /* 7309 */ "G_EXTRACT_VECTOR_ELT\0"
-  /* 7330 */ "G_INSERT_VECTOR_ELT\0"
-  /* 7350 */ "SETP_LT\0"
-  /* 7358 */ "G_FCONSTANT\0"
-  /* 7370 */ "G_CONSTANT\0"
-  /* 7381 */ "G_INTRINSIC_CONVERGENT\0"
-  /* 7404 */ "STATEPOINT\0"
-  /* 7415 */ "PATCHPOINT\0"
-  /* 7426 */ "G_PTRTOINT\0"
-  /* 7437 */ "G_FRINT\0"
-  /* 7445 */ "G_INTRINSIC_LRINT\0"
-  /* 7463 */ "G_FNEARBYINT\0"
-  /* 7476 */ "UNBALLOT\0"
-  /* 7485 */ "LD_GLOBAL_SLOT\0"
-  /* 7500 */ "ST_GLOBAL_SLOT\0"
-  /* 7515 */ "C_NOT\0"
-  /* 7521 */ "G_VASTART\0"
-  /* 7531 */ "LIFETIME_START\0"
-  /* 7546 */ "G_INVOKE_REGION_START\0"
-  /* 7568 */ "G_INSERT\0"
-  /* 7577 */ "G_FSQRT\0"
-  /* 7585 */ "G_STRICT_FSQRT\0"
-  /* 7600 */ "PSEUDO_BCAST\0"
-  /* 7613 */ "G_BITCAST\0"
-  /* 7623 */ "G_ADDRSPACE_CAST\0"
-  /* 7640 */ "DBG_VALUE_LIST\0"
-  /* 7655 */ "G_FPEXT\0"
-  /* 7663 */ "G_SEXT\0"
-  /* 7670 */ "G_ASSERT_SEXT\0"
-  /* 7684 */ "CVT_SEXT\0"
-  /* 7693 */ "G_ANYEXT\0"
-  /* 7702 */ "G_ZEXT\0"
-  /* 7709 */ "G_ASSERT_ZEXT\0"
-  /* 7723 */ "SETP_GE_U\0"
-  /* 7733 */ "SETP_LE_U\0"
-  /* 7743 */ "MUL_HI_U\0"
-  /* 7752 */ "C_MIN_U\0"
-  /* 7760 */ "SETP_GT_U\0"
-  /* 7770 */ "SETP_LT_U\0"
-  /* 7780 */ "C_MAX_U\0"
-  /* 7788 */ "BREV\0"
-  /* 7793 */ "G_FDIV\0"
-  /* 7800 */ "G_STRICT_FDIV\0"
-  /* 7814 */ "G_SDIV\0"
-  /* 7821 */ "G_UDIV\0"
-  /* 7828 */ "G_GET_FPENV\0"
-  /* 7840 */ "G_RESET_FPENV\0"
-  /* 7854 */ "G_SET_FPENV\0"
-  /* 7866 */ "C_RECONV\0"
-  /* 7875 */ "PSEUDO_PMOV\0"
-  /* 7887 */ "C_MOV\0"
-  /* 7893 */ "G_FPOW\0"
-  /* 7900 */ "PSEUDO_NARROW\0"
-  /* 7914 */ "C_FMAX\0"
-  /* 7921 */ "G_VECREDUCE_FMAX\0"
-  /* 7938 */ "G_ATOMICRMW_FMAX\0"
-  /* 7955 */ "G_VECREDUCE_SMAX\0"
-  /* 7972 */ "G_SMAX\0"
-  /* 7979 */ "G_VECREDUCE_UMAX\0"
-  /* 7996 */ "G_UMAX\0"
-  /* 8003 */ "G_ATOMICRMW_UMAX\0"
-  /* 8020 */ "G_ATOMICRMW_MAX\0"
-  /* 8036 */ "LD_SHARED_IDX\0"
-  /* 8050 */ "ST_SHARED_IDX\0"
-  /* 8064 */ "LD_GLOBAL_IDX\0"
-  /* 8078 */ "ST_GLOBAL_IDX\0"
-  /* 8092 */ "SHFL_IDX\0"
-  /* 8101 */ "G_FRAME_INDEX\0"
-  /* 8115 */ "G_SBFX\0"
-  /* 8122 */ "G_UBFX\0"
-  /* 8129 */ "G_SMULFIX\0"
-  /* 8139 */ "G_UMULFIX\0"
-  /* 8149 */ "G_SDIVFIX\0"
-  /* 8159 */ "G_UDIVFIX\0"
-  /* 8169 */ "SHFL_BFLY\0"
-  /* 8179 */ "VOTE_ANY\0"
-  /* 8188 */ "G_MEMCPY\0"
-  /* 8197 */ "COPY\0"
-  /* 8202 */ "CLZ\0"
-  /* 8206 */ "G_CTLZ\0"
-  /* 8213 */ "G_CTTZ\0"
-  /* 8220 */ "PACKI_Z\0"
+  /* 6515 */ "MONITOR\0"
+  /* 6523 */ "PSEUDO_PXOR\0"
+  /* 6535 */ "C_XOR\0"
+  /* 6541 */ "G_VECREDUCE_XOR\0"
+  /* 6557 */ "G_XOR\0"
+  /* 6563 */ "G_ATOMICRMW_XOR\0"
+  /* 6579 */ "C_OR\0"
+  /* 6584 */ "G_VECREDUCE_OR\0"
+  /* 6599 */ "G_OR\0"
+  /* 6604 */ "G_ATOMICRMW_OR\0"
+  /* 6619 */ "G_ROTR\0"
+  /* 6626 */ "G_INTTOPTR\0"
+  /* 6637 */ "SHFL_DOWN_R\0"
+  /* 6649 */ "SHFL_UP_R\0"
+  /* 6659 */ "SHFL_IDX_R\0"
+  /* 6670 */ "SHFL_BFLY_R\0"
+  /* 6682 */ "G_FABS\0"
+  /* 6689 */ "C_ABS\0"
+  /* 6695 */ "G_ABS\0"
+  /* 6701 */ "G_UNMERGE_VALUES\0"
+  /* 6718 */ "G_MERGE_VALUES\0"
+  /* 6733 */ "G_FCOS\0"
+  /* 6740 */ "G_CONCAT_VECTORS\0"
+  /* 6757 */ "COPY_TO_REGCLASS\0"
+  /* 6774 */ "G_IS_FPCLASS\0"
+  /* 6787 */ "G_ATOMIC_CMPXCHG_WITH_SUCCESS\0"
+  /* 6817 */ "DP4_SS\0"
+  /* 6824 */ "G_INTRINSIC_W_SIDE_EFFECTS\0"
+  /* 6851 */ "G_INTRINSIC_CONVERGENT_W_SIDE_EFFECTS\0"
+  /* 6889 */ "ATOM_ADD_S\0"
+  /* 6900 */ "LD_PRED_S\0"
+  /* 6910 */ "ST_PRED_S\0"
+  /* 6920 */ "ATOM_AND_S\0"
+  /* 6931 */ "ATOM_ADD_F_S\0"
+  /* 6944 */ "ATOM_EXCH_S\0"
+  /* 6956 */ "MUL_HI_S\0"
+  /* 6965 */ "C_MIN_S\0"
+  /* 6973 */ "ATOM_XOR_S\0"
+  /* 6984 */ "ATOM_OR_S\0"
+  /* 6994 */ "PSEUDO_CAS_S\0"
+  /* 7007 */ "ATOM_MIN_S_S\0"
+  /* 7020 */ "ATOM_MAX_S_S\0"
+  /* 7033 */ "ATOM_MIN_U_S\0"
+  /* 7046 */ "ATOM_MAX_U_S\0"
+  /* 7059 */ "C_MAX_S\0"
+  /* 7067 */ "G_SSUBSAT\0"
+  /* 7077 */ "G_USUBSAT\0"
+  /* 7087 */ "G_SADDSAT\0"
+  /* 7097 */ "G_UADDSAT\0"
+  /* 7107 */ "G_SSHLSAT\0"
+  /* 7117 */ "G_USHLSAT\0"
+  /* 7127 */ "G_SMULFIXSAT\0"
+  /* 7140 */ "G_UMULFIXSAT\0"
+  /* 7153 */ "G_SDIVFIXSAT\0"
+  /* 7166 */ "G_UDIVFIXSAT\0"
+  /* 7179 */ "G_EXTRACT\0"
+  /* 7189 */ "G_SELECT\0"
+  /* 7198 */ "G_BRINDIRECT\0"
+  /* 7211 */ "C_RET\0"
+  /* 7217 */ "PATCHABLE_RET\0"
+  /* 7231 */ "PSEUDO_RET\0"
+  /* 7242 */ "G_MEMSET\0"
+  /* 7251 */ "SETP_GT\0"
+  /* 7259 */ "MWAIT\0"
+  /* 7265 */ "NANOWAIT\0"
+  /* 7274 */ "C_BAR_WAIT\0"
+  /* 7285 */ "BAR_INIT\0"
+  /* 7294 */ "C_EXIT\0"
+  /* 7301 */ "PATCHABLE_FUNCTION_EXIT\0"
+  /* 7325 */ "G_BRJT\0"
+  /* 7332 */ "G_EXTRACT_VECTOR_ELT\0"
+  /* 7353 */ "G_INSERT_VECTOR_ELT\0"
+  /* 7373 */ "SETP_LT\0"
+  /* 7381 */ "G_FCONSTANT\0"
+  /* 7393 */ "G_CONSTANT\0"
+  /* 7404 */ "G_INTRINSIC_CONVERGENT\0"
+  /* 7427 */ "STATEPOINT\0"
+  /* 7438 */ "PATCHPOINT\0"
+  /* 7449 */ "G_PTRTOINT\0"
+  /* 7460 */ "G_FRINT\0"
+  /* 7468 */ "G_INTRINSIC_LRINT\0"
+  /* 7486 */ "G_FNEARBYINT\0"
+  /* 7499 */ "UNBALLOT\0"
+  /* 7508 */ "LD_GLOBAL_SLOT\0"
+  /* 7523 */ "ST_GLOBAL_SLOT\0"
+  /* 7538 */ "C_NOT\0"
+  /* 7544 */ "G_VASTART\0"
+  /* 7554 */ "LIFETIME_START\0"
+  /* 7569 */ "G_INVOKE_REGION_START\0"
+  /* 7591 */ "G_INSERT\0"
+  /* 7600 */ "G_FSQRT\0"
+  /* 7608 */ "G_STRICT_FSQRT\0"
+  /* 7623 */ "PSEUDO_BCAST\0"
+  /* 7636 */ "G_BITCAST\0"
+  /* 7646 */ "G_ADDRSPACE_CAST\0"
+  /* 7663 */ "DBG_VALUE_LIST\0"
+  /* 7678 */ "G_FPEXT\0"
+  /* 7686 */ "G_SEXT\0"
+  /* 7693 */ "G_ASSERT_SEXT\0"
+  /* 7707 */ "CVT_SEXT\0"
+  /* 7716 */ "G_ANYEXT\0"
+  /* 7725 */ "G_ZEXT\0"
+  /* 7732 */ "G_ASSERT_ZEXT\0"
+  /* 7746 */ "SETP_GE_U\0"
+  /* 7756 */ "SETP_LE_U\0"
+  /* 7766 */ "MUL_HI_U\0"
+  /* 7775 */ "C_MIN_U\0"
+  /* 7783 */ "SETP_GT_U\0"
+  /* 7793 */ "SETP_LT_U\0"
+  /* 7803 */ "C_MAX_U\0"
+  /* 7811 */ "BREV\0"
+  /* 7816 */ "G_FDIV\0"
+  /* 7823 */ "G_STRICT_FDIV\0"
+  /* 7837 */ "G_SDIV\0"
+  /* 7844 */ "G_UDIV\0"
+  /* 7851 */ "G_GET_FPENV\0"
+  /* 7863 */ "G_RESET_FPENV\0"
+  /* 7877 */ "G_SET_FPENV\0"
+  /* 7889 */ "C_RECONV\0"
+  /* 7898 */ "PSEUDO_PMOV\0"
+  /* 7910 */ "C_MOV\0"
+  /* 7916 */ "G_FPOW\0"
+  /* 7923 */ "PSEUDO_NARROW\0"
+  /* 7937 */ "C_FMAX\0"
+  /* 7944 */ "G_VECREDUCE_FMAX\0"
+  /* 7961 */ "G_ATOMICRMW_FMAX\0"
+  /* 7978 */ "G_VECREDUCE_SMAX\0"
+  /* 7995 */ "G_SMAX\0"
+  /* 8002 */ "G_VECREDUCE_UMAX\0"
+  /* 8019 */ "G_UMAX\0"
+  /* 8026 */ "G_ATOMICRMW_UMAX\0"
+  /* 8043 */ "G_ATOMICRMW_MAX\0"
+  /* 8059 */ "LD_SHARED_IDX\0"
+  /* 8073 */ "ST_SHARED_IDX\0"
+  /* 8087 */ "LD_GLOBAL_IDX\0"
+  /* 8101 */ "ST_GLOBAL_IDX\0"
+  /* 8115 */ "SHFL_IDX\0"
+  /* 8124 */ "G_FRAME_INDEX\0"
+  /* 8138 */ "G_SBFX\0"
+  /* 8145 */ "G_UBFX\0"
+  /* 8152 */ "G_SMULFIX\0"
+  /* 8162 */ "G_UMULFIX\0"
+  /* 8172 */ "G_SDIVFIX\0"
+  /* 8182 */ "G_UDIVFIX\0"
+  /* 8192 */ "SHFL_BFLY\0"
+  /* 8202 */ "VOTE_ANY\0"
+  /* 8211 */ "G_MEMCPY\0"
+  /* 8220 */ "COPY\0"
+  /* 8225 */ "CLZ\0"
+  /* 8229 */ "G_CTLZ\0"
+  /* 8236 */ "G_CTTZ\0"
+  /* 8243 */ "PACKI_Z\0"
 };
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
@@ -2336,48 +2347,48 @@ extern const char CCVInstrNameData[] = {
 
 extern const unsigned CCVInstrNameIndices[] = {
     3422U, 4383U, 6281U, 4662U, 4025U, 4006U, 4034U, 4203U, 
-    3065U, 3080U, 2965U, 3107U, 6749U, 2842U, 7640U, 2978U, 
-    3418U, 4015U, 2602U, 8197U, 2723U, 7531U, 2439U, 2545U, 
-    2590U, 4798U, 4182U, 7415U, 2524U, 5234U, 3170U, 7404U, 
-    2762U, 5192U, 5179U, 6342U, 7209U, 7278U, 4102U, 4161U, 
-    4134U, 4051U, 6307U, 4737U, 7670U, 7709U, 4506U, 2268U, 
-    1945U, 4313U, 7814U, 7821U, 4340U, 4347U, 4354U, 4364U, 
-    2417U, 6591U, 6549U, 2963U, 3420U, 8101U, 2852U, 4208U, 
-    7171U, 6693U, 7568U, 6710U, 6483U, 2031U, 6732U, 7426U, 
-    6618U, 7613U, 2902U, 6318U, 2498U, 2005U, 2480U, 7445U, 
+    3065U, 3080U, 2965U, 3107U, 6757U, 2842U, 7663U, 2978U, 
+    3418U, 4015U, 2602U, 8220U, 2723U, 7554U, 2439U, 2545U, 
+    2590U, 4798U, 4182U, 7438U, 2524U, 5234U, 3170U, 7427U, 
+    2762U, 5192U, 5179U, 6342U, 7217U, 7301U, 4102U, 4161U, 
+    4134U, 4051U, 6307U, 4737U, 7693U, 7732U, 4506U, 2268U, 
+    1945U, 4313U, 7837U, 7844U, 4340U, 4347U, 4354U, 4364U, 
+    2417U, 6599U, 6557U, 2963U, 3420U, 8124U, 2852U, 4208U, 
+    7179U, 6701U, 7591U, 6718U, 6483U, 2031U, 6740U, 7449U, 
+    6626U, 7636U, 2902U, 6318U, 2498U, 2005U, 2480U, 7468U, 
     4484U, 6367U, 2156U, 2100U, 2130U, 2141U, 2081U, 2111U, 
-    2806U, 2790U, 6779U, 3121U, 3138U, 2284U, 1951U, 2423U, 
-    2366U, 6596U, 6555U, 8020U, 4639U, 8003U, 4622U, 2229U, 
-    1922U, 7938U, 4557U, 4829U, 4807U, 2582U, 3340U, 2452U, 
-    7190U, 7546U, 1983U, 6816U, 7381U, 6843U, 7693U, 2023U, 
-    7370U, 7358U, 7521U, 3162U, 7663U, 3094U, 7702U, 4088U, 
-    6433U, 6419U, 4075U, 6426U, 6611U, 4224U, 4884U, 4877U, 
-    7181U, 4729U, 2623U, 4713U, 2566U, 4721U, 2615U, 4705U, 
-    2558U, 4773U, 4765U, 3359U, 3351U, 7089U, 7079U, 7069U, 
-    7059U, 7109U, 7099U, 8129U, 8139U, 7119U, 7132U, 8149U, 
-    8159U, 7145U, 7158U, 2187U, 1901U, 4255U, 1870U, 2074U, 
-    7793U, 4319U, 7893U, 3721U, 5286U, 695U, 9U, 3155U, 
-    678U, 0U, 5261U, 5293U, 3052U, 7655U, 1995U, 3684U, 
-    3707U, 4859U, 4868U, 6674U, 4521U, 6766U, 2911U, 4457U, 
-    4467U, 2672U, 2687U, 4414U, 4446U, 7828U, 7854U, 7840U, 
-    2631U, 2659U, 2644U, 2274U, 3926U, 4591U, 7972U, 4615U, 
-    7996U, 6687U, 2471U, 2461U, 6276U, 7302U, 7330U, 7309U, 
-    6498U, 8213U, 2945U, 8206U, 2927U, 5171U, 4851U, 2829U, 
-    4094U, 6725U, 4655U, 7577U, 6446U, 7437U, 7463U, 7623U, 
+    2806U, 2790U, 6787U, 3121U, 3138U, 2284U, 1951U, 2423U, 
+    2366U, 6604U, 6563U, 8043U, 4639U, 8026U, 4622U, 2229U, 
+    1922U, 7961U, 4557U, 4829U, 4807U, 2582U, 3340U, 2452U, 
+    7198U, 7569U, 1983U, 6824U, 7404U, 6851U, 7716U, 2023U, 
+    7393U, 7381U, 7544U, 3162U, 7686U, 3094U, 7725U, 4088U, 
+    6433U, 6419U, 4075U, 6426U, 6619U, 4224U, 4884U, 4877U, 
+    7189U, 4729U, 2623U, 4713U, 2566U, 4721U, 2615U, 4705U, 
+    2558U, 4773U, 4765U, 3359U, 3351U, 7097U, 7087U, 7077U, 
+    7067U, 7117U, 7107U, 8152U, 8162U, 7127U, 7140U, 8172U, 
+    8182U, 7153U, 7166U, 2187U, 1901U, 4255U, 1870U, 2074U, 
+    7816U, 4319U, 7916U, 3721U, 5286U, 695U, 9U, 3155U, 
+    678U, 0U, 5261U, 5293U, 3052U, 7678U, 1995U, 3684U, 
+    3707U, 4859U, 4868U, 6682U, 4521U, 6774U, 2911U, 4457U, 
+    4467U, 2672U, 2687U, 4414U, 4446U, 7851U, 7877U, 7863U, 
+    2631U, 2659U, 2644U, 2274U, 3926U, 4591U, 7995U, 4615U, 
+    8019U, 6695U, 2471U, 2461U, 6276U, 7325U, 7353U, 7332U, 
+    6498U, 8236U, 2945U, 8229U, 2927U, 5171U, 4851U, 2829U, 
+    4094U, 6733U, 4655U, 7600U, 6446U, 7460U, 7486U, 7646U, 
     6294U, 2710U, 2052U, 2867U, 2775U, 2215U, 1908U, 4283U, 
-    7800U, 4326U, 1876U, 7585U, 5270U, 6386U, 6402U, 8188U, 
-    2738U, 2892U, 7234U, 4790U, 2194U, 4262U, 2170U, 4238U, 
-    7921U, 4540U, 4425U, 4393U, 2252U, 4297U, 2401U, 6576U, 
-    6533U, 7955U, 4574U, 7979U, 4598U, 8115U, 8122U, 4678U, 
-    5219U, 7600U, 2320U, 4122U, 3275U, 6986U, 2336U, 7900U, 
-    3391U, 2383U, 7875U, 6472U, 3909U, 6455U, 6515U, 7223U, 
-    2351U, 1043U, 6677U, 2166U, 3399U, 1507U, 6113U, 5211U, 
+    7823U, 4326U, 1876U, 7608U, 5270U, 6386U, 6402U, 8211U, 
+    2738U, 2892U, 7242U, 4790U, 2194U, 4262U, 2170U, 4238U, 
+    7944U, 4540U, 4425U, 4393U, 2252U, 4297U, 2401U, 6584U, 
+    6541U, 7978U, 4574U, 8002U, 4598U, 8138U, 8145U, 4678U, 
+    5219U, 7623U, 2320U, 4122U, 3275U, 6994U, 2336U, 7923U, 
+    3391U, 2383U, 7898U, 6472U, 3909U, 6455U, 6523U, 7231U, 
+    2351U, 1043U, 6685U, 2166U, 3399U, 1507U, 6113U, 5211U, 
     1316U, 6087U, 5204U, 1272U, 2379U, 3413U, 6120U, 4479U, 
-    3446U, 6141U, 6093U, 1308U, 3229U, 6923U, 3187U, 6881U, 
-    3218U, 6912U, 3242U, 6936U, 3301U, 7012U, 3327U, 7038U, 
-    3288U, 6999U, 3314U, 7025U, 3265U, 6976U, 3254U, 6965U, 
-    7478U, 7262U, 2814U, 1891U, 2327U, 7788U, 4117U, 3282U, 
-    6993U, 3693U, 8202U, 551U, 54U, 5302U, 620U, 1802U, 
+    3446U, 6141U, 6093U, 1308U, 3229U, 6931U, 3187U, 6889U, 
+    3218U, 6920U, 3242U, 6944U, 3301U, 7020U, 3327U, 7046U, 
+    3288U, 7007U, 3314U, 7033U, 3265U, 6984U, 3254U, 6973U, 
+    7501U, 7285U, 2814U, 1891U, 2327U, 7811U, 4117U, 3282U, 
+    7001U, 3693U, 8225U, 551U, 54U, 5302U, 620U, 1802U, 
     1455U, 1024U, 1764U, 601U, 640U, 365U, 5497U, 703U, 
     5713U, 868U, 5893U, 106U, 5362U, 1821U, 1783U, 391U, 
     5527U, 755U, 5773U, 920U, 5953U, 443U, 5587U, 807U, 
@@ -2391,46 +2402,47 @@ extern const unsigned CCVInstrNameIndices[] = {
     197U, 5467U, 93U, 5347U, 742U, 5758U, 907U, 5938U, 
     145U, 5407U, 430U, 5572U, 794U, 5818U, 959U, 5998U, 
     171U, 5437U, 210U, 5482U, 569U, 5685U, 581U, 5699U, 
-    495U, 5647U, 7684U, 507U, 5661U, 6681U, 2246U, 3404U, 
-    2395U, 3411U, 4477U, 2879U, 7251U, 1889U, 3367U, 7271U, 
-    2163U, 2574U, 7914U, 4533U, 4231U, 3936U, 7051U, 7780U, 
-    6957U, 7752U, 7887U, 4781U, 3059U, 7515U, 6571U, 3678U, 
-    7866U, 7203U, 4082U, 3434U, 6440U, 3664U, 1895U, 3377U, 
-    3948U, 1939U, 3384U, 6527U, 3671U, 1058U, 1067U, 1967U, 
-    859U, 686U, 6809U, 527U, 46U, 327U, 2165U, 251U, 
-    1596U, 6086U, 1626U, 26U, 239U, 18U, 223U, 7916U, 
+    495U, 5647U, 7707U, 507U, 5661U, 6689U, 2246U, 3404U, 
+    2395U, 3411U, 4477U, 2879U, 7274U, 1889U, 3367U, 7294U, 
+    2163U, 2574U, 7937U, 4533U, 4231U, 3936U, 7059U, 7803U, 
+    6965U, 7775U, 7910U, 4781U, 3059U, 7538U, 6579U, 3678U, 
+    7889U, 7211U, 4082U, 3434U, 6440U, 3664U, 1895U, 3377U, 
+    3948U, 1939U, 3384U, 6535U, 3671U, 1058U, 1067U, 1967U, 
+    859U, 686U, 6817U, 527U, 46U, 327U, 2165U, 251U, 
+    1596U, 6086U, 1626U, 26U, 239U, 18U, 223U, 7939U, 
     357U, 4535U, 308U, 4233U, 300U, 1607U, 6181U, 1686U, 
     38U, 292U, 1903U, 231U, 1585U, 6079U, 1618U, 3938U, 
-    8064U, 1419U, 1730U, 6163U, 7485U, 1381U, 1694U, 1325U, 
-    1660U, 3988U, 3198U, 3960U, 6892U, 2300U, 8036U, 1280U, 
-    1634U, 519U, 4759U, 6188U, 1975U, 7053U, 6227U, 1371U, 
-    7782U, 6254U, 6959U, 6219U, 1361U, 7754U, 6246U, 3716U, 
-    1514U, 6262U, 3441U, 6134U, 6948U, 6208U, 7743U, 6235U, 
-    4783U, 3055U, 6452U, 3674U, 6157U, 6203U, 1354U, 3428U, 
-    8220U, 2390U, 7882U, 4374U, 2069U, 6479U, 6522U, 543U, 
-    5675U, 593U, 559U, 4071U, 6268U, 3022U, 316U, 4933U, 
-    3795U, 5047U, 3530U, 3831U, 5086U, 3572U, 2702U, 2992U, 
-    259U, 4891U, 3759U, 5008U, 3488U, 3729U, 4975U, 3452U, 
-    7723U, 3861U, 5119U, 3608U, 7243U, 3032U, 335U, 4947U, 
-    3807U, 5060U, 3544U, 3841U, 5097U, 3584U, 7760U, 3885U, 
-    5145U, 3636U, 2730U, 3002U, 270U, 4905U, 3771U, 5021U, 
-    3502U, 3739U, 4986U, 3464U, 7733U, 3873U, 5132U, 3622U, 
-    7350U, 3042U, 346U, 4961U, 3819U, 5073U, 3558U, 3851U, 
-    5108U, 3596U, 7770U, 3897U, 5158U, 3650U, 2754U, 3012U, 
-    281U, 4919U, 3783U, 5034U, 3516U, 3749U, 4997U, 3476U, 
-    8169U, 6662U, 4695U, 6629U, 8092U, 6651U, 5253U, 6641U, 
-    4078U, 3436U, 6127U, 6175U, 6422U, 3666U, 6149U, 6196U, 
-    535U, 560U, 1897U, 3379U, 6099U, 6073U, 2541U, 3950U, 
-    8078U, 1437U, 1747U, 7500U, 1400U, 1712U, 1339U, 1673U, 
-    3997U, 3208U, 3974U, 6902U, 2310U, 8050U, 1294U, 1647U, 
-    1904U, 3386U, 6106U, 6080U, 1264U, 1092U, 1143U, 1537U, 
-    1205U, 1126U, 1164U, 1569U, 1225U, 1491U, 1185U, 1855U, 
-    1245U, 1075U, 1521U, 1109U, 1553U, 1475U, 1840U, 7476U, 
-    3426U, 4194U, 8179U, 6523U, 3673U, 6156U, 6202U, 1353U, 
+    8087U, 1419U, 1730U, 6163U, 7508U, 1381U, 1694U, 1325U, 
+    1660U, 3988U, 3198U, 3960U, 6900U, 2300U, 8059U, 1280U, 
+    1634U, 519U, 4759U, 6188U, 1975U, 7061U, 6227U, 1371U, 
+    7805U, 6254U, 6967U, 6219U, 1361U, 7777U, 6246U, 6515U, 
+    3716U, 1514U, 6262U, 3441U, 6134U, 6956U, 6208U, 7766U, 
+    6235U, 4783U, 7259U, 7265U, 3055U, 6452U, 3674U, 6157U, 
+    6203U, 1354U, 3428U, 8243U, 2390U, 7905U, 4374U, 2069U, 
+    6479U, 6530U, 543U, 5675U, 593U, 559U, 4071U, 6268U, 
+    3022U, 316U, 4933U, 3795U, 5047U, 3530U, 3831U, 5086U, 
+    3572U, 2702U, 2992U, 259U, 4891U, 3759U, 5008U, 3488U, 
+    3729U, 4975U, 3452U, 7746U, 3861U, 5119U, 3608U, 7251U, 
+    3032U, 335U, 4947U, 3807U, 5060U, 3544U, 3841U, 5097U, 
+    3584U, 7783U, 3885U, 5145U, 3636U, 2730U, 3002U, 270U, 
+    4905U, 3771U, 5021U, 3502U, 3739U, 4986U, 3464U, 7756U, 
+    3873U, 5132U, 3622U, 7373U, 3042U, 346U, 4961U, 3819U, 
+    5073U, 3558U, 3851U, 5108U, 3596U, 7793U, 3897U, 5158U, 
+    3650U, 2754U, 3012U, 281U, 4919U, 3783U, 5034U, 3516U, 
+    3749U, 4997U, 3476U, 8192U, 6670U, 4695U, 6637U, 8115U, 
+    6659U, 5253U, 6649U, 4078U, 3436U, 6127U, 6175U, 6422U, 
+    3666U, 6149U, 6196U, 535U, 560U, 1897U, 3379U, 6099U, 
+    6073U, 2541U, 3950U, 8101U, 1437U, 1747U, 7523U, 1400U, 
+    1712U, 1339U, 1673U, 3997U, 3208U, 3974U, 6910U, 2310U, 
+    8073U, 1294U, 1647U, 1904U, 3386U, 6106U, 6080U, 1264U, 
+    1092U, 1143U, 1537U, 1205U, 1126U, 1164U, 1569U, 1225U, 
+    1491U, 1185U, 1855U, 1245U, 1075U, 1521U, 1109U, 1553U, 
+    1475U, 1840U, 7499U, 3426U, 4194U, 8202U, 6531U, 3673U, 
+    6156U, 6202U, 1353U, 
 };
 
 static inline void InitCCVMCInstrInfo(MCInstrInfo *II) {
-  II->InitMCInstrInfo(CCVDescs.Insts, CCVInstrNameIndices, CCVInstrNameData, nullptr, nullptr, 736);
+  II->InitMCInstrInfo(CCVDescs.Insts, CCVInstrNameIndices, CCVInstrNameData, nullptr, nullptr, 739);
 }
 
 } // end namespace llvm
@@ -2466,7 +2478,7 @@ extern const unsigned CCVInstrNameIndices[];
 extern const char CCVInstrNameData[];
 CCVGenInstrInfo::CCVGenInstrInfo(unsigned CFSetupOpcode, unsigned CFDestroyOpcode, unsigned CatchRetOpcode, unsigned ReturnOpcode)
   : TargetInstrInfo(CFSetupOpcode, CFDestroyOpcode, CatchRetOpcode, ReturnOpcode) {
-  InitMCInstrInfo(CCVDescs.Insts, CCVInstrNameIndices, CCVInstrNameData, nullptr, nullptr, 736);
+  InitMCInstrInfo(CCVDescs.Insts, CCVInstrNameIndices, CCVInstrNameData, nullptr, nullptr, 739);
 }
 } // end namespace llvm
 #endif // GET_INSTRINFO_CTOR_DTOR
@@ -3690,360 +3702,366 @@ static int getOperandType(uint16_t Opcode, uint16_t OpIdx) {
     1822,
     /* MIN_U_P */
     1826,
-    /* MOVI */
+    /* MONITOR */
     1831,
+    /* MOVI */
+    1834,
     /* MOVI48 */
-    1833,
+    1836,
     /* MOV_P */
-    1835,
+    1838,
     /* MULI */
-    1841,
-    /* MULI_P */
     1844,
+    /* MULI_P */
+    1847,
     /* MUL_HI_S */
-    1848,
+    1851,
     /* MUL_HI_S_P */
-    1852,
+    1855,
     /* MUL_HI_U */
-    1857,
+    1860,
     /* MUL_HI_U_P */
-    1861,
+    1864,
     /* MUL_LO */
-    1866,
+    1869,
+    /* MWAIT */
+    1873,
+    /* NANOWAIT */
+    1875,
     /* NEG */
-    1870,
+    1877,
     /* OR */
-    1874,
-    /* ORI */
-    1878,
-    /* ORI_P */
     1881,
-    /* OR_P */
+    /* ORI */
     1885,
+    /* ORI_P */
+    1888,
+    /* OR_P */
+    1892,
     /* OR_W16 */
-    1890,
+    1897,
     /* PACKI */
-    1894,
-    /* PACKI_Z */
-    1898,
-    /* PAND */
     1901,
+    /* PACKI_Z */
+    1905,
+    /* PAND */
+    1908,
     /* PMOV */
-    1904,
+    1911,
     /* PMOV_IMM */
-    1907,
+    1914,
     /* POPC */
-    1909,
-    /* POR */
-    1913,
-    /* PXOR */
     1916,
-    /* RCP_F32 */
-    1919,
-    /* RCP_F32_P */
+    /* POR */
+    1920,
+    /* PXOR */
     1923,
+    /* RCP_F32 */
+    1926,
+    /* RCP_F32_P */
+    1930,
     /* RCP_U32 */
-    1928,
+    1935,
     /* RSQRT_F32 */
-    1932,
+    1939,
     /* SEL */
-    1936,
+    1943,
     /* SETP_EQ */
-    1941,
+    1948,
     /* SETP_EQ_F */
-    1946,
+    1953,
     /* SETP_EQ_F1 */
-    1951,
+    1958,
     /* SETP_EQ_F1_NP */
-    1956,
+    1963,
     /* SETP_EQ_F_I */
-    1960,
+    1967,
     /* SETP_EQ_F_NP */
-    1965,
+    1972,
     /* SETP_EQ_F_NPI */
-    1969,
+    1976,
     /* SETP_EQ_I */
-    1973,
+    1980,
     /* SETP_EQ_NP */
-    1978,
+    1985,
     /* SETP_EQ_NPI */
-    1982,
+    1989,
     /* SETP_GE */
-    1986,
+    1993,
     /* SETP_GE_F */
-    1991,
+    1998,
     /* SETP_GE_F1 */
-    1996,
+    2003,
     /* SETP_GE_F1_NP */
-    2001,
+    2008,
     /* SETP_GE_F_I */
-    2005,
+    2012,
     /* SETP_GE_F_NP */
-    2010,
+    2017,
     /* SETP_GE_F_NPI */
-    2014,
+    2021,
     /* SETP_GE_I */
-    2018,
+    2025,
     /* SETP_GE_NP */
-    2023,
+    2030,
     /* SETP_GE_NPI */
-    2027,
+    2034,
     /* SETP_GE_U */
-    2031,
+    2038,
     /* SETP_GE_U_I */
-    2036,
+    2043,
     /* SETP_GE_U_NP */
-    2041,
+    2048,
     /* SETP_GE_U_NPI */
-    2045,
+    2052,
     /* SETP_GT */
-    2049,
+    2056,
     /* SETP_GT_F */
-    2054,
+    2061,
     /* SETP_GT_F1 */
-    2059,
+    2066,
     /* SETP_GT_F1_NP */
-    2064,
+    2071,
     /* SETP_GT_F_I */
-    2068,
+    2075,
     /* SETP_GT_F_NP */
-    2073,
+    2080,
     /* SETP_GT_F_NPI */
-    2077,
+    2084,
     /* SETP_GT_I */
-    2081,
+    2088,
     /* SETP_GT_NP */
-    2086,
+    2093,
     /* SETP_GT_NPI */
-    2090,
+    2097,
     /* SETP_GT_U */
-    2094,
+    2101,
     /* SETP_GT_U_I */
-    2099,
+    2106,
     /* SETP_GT_U_NP */
-    2104,
+    2111,
     /* SETP_GT_U_NPI */
-    2108,
+    2115,
     /* SETP_LE */
-    2112,
+    2119,
     /* SETP_LE_F */
-    2117,
+    2124,
     /* SETP_LE_F1 */
-    2122,
+    2129,
     /* SETP_LE_F1_NP */
-    2127,
+    2134,
     /* SETP_LE_F_I */
-    2131,
+    2138,
     /* SETP_LE_F_NP */
-    2136,
+    2143,
     /* SETP_LE_F_NPI */
-    2140,
+    2147,
     /* SETP_LE_I */
-    2144,
+    2151,
     /* SETP_LE_NP */
-    2149,
+    2156,
     /* SETP_LE_NPI */
-    2153,
+    2160,
     /* SETP_LE_U */
-    2157,
+    2164,
     /* SETP_LE_U_I */
-    2162,
+    2169,
     /* SETP_LE_U_NP */
-    2167,
+    2174,
     /* SETP_LE_U_NPI */
-    2171,
+    2178,
     /* SETP_LT */
-    2175,
+    2182,
     /* SETP_LT_F */
-    2180,
+    2187,
     /* SETP_LT_F1 */
-    2185,
+    2192,
     /* SETP_LT_F1_NP */
-    2190,
+    2197,
     /* SETP_LT_F_I */
-    2194,
+    2201,
     /* SETP_LT_F_NP */
-    2199,
+    2206,
     /* SETP_LT_F_NPI */
-    2203,
+    2210,
     /* SETP_LT_I */
-    2207,
+    2214,
     /* SETP_LT_NP */
-    2212,
+    2219,
     /* SETP_LT_NPI */
-    2216,
+    2223,
     /* SETP_LT_U */
-    2220,
+    2227,
     /* SETP_LT_U_I */
-    2225,
+    2232,
     /* SETP_LT_U_NP */
-    2230,
+    2237,
     /* SETP_LT_U_NPI */
-    2234,
+    2241,
     /* SETP_NE */
-    2238,
+    2245,
     /* SETP_NE_F */
-    2243,
+    2250,
     /* SETP_NE_F1 */
-    2248,
+    2255,
     /* SETP_NE_F1_NP */
-    2253,
+    2260,
     /* SETP_NE_F_I */
-    2257,
+    2264,
     /* SETP_NE_F_NP */
-    2262,
+    2269,
     /* SETP_NE_F_NPI */
-    2266,
+    2273,
     /* SETP_NE_I */
-    2270,
+    2277,
     /* SETP_NE_NP */
-    2275,
+    2282,
     /* SETP_NE_NPI */
-    2279,
+    2286,
     /* SHFL_BFLY */
-    2283,
+    2290,
     /* SHFL_BFLY_R */
-    2287,
+    2294,
     /* SHFL_DOWN */
-    2291,
+    2298,
     /* SHFL_DOWN_R */
-    2295,
+    2302,
     /* SHFL_IDX */
-    2299,
+    2306,
     /* SHFL_IDX_R */
-    2303,
+    2310,
     /* SHFL_UP */
-    2307,
+    2314,
     /* SHFL_UP_R */
-    2311,
+    2318,
     /* SHL */
-    2315,
-    /* SHLI */
-    2319,
-    /* SHLI_P */
     2322,
-    /* SHL_P */
+    /* SHLI */
     2326,
+    /* SHLI_P */
+    2329,
+    /* SHL_P */
+    2333,
     /* SHR */
-    2331,
-    /* SHRI */
-    2335,
-    /* SHRI_P */
     2338,
-    /* SHR_P */
+    /* SHRI */
     2342,
+    /* SHRI_P */
+    2345,
+    /* SHR_P */
+    2349,
     /* SIN_F32 */
-    2347,
+    2354,
     /* SQRT_F32 */
-    2351,
+    2358,
     /* SRA */
-    2355,
-    /* SRAI */
-    2359,
-    /* SRAI_P */
     2362,
-    /* SRA_P */
+    /* SRAI */
     2366,
-    /* SRD */
-    2371,
-    /* ST_GLOBAL */
+    /* SRAI_P */
+    2369,
+    /* SRA_P */
     2373,
+    /* SRD */
+    2378,
+    /* ST_GLOBAL */
+    2380,
     /* ST_GLOBAL_IDX */
-    2376,
+    2383,
     /* ST_GLOBAL_IDX_W16 */
-    2381,
+    2388,
     /* ST_GLOBAL_IDX_W8 */
-    2386,
+    2393,
     /* ST_GLOBAL_SLOT */
-    2391,
+    2398,
     /* ST_GLOBAL_SLOT_W16 */
-    2396,
+    2403,
     /* ST_GLOBAL_SLOT_W8 */
-    2401,
+    2408,
     /* ST_GLOBAL_W16 */
-    2406,
+    2413,
     /* ST_GLOBAL_W8 */
-    2409,
+    2416,
     /* ST_LOCAL */
-    2412,
-    /* ST_PRED_G */
-    2414,
-    /* ST_PRED_LOCAL */
-    2417,
-    /* ST_PRED_S */
     2419,
+    /* ST_PRED_G */
+    2421,
+    /* ST_PRED_LOCAL */
+    2424,
+    /* ST_PRED_S */
+    2426,
     /* ST_SHARED */
-    2422,
+    2429,
     /* ST_SHARED_IDX */
-    2425,
+    2432,
     /* ST_SHARED_W16 */
-    2430,
+    2437,
     /* ST_SHARED_W8 */
-    2433,
-    /* SUB */
-    2436,
-    /* SUBI */
     2440,
-    /* SUBI_P */
+    /* SUB */
     2443,
-    /* SUB_P */
+    /* SUBI */
     2447,
+    /* SUBI_P */
+    2450,
+    /* SUB_P */
+    2454,
     /* SUB_W16 */
-    2452,
+    2459,
     /* SZ_GLOBAL_LD_S16 */
-    2456,
+    2463,
     /* SZ_GLOBAL_LD_S16_W16 */
-    2461,
+    2468,
     /* SZ_GLOBAL_LD_S8 */
-    2466,
+    2473,
     /* SZ_GLOBAL_LD_S8_W16 */
-    2471,
+    2478,
     /* SZ_GLOBAL_LD_U16 */
-    2476,
+    2483,
     /* SZ_GLOBAL_LD_U16_W16 */
-    2481,
+    2488,
     /* SZ_GLOBAL_LD_U8 */
-    2486,
+    2493,
     /* SZ_GLOBAL_LD_U8_W16 */
-    2491,
+    2498,
     /* SZ_GLOBAL_ST_16 */
-    2496,
+    2503,
     /* SZ_GLOBAL_ST_16_W16 */
-    2501,
+    2508,
     /* SZ_GLOBAL_ST_8 */
-    2506,
+    2513,
     /* SZ_GLOBAL_ST_8_W16 */
-    2511,
+    2518,
     /* SZ_SHARED_LD_S16 */
-    2516,
+    2523,
     /* SZ_SHARED_LD_S8 */
-    2521,
+    2528,
     /* SZ_SHARED_LD_U16 */
-    2526,
+    2533,
     /* SZ_SHARED_LD_U8 */
-    2531,
+    2538,
     /* SZ_SHARED_ST_16 */
-    2536,
+    2543,
     /* SZ_SHARED_ST_8 */
-    2541,
+    2548,
     /* UNBALLOT */
-    2546,
+    2553,
     /* UNPACKI */
-    2549,
+    2556,
     /* VOTE_ALL */
-    2552,
+    2559,
     /* VOTE_ANY */
-    2555,
-    /* XOR */
-    2558,
-    /* XORI */
     2562,
-    /* XORI_P */
+    /* XOR */
     2565,
-    /* XOR_P */
+    /* XORI */
     2569,
+    /* XORI_P */
+    2572,
+    /* XOR_P */
+    2576,
     /* XOR_W16 */
-    2574,
+    2581,
   };
 
   using namespace OpTypes;
@@ -5147,6 +5165,8 @@ static int getOperandType(uint16_t Opcode, uint16_t OpIdx) {
     GPR, GPR, GPR, GPR, 
     /* MIN_U_P */
     GPR, pqual, GPR, GPR, GPR, 
+    /* MONITOR */
+    pqual, GPR, GPR, 
     /* MOVI */
     GPR, uimm17, 
     /* MOVI48 */
@@ -5167,6 +5187,10 @@ static int getOperandType(uint16_t Opcode, uint16_t OpIdx) {
     GPR, pqual, GPR, GPR, GPR, 
     /* MUL_LO */
     GPR, GPR, GPR, GPR, 
+    /* MWAIT */
+    pqual, GPR, 
+    /* NANOWAIT */
+    pqual, GPR, 
     /* NEG */
     GPR, GPR, GPR, GPR, 
     /* OR */
@@ -6166,186 +6190,189 @@ inline FeatureBitset computeRequiredFeatures(unsigned Opcode) {
     CEFBS_None, // MIN_S_W16 = 556
     CEFBS_None, // MIN_U = 557
     CEFBS_None, // MIN_U_P = 558
-    CEFBS_None, // MOVI = 559
-    CEFBS_None, // MOVI48 = 560
-    CEFBS_None, // MOV_P = 561
-    CEFBS_None, // MULI = 562
-    CEFBS_None, // MULI_P = 563
-    CEFBS_None, // MUL_HI_S = 564
-    CEFBS_None, // MUL_HI_S_P = 565
-    CEFBS_None, // MUL_HI_U = 566
-    CEFBS_None, // MUL_HI_U_P = 567
-    CEFBS_None, // MUL_LO = 568
-    CEFBS_None, // NEG = 569
-    CEFBS_None, // OR = 570
-    CEFBS_None, // ORI = 571
-    CEFBS_None, // ORI_P = 572
-    CEFBS_None, // OR_P = 573
-    CEFBS_None, // OR_W16 = 574
-    CEFBS_None, // PACKI = 575
-    CEFBS_None, // PACKI_Z = 576
-    CEFBS_None, // PAND = 577
-    CEFBS_None, // PMOV = 578
-    CEFBS_None, // PMOV_IMM = 579
-    CEFBS_None, // POPC = 580
-    CEFBS_None, // POR = 581
-    CEFBS_None, // PXOR = 582
-    CEFBS_None, // RCP_F32 = 583
-    CEFBS_None, // RCP_F32_P = 584
-    CEFBS_None, // RCP_U32 = 585
-    CEFBS_None, // RSQRT_F32 = 586
-    CEFBS_None, // SEL = 587
-    CEFBS_None, // SETP_EQ = 588
-    CEFBS_None, // SETP_EQ_F = 589
-    CEFBS_None, // SETP_EQ_F1 = 590
-    CEFBS_None, // SETP_EQ_F1_NP = 591
-    CEFBS_None, // SETP_EQ_F_I = 592
-    CEFBS_None, // SETP_EQ_F_NP = 593
-    CEFBS_None, // SETP_EQ_F_NPI = 594
-    CEFBS_None, // SETP_EQ_I = 595
-    CEFBS_None, // SETP_EQ_NP = 596
-    CEFBS_None, // SETP_EQ_NPI = 597
-    CEFBS_None, // SETP_GE = 598
-    CEFBS_None, // SETP_GE_F = 599
-    CEFBS_None, // SETP_GE_F1 = 600
-    CEFBS_None, // SETP_GE_F1_NP = 601
-    CEFBS_None, // SETP_GE_F_I = 602
-    CEFBS_None, // SETP_GE_F_NP = 603
-    CEFBS_None, // SETP_GE_F_NPI = 604
-    CEFBS_None, // SETP_GE_I = 605
-    CEFBS_None, // SETP_GE_NP = 606
-    CEFBS_None, // SETP_GE_NPI = 607
-    CEFBS_None, // SETP_GE_U = 608
-    CEFBS_None, // SETP_GE_U_I = 609
-    CEFBS_None, // SETP_GE_U_NP = 610
-    CEFBS_None, // SETP_GE_U_NPI = 611
-    CEFBS_None, // SETP_GT = 612
-    CEFBS_None, // SETP_GT_F = 613
-    CEFBS_None, // SETP_GT_F1 = 614
-    CEFBS_None, // SETP_GT_F1_NP = 615
-    CEFBS_None, // SETP_GT_F_I = 616
-    CEFBS_None, // SETP_GT_F_NP = 617
-    CEFBS_None, // SETP_GT_F_NPI = 618
-    CEFBS_None, // SETP_GT_I = 619
-    CEFBS_None, // SETP_GT_NP = 620
-    CEFBS_None, // SETP_GT_NPI = 621
-    CEFBS_None, // SETP_GT_U = 622
-    CEFBS_None, // SETP_GT_U_I = 623
-    CEFBS_None, // SETP_GT_U_NP = 624
-    CEFBS_None, // SETP_GT_U_NPI = 625
-    CEFBS_None, // SETP_LE = 626
-    CEFBS_None, // SETP_LE_F = 627
-    CEFBS_None, // SETP_LE_F1 = 628
-    CEFBS_None, // SETP_LE_F1_NP = 629
-    CEFBS_None, // SETP_LE_F_I = 630
-    CEFBS_None, // SETP_LE_F_NP = 631
-    CEFBS_None, // SETP_LE_F_NPI = 632
-    CEFBS_None, // SETP_LE_I = 633
-    CEFBS_None, // SETP_LE_NP = 634
-    CEFBS_None, // SETP_LE_NPI = 635
-    CEFBS_None, // SETP_LE_U = 636
-    CEFBS_None, // SETP_LE_U_I = 637
-    CEFBS_None, // SETP_LE_U_NP = 638
-    CEFBS_None, // SETP_LE_U_NPI = 639
-    CEFBS_None, // SETP_LT = 640
-    CEFBS_None, // SETP_LT_F = 641
-    CEFBS_None, // SETP_LT_F1 = 642
-    CEFBS_None, // SETP_LT_F1_NP = 643
-    CEFBS_None, // SETP_LT_F_I = 644
-    CEFBS_None, // SETP_LT_F_NP = 645
-    CEFBS_None, // SETP_LT_F_NPI = 646
-    CEFBS_None, // SETP_LT_I = 647
-    CEFBS_None, // SETP_LT_NP = 648
-    CEFBS_None, // SETP_LT_NPI = 649
-    CEFBS_None, // SETP_LT_U = 650
-    CEFBS_None, // SETP_LT_U_I = 651
-    CEFBS_None, // SETP_LT_U_NP = 652
-    CEFBS_None, // SETP_LT_U_NPI = 653
-    CEFBS_None, // SETP_NE = 654
-    CEFBS_None, // SETP_NE_F = 655
-    CEFBS_None, // SETP_NE_F1 = 656
-    CEFBS_None, // SETP_NE_F1_NP = 657
-    CEFBS_None, // SETP_NE_F_I = 658
-    CEFBS_None, // SETP_NE_F_NP = 659
-    CEFBS_None, // SETP_NE_F_NPI = 660
-    CEFBS_None, // SETP_NE_I = 661
-    CEFBS_None, // SETP_NE_NP = 662
-    CEFBS_None, // SETP_NE_NPI = 663
-    CEFBS_None, // SHFL_BFLY = 664
-    CEFBS_None, // SHFL_BFLY_R = 665
-    CEFBS_None, // SHFL_DOWN = 666
-    CEFBS_None, // SHFL_DOWN_R = 667
-    CEFBS_None, // SHFL_IDX = 668
-    CEFBS_None, // SHFL_IDX_R = 669
-    CEFBS_None, // SHFL_UP = 670
-    CEFBS_None, // SHFL_UP_R = 671
-    CEFBS_None, // SHL = 672
-    CEFBS_None, // SHLI = 673
-    CEFBS_None, // SHLI_P = 674
-    CEFBS_None, // SHL_P = 675
-    CEFBS_None, // SHR = 676
-    CEFBS_None, // SHRI = 677
-    CEFBS_None, // SHRI_P = 678
-    CEFBS_None, // SHR_P = 679
-    CEFBS_None, // SIN_F32 = 680
-    CEFBS_None, // SQRT_F32 = 681
-    CEFBS_None, // SRA = 682
-    CEFBS_None, // SRAI = 683
-    CEFBS_None, // SRAI_P = 684
-    CEFBS_None, // SRA_P = 685
-    CEFBS_None, // SRD = 686
-    CEFBS_None, // ST_GLOBAL = 687
-    CEFBS_None, // ST_GLOBAL_IDX = 688
-    CEFBS_None, // ST_GLOBAL_IDX_W16 = 689
-    CEFBS_None, // ST_GLOBAL_IDX_W8 = 690
-    CEFBS_None, // ST_GLOBAL_SLOT = 691
-    CEFBS_None, // ST_GLOBAL_SLOT_W16 = 692
-    CEFBS_None, // ST_GLOBAL_SLOT_W8 = 693
-    CEFBS_None, // ST_GLOBAL_W16 = 694
-    CEFBS_None, // ST_GLOBAL_W8 = 695
-    CEFBS_None, // ST_LOCAL = 696
-    CEFBS_None, // ST_PRED_G = 697
-    CEFBS_None, // ST_PRED_LOCAL = 698
-    CEFBS_None, // ST_PRED_S = 699
-    CEFBS_None, // ST_SHARED = 700
-    CEFBS_None, // ST_SHARED_IDX = 701
-    CEFBS_None, // ST_SHARED_W16 = 702
-    CEFBS_None, // ST_SHARED_W8 = 703
-    CEFBS_None, // SUB = 704
-    CEFBS_None, // SUBI = 705
-    CEFBS_None, // SUBI_P = 706
-    CEFBS_None, // SUB_P = 707
-    CEFBS_None, // SUB_W16 = 708
-    CEFBS_None, // SZ_GLOBAL_LD_S16 = 709
-    CEFBS_None, // SZ_GLOBAL_LD_S16_W16 = 710
-    CEFBS_None, // SZ_GLOBAL_LD_S8 = 711
-    CEFBS_None, // SZ_GLOBAL_LD_S8_W16 = 712
-    CEFBS_None, // SZ_GLOBAL_LD_U16 = 713
-    CEFBS_None, // SZ_GLOBAL_LD_U16_W16 = 714
-    CEFBS_None, // SZ_GLOBAL_LD_U8 = 715
-    CEFBS_None, // SZ_GLOBAL_LD_U8_W16 = 716
-    CEFBS_None, // SZ_GLOBAL_ST_16 = 717
-    CEFBS_None, // SZ_GLOBAL_ST_16_W16 = 718
-    CEFBS_None, // SZ_GLOBAL_ST_8 = 719
-    CEFBS_None, // SZ_GLOBAL_ST_8_W16 = 720
-    CEFBS_None, // SZ_SHARED_LD_S16 = 721
-    CEFBS_None, // SZ_SHARED_LD_S8 = 722
-    CEFBS_None, // SZ_SHARED_LD_U16 = 723
-    CEFBS_None, // SZ_SHARED_LD_U8 = 724
-    CEFBS_None, // SZ_SHARED_ST_16 = 725
-    CEFBS_None, // SZ_SHARED_ST_8 = 726
-    CEFBS_None, // UNBALLOT = 727
-    CEFBS_None, // UNPACKI = 728
-    CEFBS_None, // VOTE_ALL = 729
-    CEFBS_None, // VOTE_ANY = 730
-    CEFBS_None, // XOR = 731
-    CEFBS_None, // XORI = 732
-    CEFBS_None, // XORI_P = 733
-    CEFBS_None, // XOR_P = 734
-    CEFBS_None, // XOR_W16 = 735
+    CEFBS_None, // MONITOR = 559
+    CEFBS_None, // MOVI = 560
+    CEFBS_None, // MOVI48 = 561
+    CEFBS_None, // MOV_P = 562
+    CEFBS_None, // MULI = 563
+    CEFBS_None, // MULI_P = 564
+    CEFBS_None, // MUL_HI_S = 565
+    CEFBS_None, // MUL_HI_S_P = 566
+    CEFBS_None, // MUL_HI_U = 567
+    CEFBS_None, // MUL_HI_U_P = 568
+    CEFBS_None, // MUL_LO = 569
+    CEFBS_None, // MWAIT = 570
+    CEFBS_None, // NANOWAIT = 571
+    CEFBS_None, // NEG = 572
+    CEFBS_None, // OR = 573
+    CEFBS_None, // ORI = 574
+    CEFBS_None, // ORI_P = 575
+    CEFBS_None, // OR_P = 576
+    CEFBS_None, // OR_W16 = 577
+    CEFBS_None, // PACKI = 578
+    CEFBS_None, // PACKI_Z = 579
+    CEFBS_None, // PAND = 580
+    CEFBS_None, // PMOV = 581
+    CEFBS_None, // PMOV_IMM = 582
+    CEFBS_None, // POPC = 583
+    CEFBS_None, // POR = 584
+    CEFBS_None, // PXOR = 585
+    CEFBS_None, // RCP_F32 = 586
+    CEFBS_None, // RCP_F32_P = 587
+    CEFBS_None, // RCP_U32 = 588
+    CEFBS_None, // RSQRT_F32 = 589
+    CEFBS_None, // SEL = 590
+    CEFBS_None, // SETP_EQ = 591
+    CEFBS_None, // SETP_EQ_F = 592
+    CEFBS_None, // SETP_EQ_F1 = 593
+    CEFBS_None, // SETP_EQ_F1_NP = 594
+    CEFBS_None, // SETP_EQ_F_I = 595
+    CEFBS_None, // SETP_EQ_F_NP = 596
+    CEFBS_None, // SETP_EQ_F_NPI = 597
+    CEFBS_None, // SETP_EQ_I = 598
+    CEFBS_None, // SETP_EQ_NP = 599
+    CEFBS_None, // SETP_EQ_NPI = 600
+    CEFBS_None, // SETP_GE = 601
+    CEFBS_None, // SETP_GE_F = 602
+    CEFBS_None, // SETP_GE_F1 = 603
+    CEFBS_None, // SETP_GE_F1_NP = 604
+    CEFBS_None, // SETP_GE_F_I = 605
+    CEFBS_None, // SETP_GE_F_NP = 606
+    CEFBS_None, // SETP_GE_F_NPI = 607
+    CEFBS_None, // SETP_GE_I = 608
+    CEFBS_None, // SETP_GE_NP = 609
+    CEFBS_None, // SETP_GE_NPI = 610
+    CEFBS_None, // SETP_GE_U = 611
+    CEFBS_None, // SETP_GE_U_I = 612
+    CEFBS_None, // SETP_GE_U_NP = 613
+    CEFBS_None, // SETP_GE_U_NPI = 614
+    CEFBS_None, // SETP_GT = 615
+    CEFBS_None, // SETP_GT_F = 616
+    CEFBS_None, // SETP_GT_F1 = 617
+    CEFBS_None, // SETP_GT_F1_NP = 618
+    CEFBS_None, // SETP_GT_F_I = 619
+    CEFBS_None, // SETP_GT_F_NP = 620
+    CEFBS_None, // SETP_GT_F_NPI = 621
+    CEFBS_None, // SETP_GT_I = 622
+    CEFBS_None, // SETP_GT_NP = 623
+    CEFBS_None, // SETP_GT_NPI = 624
+    CEFBS_None, // SETP_GT_U = 625
+    CEFBS_None, // SETP_GT_U_I = 626
+    CEFBS_None, // SETP_GT_U_NP = 627
+    CEFBS_None, // SETP_GT_U_NPI = 628
+    CEFBS_None, // SETP_LE = 629
+    CEFBS_None, // SETP_LE_F = 630
+    CEFBS_None, // SETP_LE_F1 = 631
+    CEFBS_None, // SETP_LE_F1_NP = 632
+    CEFBS_None, // SETP_LE_F_I = 633
+    CEFBS_None, // SETP_LE_F_NP = 634
+    CEFBS_None, // SETP_LE_F_NPI = 635
+    CEFBS_None, // SETP_LE_I = 636
+    CEFBS_None, // SETP_LE_NP = 637
+    CEFBS_None, // SETP_LE_NPI = 638
+    CEFBS_None, // SETP_LE_U = 639
+    CEFBS_None, // SETP_LE_U_I = 640
+    CEFBS_None, // SETP_LE_U_NP = 641
+    CEFBS_None, // SETP_LE_U_NPI = 642
+    CEFBS_None, // SETP_LT = 643
+    CEFBS_None, // SETP_LT_F = 644
+    CEFBS_None, // SETP_LT_F1 = 645
+    CEFBS_None, // SETP_LT_F1_NP = 646
+    CEFBS_None, // SETP_LT_F_I = 647
+    CEFBS_None, // SETP_LT_F_NP = 648
+    CEFBS_None, // SETP_LT_F_NPI = 649
+    CEFBS_None, // SETP_LT_I = 650
+    CEFBS_None, // SETP_LT_NP = 651
+    CEFBS_None, // SETP_LT_NPI = 652
+    CEFBS_None, // SETP_LT_U = 653
+    CEFBS_None, // SETP_LT_U_I = 654
+    CEFBS_None, // SETP_LT_U_NP = 655
+    CEFBS_None, // SETP_LT_U_NPI = 656
+    CEFBS_None, // SETP_NE = 657
+    CEFBS_None, // SETP_NE_F = 658
+    CEFBS_None, // SETP_NE_F1 = 659
+    CEFBS_None, // SETP_NE_F1_NP = 660
+    CEFBS_None, // SETP_NE_F_I = 661
+    CEFBS_None, // SETP_NE_F_NP = 662
+    CEFBS_None, // SETP_NE_F_NPI = 663
+    CEFBS_None, // SETP_NE_I = 664
+    CEFBS_None, // SETP_NE_NP = 665
+    CEFBS_None, // SETP_NE_NPI = 666
+    CEFBS_None, // SHFL_BFLY = 667
+    CEFBS_None, // SHFL_BFLY_R = 668
+    CEFBS_None, // SHFL_DOWN = 669
+    CEFBS_None, // SHFL_DOWN_R = 670
+    CEFBS_None, // SHFL_IDX = 671
+    CEFBS_None, // SHFL_IDX_R = 672
+    CEFBS_None, // SHFL_UP = 673
+    CEFBS_None, // SHFL_UP_R = 674
+    CEFBS_None, // SHL = 675
+    CEFBS_None, // SHLI = 676
+    CEFBS_None, // SHLI_P = 677
+    CEFBS_None, // SHL_P = 678
+    CEFBS_None, // SHR = 679
+    CEFBS_None, // SHRI = 680
+    CEFBS_None, // SHRI_P = 681
+    CEFBS_None, // SHR_P = 682
+    CEFBS_None, // SIN_F32 = 683
+    CEFBS_None, // SQRT_F32 = 684
+    CEFBS_None, // SRA = 685
+    CEFBS_None, // SRAI = 686
+    CEFBS_None, // SRAI_P = 687
+    CEFBS_None, // SRA_P = 688
+    CEFBS_None, // SRD = 689
+    CEFBS_None, // ST_GLOBAL = 690
+    CEFBS_None, // ST_GLOBAL_IDX = 691
+    CEFBS_None, // ST_GLOBAL_IDX_W16 = 692
+    CEFBS_None, // ST_GLOBAL_IDX_W8 = 693
+    CEFBS_None, // ST_GLOBAL_SLOT = 694
+    CEFBS_None, // ST_GLOBAL_SLOT_W16 = 695
+    CEFBS_None, // ST_GLOBAL_SLOT_W8 = 696
+    CEFBS_None, // ST_GLOBAL_W16 = 697
+    CEFBS_None, // ST_GLOBAL_W8 = 698
+    CEFBS_None, // ST_LOCAL = 699
+    CEFBS_None, // ST_PRED_G = 700
+    CEFBS_None, // ST_PRED_LOCAL = 701
+    CEFBS_None, // ST_PRED_S = 702
+    CEFBS_None, // ST_SHARED = 703
+    CEFBS_None, // ST_SHARED_IDX = 704
+    CEFBS_None, // ST_SHARED_W16 = 705
+    CEFBS_None, // ST_SHARED_W8 = 706
+    CEFBS_None, // SUB = 707
+    CEFBS_None, // SUBI = 708
+    CEFBS_None, // SUBI_P = 709
+    CEFBS_None, // SUB_P = 710
+    CEFBS_None, // SUB_W16 = 711
+    CEFBS_None, // SZ_GLOBAL_LD_S16 = 712
+    CEFBS_None, // SZ_GLOBAL_LD_S16_W16 = 713
+    CEFBS_None, // SZ_GLOBAL_LD_S8 = 714
+    CEFBS_None, // SZ_GLOBAL_LD_S8_W16 = 715
+    CEFBS_None, // SZ_GLOBAL_LD_U16 = 716
+    CEFBS_None, // SZ_GLOBAL_LD_U16_W16 = 717
+    CEFBS_None, // SZ_GLOBAL_LD_U8 = 718
+    CEFBS_None, // SZ_GLOBAL_LD_U8_W16 = 719
+    CEFBS_None, // SZ_GLOBAL_ST_16 = 720
+    CEFBS_None, // SZ_GLOBAL_ST_16_W16 = 721
+    CEFBS_None, // SZ_GLOBAL_ST_8 = 722
+    CEFBS_None, // SZ_GLOBAL_ST_8_W16 = 723
+    CEFBS_None, // SZ_SHARED_LD_S16 = 724
+    CEFBS_None, // SZ_SHARED_LD_S8 = 725
+    CEFBS_None, // SZ_SHARED_LD_U16 = 726
+    CEFBS_None, // SZ_SHARED_LD_U8 = 727
+    CEFBS_None, // SZ_SHARED_ST_16 = 728
+    CEFBS_None, // SZ_SHARED_ST_8 = 729
+    CEFBS_None, // UNBALLOT = 730
+    CEFBS_None, // UNPACKI = 731
+    CEFBS_None, // VOTE_ALL = 732
+    CEFBS_None, // VOTE_ANY = 733
+    CEFBS_None, // XOR = 734
+    CEFBS_None, // XORI = 735
+    CEFBS_None, // XORI_P = 736
+    CEFBS_None, // XOR_P = 737
+    CEFBS_None, // XOR_W16 = 738
   };
 
-  assert(Opcode < 736);
+  assert(Opcode < 739);
   return FeatureBitsets[RequiredFeaturesRefs[Opcode]];
 }
 

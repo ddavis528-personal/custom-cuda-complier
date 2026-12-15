@@ -34,7 +34,11 @@ CANON = {
 }
 # Formats name the same slots differently; map to the canonical slot. Fields
 # whose name already is a canonical slot need no entry.
-ALIAS = {"rdata": "rd", "rbase": "rs0", "rindex": "rs1"}
+ALIAS = {"rdata": "rd", "rbase": "rs0", "rindex": "rs1",
+         # O-97 (§3 Format E): nanowait's and mwait's source sits where call
+         # puts rd, so decode reads it from a field it already has. In the
+         # compressed geometry "rs" is CANON_K's own slot and this is unused.
+         "rs": "rd"}
 
 # Fields that deliberately occupy a canonical REGISTER span while not being
 # registers. Invariant 8 fixes register positions "when present", and O-45 makes

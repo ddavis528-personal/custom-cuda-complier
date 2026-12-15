@@ -275,6 +275,7 @@ static const CCVOperandInfo Operands_MIN_S_P[] = {{4, false}, {3, false}, {4, fa
 static const CCVOperandInfo Operands_MIN_S_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_MIN_U[] = {{4, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_MIN_U_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
+static const CCVOperandInfo Operands_MONITOR[] = {{3, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_MOVI[] = {{4, false}, {17, false}};
 static const CCVOperandInfo Operands_MOVI48[] = {{4, false}, {33, false}};
 static const CCVOperandInfo Operands_MOV_P[] = {{4, false}, {0, false}, {3, false}, {4, false}, {4, false}, {4, false}};
@@ -285,6 +286,8 @@ static const CCVOperandInfo Operands_MUL_HI_S_P[] = {{4, false}, {3, false}, {4,
 static const CCVOperandInfo Operands_MUL_HI_U[] = {{4, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_MUL_HI_U_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_MUL_LO[] = {{4, false}, {4, false}, {4, false}, {4, false}};
+static const CCVOperandInfo Operands_MWAIT[] = {{3, false}, {4, false}};
+static const CCVOperandInfo Operands_NANOWAIT[] = {{3, false}, {4, false}};
 static const CCVOperandInfo Operands_NEG[] = {{4, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_OR[] = {{4, false}, {4, false}, {4, false}, {4, false}};
 static const CCVOperandInfo Operands_ORI[] = {{4, false}, {4, false}, {13, true}};
@@ -723,6 +726,7 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"MIN_S_W16", 4, Operands_MIN_S_W16},
   {"MIN_U", 4, Operands_MIN_U},
   {"MIN_U_P", 5, Operands_MIN_U_P},
+  {"MONITOR", 3, Operands_MONITOR},
   {"MOVI", 2, Operands_MOVI},
   {"MOVI48", 2, Operands_MOVI48},
   {"MOV_P", 6, Operands_MOV_P},
@@ -733,6 +737,8 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"MUL_HI_U", 4, Operands_MUL_HI_U},
   {"MUL_HI_U_P", 5, Operands_MUL_HI_U_P},
   {"MUL_LO", 4, Operands_MUL_LO},
+  {"MWAIT", 2, Operands_MWAIT},
+  {"NANOWAIT", 2, Operands_NANOWAIT},
   {"NEG", 4, Operands_NEG},
   {"OR", 4, Operands_OR},
   {"ORI", 3, Operands_ORI},
@@ -901,4 +907,4 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"XOR_P", 5, Operands_XOR_P},
   {"XOR_W16", 4, Operands_XOR_W16},
 };
-static const unsigned CCVNumInstOperands = 446;
+static const unsigned CCVNumInstOperands = 449;

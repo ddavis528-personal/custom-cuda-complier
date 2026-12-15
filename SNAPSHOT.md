@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-15-b178cbd
+# Snapshot snapshot-2026-12-15-d839fda
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `b178cbdbc06da095dd3e2058fa57a4f632e8ea5c`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `d839fda6cd879a20ac5da5266f02253b49bf01ed`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -24,7 +24,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `b178cbdbc06da095dd3e2058fa57a4f632e8ea5c` |
+| Source | `ccr-ea1c4e17-tem30u` @ `d839fda6cd879a20ac5da5266f02253b49bf01ed` |
 | Built | 2026-12-15 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -78,8 +78,8 @@ b75b80e31a223cb17ae8a86993cc7275b6b63ae5a9609214ebd633e5cd6e08df  release/bench/
 0529582a0572b0828fefa8b9e57ba448529f16369affe535b1acbb20816662de  release/bench/sweep-decode.txt
 c511c0e4a15e8aeef93a9ec8c09f2871c52d975ca61c9c39d15e73cd0d25d925  release/bench/sweep-frames.txt
 28c14ebc8397a6ec18b69bcb5ebe93a64c94cd04b97c971dd526f78ff72f423b  release/bench/sweep-tiles.txt
-a9d4afb92b56ecbc46724a393ffc76b61bb4d93818ccbc3687f79b477c5b05c0  release/bin/ccv-sim
-d9d3d2cc4bc2b345df7322728438183994571358d628aa72c6d3d8b6b8159f28  release/bin/ccv-sim.txt
+a50b1b3eaf6ab1329315d39d655e06f03d6b2f59c26cac10b03d6b5d9013fdae  release/bin/ccv-sim
+927ad972fd2fbaa1d175a58d58c5e3378531b431681e6138d4bdd98a25b8be65  release/bin/ccv-sim.txt
 ff08d889cd0fbfbe632e96de42a80d48ce0f39b9f7ff009cef2f195374782356  release/kernels/colwalk-p128b/in.bin
 90b0f90c55f34c0186be2b8a258d929c98e2e5cee9fc90ea88be485e0b5ced4b  release/kernels/colwalk-p128b/kernel.bin
 6466c2232c1362723e13fa32a742b737291c670ea0cbdae9f75a9f145a6d3247  release/kernels/colwalk-p128b/kernel.s
@@ -263,5 +263,5 @@ f5063fb8c27fa4f816f8d3839b78b7d866f92c8dd9a2eb965f975a8c950969c1  release/kernel
 b0f74c77a102dec097e286d8da36425b7e05babbe93a7b6d1c64accd41670ff0  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 2fc89097566002c110c5a04fb8106ea56bf839b7a224c287086fb673768983b8  release/kernels/vadd16_loop-128/ops.txt
-6f433a7231e1a72fbf8d5e07e35a0e5ba3eb7db684aa275a23c4ae965c9a1e90  release/verify.log
+60f2fa9f59aff83e1b7aca847156313fced23e6aa415383851253932abbcb092  release/verify.log
 ```

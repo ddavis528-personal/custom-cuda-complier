@@ -569,6 +569,7 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(896),	// MIN_S_W16
     UINT64_C(960),	// MIN_U
     UINT64_C(964),	// MIN_U_P
+    UINT64_C(424),	// MONITOR
     UINT64_C(44),	// MOVI
     UINT64_C(47),	// MOVI48
     UINT64_C(1156),	// MOV_P
@@ -579,6 +580,8 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(256),	// MUL_HI_U
     UINT64_C(260),	// MUL_HI_U_P
     UINT64_C(128),	// MUL_LO
+    UINT64_C(488),	// MWAIT
+    UINT64_C(360),	// NANOWAIT
     UINT64_C(1344),	// NEG
     UINT64_C(512),	// OR
     UINT64_C(524),	// ORI
@@ -875,6 +878,24 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
       op &= UINT64_C(3);
       op <<= 30;
+      Value |= op;
+      break;
+    }
+    case CCV::MONITOR: {
+      // op: rbase
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 11;
+      Value |= op;
+      // op: rindex
+      op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 15;
+      Value |= op;
+      // op: pq
+      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
+      op &= UINT64_C(7);
+      op <<= 27;
       Value |= op;
       break;
     }
@@ -1991,6 +2012,20 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       Value |= op;
       break;
     }
+    case CCV::MWAIT:
+    case CCV::NANOWAIT: {
+      // op: rs
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 11;
+      Value |= op;
+      // op: pq
+      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
+      op &= UINT64_C(7);
+      op <<= 27;
+      Value |= op;
+      break;
+    }
     case CCV::UNBALLOT: {
       // op: rs0
       op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
@@ -2884,6 +2919,20 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       }
       break;
     }
+    case CCV::MONITOR: {
+      switch (OpNum) {
+      case 1:
+        // op: rbase
+        return 11;
+      case 2:
+        // op: rindex
+        return 15;
+      case 0:
+        // op: pq
+        return 27;
+      }
+      break;
+    }
     case CCV::SETP_EQ_F_NPI:
     case CCV::SETP_EQ_NPI:
     case CCV::SETP_GE_F_NPI:
@@ -3027,6 +3076,18 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       case 0:
         // op: pd
         return 30;
+      }
+      break;
+    }
+    case CCV::MWAIT:
+    case CCV::NANOWAIT: {
+      switch (OpNum) {
+      case 1:
+        // op: rs
+        return 11;
+      case 0:
+        // op: pq
+        return 27;
       }
       break;
     }

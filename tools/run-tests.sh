@@ -516,8 +516,8 @@ run_lanectx() {
   python3 "$AS" "$JSON" test/lanectx.s "$TMP/lc.bin" >/dev/null || return 1
   local args="-threads 52 -warp 1 -peek 0x30080 -peek 0x300cc" out ill
   out=$("$SIM" "$TMP/lc.bin" $args 2>&1 | grep -oP '\] = \K\d+' | tr '\n' ' ')
-  # The control: selector 4 is still reserved, F-ILLEGAL (3 is O-83's).
-  sed 's/SRD           R1, 2 /SRD           R1, 4 /' test/lanectx.s > "$TMP/lc3.s"
+  # The control: selector 8 is still reserved, F-ILLEGAL (3 is O-83's, 4-7 O-97's).
+  sed 's/SRD           R1, 2 /SRD           R1, 8 /' test/lanectx.s > "$TMP/lc3.s"
   python3 "$AS" "$JSON" "$TMP/lc3.s" "$TMP/lc3.bin" >/dev/null || return 1
   ill=$("$SIM" "$TMP/lc3.bin" $args 2>&1)
   # TI-35: -context names the warp's hardware context, here 3 for warp 0.
@@ -525,9 +525,39 @@ run_lanectx() {
   local c3; c3=$("$SIM" "$TMP/lc.bin" $ctx 2>&1 | grep -oP '\] = \K\d+' | tr '\n' ' ')
   if [ "${out% }" = "32 51" ] && grep -q "F-ILLEGAL" <<< "$ill" && [ "${c3% }" = "96 127" ] &&
      grep -q '"lane_context":3,' "$TMP/lc.jsonl"; then
-    echo "  PASS  srd #2 gives (context << 5) | lane, -context sets it (TI-35), and srd #4 is still F-ILLEGAL"
+    echo "  PASS  srd #2 gives (context << 5) | lane, -context sets it (TI-35), and srd #8 is still F-ILLEGAL"
   else
-    echo "  FAIL  srd #2: got '$out', want '32 51'; -context 3: '$c3', want '96 127'; srd #4: $ill"; return 1
+    echo "  FAIL  srd #2: got '$out', want '32 51'; -context 3: '$c3', want '96 127'; srd #8: $ill"; return 1
+  fi
+}
+# --- O-97's waits and clock selectors (§5.12; TI-802) -----------------------
+# nanowait, monitor and mwait are hints, run as no-ops; srd 4-7 read 0. The
+# kernel stores 7 + the four clock reads to words 0 and 31. The record names the
+# three ops and gives each srd 4-7 a 0 destination. The control sets reserved
+# bit 19 of the monitor word, which must fail decode as F-ILLEGAL.
+run_wait() {
+  python3 "$AS" "$JSON" test/wait.s "$TMP/wt.bin" >/dev/null || return 1
+  local out ill ops zero
+  out=$("$SIM" "$TMP/wt.bin" -peek 0x50000 -peek 0x5007c -oracle "$TMP/wt.jsonl" 2>&1 |
+        grep -oP '\] = \K\d+' | tr '\n' ' ')
+  ops=$(grep -oE '"op":"(NANOWAIT|MONITOR|MWAIT)"' "$TMP/wt.jsonl" | sort -u | wc -l)
+  zero=$(grep -E '"op":"SRD".*"imms":\[[4-7]\]' "$TMP/wt.jsonl" |
+         grep -c '"vals":\[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\]')
+  python3 - "$TMP/wt.bin" "$TMP/wr.bin" <<'PY'
+import sys
+d = bytearray(open(sys.argv[1], 'rb').read())
+i = d.find(bytes.fromhex('a8990220'))   # MONITOR 4, R3, R5
+assert i >= 0
+w = int.from_bytes(d[i:i+4], 'little') | (1 << 19)
+d[i:i+4] = w.to_bytes(4, 'little')
+open(sys.argv[2], 'wb').write(d)
+PY
+  ill=$("$SIM" "$TMP/wr.bin" 2>&1)
+  if [ "${out% }" = "7 7" ] && [ "$ops" = 3 ] && [ "$zero" = 4 ] &&
+     grep -q "FAULT F-ILLEGAL  pc=0x1012" <<< "$ill"; then
+    echo "  PASS  nanowait, monitor and mwait run as hints; srd 4-7 read 0; a reserved bit is F-ILLEGAL (O-97)"
+  else
+    echo "  FAIL  O-97: stored '$out', want '7 7'; ops $ops, want 3; zero srd $zero, want 4; reserved bit: $ill"; return 1
   fi
 }
 # --- narrow FP executed (CP-6) ----------------------------------------------
@@ -555,6 +585,7 @@ run_warp || fail=1
 echo
 echo "  --- srd #2, %lanectx (O-64) ---"
 run_lanectx || fail=1
+run_wait || fail=1
 echo
 echo "  --- the interleaved spill space (O-69) ---"
 run_local || fail=1
@@ -677,7 +708,8 @@ run_addr() {
   local bad=0 t want out rc
   local mem="-poke 0xffffffffffc0=5 -poke 0xfffffffffffc=6 -peek 0xffffffffffc0 -peek 0xfffffffffffc"
   for pair in "addr-high:FAULT F-ADDR  pc=0x1016  lanes=ffff0000  addr=0x1000000000000" \
-              "addr-neg:FAULT F-ADDR  pc=0x1004  lanes=ffffffff  addr=0xfffffffffffffffc"; do
+              "addr-neg:FAULT F-ADDR  pc=0x1004  lanes=ffffffff  addr=0xfffffffffffffffc" \
+              "monitor-addr:FAULT F-ADDR  pc=0x100c  lanes=ffffffff  addr=0x1000000000000"; do
     t=${pair%%:*}; want=${pair#*:}
     python3 "$AS" "$JSON" "test/faults/$t.s" "$TMP/f.bin" >/dev/null || { bad=1; continue; }
     out=$("$SIM" "$TMP/f.bin" $mem 2>&1); rc=$?
@@ -692,7 +724,12 @@ run_addr() {
     out=$("$SIM" "$TMP/f.bin" $mem 2>&1) &&
     grep -qF "[0xfffffffffffc] = 77" <<< "$out" ||
     { echo "    addr-limit: the store below 2^48 did not land: $out"; bad=1; }
-  [ $bad -eq 0 ] && echo "  PASS  F-ADDR: a .global sum at or past 2^48, or below 0, faults per lane and precisely; 2^48 - 4 does not" \
+  # monitor's control (O-97): guarded off, it forms no address and cannot fault.
+  sed 's/MONITOR       4,/MONITOR       0,/' test/faults/monitor-addr.s > "$TMP/mg.s"
+  python3 "$AS" "$JSON" "$TMP/mg.s" "$TMP/f.bin" >/dev/null &&
+    out=$("$SIM" "$TMP/f.bin" 2>&1) && ! grep -q FAULT <<< "$out" ||
+    { echo "    monitor-addr guarded off: faulted or failed: $out"; bad=1; }
+  [ $bad -eq 0 ] && echo "  PASS  F-ADDR: a .global sum at or past 2^48, or below 0, faults per lane and precisely; 2^48 - 4 does not; so does monitor's line, guarded or not" \
                  || { echo "  FAIL  F-ADDR"; return 1; }
 }
 run_addr || fail=1

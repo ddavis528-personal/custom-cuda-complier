@@ -991,6 +991,23 @@ def BAR_WAIT_PHASE : FormatEbarwait<0b00100, (outs),
                                     (ins pqual:$pq, uimm6:$barid, pidx2:$ps),
                                     "@$pq bar.wait.phase $barid, $ps">;
 
+// O-97 (§5.12; PF-63..65): waits that idle the warp. All three are hints --
+// a wake may come early, and an implementation that treats them as no-ops is
+// correct -- so software re-reads what it waits on. Each reads its operands
+// from the lowest lane its qualifier leaves executing. monitor is a memory
+// operation in program order (ordered as a load is) and raises F-ADDR where a
+// load would; mwait waits on the line it armed. Nothing selects them: they are
+// reached from assembly until a workload asks for an intrinsic.
+let hasSideEffects = 1 in {
+def NANOWAIT : FormatEwait<0b00101, (outs), (ins pqual:$pq, GPR:$rs),
+                           "@$pq nanowait $rs">;
+let mayLoad = 1 in
+def MONITOR : FormatEmon<0b00110, (outs), (ins pqual:$pq, GPR:$rbase, GPR:$rindex),
+                         "@$pq monitor $rbase, $rindex">;
+def MWAIT : FormatEwait<0b00111, (outs), (ins pqual:$pq, GPR:$rs),
+                        "@$pq mwait $rs">;
+}
+
 // ---------------------------------------------------------------------------
 // Format F -- wide immediate. The 48-bit form materializes any 32-bit constant
 // in one instruction, which is what the prologue uses for the launch base.
@@ -1124,9 +1141,10 @@ def C_ST_GLOBAL : FormatKmem<25, (outs), (ins GPR:$rd, GPR:$rbase), "st.global $
 // body, where the allocator's eviction chain lands. F-158 has the numbers;
 // the choice is open.
 //
-// If it is flipped: that is right for the two allocated selectors only. If
-// %clock or %globaltimer is ever allocated (§5.3's reserved 2-15), it changes
-// between reads and needs its own def with side effects.
+// If it is flipped: that is right for selectors 0-3 only. O-97 allocated
+// %clock and %globaltimer (4-7), which change between reads; the compiler
+// emits no srd 4-7 today, and one that did would need its own def with side
+// effects.
 let isReMaterializable = 1 in
 def SRD : FormatKsrd<28, (outs GPR:$rd), (ins srdsel:$sel), "srd $rd, $sel">;
 

@@ -802,21 +802,24 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4364268U,	// MIN_S_W16
     4364536U,	// MIN_U
     2472430U,	// MIN_U_P
+    2513390U,	// MONITOR
     37918196U,	// MOVI
     37917648U,	// MOVI48
     248302U,	// MOV_P
     4364096U,	// MULI
-    2505198U,	// MULI_P
+    2537966U,	// MULI_P
     4364258U,	// MUL_HI_S
-    2537966U,	// MUL_HI_S_P
+    2570734U,	// MUL_HI_S_P
     4364526U,	// MUL_HI_U
-    2570734U,	// MUL_HI_U_P
+    2603502U,	// MUL_HI_U_P
     4364096U,	// MUL_LO
+    2644462U,	// MWAIT
+    2677230U,	// NANOWAIT
     37918158U,	// NEG
     4364145U,	// OR
     4364145U,	// ORI
-    2603502U,	// ORI_P
-    2603502U,	// OR_P
+    2701806U,	// ORI_P
+    2701806U,	// OR_P
     4364145U,	// OR_W16
     146970078U,	// PACKI
     4364618U,	// PACKI_Z
@@ -827,108 +830,108 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4364149U,	// POR
     4364154U,	// PXOR
     37917420U,	// RCP_F32
-    2636270U,	// RCP_F32_P
+    2734574U,	// RCP_F32_P
     37917475U,	// RCP_U32
     37917438U,	// RSQRT_F32
-    2669038U,	// SEL
-    2705902U,	// SETP_EQ
-    2738670U,	// SETP_EQ_F
-    2771438U,	// SETP_EQ_F1
+    2767342U,	// SEL
+    2804206U,	// SETP_EQ
+    2836974U,	// SETP_EQ_F
+    2869742U,	// SETP_EQ_F1
     146968977U,	// SETP_EQ_F1_NP
-    2738670U,	// SETP_EQ_F_I
+    2836974U,	// SETP_EQ_F_I
     146970029U,	// SETP_EQ_F_NP
     146970029U,	// SETP_EQ_F_NPI
-    2705902U,	// SETP_EQ_I
+    2804206U,	// SETP_EQ_I
     146970458U,	// SETP_EQ_NP
     146970458U,	// SETP_EQ_NPI
-    2804206U,	// SETP_GE
-    2836974U,	// SETP_GE_F
-    2869742U,	// SETP_GE_F1
+    2902510U,	// SETP_GE
+    2935278U,	// SETP_GE_F
+    2968046U,	// SETP_GE_F1
     146968914U,	// SETP_GE_F1_NP
-    2836974U,	// SETP_GE_F_I
+    2935278U,	// SETP_GE_F_I
     146969996U,	// SETP_GE_F_NP
     146969996U,	// SETP_GE_F_NPI
-    2804206U,	// SETP_GE_I
+    2902510U,	// SETP_GE_I
     146969957U,	// SETP_GE_NP
     146969957U,	// SETP_GE_NPI
-    2902510U,	// SETP_GE_U
-    2902510U,	// SETP_GE_U_I
+    3000814U,	// SETP_GE_U
+    3000814U,	// SETP_GE_U_I
     146970840U,	// SETP_GE_U_NP
     146970840U,	// SETP_GE_U_NPI
-    2935278U,	// SETP_GT
-    2968046U,	// SETP_GT_F
-    3000814U,	// SETP_GT_F1
+    3033582U,	// SETP_GT
+    3066350U,	// SETP_GT_F
+    3099118U,	// SETP_GT_F1
     146968998U,	// SETP_GT_F1_NP
-    2968046U,	// SETP_GT_F_I
+    3066350U,	// SETP_GT_F_I
     146970040U,	// SETP_GT_F_NP
     146970040U,	// SETP_GT_F_NPI
-    2935278U,	// SETP_GT_I
+    3033582U,	// SETP_GT_I
     146970647U,	// SETP_GT_NP
     146970647U,	// SETP_GT_NPI
-    3033582U,	// SETP_GT_U
-    3033582U,	// SETP_GT_U_I
+    3131886U,	// SETP_GT_U
+    3131886U,	// SETP_GT_U_I
     146970888U,	// SETP_GT_U_NP
     146970888U,	// SETP_GT_U_NPI
-    3066350U,	// SETP_LE
-    3099118U,	// SETP_LE_F
-    3131886U,	// SETP_LE_F1
+    3164654U,	// SETP_LE
+    3197422U,	// SETP_LE_F
+    3230190U,	// SETP_LE_F1
     146968926U,	// SETP_LE_F1_NP
-    3099118U,	// SETP_LE_F_I
+    3197422U,	// SETP_LE_F_I
     146970007U,	// SETP_LE_F_NP
     146970007U,	// SETP_LE_F_NPI
-    3066350U,	// SETP_LE_I
+    3164654U,	// SETP_LE_I
     146969966U,	// SETP_LE_NP
     146969966U,	// SETP_LE_NPI
-    3164654U,	// SETP_LE_U
-    3164654U,	// SETP_LE_U_I
+    3262958U,	// SETP_LE_U
+    3262958U,	// SETP_LE_U_I
     146970851U,	// SETP_LE_U_NP
     146970851U,	// SETP_LE_U_NPI
-    3197422U,	// SETP_LT
-    3230190U,	// SETP_LT_F
-    3262958U,	// SETP_LT_F1
+    3295726U,	// SETP_LT
+    3328494U,	// SETP_LT_F
+    3361262U,	// SETP_LT_F1
     146969010U,	// SETP_LT_F1_NP
-    3230190U,	// SETP_LT_F_I
+    3328494U,	// SETP_LT_F_I
     146970051U,	// SETP_LT_F_NP
     146970051U,	// SETP_LT_F_NPI
-    3197422U,	// SETP_LT_I
+    3295726U,	// SETP_LT_I
     146970676U,	// SETP_LT_NP
     146970676U,	// SETP_LT_NPI
-    3295726U,	// SETP_LT_U
-    3295726U,	// SETP_LT_U_I
+    3394030U,	// SETP_LT_U
+    3394030U,	// SETP_LT_U_I
     146970899U,	// SETP_LT_U_NP
     146970899U,	// SETP_LT_U_NPI
-    3328494U,	// SETP_NE
-    3361262U,	// SETP_NE_F
-    3394030U,	// SETP_NE_F1
+    3426798U,	// SETP_NE
+    3459566U,	// SETP_NE_F
+    3492334U,	// SETP_NE_F1
     146968938U,	// SETP_NE_F1_NP
-    3361262U,	// SETP_NE_F_I
+    3459566U,	// SETP_NE_F_I
     146970018U,	// SETP_NE_F_NP
     146970018U,	// SETP_NE_F_NPI
-    3328494U,	// SETP_NE_I
+    3426798U,	// SETP_NE_I
     146969975U,	// SETP_NE_NP
     146969975U,	// SETP_NE_NPI
-    3422702U,	// SHFL_BFLY
-    3422702U,	// SHFL_BFLY_R
-    3455470U,	// SHFL_DOWN
-    3455470U,	// SHFL_DOWN_R
-    3488238U,	// SHFL_IDX
-    3488238U,	// SHFL_IDX_R
-    3521006U,	// SHFL_UP
-    3521006U,	// SHFL_UP_R
+    3521006U,	// SHFL_BFLY
+    3521006U,	// SHFL_BFLY_R
+    3553774U,	// SHFL_DOWN
+    3553774U,	// SHFL_DOWN_R
+    3586542U,	// SHFL_IDX
+    3586542U,	// SHFL_IDX_R
+    3619310U,	// SHFL_UP
+    3619310U,	// SHFL_UP_R
     4364037U,	// SHL
     4364037U,	// SHLI
-    3553774U,	// SHLI_P
-    3553774U,	// SHL_P
+    3652078U,	// SHLI_P
+    3652078U,	// SHL_P
     4364131U,	// SHR
     4364131U,	// SHRI
-    3586542U,	// SHRI_P
-    3586542U,	// SHR_P
+    3684846U,	// SHRI_P
+    3684846U,	// SHR_P
     37917411U,	// SIN_F32
     37917439U,	// SQRT_F32
     4363305U,	// SRA
     4363305U,	// SRAI
-    3619310U,	// SRAI_P
-    3619310U,	// SRA_P
+    3717614U,	// SRAI_P
+    3717614U,	// SRA_P
     37918041U,	// SRD
     136866U,	// ST_GLOBAL
     121771682U,	// ST_GLOBAL_IDX
@@ -949,8 +952,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     136460U,	// ST_SHARED_W8
     4363310U,	// SUB
     4363310U,	// SUBI
-    3652078U,	// SUBI_P
-    3652078U,	// SUB_P
+    3750382U,	// SUBI_P
+    3750382U,	// SUB_P
     4363310U,	// SUB_W16
     121770889U,	// SZ_GLOBAL_LD_S16
     121770889U,	// SZ_GLOBAL_LD_S16_W16
@@ -970,14 +973,14 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     121770993U,	// SZ_SHARED_LD_U8
     121770816U,	// SZ_SHARED_ST_16
     121770934U,	// SZ_SHARED_ST_8
-    3684846U,	// UNBALLOT
+    3783150U,	// UNBALLOT
     4363740U,	// UNPACKI
-    3717614U,	// VOTE_ALL
-    3750382U,	// VOTE_ANY
+    3815918U,	// VOTE_ALL
+    3848686U,	// VOTE_ANY
     4364155U,	// XOR
     4364155U,	// XORI
-    3783150U,	// XORI_P
-    3783150U,	// XOR_P
+    3881454U,	// XORI_P
+    3881454U,	// XOR_P
     4364155U,	// XOR_W16
   };
 
@@ -1026,13 +1029,13 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printPredQual(MI, 2, O);
     break;
   case 5:
-    // BAR_WAIT_PHASE, BRA_PRED
+    // BAR_WAIT_PHASE, BRA_PRED, MONITOR, MWAIT, NANOWAIT
     printPredQual(MI, 0, O);
     break;
   }
 
 
-  // Fragment 1 encoded into 7 bits for 116 unique commands.
+  // Fragment 1 encoded into 7 bits for 119 unique commands.
   switch ((Bits >> 15) & 127) {
   default: llvm_unreachable("Invalid command number.");
   case 0:
@@ -1680,6 +1683,14 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     return;
     break;
   case 76:
+    // MONITOR
+    O << " monitor ";
+    printOperand(MI, 1, O);
+    O << ", ";
+    printOperand(MI, 2, O);
+    return;
+    break;
+  case 77:
     // MULI_P
     O << " mul.lo ";
     printOperand(MI, 0, O);
@@ -1689,7 +1700,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 77:
+  case 78:
     // MUL_HI_S_P
     O << " mul.hi.s ";
     printOperand(MI, 0, O);
@@ -1699,7 +1710,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 78:
+  case 79:
     // MUL_HI_U_P
     O << " mul.hi.u ";
     printOperand(MI, 0, O);
@@ -1709,7 +1720,19 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 79:
+  case 80:
+    // MWAIT
+    O << " mwait ";
+    printOperand(MI, 1, O);
+    return;
+    break;
+  case 81:
+    // NANOWAIT
+    O << " nanowait ";
+    printOperand(MI, 1, O);
+    return;
+    break;
+  case 82:
     // ORI_P, OR_P
     O << " or ";
     printOperand(MI, 0, O);
@@ -1719,7 +1742,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 80:
+  case 83:
     // RCP_F32_P
     O << " rcp.f32 ";
     printOperand(MI, 0, O);
@@ -1727,7 +1750,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 2, O);
     return;
     break;
-  case 81:
+  case 84:
     // SEL
     O << " sel ";
     printOperand(MI, 0, O);
@@ -1737,7 +1760,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 82:
+  case 85:
     // SETP_EQ, SETP_EQ_I
     O << " setp.eq ";
     printOperand(MI, 0, O);
@@ -1747,7 +1770,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 83:
+  case 86:
     // SETP_EQ_F, SETP_EQ_F_I
     O << " setp.eq.f ";
     printOperand(MI, 0, O);
@@ -1757,7 +1780,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 84:
+  case 87:
     // SETP_EQ_F1
     O << " setp.eq.f1 ";
     printOperand(MI, 0, O);
@@ -1767,7 +1790,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 85:
+  case 88:
     // SETP_GE, SETP_GE_I
     O << " setp.ge ";
     printOperand(MI, 0, O);
@@ -1777,7 +1800,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 86:
+  case 89:
     // SETP_GE_F, SETP_GE_F_I
     O << " setp.ge.f ";
     printOperand(MI, 0, O);
@@ -1787,7 +1810,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 87:
+  case 90:
     // SETP_GE_F1
     O << " setp.ge.f1 ";
     printOperand(MI, 0, O);
@@ -1797,7 +1820,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 88:
+  case 91:
     // SETP_GE_U, SETP_GE_U_I
     O << " setp.ge.u ";
     printOperand(MI, 0, O);
@@ -1807,7 +1830,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 89:
+  case 92:
     // SETP_GT, SETP_GT_I
     O << " setp.gt ";
     printOperand(MI, 0, O);
@@ -1817,7 +1840,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 90:
+  case 93:
     // SETP_GT_F, SETP_GT_F_I
     O << " setp.gt.f ";
     printOperand(MI, 0, O);
@@ -1827,7 +1850,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 91:
+  case 94:
     // SETP_GT_F1
     O << " setp.gt.f1 ";
     printOperand(MI, 0, O);
@@ -1837,7 +1860,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 92:
+  case 95:
     // SETP_GT_U, SETP_GT_U_I
     O << " setp.gt.u ";
     printOperand(MI, 0, O);
@@ -1847,7 +1870,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 93:
+  case 96:
     // SETP_LE, SETP_LE_I
     O << " setp.le ";
     printOperand(MI, 0, O);
@@ -1857,7 +1880,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 94:
+  case 97:
     // SETP_LE_F, SETP_LE_F_I
     O << " setp.le.f ";
     printOperand(MI, 0, O);
@@ -1867,7 +1890,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 95:
+  case 98:
     // SETP_LE_F1
     O << " setp.le.f1 ";
     printOperand(MI, 0, O);
@@ -1877,7 +1900,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 96:
+  case 99:
     // SETP_LE_U, SETP_LE_U_I
     O << " setp.le.u ";
     printOperand(MI, 0, O);
@@ -1887,7 +1910,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 97:
+  case 100:
     // SETP_LT, SETP_LT_I
     O << " setp.lt ";
     printOperand(MI, 0, O);
@@ -1897,7 +1920,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 98:
+  case 101:
     // SETP_LT_F, SETP_LT_F_I
     O << " setp.lt.f ";
     printOperand(MI, 0, O);
@@ -1907,7 +1930,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 99:
+  case 102:
     // SETP_LT_F1
     O << " setp.lt.f1 ";
     printOperand(MI, 0, O);
@@ -1917,7 +1940,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 100:
+  case 103:
     // SETP_LT_U, SETP_LT_U_I
     O << " setp.lt.u ";
     printOperand(MI, 0, O);
@@ -1927,7 +1950,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 101:
+  case 104:
     // SETP_NE, SETP_NE_I
     O << " setp.ne ";
     printOperand(MI, 0, O);
@@ -1937,7 +1960,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 102:
+  case 105:
     // SETP_NE_F, SETP_NE_F_I
     O << " setp.ne.f ";
     printOperand(MI, 0, O);
@@ -1947,7 +1970,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 103:
+  case 106:
     // SETP_NE_F1
     O << " setp.ne.f1 ";
     printOperand(MI, 0, O);
@@ -1957,7 +1980,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 4, O);
     return;
     break;
-  case 104:
+  case 107:
     // SHFL_BFLY, SHFL_BFLY_R
     O << " shfl.bfly ";
     printOperand(MI, 0, O);
@@ -1967,7 +1990,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 105:
+  case 108:
     // SHFL_DOWN, SHFL_DOWN_R
     O << " shfl.down ";
     printOperand(MI, 0, O);
@@ -1977,7 +2000,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 106:
+  case 109:
     // SHFL_IDX, SHFL_IDX_R
     O << " shfl.idx ";
     printOperand(MI, 0, O);
@@ -1987,7 +2010,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 107:
+  case 110:
     // SHFL_UP, SHFL_UP_R
     O << " shfl.up ";
     printOperand(MI, 0, O);
@@ -1997,7 +2020,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 108:
+  case 111:
     // SHLI_P, SHL_P
     O << " shl ";
     printOperand(MI, 0, O);
@@ -2007,7 +2030,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 109:
+  case 112:
     // SHRI_P, SHR_P
     O << " shr ";
     printOperand(MI, 0, O);
@@ -2017,7 +2040,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 110:
+  case 113:
     // SRAI_P, SRA_P
     O << " sra ";
     printOperand(MI, 0, O);
@@ -2027,7 +2050,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 111:
+  case 114:
     // SUBI_P, SUB_P
     O << " sub ";
     printOperand(MI, 0, O);
@@ -2037,7 +2060,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 3, O);
     return;
     break;
-  case 112:
+  case 115:
     // UNBALLOT
     O << " unballot ";
     printOperand(MI, 0, O);
@@ -2045,7 +2068,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 2, O);
     return;
     break;
-  case 113:
+  case 116:
     // VOTE_ALL
     O << " vote.all ";
     printOperand(MI, 0, O);
@@ -2053,7 +2076,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 2, O);
     return;
     break;
-  case 114:
+  case 117:
     // VOTE_ANY
     O << " vote.any ";
     printOperand(MI, 0, O);
@@ -2061,7 +2084,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 2, O);
     return;
     break;
-  case 115:
+  case 118:
     // XORI_P, XOR_P
     O << " xor ";
     printOperand(MI, 0, O);

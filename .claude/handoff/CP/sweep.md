@@ -2,7 +2,10 @@
 
 Moved word for word from CP.md (2026-12-13, IN-35 tiers).
 
-## Daily sweep (scheduled task trig_01Hp4MZnx61rMQL7Dd5qjd5z, 02:19 PT)
+## Compiler sweep, every other day (Daniel, 2026-12-14, CP-94 answers IN-38)
+The task trig_01Hp4MZnx61rMQL7Dd5qjd5z, renamed "CP compiler sweep (every other day)", cron `CRON_TZ=America/Los_Angeles 19 2 */2 * *` (odd days of the month): merges, roster check, session-home check, release, handoff. No register read and no pings: CP reads the register only on a notice (a peer's, or SW's route, from=SW tab=*), only the rows it names; a stray ping gets one pong. The section below is the old daily task, kept for its history.
+
+## Daily sweep, until 2026-12-14 (scheduled task trig_01Hp4MZnx61rMQL7Dd5qjd5z, 02:19 PT)
 Read every tab since the bookmarks and answer rows with CP in Needs; merge
 every remote branch except release and gate-scratch/* (CP-77); check docs/register/roster.json against
 core's (`git -C ../custom-cuda-core show

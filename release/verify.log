@@ -1,12 +1,12 @@
   gen-register-info    ok (735 lines)
-  gen-instr-info       ok (6409 lines)
-  gen-emitter          ok (3070 lines)
-  gen-disassembler     ok (1802 lines)
-  gen-asm-writer       ok (2233 lines)
+  gen-instr-info       ok (6436 lines)
+  gen-emitter          ok (3131 lines)
+  gen-disassembler     ok (1831 lines)
+  gen-asm-writer       ok (2256 lines)
   gen-dag-isel         ok (2190 lines)
   gen-callingconv      ok (92 lines)
 
-checked 446 instructions
+checked 449 instructions
 
   EXEMPT       CHWIDTH_MULTI: Format I metadata: register mask, no canonical slots
   EXEMPT       PMOV_IMM: Format I metadata: pd at [9:8], excluded by invariant 8 (v1.4)
@@ -33,8 +33,10 @@ checked 446 instructions
   INVARIANT-8  ATOM_XOR_S: rindex (slot rs1) at [26:23], invariant 8 says [22:19]
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
-0 error(s), 22 invariant-8 deviation(s)
+0 error(s), 24 invariant-8 deviation(s)
   worked-listing arithmetic
   listing 1: 20 instructions, 512 bits, 25.6 b/instr, fixed-32 640, peak live 4
   listing 2: 13 instructions, 352 bits, 27.1 b/instr, fixed-32 416, peak live 4
@@ -275,7 +277,7 @@ checked 446 instructions
   dp4 against a four-MAC reference
   PASS  dp4: 32 lanes correct against a four-MAC reference (1 dp4 instruction(s) emitted)
   every instruction has a production path
-  PASS  465 instructions, all with a production path (isel 90, pass 185, mc 1, declared 189)
+  PASS  468 instructions, all with a production path (isel 90, pass 185, mc 1, declared 192)
   the production-path gate catches its own cases
   PASS  removing the bra.short pattern (with insertBranch also removed) fails the check
   PASS  removing the immediate-compare mapping fails the check
@@ -283,7 +285,7 @@ checked 446 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 218 findings and 96 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 219 findings and 97 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -302,8 +304,8 @@ checked 446 instructions
   PASS  fused-corpus sweep matches the tool
   encode -> decode round trip
 
-  CCV instructions     : 446
-  round trips          : 28544 (64 random operand sets each)
+  CCV instructions     : 449
+  round trips          : 28736 (64 random operand sets each)
   non-CCV opcodes      : 290 (LLVM pseudos and GlobalISel generics, no encoding)
   unbuildable operands : 0
   failures             : 0
@@ -340,7 +342,8 @@ checked 446 instructions
   PASS  -warp 1 of a 52-thread CTA: threads 32-51 on lanes 0-19, warp_in_cta in the record, a barrier refused
 
   --- srd #2, %lanectx (O-64) ---
-  PASS  srd #2 gives (context << 5) | lane, -context sets it (TI-35), and srd #4 is still F-ILLEGAL
+  PASS  srd #2 gives (context << 5) | lane, -context sets it (TI-35), and srd #8 is still F-ILLEGAL
+  PASS  nanowait, monitor and mwait run as hints; srd 4-7 read 0; a reserved bit is F-ILLEGAL (O-97)
 
   --- the interleaved spill space (O-69) ---
   PASS  ld.local/st.local and the .pred forms at O-69's interleaved addresses, a narrow store included
@@ -366,7 +369,7 @@ checked 446 instructions
   --- the fault model (ISA v1.9 section 12) ---
   PASS  faults: F-ALIGN precise and predicate-gated, F-WIDTH ignores the predicate, F-ILLEGAL, F-FETCH, F-BARRIER
   PASS  F-RO: .const and the launch window, any byte, per lane and gated, precise; loads and the limit itself do not fault; the oracle records the faulting instruction and the state after it
-  PASS  F-ADDR: a .global sum at or past 2^48, or below 0, faults per lane and precisely; 2^48 - 4 does not
+  PASS  F-ADDR: a .global sum at or past 2^48, or below 0, faults per lane and precisely; 2^48 - 4 does not; so does monitor's line, guarded or not
 
   --- call and ret (F-21) ---
   PASS  call/ret: value return, two link registers nested, divergent indirect
