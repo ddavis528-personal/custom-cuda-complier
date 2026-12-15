@@ -26,12 +26,12 @@ None. Branch tip and release: see Last snapshot.
 b1c1d03 (12-15, release ec0bae5: IS e497475 merge, handoff). Before it d839fda (12-15, release 040a255: O-97, F-215); b178cbd (12-14, release 07ae692). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 172, IS 219, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
+CP 172, IS 219, OA 663, AR 513, TI 802, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
 0a. Done 12-15 (Daniel approved): compaction window 200000 installed; .claude/compact-windows.json is core's copy, checked each sweep like the roster (CP/sweep.md).
-0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. IS e497475 (invariant 8 names Format E's wait operands by slot) merged 12-15; the two check-encoding warnings stay. Open: TI may want MONITOR load:0 or a mem entry; IS may name monitor in invariant 8. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
+0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. IS e497475 (invariant 8 names Format E's wait operands by slot) merged 12-15; the two check-encoding warnings stay. TI-811 (rev 802): MONITOR load:1, mem [] fine; core's part B pins 040a255. Open: IS may name monitor in invariant 8. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
 1. Nothing asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
