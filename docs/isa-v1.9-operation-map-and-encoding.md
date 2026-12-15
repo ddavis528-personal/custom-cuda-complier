@@ -3360,8 +3360,13 @@ quantified on one side of it.
    before 1.4 — B′ and B″ carried the qualifier at `[21:19]`, and B″ the predicate
    destination at `[23:22]`. See O-22.
 
-   Two formats sit outside the list and always did. **Format G** conforms to the canonical
-   positions for the fields it uses. **Format I** does not and should not: `pmov` puts `pd`
+   Three formats sit outside the list and always did. **Format G** conforms to the canonical
+   positions for the fields it uses. **Format E** conforms by slot: `call` puts `rd` at
+   `[14:11]`, and the waits (O-97) put `nanowait`'s and `mwait`'s `rs` and `monitor`'s `rbase`
+   in that same slot, `monitor`'s `rindex` in `rs0`'s `[18:15]`, and the qualifier at
+   `[29:27]`. Those fields are named by role, not by slot, so `tools/check-encoding.py`, which
+   reads `rbase` and `rindex` by Format M's slots, reports `monitor`'s two as deviations; the
+   rename path reads them from the canonical wires, which is what this invariant protects. **Format I** does not and should not: `pmov` puts `pd`
    at `[9:8]` and `chwidth.multi` has no canonical slots at all. Format I is metadata with a
    deliberately different shape, reached by its own decode path, and nothing renames from it
    speculatively. Prior revisions claimed no exceptions "among the 32/48-bit formats," a
@@ -3740,7 +3745,7 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
-**O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points, which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz.
+**O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points, which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz. *(Invariant 8, CP-96: Format E's wait operands sit in the canonical `rd` and `rs0` slots and are named by role; the checker's report of `monitor`'s `rbase` and `rindex` is a naming difference, not a moved wire.)*
 
 ---
 
