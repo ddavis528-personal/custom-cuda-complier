@@ -23,7 +23,7 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 None. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-d839fda (12-15, release 040a255: O-97, F-215). Before it b178cbd (12-14, release 07ae692). Older: CP/history.md.
+b1c1d03 (12-15, release ec0bae5: IS e497475 merge, handoff). Before it d839fda (12-15, release 040a255: O-97, F-215); b178cbd (12-14, release 07ae692). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
 CP 172, IS 219, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
