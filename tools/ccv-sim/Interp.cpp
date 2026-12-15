@@ -1110,8 +1110,13 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       forEachLane([&](unsigned L) { W.GPR[D][L] = (W.WarpCtx << 5) | L; });
     else if (Sel == 3)   // %privoff: 3 * CCV_LANE_CONTEXTS, broadcast (O-83)
       forEachLane([&](unsigned L) { W.GPR[D][L] = 3 * LaneContexts; });
+    else if (Sel <= 7)   // %clock, %clock_hi, %globaltimer, %globaltimer_hi
+      // O-97 (§5.12): time, which a functional run cannot predict. TI-802:
+      // the skeleton compares no GPR for these, and asks for 0, which also
+      // keeps each counter monotonic within the warp (it never moves).
+      forEachLane([&](unsigned L) { W.GPR[D][L] = 0; });
     else {
-      // Selectors 4-15 are reserved values in a defined field: F-ILLEGAL at
+      // Selectors 8-15 are reserved values in a defined field: F-ILLEGAL at
       // decode, whole instruction (ISA v1.9 §12.3).
       Result F{Result::Fault, 0};
       F.Cause = "F-ILLEGAL";
@@ -2281,6 +2286,34 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       R.Kind = Result::Stall;
       R.TakenMask = Blocked;
     }
+    break;
+  }
+
+  // ---- O-97 waits (§5.12): hints, so a functional run returns at once ----
+  // "An implementation that treats both as no-ops is correct": this one does,
+  // so nanowait and mwait change nothing and never stall, and every mwait
+  // returns as if woken. monitor still checks its address, as a load would
+  // (F-ADDR; no F-ALIGN, since only the line is watched), from the lowest
+  // executing lane's rbase and rindex: (rbase << 16) + rindex (§1). It reads
+  // no data, so its record lists no memory access; the line is in its uses.
+  // All three record the executing lanes, past the qualifier.
+  case CCV::NANOWAIT:
+  case CCV::MWAIT: {
+    R.Active = guardMask(W, uint32_t(MI.getOperand(0).getImm())) & Mask;
+    R.ActiveSet = true;
+    break;
+  }
+  case CCV::MONITOR: {
+    uint32_t G = guardMask(W, uint32_t(MI.getOperand(0).getImm())) & Mask;
+    R.Active = G; R.ActiveSet = true;
+    if (!G)
+      break;                          // nothing executes: no address formed
+    unsigned L0 = unsigned(llvm::countr_zero(G));
+    unsigned B = regOf(MI, 1), X = regOf(MI, 2);
+    uint64_t A = (uint64_t(W.GPR[B][L0]) << 16) + W.GPR[X][L0];
+    Mem.CurLane = L0;
+    if (!Mem.addrOK(A))
+      Mem.AddrLanes = G;              // the whole group's, at that address
     break;
   }
 

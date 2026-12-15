@@ -41,8 +41,10 @@ family across all four encodings, global and shared memory in both addressing
 modes, barriers, `shfl.idx`, `srd`, conversions and the SFU points O-31 added.
 `srd #2` (`%lanectx`, O-64) is `(context << 5) | lane`, with warp *w* of the CTA
 (`-warp`) in context *w* unless `-context N` names the one the core's dispatcher
-gives it (TI-35; the oracle's `init` then carries `lane_context`); selectors 3-15
-are F-ILLEGAL.
+gives it (TI-35; the oracle's `init` then carries `lane_context`); selector 3 is
+`%privoff` (O-83), 4-7 are O-97's clocks, which read 0 (TI-802), and 8-15 are
+F-ILLEGAL. O-97's `nanowait`, `monitor` and `mwait` are hints and run as no-ops;
+`monitor` checks its line's address as a load would (F-ADDR).
 An instruction without semantics stops the run and names itself rather than
 silently doing nothing.
 

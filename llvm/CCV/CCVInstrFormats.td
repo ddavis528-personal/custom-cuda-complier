@@ -390,6 +390,33 @@ class FormatEbarwait<bits<5> opc, dag outs, dag ins, string asm>
   let Inst{31-30} = 0;           // reserved
 }
 
+// O-97's waits (§3 Format E, §5.12): nanowait rs, monitor rbase, rindex and
+// mwait rs. rs/rbase sit at [14:11], where call puts rd, and rindex at [18:15],
+// where Format B puts rs0, so decode reads them from fields it already has; the
+// qualifier is at [29:27] as in bar.wait.phase. A wait with one register leaves
+// [18:15] reserved. Reserved bits are fixed at 0, so a set one fails decode and
+// the simulator raises F-ILLEGAL (§12.3).
+class FormatEwait<bits<5> opc, dag outs, dag ins, string asm>
+    : CCVInst32<0b1010, outs, ins, asm> {
+  bits<4> rs; bits<3> pq;
+  let Inst{10-6}  = opc;
+  let Inst{14-11} = rs;
+  let Inst{18-15} = 0;           // reserved
+  let Inst{26-19} = 0;           // reserved
+  let Inst{29-27} = pq;
+  let Inst{31-30} = 0;           // reserved
+}
+class FormatEmon<bits<5> opc, dag outs, dag ins, string asm>
+    : CCVInst32<0b1010, outs, ins, asm> {
+  bits<4> rbase; bits<4> rindex; bits<3> pq;
+  let Inst{10-6}  = opc;
+  let Inst{14-11} = rbase;
+  let Inst{18-15} = rindex;
+  let Inst{26-19} = 0;           // reserved
+  let Inst{29-27} = pq;
+  let Inst{31-30} = 0;           // reserved
+}
+
 // ---------------------------------------------------------------------------
 // Format F -- wide immediate. §3.
 // ---------------------------------------------------------------------------

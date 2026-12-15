@@ -26,10 +26,11 @@ None. Branch tip and release: see Last snapshot.
 b178cbd (12-14, release 07ae692). Before it f0868b5 (12-13, release 1b9e0f2). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 170, IS 217, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
+CP 172, IS 219, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
+0. O-97 (TI-802): F-215 built 12-15 (NANOWAIT/MONITOR/MWAIT, srd 4-7 read 0); release, then a CP row answering TI-802 with the record names, notice to TI. TI's part B (ops rows, SRD_SEL4..7, pin) waits on it.
 1. Nothing asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
