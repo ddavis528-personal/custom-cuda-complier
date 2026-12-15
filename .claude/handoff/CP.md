@@ -30,7 +30,7 @@ CP 172, IS 219, OA 663, AR 513, TI 784, OI 576, DA 144, RA 214, RI 143, MA 550, 
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
-0a. Compaction window: core's .claude/compact-windows.json (Daniel 12-12) sets CP 200000; the installed window is 350000. The 12-15 installer reads that file from ../custom-cuda-core's checkout, which lacks it, so --check still passes. Asked Daniel 12-15 to approve a re-run with CP's 200000 (handoff is already tiered).
+0a. Done 12-15 (Daniel approved): compaction window 200000 installed; .claude/compact-windows.json is core's copy, checked each sweep like the roster (CP/sweep.md).
 0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. IS e497475 (invariant 8 names Format E's wait operands by slot) merged 12-15; the two check-encoding warnings stay. Open: TI may want MONITOR load:0 or a mem entry; IS may name monitor in invariant 8. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
 1. Nothing asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
