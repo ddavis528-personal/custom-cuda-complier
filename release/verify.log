@@ -214,6 +214,7 @@ checked 449 instructions
   PASS  colwalk-p32k: one CTA of 128 threads, pitch 32768 B, 2097152 B of input, matches the reference bit for bit; 18 opcodes, 1936 issue groups; without in.bin it fails
   PASS  colwalk-p128b: one CTA of 128 threads, pitch 128 B, 8576 B of input, matches the reference bit for bit; 18 opcodes, 1904 issue groups; without in.bin it fails
   PASS  spinwarp: one CTA of eight warps, seven spinning on warp 7's flag, every result exact; 20 opcodes, 3053 issue groups; with warp 7 starved it hits the step limit
+  PASS  barphase: one CTA of two warps, a counted arrive split across phases and bar.wait.phase by parity 1/0/1, 96 words exact; 16 opcodes, 72 issue groups; with the parity inverted it reads early
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0bar16: 5 CTAs of 64 threads, 512 B of .shared and 16 barriers by .ccv_kinfo; every word exact
@@ -285,7 +286,7 @@ checked 449 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 219 findings and 97 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 220 findings and 97 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -334,6 +335,7 @@ checked 449 instructions
   PASS  ld.pred and st.pred move only the issuing group's lanes (O-62, O-63)
   PASS  pmov #lanemask writes only the issuing group's lanes (RA-19, invariant 10; control writes all 32)
   PASS  shfl up/down/bfly and the register index, vote, ballot and the diagonal unballot (O-85; controls: wrap, issue mask, lowest lane)
+  PASS  bar.wait.phase: a counted arrive split across phases, diverged groups in different phases, parity 1/0/1 waits, 96 words exact (control: parity inverted, 100 101 102 103 104 105 106 107 108 109 ...)
 
   --- narrow FP (CP-6) ---
   PASS  narrow FP in a kernel: E4M3, E5M2, E2M1, FP16 ffma, BF16 ffma.acc, a saturating conversion, compressed and predicated forms

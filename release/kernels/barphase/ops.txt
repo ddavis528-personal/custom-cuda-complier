@@ -1,0 +1,17 @@
+# barphase: opcodes issued by the launch's one CTA of two warps, by ccv-sim's names; 72 issue groups
+ADDI               3
+ANDI               2
+BAR_INIT           6
+BAR_WAIT_PHASE     8
+BRA_PRED           6
+C_BAR_ARRIVE       9
+C_BAR_WAIT         4
+C_EXIT             3
+LD_GLOBAL_IDX      3
+MOVI               9
+POR                2
+SETP_EQ_NPI        2
+SETP_LT_NPI        5
+SHRI               2
+SRD                2
+ST_GLOBAL_IDX      6

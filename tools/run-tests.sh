@@ -234,6 +234,31 @@ run_collectives() {
   [ $ok = 1 ] && echo "  PASS  shfl up/down/bfly and the register index, vote, ballot and the diagonal unballot (O-85; controls: wrap, issue mask, lowest lane)"
   [ $ok = 1 ]
 }
+run_barphase() {
+  # SA-1 (CP-98, CP-100): bar.wait.phase on a counted barrier, one counted
+  # arrive split across two phases, diverged groups of one warp arriving in
+  # different phases, a warp waiting by parity 1, 0, 1 without arriving.
+  # Every out word is exact; the control inverts the parity compare (PTX's
+  # sense), under which a wait passes early or the CTA deadlocks.
+  python3 "$AS" "$JSON" test/barphase.s "$TMP/bp.bin" >/dev/null || return 1
+  local want got ctl l
+  want=$(for l in $(seq 0 31); do echo -n "$((100 + l)) "; done
+         for l in $(seq 0 31); do echo -n "$((l < 8 ? 200 + l : 0)) "; done
+         for l in $(seq 0 31); do echo -n "$((l >= 16 ? 300 + l : 0)) "; done)
+  bp_run() {
+    rm -f "$TMP"/bp.[678]
+    "$SIM" "$TMP/bp.bin" -threads 64 -cta -dump 0x60000,128,"$TMP/bp.6" \
+        -dump 0x70000,128,"$TMP/bp.7" -dump 0x80000,128,"$TMP/bp.8" "$@" >"$TMP/bp.log" 2>&1 || {
+      head -1 "$TMP/bp.log"; return; }
+    cat "$TMP/bp.6" "$TMP/bp.7" "$TMP/bp.8" | od -An -v -tu4 | xargs echo -n; echo -n " "
+  }
+  got=$(bp_run); ctl=$(bp_run -ccv-test-bar-phase-invert)
+  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ]; then
+    echo "  PASS  bar.wait.phase: a counted arrive split across phases, diverged groups in different phases, parity 1/0/1 waits, 96 words exact (control: parity inverted, ${ctl:0:40}...)"
+  else
+    echo "  FAIL  barphase: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
+  fi
+}
 run_pmov_merge() {
   # RA-19 (invariant 10, O-62): a diverged group's pmov #lanemask leaves the
   # other group's lanes alone. The control is the ungated write.
@@ -252,6 +277,7 @@ echo "  --- predicate spill (IS-15) ---"
 run_pred_spill || fail=1
 run_pmov_merge || fail=1
 run_collectives || fail=1
+run_barphase || fail=1
 
 # --- one warp of a CTA of several (TI-29) ----------------------------------
 run_warp() {
