@@ -41,6 +41,8 @@ public:
   bool TestIgnoreCount = false;
   bool TestBarPhaseInvert = false;   // -ccv-test-bar-phase-invert
   bool TestWaitUnarrivedBlocks = false; // -ccv-test-wait-unarrived-blocks
+  bool TestCountDrop = false;          // -ccv-test-bar-count-drop (SA-23 (1))
+  bool TestInitNoRecheck = false;      // -ccv-test-bar-init-no-recheck (SA-23 (2))
   bool TestReservedLegal = false;        // -ccv-test-reserved-legal
   bool TestKSignedImm = false;           // -ccv-test-k-signed-imm (F-223)
   /// O-100: by opcode, a bit per MCInst operand the instruction never reads

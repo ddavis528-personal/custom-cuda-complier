@@ -280,6 +280,54 @@ run_barwait_unarrived() {
     echo "  FAIL  barwait-unarrived: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
   fi
 }
+run_syu_sa23() {
+  # SA-23 (1), (2), (5) (TI-862 (3)): syu_barcount1, syu_initover and
+  # syu_partexit, by hand. Each checks its words and its final epochs
+  # (-bar-epochs, the core's barriers_end); each control must fail: a count
+  # that drops an arrive's lanes past the nth changes barrier 1's epoch, an
+  # init that does not re-check arrivals and an exit that re-checks no
+  # barrier both deadlock.
+  local k th nb want wepo got ctl extra l t ok=0
+  sy_run() {  # kernel threads barriers dumps... -- flags
+    local k=$1 th=$2 nb=$3; shift 3
+    rm -f "${TMP:?}/sy.d" "${TMP:?}/sy.e"
+    "$SIM" "$TMP/sy-$k.bin" -threads "$th" -cta -barriers "$nb" -shared-bytes 512 \
+        -dump 0x60000,128,"$TMP/sy.d" -bar-epochs "$TMP/sy.e" "$@" >"$TMP/sy.log" 2>&1 \
+      && [ -f "$TMP/sy.d" ] || { grep -m1 -o "deadlock" "$TMP/sy.log" || head -1 "$TMP/sy.log"; return; }
+    echo -n "$(od -An -v -tu4 "$TMP/sy.d" | xargs) | $(xargs < "$TMP/sy.e")"
+  }
+  for k in barcount1 initover partexit; do
+    python3 "$AS" "$JSON" "test/syu-$k.s" "$TMP/sy-$k.bin" >/dev/null || return 1
+  done
+  # (1): the first 32 words are warp 0's; barrier 1 ends at 128 phases.
+  want="$(for t in $(seq 0 31); do echo -n "$((100 + t + 32)) "; done | xargs) | 0 0 0 0 1 128 0 2 1"
+  got=$(sy_run barcount1 128 3); ctl=$(sy_run barcount1 128 3 -ccv-test-bar-count-drop)
+  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ] && [ "${ctl#* | }" != "${want#* | }" ]; then
+    echo "  PASS  syu_barcount1: bar.init n = 1, 32 lanes in one arrive complete 32 phases, 4 warps end barrier 1 at epoch 128 (SA-23 (1); control: lanes past the nth dropped, epochs ${ctl#* | })"
+  else
+    echo "  FAIL  syu_barcount1: got '${got:0:60}... ${got#* | }', want '... ${want#* | }' (control: '${ctl#* | }')"; ok=1
+  fi
+  want="$(for l in $(seq 0 31); do echo -n "$((l < 24 ? 100 + l : 400 + l)) "; done | xargs) | 0 0 0 0 1 0 0 2 2 0 3 1 0 4 1"
+  got=$(sy_run initover 64 5); ctl=$(sy_run initover 64 5 -ccv-test-bar-init-no-recheck)
+  local w1
+  w1=$("$SIM" "$TMP/sy-initover.bin" -threads 64 -cta -barriers 5 -dump 0x70000,128,"$TMP/sy.d1" >/dev/null 2>&1 \
+       && od -An -v -tu4 "$TMP/sy.d1" | xargs)
+  local w1want
+  w1want=$(for l in $(seq 0 31); do echo -n "$((l < 24 ? 100 + l : 0)) "; done | xargs)
+  if [ "$got" = "$want" ] && [ "$w1" = "$w1want" ] && [ "$ctl" = deadlock ]; then
+    echo "  PASS  syu_initover: bar.init over 32 parked arrivals completes at once, releases lanes 0-23 and carries 24-31; a second init they do not meet waits for the next arrive, 64 words and 5 epochs exact (SA-23 (2); control: no re-check, $ctl)"
+  else
+    echo "  FAIL  syu_initover: got '${got:0:60}... ${got#* | }', out1 '${w1:0:40}', want '... ${want#* | }' (control: '$ctl')"; ok=1
+  fi
+  want="$(for l in $(seq 0 31); do echo -n "$((l < 16 ? 0 : 100 + l % 16)) "; done | xargs) | 0 0 1 0 1 1"
+  got=$(sy_run partexit 64 2); ctl=$(sy_run partexit 64 2 -ccv-test-bar-no-exit)
+  if [ "$got" = "$want" ] && [ "$ctl" = deadlock ]; then
+    echo "  PASS  syu_partexit: lanes 0-15 of warp 0 exit while lanes 16-31 and warp 1 wait at the default barrier, and the exit completes the phase, words and epochs exact (SA-23 (5); control: bar-no-exit, $ctl)"
+  else
+    echo "  FAIL  syu_partexit: got '${got:0:60}... ${got#* | }', want '... ${want#* | }' (control: '$ctl')"; ok=1
+  fi
+  return $ok
+}
 run_bar_epochs() {
   # SA-22 (b), TI-859: -bar-epochs writes each allocated barrier's final
   # Epoch as '<ctaid> <id> <epoch>'. The control writes the launch state.
@@ -447,6 +495,7 @@ run_barphase || fail=1
 run_formatk_points || fail=1
 run_barwait_unarrived || fail=1
 run_bar_epochs || fail=1
+run_syu_sa23 || fail=1
 run_reserved_illegal || fail=1
 run_unread_illegal || fail=1
 
