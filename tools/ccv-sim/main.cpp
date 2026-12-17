@@ -166,6 +166,11 @@ static cl::opt<int> TestStarveWarp("ccv-test-starve-warp", cl::init(-1), cl::Hid
 static cl::opt<bool> TestIgnoreCount("ccv-test-bar-ignore-count", cl::Hidden,
     cl::desc("make bar.init a no-op, as before O-74, to test that it is "
              "caught"));
+// SA-1's control for test/barphase.s: bar.wait.phase passes on the other
+// parity, as PTX's try_wait.parity reads its operand (CP-100).
+static cl::opt<bool> TestBarPhaseInvert("ccv-test-bar-phase-invert", cl::Hidden,
+    cl::desc("invert bar.wait.phase's parity compare, to test that the "
+             "parity sense is caught"));
 static cl::opt<uint64_t> CodeBase("code-base", cl::init(0x1000),
                                   cl::desc("load address for the kernel"));
 static cl::opt<uint64_t> Entry(
@@ -411,6 +416,7 @@ int main(int argc, char **argv) {
     I.Cta = &Warps;
   I.TestWarpBarrier = TestWarpBarrier;
   I.TestIgnoreCount = TestIgnoreCount;
+  I.TestBarPhaseInvert = TestBarPhaseInvert;
   std::map<uint64_t, uint64_t> NoopPCs;
   if (NoopWidthPCs)
     I.NoopWidthPCs = &NoopPCs;

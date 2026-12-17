@@ -1179,6 +1179,86 @@ def export_m0(out, tmp):
     return bad
 
 
+def export_barphase(out, tmp):
+    """SA-1 (CP-98, CP-100): test/barphase.s, hand-written since the compiler
+    emits no bar.wait.phase. One CTA of two warps on a counted barrier: one
+    arrive split across two phases, diverged groups arriving in different
+    phases, a warp waiting by parity 1, 0, 1 without arriving."""
+    name, src_path, T = "barphase", "test/barphase.s", 64
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    src = open(os.path.join(ROOT, src_path)).read()
+    open(f"{d}/kernel.s", "w").write(
+        f"# {name}: {src_path}, by hand (the compiler emits no bar.wait.phase);\n"
+        "# ccv-as source. Load at ccv-sim's -code-base; entry at offset 0.\n" + src)
+    subprocess.run([sys.executable, f"{ROOT}/tools/ccv-as.py", JSON, f"{d}/kernel.s",
+                    f"{d}/kernel.bin"], check=True, capture_output=True)
+    want = ([100 + l for l in range(32)] + [200 + l if l < 8 else 0 for l in range(32)]
+            + [300 + l if l >= 16 else 0 for l in range(32)])
+    at = 6 << 16
+
+    def go(extra, oracle=None):
+        args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-cta", "-ctaid", "0",
+                "-dump", f"{at:#x},{3 << 16},{tmp}/bp.bin", *extra]
+        if oracle:
+            args += ["-oracle", oracle]
+        r = subprocess.run(args, capture_output=True, text=True)
+        if r.returncode:
+            return None, (r.stderr or r.stdout).strip()
+        raw = open(f"{tmp}/bp.bin", "rb").read()
+        return [struct.unpack_from("<I", raw, (w << 16) + 4 * l)[0]
+                for w in range(3) for l in range(32)], ""
+
+    ops, issued, wrong = collections.Counter(), 0, []
+    got, err = go([], f"{tmp}/bp.jsonl")
+    if got is None:
+        wrong.append(f"the CTA did not run: {err}")
+    else:
+        for w in range(T // 32):
+            for line in open(f"{tmp}/bp.jsonl" if w == 0 else f"{tmp}/bp.{w}.jsonl"):
+                if line.startswith('{"seq"'):
+                    issued += 1
+                    ops[json.loads(line)["op"]] += 1
+        bad_at = next((i for i in range(96) if got[i] != want[i]), None)
+        if bad_at is not None:
+            wrong.append(f"[{at + ((bad_at >> 5) << 16) + 4 * (bad_at & 31):#x}] = "
+                         f"{got[bad_at]}, want {want[bad_at]}")
+    got0, err0 = go(["-ccv-test-bar-phase-invert"])
+    if got0 == want:
+        wrong.append("control: with the parity compare inverted every word was still right")
+    ctl = "deadlocks" if got0 is None and "deadlock" in err0 else (
+        "reads early" if got0 is not None else f"fails ({err0[:60]})")
+    with open(f"{d}/launch.txt", "w") as f:
+        f.write(f"# {name}: {src_path}: one CTA of two warps (SA-1; CP-98, CP-100).\n"
+                "# Barrier 1 counts 24: warp 0's one 32-lane arrive ends phase 0 (lanes 0-15,\n"
+                "# after warp 1's lanes 0-7) and opens phase 1 (lanes 16-31); warp 0's diverged\n"
+                "# groups then arrive in phases 1 (lanes 0-7) and 2 (lanes 16-31, after\n"
+                "# bar.wait.phase parity 0). Warp 1 waits by bar.wait.phase without arriving:\n"
+                "# parity 1, 0, then 1 (a predicate's lane bit: 1 waits for an odd count of\n"
+                "# completions, the inverse of PTX try_wait.parity). Barrier 1 completes 3 times.\n"
+                f"# ccv-sim kernel.bin -threads {T} -cta -ctaid 0; no launch block, no pokes; the\n"
+                "# two warps' records are oracle.jsonl and oracle.1.jsonl. out0, out1, out2 are\n"
+                "# 32 words each at 0x60000, 0x70000, 0x80000: 100 + l; 200 + l for l < 8, else 0;\n"
+                "# 300 + l for l >= 16, else 0 -- checked exactly (export-kernels.py). Under\n"
+                "# ccv-sim -ccv-test-bar-phase-invert a wait passes early or the CTA deadlocks.\n")
+        f.write(f"threads {T}\nwarps {T // 32}\nctas 1\n")
+        f.write("# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).\n"
+                "frame 0\n# By hand, no .ccv_kinfo: no .shared; barrier IDs 0-3.\n"
+                "shared 0\nbarriers 4\n")
+        f.write("cta 0\n")
+    with open(f"{d}/ops.txt", "w") as f:
+        f.write(f"# {name}: opcodes issued by the launch's one CTA of two warps, "
+                f"by ccv-sim's names; {issued} issue groups\n")
+        f.writelines(f"{o:<18} {c}\n" for o, c in sorted(ops.items()))
+    if wrong:
+        print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+        return 1
+    print(f"  PASS  {name}: one CTA of two warps, a counted arrive split across phases and "
+          f"bar.wait.phase by parity 1/0/1, 96 words exact; {len(ops)} opcodes, {issued} issue "
+          f"groups; with the parity inverted it {ctl}")
+    return 0
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1192,6 +1272,7 @@ def main():
         bad |= export_l1(out, tmp)
         bad |= export_colwalk(out, tmp)
         bad |= export_spinwarp(out, tmp)
+        bad |= export_barphase(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)

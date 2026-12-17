@@ -2278,7 +2278,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     forEachLane([&](unsigned L) {
       if (!((G >> L) & 1)) return;     // guarded off: not waiting
       unsigned Want = (W.Pred[Ps] >> L) & 1;
-      if ((B.Epoch & 1) != Want)
+      if (((B.Epoch & 1) != Want) != TestBarPhaseInvert)
         Blocked |= 1u << L;
     });
     if (Blocked) {
