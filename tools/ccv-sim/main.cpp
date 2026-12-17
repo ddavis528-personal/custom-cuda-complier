@@ -179,6 +179,20 @@ static cl::opt<bool> TestWaitUnarrivedBlocks(
     "ccv-test-wait-unarrived-blocks", cl::Hidden,
     cl::desc("block a never-arrived lane's bar.wait until the first "
              "completion, to test that O-99 is caught"));
+// FA-28 (2)'s control: barrier IDs 16-63, bar.wait's [15:14] and fence
+// scopes 3-7 pass decode, as before.
+static cl::opt<bool> TestReservedLegal("ccv-test-reserved-legal", cl::Hidden,
+    cl::desc("let reserved barrier IDs, bar.wait bits and fence scopes "
+             "through, to test that F-ILLEGAL is caught"));
+// SA-22 (b), TI-859: the final Epoch of each allocated barrier, one line
+// '<ctaid> <id> <epoch>' per id, for the core's barriers_end. Every warp of a
+// -cta run holds the same Epoch (a completion retires the barrier for all).
+static cl::opt<std::string> BarEpochs("bar-epochs",
+    cl::desc("write each allocated barrier's final epoch to this file"),
+    cl::value_desc("file"));
+static cl::opt<bool> TestBarEpochsLaunch("ccv-test-bar-epochs-launch",
+    cl::Hidden, cl::desc("write -bar-epochs from the state at launch, to test "
+                         "that the final epochs are checked"));
 static cl::opt<uint64_t> CodeBase("code-base", cl::init(0x1000),
                                   cl::desc("load address for the kernel"));
 // O-98: code bounds are page-granular and the image lies in one aligned
@@ -456,6 +470,10 @@ int main(int argc, char **argv) {
   I.TestIgnoreCount = TestIgnoreCount;
   I.TestBarPhaseInvert = TestBarPhaseInvert;
   I.TestWaitUnarrivedBlocks = TestWaitUnarrivedBlocks;
+  I.TestReservedLegal = TestReservedLegal;
+  std::vector<uint64_t> LaunchEpochs;
+  for (unsigned Id = 0; Id != I.BarrierCount; ++Id)
+    LaunchEpochs.push_back(Warps.front().Bar[Id].Epoch);
   std::map<uint64_t, uint64_t> NoopPCs;
   if (NoopWidthPCs)
     I.NoopWidthPCs = &NoopPCs;
@@ -1256,6 +1274,16 @@ int main(int argc, char **argv) {
       uint32_t V = I.Mem.peek32(Addr + K);
       std::fwrite(&V, 4, 1, Out);
     }
+    std::fclose(Out);
+  }
+  if (!BarEpochs.empty()) {
+    std::FILE *Out = std::fopen(BarEpochs.c_str(), "w");
+    if (!Out) { errs() << "error: cannot write " << BarEpochs << "\n"; return 1; }
+    for (unsigned Id = 0; Id != I.BarrierCount; ++Id)
+      std::fprintf(Out, "%u %u %llu\n", unsigned(CtaId), Id,
+                   (unsigned long long)(TestBarEpochsLaunch
+                                            ? LaunchEpochs[Id]
+                                            : Warps.front().Bar[Id].Epoch));
     std::fclose(Out);
   }
   for (auto [PC, N] : NoopPCs)

@@ -23,10 +23,10 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 None. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-O-99 (12-17): IS db5ba07 merged; ccv-sim passes a never-arrived lane's bar.wait at once (F-219, fbc6bdd, pushed); barwait-unarrived exported; released this head. Before it a6253e6 (handoff), 22aaece release (src 3d32cb2). Older: CP/history.md.
+F-220/F-221 (12-17): ccv-sim -bar-epochs FILE (SA-22 (b), TI-859) and F-ILLEGAL for barrier IDs 16-63, bar.wait [15:14], fence scopes 3-7 (FA-28 (2)); gated, then released. Before it O-99 (12-17), released 3b64540 (src daef3e5): IS db5ba07 merged; ccv-sim passes a never-arrived lane's bar.wait at once (F-219, fbc6bdd, pushed); barwait-unarrived exported; released this head. Before it a6253e6 (handoff), 22aaece release (src 3d32cb2). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 184, IS 238, FA 44 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 802, OI 576, DA 152, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 29 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
+CP 184, IS 238, FA 61 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 849, OI 576, DA 152, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 29 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
@@ -36,6 +36,7 @@ Notes behind it, sessions and tab ids: CP/register.md.
 0c. RA-222 (LANE op semantics): CP-99 (rev 176) answers with a notice to RA: FP8/narrow formats per ISA §4 (O-53, O-56, O-66); sections are byte positions, no per-section predicate in the ISA (sec_pred_out is TI's/IS's); SFU checked within O-70's bound, not bitwise; lg2 reduction is the lane's, sin/cos beyond ±π needs none. Nothing open unless RA asks.
 0d. Done 12-17: IS-30 (CP-103) and O-98 (CP-104) released e6a9217; IS accepted both (IS rev 235) and wrote the page size into O-98 as an implementation parameter (9395f1d, merged). Nothing open.
 0e. SA re:CP-101 (SA rev 8): barphase taken as an SYU M0 kernel; SYU-Q2 (a never-arrived lane's plain bar.wait: SYU answers at once, ccv-sim blocks until the next completion) will reach IS and CP later, in SA's grilling. Nothing asked yet.
+0g. F-220/F-221 built for CP-108's promises; after the release, a row (CP-109) with the hash, notices to TI and FA. FA-28 (1) (arrive [15:14], fence [15:13], ret, exit, unused fields) waits on IS.
 0f. Done 12-17: SA-15 (b) = O-99 (Daniel in IS's session; no DA-tab row records it, DA rev 152): ccv-sim changed (F-219), barwait-unarrived exported, CP-108 answers IS re:SA-21 (SI's reference) and SA-22 (b),(c), SA-23 (b),(c), with notices to SA and IS. Offered: -bar-epochs (final Epoch per barrier id) if TI takes SA-22 (a); hand .s kernels for SA-23 (1),(2),(5) if asked.
 1. Nothing else asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).

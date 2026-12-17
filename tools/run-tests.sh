@@ -280,6 +280,49 @@ run_barwait_unarrived() {
     echo "  FAIL  barwait-unarrived: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
   fi
 }
+run_bar_epochs() {
+  # SA-22 (b), TI-859: -bar-epochs writes each allocated barrier's final
+  # Epoch as '<ctaid> <id> <epoch>'. The control writes the launch state.
+  python3 "$AS" "$JSON" test/barepochs.s "$TMP/be.bin" >/dev/null || return 1
+  local want got ctl
+  want="2 0 2 2 1 0 2 2 0 2 3 3 2 4 0 2 5 1 2 6 0 2 7 0"
+  be_run() {
+    rm -f "$TMP/be.txt"
+    "$SIM" "$TMP/be.bin" -threads 64 -cta -barriers 8 -ctaid 2 -bar-epochs "$TMP/be.txt" "$@" >/dev/null 2>&1
+    [ -f "$TMP/be.txt" ] && xargs < "$TMP/be.txt"
+  }
+  got=$(be_run); ctl=$(be_run -ccv-test-bar-epochs-launch)
+  if [ "$got" = "$want" ] && [ -n "$ctl" ] && [ "$ctl" != "$want" ]; then
+    echo "  PASS  -bar-epochs writes each allocated barrier's final epoch, 8 lines exact (SA-22 (b), TI-859; control: $ctl)"
+  else
+    echo "  FAIL  bar-epochs: got '$got', want '$want' (control: '$ctl')"; return 1
+  fi
+}
+run_reserved_illegal() {
+  # FA-28 (2), §12.3: barrier IDs 16-63 (O-59), bar.wait's [15:14] and fence
+  # scopes 3-7 (O-73) are F-ILLEGAL at decode, ahead of F-BARRIER; legal
+  # neighbours are not. Run with -barriers 4. The control lets the reserved
+  # ones through, to F-BARRIER or no fault.
+  local ins want got ctl n=0 bad=0 i=0 ctlbad=0
+  for ins in "C_BAR_ARRIVE 16|F-ILLEGAL|F-BARRIER" "C_BAR_WAIT 63|F-ILLEGAL|F-BARRIER" \
+             "C_BAR_WAIT 64|F-ILLEGAL|none" "C_BAR_WAIT 128|F-ILLEGAL|none" \
+             "BAR_INIT 16, 32|F-ILLEGAL|F-BARRIER" "BAR_WAIT_PHASE 1, 16, 1|F-ILLEGAL|F-BARRIER" \
+             "C_FENCE 3|F-ILLEGAL|none" "C_FENCE 7|F-ILLEGAL|none" \
+             "C_FENCE 2|none|none" "C_BAR_WAIT 15|F-BARRIER|F-BARRIER" "C_BAR_ARRIVE 3|none|none"; do
+    i=$((i + 1))
+    printf '        %s\n        C_EXIT 0\n' "${ins%%|*}" > "$TMP/ri.s"
+    python3 "$AS" "$JSON" "$TMP/ri.s" "$TMP/ri.bin" >/dev/null || return 1
+    want=${ins#*|}
+    got=$("$SIM" "$TMP/ri.bin" -barriers 4 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    ctl=$("$SIM" "$TMP/ri.bin" -barriers 4 -ccv-test-reserved-legal 2>&1 | grep -oP 'FAULT \K\S+'); ctl=${ctl:-none}
+    n=$((n + 1))
+    [ "$got" = "${want%%|*}" ] || { echo "  FAIL  reserved-illegal: '${ins%%|*}' got $got, want ${want%%|*}"; bad=1; }
+    [ "$ctl" = "${want#*|}" ] || { echo "  FAIL  reserved-illegal control: '${ins%%|*}' got $ctl, want ${want#*|}"; bad=1; }
+    [ "$got" != "$ctl" ] && ctlbad=$((ctlbad + 1))
+  done
+  [ $bad = 0 ] || return 1
+  echo "  PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, $n cases (FA-28 (2); control differs in $ctlbad)"
+}
 run_pmov_merge() {
   # RA-19 (invariant 10, O-62): a diverged group's pmov #lanemask leaves the
   # other group's lanes alone. The control is the ungated write.
@@ -300,6 +343,8 @@ run_pmov_merge || fail=1
 run_collectives || fail=1
 run_barphase || fail=1
 run_barwait_unarrived || fail=1
+run_bar_epochs || fail=1
+run_reserved_illegal || fail=1
 
 # --- one warp of a CTA of several (TI-29) ----------------------------------
 run_warp() {
@@ -660,7 +705,7 @@ run_load_dump || fail=1
 # Each case names the record it must produce. A fault exits 3, distinct from a
 # simulator error (1), so the status is checked too.
 run_faults() {
-  local bad=0 t want out rc
+  local bad=0 t want out rc extra
   for pair in "precise:FAULT F-ALIGN  pc=0x1018  lanes=aaaaaaaa  addr=0x50005" \
               "gated:" \
               "gated-on:FAULT F-ALIGN  pc=0x100c  lanes=ffffffff  addr=0x50001" \
@@ -671,7 +716,8 @@ run_faults() {
               "barrier:FAULT F-BARRIER  pc=0x1000  lanes=ffffffff"; do
     t=${pair%%:*}; want=${pair#*:}
     python3 "$AS" "$JSON" "test/faults/$t.s" "$TMP/f.bin" >/dev/null || { bad=1; continue; }
-    out=$("$SIM" "$TMP/f.bin" -poke 0x50000=57005 -peek 0x50000 2>&1); rc=$?
+    extra=; [ "$t" = barrier ] && extra="-barriers 15"
+    out=$("$SIM" "$TMP/f.bin" $extra -poke 0x50000=57005 -peek 0x50000 2>&1); rc=$?
     if [ -z "$want" ]; then
       if [ $rc -ne 0 ] || grep -q FAULT <<< "$out"; then
         echo "    $t: faulted or failed where nothing executes the access: $out"; bad=1; fi

@@ -995,6 +995,38 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       }
   };
 
+  // ---- F-ILLEGAL for reserved fields and values (§12.3; FA-28 (2)) -------
+  // Decode, whole instruction, independent of the predicate, and ahead of
+  // F-BARRIER: barrier IDs 16-63 are reserved (O-59), as are bar.wait's
+  // [15:14] and fence scopes 3-7 (O-73). -ccv-test-reserved-legal lets them
+  // through, as before.
+  if (!TestReservedLegal) {
+    bool Illegal = false;
+    switch (Op) {
+    case CCV::BAR_INIT: case CCV::C_BAR_ARRIVE:
+      Illegal = (unsigned(MI.getOperand(0).getImm()) & 0x3f) >= 16;
+      break;
+    case CCV::C_BAR_WAIT: {
+      unsigned P = unsigned(MI.getOperand(0).getImm());
+      Illegal = (P & 0x3f) >= 16 || (P >> 6) != 0;
+      break;
+    }
+    case CCV::BAR_WAIT_PHASE:
+      Illegal = (unsigned(MI.getOperand(1).getImm()) & 0x3f) >= 16;
+      break;
+    case CCV::C_FENCE:
+      Illegal = (unsigned(MI.getOperand(0).getImm()) & 7) >= 3;
+      break;
+    default: break;
+    }
+    if (Illegal) {
+      Result F{Result::Fault, 0};
+      F.Cause = "F-ILLEGAL";
+      F.TakenMask = Mask;
+      return F;
+    }
+  }
+
   // ---- F-BARRIER (ISA v1.9 O-59): dispatch stage, whole instruction ------
   // A CTA has at most 16 barriers; an ID at or above its allocated count names
   // nothing. The ID is an immediate, so the check is exact at dispatch and
