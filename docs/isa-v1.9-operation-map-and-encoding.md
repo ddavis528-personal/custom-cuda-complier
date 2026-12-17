@@ -303,8 +303,8 @@ changes.
 
 ### Unallocated Format K bits and unused register fields are reserved (O-100; FA-28)
 
-Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `fence`, `vote`)
-and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
+Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `fence`, `vote`,
+`ballot`) and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
 are reserved: must be zero, `F-ILLEGAL` at decode (§3, §12). The compiler emits zeros there.
 
 ### Still open
@@ -842,8 +842,8 @@ opcode-defined, as in Format B.
 
 **Bits of `[15:8]` that a row leaves unallocated are reserved (O-100).** They are
 `chwidth`'s `[15:14]`, `bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, all of `exit`'s `[15:8]`,
-`fence`'s `[15:13]`, and `vote.any`'s and `vote.all`'s `[15:13]`; `bar.wait`'s two spare bits
-are reserved in its row.
+`fence`'s `[15:13]`, `vote.any`'s and `vote.all`'s `[15:13]`, and `ballot`'s `[11]`;
+`bar.wait`'s two spare bits are reserved in its row.
 
 **Predicate logic — points 60–63.** The only predicate-to-predicate operations in the
 ISA. Both sources carry a 2-bit address and a negate bit, in the same shape as the
@@ -3791,7 +3791,7 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
-**O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]` and `vote`'s `[15:13]`), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
+**O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]`, `vote`'s `[15:13]` and `ballot`'s `[11]`, the last named in the lists after the decision, CP-112), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
 
 **O-99 — A `bar.wait #id` from a lane that never arrived passes at once — decided in 1.9.** SA-15 (b), from SA. The ISA said what the compressed `bar.wait #id` does for a lane that last arrived in the current or an earlier phase, but not for a lane that has never arrived at that barrier since its CTA started (O-88). Daniel decided it in IS's session on 2026-12-17, answering IS's question: "Pass at once (Recommended)". Adopted (§3, beside Format E's barriers): such a lane has no pending arrival to retire (O-27), so it leaves the wait at once, as a lane whose last arrival's phase has completed does. Cost: none in the encoding or in hardware state. ccv-sim, which blocks such a lane until the current phase completes, changes to match (CP). What lost: blocking until the current phase completes, which needs a per-lane ever-arrived bit for every barrier and gives a wait from a lane that never arrived a meaning no CUDA program relies on.
 
