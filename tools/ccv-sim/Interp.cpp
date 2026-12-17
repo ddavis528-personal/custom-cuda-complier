@@ -120,29 +120,45 @@ void Interp::initBarrier(Warp &W, unsigned Id, unsigned N) {
   }
   if (TestInitNoRecheck)               // SA-23 (2)'s control: the arrivals
     return;                            // made are not re-checked
-  // At once: the arrivals already made meet the new count, the first n
-  // complete the phase and the rest are the next phase's, as if each had
-  // arrived after it -- repeatedly, if they fill it too.
-  while (C.Arrivals.size() >= C.Count) {
-    std::vector<std::pair<Warp *, unsigned>> Carry(
-        C.Arrivals.begin() + C.Count, C.Arrivals.end());
-    auto one = [&](Warp &X) {
-      X.Bar[Id].Arrived = 0;
-      ++X.Bar[Id].Epoch;
-      X.Stalled = 0;
-    };
-    if (Cta)
-      std::for_each(Cta->begin(), Cta->end(), one);
-    else
-      one(W);
-    C.Arrivals.clear();
-    for (auto [X, L] : Carry) {
-      auto &B = X->Bar[Id];
-      B.ArrivalEpoch[L] = int64_t(B.Epoch);
-      B.Arrived |= 1u << L;
-      C.Arrivals.push_back({X, L});
+  // O-102: the arrivals already made meet the new count, so the phase
+  // completes at once with all of them; none carries into the next phase
+  // (it may complete with more than n). Arrivals after the init carry past
+  // the nth as O-74 has it (arrive()).
+  if (C.Arrivals.size() < C.Count)
+    return;
+  if (TestInitCarry) {                 // O-102's control: the old rule, the
+    while (C.Arrivals.size() >= C.Count) {   // first n complete, the rest
+      std::vector<std::pair<Warp *, unsigned>> Carry(   // carry, repeatedly
+          C.Arrivals.begin() + C.Count, C.Arrivals.end());
+      auto one = [&](Warp &X) {
+        X.Bar[Id].Arrived = 0;
+        ++X.Bar[Id].Epoch;
+        X.Stalled = 0;
+      };
+      if (Cta)
+        std::for_each(Cta->begin(), Cta->end(), one);
+      else
+        one(W);
+      C.Arrivals.clear();
+      for (auto [X, L] : Carry) {
+        auto &B = X->Bar[Id];
+        B.ArrivalEpoch[L] = int64_t(B.Epoch);
+        B.Arrived |= 1u << L;
+        C.Arrivals.push_back({X, L});
+      }
     }
+    return;
   }
+  auto one = [&](Warp &X) {
+    X.Bar[Id].Arrived = 0;
+    ++X.Bar[Id].Epoch;
+    X.Stalled = 0;
+  };
+  if (Cta)
+    std::for_each(Cta->begin(), Cta->end(), one);
+  else
+    one(W);
+  C.Arrivals.clear();
 }
 
 /// O-69: lane L's byte B of the warp's interleaved spill frame.

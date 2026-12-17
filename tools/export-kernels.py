@@ -1349,15 +1349,16 @@ SYU_SA23 = {
         "# Under ccv-sim -ccv-test-bar-count-drop barrier 1 ends at Epoch 4."),
     "syu_initover": (
         "test/syu-initover.s", 64, 5, 0,
-        {6: [100 + l if l < 24 else 400 + l for l in range(32)],
-         7: [100 + l if l < 24 else 0 for l in range(32)]},
-        [0, 0, 2, 1, 1], "-ccv-test-bar-init-no-recheck", "lets bar.init skip the arrivals made",
-        "SA-23 (2), O-74: warp 1 arrives at barrier 2 under count 0 and parks on its\n"
-        "# wait; warp 0 runs bar.init 2, 24 over the 32 arrivals, which completes phase 0\n"
-        "# at once, releases lanes 0-23 and carries 24-31 into phase 1; a second\n"
-        "# bar.init 2, 40 is not met until warp 0's own arrive (8 + 32). out0 (0x60000)\n"
-        "# and out1 (0x70000) are 32 words each. Under ccv-sim\n"
-        "# -ccv-test-bar-init-no-recheck the CTA deadlocks."),
+        {6: [100 + l for l in range(32)],
+         7: [100 + l for l in range(32)]},
+        [0, 0, 3, 1, 1], "-ccv-test-bar-init-carry", "lets a met bar.init carry arrivals past the nth",
+        "SA-23 (2), O-74 with O-102: warp 1 arrives at barrier 2 under count 0 and parks\n"
+        "# on its wait; warp 0 runs bar.init 2, 24 over the 32 arrivals, which completes\n"
+        "# phase 0 at once with all 32 (none carries) and releases warp 1. Warp 0's own\n"
+        "# arrive at count 24 completes phase 1 and carries lanes 24-31 (O-74), and\n"
+        "# bar.init 2, 4 over those 8 completes phase 2 with all 8. out0 (0x60000) and\n"
+        "# out1 (0x70000) are 32 words each. Under ccv-sim -ccv-test-bar-init-carry (the\n"
+        "# rule before O-102) or -ccv-test-bar-init-no-recheck the CTA deadlocks."),
     "syu_partexit": (
         "test/syu-partexit.s", 64, 2, 0,
         {6: [0 if t < 16 else 100 + t % 16 for t in range(64)]},
