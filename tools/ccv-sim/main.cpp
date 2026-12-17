@@ -189,6 +189,9 @@ static cl::opt<bool> TestCountDrop("ccv-test-bar-count-drop", cl::Hidden,
 static cl::opt<bool> TestInitNoRecheck("ccv-test-bar-init-no-recheck",
     cl::Hidden, cl::desc("let bar.init leave the arrivals already made "
                          "unchecked, to test that it is caught"));
+static cl::opt<bool> TestInitCarry("ccv-test-bar-init-carry", cl::Hidden,
+    cl::desc("let a met bar.init complete only the first n arrivals and carry "
+             "the rest (the rule before O-102), to test that it is caught"));
 static cl::opt<bool> TestBarNoExit("ccv-test-bar-no-exit", cl::Hidden,
     cl::desc("re-check no barrier when lanes exit, to test that an exit's "
              "coverage is caught"));
@@ -510,6 +513,7 @@ int main(int argc, char **argv) {
   I.TestWaitUnarrivedBlocks = TestWaitUnarrivedBlocks;
   I.TestCountDrop = TestCountDrop;
   I.TestInitNoRecheck = TestInitNoRecheck;
+  I.TestInitCarry = TestInitCarry;
   I.TestReservedLegal = TestReservedLegal;
   I.TestKSignedImm = TestKSignedImm;
   std::vector<uint64_t> LaunchEpochs;

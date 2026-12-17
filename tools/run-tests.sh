@@ -307,17 +307,16 @@ run_syu_sa23() {
   else
     echo "  FAIL  syu_barcount1: got '${got:0:60}... ${got#* | }', want '... ${want#* | }' (control: '${ctl#* | }')"; ok=1
   fi
-  want="$(for l in $(seq 0 31); do echo -n "$((l < 24 ? 100 + l : 400 + l)) "; done | xargs) | 0 0 0 0 1 0 0 2 2 0 3 1 0 4 1"
-  got=$(sy_run initover 64 5); ctl=$(sy_run initover 64 5 -ccv-test-bar-init-no-recheck)
-  local w1
+  want="$(seq 100 131 | xargs) | 0 0 0 0 1 0 0 2 3 0 3 1 0 4 1"
+  got=$(sy_run initover 64 5); ctl=$(sy_run initover 64 5 -ccv-test-bar-init-carry)
+  local w1 ctl2
+  ctl2=$(sy_run initover 64 5 -ccv-test-bar-init-no-recheck)
   w1=$("$SIM" "$TMP/sy-initover.bin" -threads 64 -cta -barriers 5 -dump 0x70000,128,"$TMP/sy.d1" >/dev/null 2>&1 \
        && od -An -v -tu4 "$TMP/sy.d1" | xargs)
-  local w1want
-  w1want=$(for l in $(seq 0 31); do echo -n "$((l < 24 ? 100 + l : 0)) "; done | xargs)
-  if [ "$got" = "$want" ] && [ "$w1" = "$w1want" ] && [ "$ctl" = deadlock ]; then
-    echo "  PASS  syu_initover: bar.init over 32 parked arrivals completes at once, releases lanes 0-23 and carries 24-31; a second init they do not meet waits for the next arrive, 64 words and 5 epochs exact (SA-23 (2); control: no re-check, $ctl)"
+  if [ "$got" = "$want" ] && [ "$w1" = "$(seq 100 131 | xargs)" ] && [ "$ctl" = deadlock ] && [ "$ctl2" = deadlock ]; then
+    echo "  PASS  syu_initover: bar.init over 32 parked arrivals completes the phase at once with all 32 (O-102), an arrive past the count carries its later lanes and a second init over them completes with all 8, 64 words and 5 epochs exact (SA-23 (2); controls: init-carry $ctl, no re-check $ctl2)"
   else
-    echo "  FAIL  syu_initover: got '${got:0:60}... ${got#* | }', out1 '${w1:0:40}', want '... ${want#* | }' (control: '$ctl')"; ok=1
+    echo "  FAIL  syu_initover: got '${got:0:60}... ${got#* | }', out1 '${w1:0:40}', want '... ${want#* | }' (controls: '$ctl', '$ctl2')"; ok=1
   fi
   want="$(for l in $(seq 0 31); do echo -n "$((l < 16 ? 0 : 100 + l % 16)) "; done | xargs) | 0 0 1 0 1 1"
   got=$(sy_run partexit 64 2); ctl=$(sy_run partexit 64 2 -ccv-test-bar-no-exit)

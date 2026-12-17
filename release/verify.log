@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -219,7 +219,7 @@ checked 460 instructions
   PASS  barphase: one CTA of two warps, a counted arrive split across phases and bar.wait.phase by parity 1/0/1, 96 words exact; 16 opcodes, 72 issue groups; with the parity inverted it reads early
   PASS  barwait-unarrived: one CTA of two warps waits twice on a barrier it never arrived at and passes (O-99), 128 words exact; 7 opcodes, 26 issue groups; with the old blocking it deadlocks
   PASS  syu_barcount1: one CTA of 4 warps, 128 words and 3 final epochs exact; 11 opcodes, 60 issue groups; the control (drops an arrive's lanes past the nth) ends with epochs [0, 4, 1]
-  PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 14 opcodes, 52 issue groups; the control (lets bar.init skip the arrivals made) deadlocks
+  PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 13 opcodes, 33 issue groups; the control (lets a met bar.init carry arrivals past the nth) deadlocks
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
@@ -292,7 +292,7 @@ checked 460 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 228 findings and 100 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 229 findings and 102 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -346,7 +346,7 @@ checked 460 instructions
   PASS  bar.wait from a lane that never arrived passes at once, before and after another barrier completes, 128 words exact (O-99; control: error: deadlock -- 64 lanes blocked at a barrier with no lan)
   PASS  -bar-epochs writes each allocated barrier's final epoch, 8 lines exact (SA-22 (b), TI-859; control: 2 0 0 2 1 0 2 2 0 2 3 0 2 4 0 2 5 0 2 6 0 2 7 0)
   PASS  syu_barcount1: bar.init n = 1, 32 lanes in one arrive complete 32 phases, 4 warps end barrier 1 at epoch 128 (SA-23 (1); control: lanes past the nth dropped, epochs 0 0 0 0 1 4 0 2 1)
-  PASS  syu_initover: bar.init over 32 parked arrivals completes at once, releases lanes 0-23 and carries 24-31; a second init they do not meet waits for the next arrive, 64 words and 5 epochs exact (SA-23 (2); control: no re-check, deadlock)
+  PASS  syu_initover: bar.init over 32 parked arrivals completes the phase at once with all 32 (O-102), an arrive past the count carries its later lanes and a second init over them completes with all 8, 64 words and 5 epochs exact (SA-23 (2); controls: init-carry deadlock, no re-check deadlock)
   PASS  syu_partexit: lanes 0-15 of warp 0 exit while lanes 16-31 and warp 1 wait at the default barrier, and the exit completes the phase, words and epochs exact (SA-23 (5); control: bar-no-exit, deadlock)
   PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, 11 cases (FA-28 (2); control differs in 8)
   PASS  nonzero unread fields and Format K spare bits are F-ILLEGAL; ccv-as and the emitter zero them, 16 cases (O-100, FA-29 (1); control differs in 7)

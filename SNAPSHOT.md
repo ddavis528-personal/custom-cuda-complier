@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-17-37d1249
+# Snapshot snapshot-2026-12-17-a676cd0
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `37d1249233c56931fe6264afefd82ceb315d5773`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `a676cd0fc2bb60d9a98df7588d1f542378d4a233`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -24,7 +24,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `37d1249233c56931fe6264afefd82ceb315d5773` |
+| Source | `ccr-ea1c4e17-tem30u` @ `a676cd0fc2bb60d9a98df7588d1f542378d4a233` |
 | Built | 2026-12-17 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -78,8 +78,8 @@ b75b80e31a223cb17ae8a86993cc7275b6b63ae5a9609214ebd633e5cd6e08df  release/bench/
 0529582a0572b0828fefa8b9e57ba448529f16369affe535b1acbb20816662de  release/bench/sweep-decode.txt
 c511c0e4a15e8aeef93a9ec8c09f2871c52d975ca61c9c39d15e73cd0d25d925  release/bench/sweep-frames.txt
 28c14ebc8397a6ec18b69bcb5ebe93a64c94cd04b97c971dd526f78ff72f423b  release/bench/sweep-tiles.txt
-36e7a764731eccec8ac8457b9bce0e2f5b74a3566f7df4b82f346f46fdb705f5  release/bin/ccv-sim
-8fecd0320b5513be2e7f4d314f52c807c87d6b1985483e4931f633317654cc20  release/bin/ccv-sim.txt
+d0031e0450d438ef03c7f42ed261bba0eaf2dccc73764404e2ee17d6366e6f6b  release/bin/ccv-sim
+e5cf939e4930ed5c14a98cf68d39b72bf7f178736a9097abb2d02c6fc5e98f27  release/bin/ccv-sim.txt
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels/barphase/kernel.s
 bba1713fcb75c73e94204837f13ea41e6377aaea8596fd2a1f00a4270b6b4430  release/kernels/barphase/launch.txt
@@ -248,10 +248,10 @@ e5d00aeb8a5a7b7a5fb68cec5a1d1a5e555f8e75bdb63f1c0ea34b44a551de86  release/kernel
 4ae1e55047d596d69f1499997f09dc13e92258e53e2164110a796920f45f3b96  release/kernels/syu_barcount1/kernel.s
 bb7be41bfb8a2efcdb03afb0dfd607c6deb802ee75676cc2d3be83e19c500022  release/kernels/syu_barcount1/launch.txt
 3254415226c7078b476b71e102f0e393ca654da427a04b2ec5c34e69af68f791  release/kernels/syu_barcount1/ops.txt
-b61c3c7d461d299bcfcc1f05f42f4ba4adfe54a25c3060dbcf2633161bebbb99  release/kernels/syu_initover/kernel.bin
-803339b5f94b14bd8f4910b03b2f14a7c45d9b3281c08aff4d1a04717b133961  release/kernels/syu_initover/kernel.s
-cc4bd3b3dc358b8c8a61cc4544e525cdd87d40eeb16faf912192100a628c9785  release/kernels/syu_initover/launch.txt
-54d34f3f6eebcae8d0e7c3c51f163fab254df2dde81673b9c1fa7dfbd6ae9743  release/kernels/syu_initover/ops.txt
+6de1d023c55c4d59ec8b8ea62bb16afb1355ff773485be5ff9816d545952687d  release/kernels/syu_initover/kernel.bin
+c9ea2ef8f8bcfac7e006de094a08e24a558dfcb500796d50747d58f6e5a06801  release/kernels/syu_initover/kernel.s
+3c6f7cbe2ceec17f720a39ddc2477a7c9c39f85e4fcd1fa6eeb8e496731faf18  release/kernels/syu_initover/launch.txt
+615cfd1f7d3128b24d1ca56167cb851a89adf61a159097fbc48813da3c322313  release/kernels/syu_initover/ops.txt
 482a514cf36607a0a73cf4bb1644bb03169132b727aef6f74564c656a4f416ae  release/kernels/syu_partexit/kernel.bin
 507e368d5444f9aa58618363d300a528f03a148c00fed3c493fe1d5aca9a355c  release/kernels/syu_partexit/kernel.s
 bbbad5385a0c75b2e1a61fb678d4db31b096deac570248d9d6aeb0afff6144e0  release/kernels/syu_partexit/launch.txt
@@ -283,5 +283,5 @@ b5d939c29f9587bcbe177a7f125eba4f4184ab3e971a7053d451049323c6f285  release/kernel
 ae0f5db3387e19927bc77bbed19717e25291cdd07d6ffb636216a7b687af386f  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 2fc89097566002c110c5a04fb8106ea56bf839b7a224c287086fb673768983b8  release/kernels/vadd16_loop-128/ops.txt
-ea2e18c4e549da26d397b9a19c741923dfab7822a06c1bcb724fa561604795dd  release/verify.log
+26a6b0afd678b5761320b54c83f60b8d2fa664c5636bafc42545ff6d9c9dd462  release/verify.log
 ```
