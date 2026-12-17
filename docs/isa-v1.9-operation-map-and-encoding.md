@@ -303,9 +303,21 @@ changes.
 
 ### Unallocated Format K bits and unused register fields are reserved (O-100; FA-28)
 
-Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `fence`, `vote`)
-and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
+Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `fence`, `vote`,
+`ballot`) and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
 are reserved: must be zero, `F-ILLEGAL` at decode (§3, §12). The compiler emits zeros there.
+
+### Format K's imm4 is unsigned for every op (O-101; CP-112, IS-31, AR 571)
+
+Format K's 4-bit immediate is a zero-extended `uimm4` (0–15) for every op at points 32–47;
+`min.s` and `max.s` compare signed against it. A negative clamp bound uses the 32-bit form.
+No encoding changes.
+
+### A `bar.init` at or below the arrivals made completes with all of them (O-102; SA-29, IS-32, AR 573)
+
+If a `bar.init`'s count is at or below the arrivals already made in the current phase, the
+phase completes with all of them and none carries into the next (§3, Format E). The carry past
+the nth arrival stays as O-74 has it for arrivals made after the init. No encoding changes.
 
 ### Still open
 
@@ -837,13 +849,14 @@ offset (`rd` = data, `rs` = base). Precomputed-address access is common enough i
 coalesced kernels to be worth four opcode points.
 
 Points 32–47: `add`, `sub`, `and`, `or`, `xor`, `shl`, `shr`, `sra`, `min.s`, `max.s`,
-`mov` (small constant materialization), and 5 reserved. Immediate signedness is
-opcode-defined, as in Format B.
+`mov` (small constant materialization), and 5 reserved. Every Format K immediate is a
+zero-extended `uimm4`, 0–15, whatever its op (O-101); `min.s` and `max.s` compare signed
+against that zero-extended value, so a negative bound takes the 32-bit form.
 
 **Bits of `[15:8]` that a row leaves unallocated are reserved (O-100).** They are
 `chwidth`'s `[15:14]`, `bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, all of `exit`'s `[15:8]`,
-`fence`'s `[15:13]`, and `vote.any`'s and `vote.all`'s `[15:13]`; `bar.wait`'s two spare bits
-are reserved in its row.
+`fence`'s `[15:13]`, `vote.any`'s and `vote.all`'s `[15:13]`, and `ballot`'s `[11]`;
+`bar.wait`'s two spare bits are reserved in its row.
 
 **Predicate logic — points 60–63.** The only predicate-to-predicate operations in the
 ISA. Both sources carry a 2-bit address and a negate bit, in the same shape as the
@@ -1844,8 +1857,9 @@ mask is one arrival at its ID, in ascending lane order. A phase completes by one
   next phase's. This is PTX's `bar.arrive a, b` and mbarrier's phase count.
 
 `bar.init` applies at once. If the arrivals already made in the current phase meet the new
-count, the phase completes then; a `bar.init` at a phase boundary with nothing pending simply
-sets the next phase's count. A count no phase can reach, such as one above the CTA's thread
+count, the phase completes then, with all of them: none carries into the next phase, so such a
+phase may complete with more than n arrivals (O-102). A `bar.init` at a phase boundary with
+nothing pending simply sets the next phase's count. A count no phase can reach, such as one above the CTA's thread
 count, never completes, and the waiting lanes hang. That is defined behaviour, not a fault.
 
 The compressed `bar.wait #id` holds each of its lanes until the phase that lane last arrived in
@@ -3791,7 +3805,11 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
-**O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]` and `vote`'s `[15:13]`), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
+**O-102 — A `bar.init` at or below the arrivals already made completes the phase with all of them — decided in 1.9.** SA-29, from SA: O-74 fixes ascending lane order within one instruction, but when a `bar.init` drops the count below the arrivals already made in the phase, and those came from more than one instruction, the normative text never said which were the first n and which carried. O-74's log called it bounded nondeterminism, and SA showed an observable inversion: B arrives and then signals A, A arrives, and B's arrival carries while A's completes. An arrival is a release (O-95), which orders the warp's earlier accesses, not its later signal, so nothing makes B's arrival reach SYU first. IS put three options to AR and CP (IS-32): (A) any n complete and the rest carry; (B) happens-before order; (C) SA's alternative, where all of them complete and none carries. AR 573 favoured (C): it needs no order list, and (A) would not make SYU's context-ascending interim conform, since that interim can invert a happens-before. Daniel decided it in IS's session on 2026-12-17, answering IS's question: "(C) complete all, carry none (Recommended)". Adopted (§3, Format E): an init whose count is at or below the arrivals already made completes the phase with all of them and carries none; O-74's count rule gains that one exception, where a phase completes with more than n arrivals. Arrivals after the init carry past the nth as before. ccv-sim's initBarrier and SYU follow it. What lost: (B), which needs a fence on every arrive and a per-(slot, id) arrival sequence of up to 1,023 entries; and (A)'s free carry, which is nondeterministic. No encoding changes.
+
+**O-101 — Format K's imm4 is unsigned for every op — decided in 1.9.** CP-112 (a), from CP: the ISA said Format K's immediate signedness was opcode-defined, as in Format B, but named no rule for `min.s` and `max.s`, the two Format K ops with a signed compare. IS put it to AR first (IS-31); AR 571 answered for an unsigned `uimm4`: clamp bounds are mostly small positive numbers (`max(x,1)`, `min(x,7)`, `min(x,15)`), and one zero-extend rule for every Format K immediate, as `mov`'s already is, leaves DEC's Format K expander without a per-opcode extend select. Daniel decided it in IS's session on 2026-12-17, answering IS's question: "uimm4, signed compare (Recommended)". Adopted (§3 Format K): every Format K immediate is zero-extended to 0–15; `min.s` and `max.s` compare signed against that value. Cost: a negative bound takes the 32-bit form, 2 bytes more. What lost: a sign-extended −8..7 immediate for the signed ops, which would cover small negative bounds at the price of a per-opcode extend select and the bounds 8–15. No encoding changes; the compiler's encoding as it stands is unchanged.
+
+**O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]`, `vote`'s `[15:13]` and `ballot`'s `[11]`, the last named in the lists after the decision, CP-112), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
 
 **O-99 — A `bar.wait #id` from a lane that never arrived passes at once — decided in 1.9.** SA-15 (b), from SA. The ISA said what the compressed `bar.wait #id` does for a lane that last arrived in the current or an earlier phase, but not for a lane that has never arrived at that barrier since its CTA started (O-88). Daniel decided it in IS's session on 2026-12-17, answering IS's question: "Pass at once (Recommended)". Adopted (§3, beside Format E's barriers): such a lane has no pending arrival to retire (O-27), so it leaves the wait at once, as a lane whose last arrival's phase has completed does. Cost: none in the encoding or in hardware state. ccv-sim, which blocks such a lane until the current phase completes, changes to match (CP). What lost: blocking until the current phase completes, which needs a per-lane ever-arrived bit for every barrier and gives a wait from a lane that never arrived a meaning no CUDA program relies on.
 
@@ -4100,7 +4118,8 @@ answer, so mbarrier's is taken. b = 1024 needs no eleventh bit: it is legal only
 So the compiler emits count 0, and the 10-bit field stands. A `bar.init` while arrivals are
 pending was going to fault, since PTX leaves it undefined and so a fault costs CUDA nothing.
 But the check would be SYU's, and SYU has no fault path back to OOE (O-59), so the count applies
-at once instead. Against other warps' arrivals that is bounded nondeterminism. The same rows
+at once instead. Against other warps' arrivals that was bounded nondeterminism, until O-102
+made it complete with all of them. The same rows
 (TI-40) settled that a warp may have arrivals pending at several IDs, and diverged groups may
 wait at different IDs. That is legal CUDA from sm_70 and is ccv-sim's model, and a fault there
 could not be precise. AR's price for the exact SYU: 16 arrays of 32 × 32 bits for arrived lanes,
