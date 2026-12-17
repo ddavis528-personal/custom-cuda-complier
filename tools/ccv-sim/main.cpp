@@ -173,6 +173,12 @@ static cl::opt<bool> TestIgnoreCount("ccv-test-bar-ignore-count", cl::Hidden,
 static cl::opt<bool> TestBarPhaseInvert("ccv-test-bar-phase-invert", cl::Hidden,
     cl::desc("invert bar.wait.phase's parity compare, to test that the "
              "parity sense is caught"));
+// O-99's control for test/barwait-unarrived.s: a bar.wait from a lane that
+// never arrived blocks until the barrier's first completion, as before O-99.
+static cl::opt<bool> TestWaitUnarrivedBlocks(
+    "ccv-test-wait-unarrived-blocks", cl::Hidden,
+    cl::desc("block a never-arrived lane's bar.wait until the first "
+             "completion, to test that O-99 is caught"));
 static cl::opt<uint64_t> CodeBase("code-base", cl::init(0x1000),
                                   cl::desc("load address for the kernel"));
 // O-98: code bounds are page-granular and the image lies in one aligned
@@ -449,6 +455,7 @@ int main(int argc, char **argv) {
   I.TestWarpBarrier = TestWarpBarrier;
   I.TestIgnoreCount = TestIgnoreCount;
   I.TestBarPhaseInvert = TestBarPhaseInvert;
+  I.TestWaitUnarrivedBlocks = TestWaitUnarrivedBlocks;
   std::map<uint64_t, uint64_t> NoopPCs;
   if (NoopWidthPCs)
     I.NoopWidthPCs = &NoopPCs;

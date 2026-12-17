@@ -259,6 +259,27 @@ run_barphase() {
     echo "  FAIL  barphase: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
   fi
 }
+run_barwait_unarrived() {
+  # O-99 (SA-15 (b)): a bar.wait from a lane that never arrived passes at
+  # once, before and after another barrier's completion. The control blocks
+  # it as if the lane had arrived in phase 0, which deadlocks the CTA.
+  python3 "$AS" "$JSON" test/barwait-unarrived.s "$TMP/bu.bin" >/dev/null || return 1
+  local want got ctl t
+  want=$(for t in $(seq 0 63); do echo -n "$((100 + t)) "; done
+         for t in $(seq 0 63); do echo -n "$((200 + t)) "; done)
+  bu_run() {
+    rm -f "$TMP/bu.d"
+    "$SIM" "$TMP/bu.bin" -threads 64 -cta -dump 0x60000,512,"$TMP/bu.d" "$@" >"$TMP/bu.log" 2>&1 \
+      && [ -f "$TMP/bu.d" ] || { grep -m1 error "$TMP/bu.log" || head -1 "$TMP/bu.log"; return; }
+    od -An -v -tu4 "$TMP/bu.d" | xargs echo -n; echo -n " "
+  }
+  got=$(bu_run); ctl=$(bu_run -ccv-test-wait-unarrived-blocks)
+  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ]; then
+    echo "  PASS  bar.wait from a lane that never arrived passes at once, before and after another barrier completes, 128 words exact (O-99; control: ${ctl:0:60})"
+  else
+    echo "  FAIL  barwait-unarrived: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
+  fi
+}
 run_pmov_merge() {
   # RA-19 (invariant 10, O-62): a diverged group's pmov #lanemask leaves the
   # other group's lanes alone. The control is the ungated write.
@@ -278,6 +299,7 @@ run_pred_spill || fail=1
 run_pmov_merge || fail=1
 run_collectives || fail=1
 run_barphase || fail=1
+run_barwait_unarrived || fail=1
 
 # --- one warp of a CTA of several (TI-29) ----------------------------------
 run_warp() {

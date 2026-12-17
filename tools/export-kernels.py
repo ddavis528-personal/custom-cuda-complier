@@ -1259,6 +1259,81 @@ def export_barphase(out, tmp):
     return 0
 
 
+def export_barwait_unarrived(out, tmp):
+    """O-99 (SA-15 (b); SA-23 (4)): test/barwait-unarrived.s, by hand. One CTA
+    of two warps waits on barrier 1, which nothing ever arrives at, before and
+    after barrier 2 completes; each wait passes at once."""
+    name, src_path, T = "barwait-unarrived", "test/barwait-unarrived.s", 64
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    src = open(os.path.join(ROOT, src_path)).read()
+    open(f"{d}/kernel.s", "w").write(
+        f"# {name}: {src_path}, by hand (the compiler emits no wait without its\n"
+        "# arrive); ccv-as source. Load at ccv-sim's -code-base; entry at offset 0.\n" + src)
+    subprocess.run([sys.executable, f"{ROOT}/tools/ccv-as.py", JSON, f"{d}/kernel.s",
+                    f"{d}/kernel.bin"], check=True, capture_output=True)
+    want = [100 + t for t in range(T)] + [200 + t for t in range(T)]
+    at = 6 << 16
+
+    def go(extra, oracle=None):
+        args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-cta", "-ctaid", "0",
+                "-dump", f"{at:#x},{8 * T},{tmp}/bu.bin", *extra]
+        if oracle:
+            args += ["-oracle", oracle]
+        r = subprocess.run(args, capture_output=True, text=True)
+        if r.returncode:
+            return None, (r.stderr or r.stdout).strip()
+        raw = open(f"{tmp}/bu.bin", "rb").read()
+        return [struct.unpack_from("<I", raw, 4 * i)[0] for i in range(2 * T)], ""
+
+    ops, issued, wrong = collections.Counter(), 0, []
+    got, err = go([], f"{tmp}/bu.jsonl")
+    if got is None:
+        wrong.append(f"the CTA did not run: {err}")
+    else:
+        for w in range(T // 32):
+            for line in open(f"{tmp}/bu.jsonl" if w == 0 else f"{tmp}/bu.{w}.jsonl"):
+                if line.startswith('{"seq"'):
+                    issued += 1
+                    ops[json.loads(line)["op"]] += 1
+        bad_at = next((i for i in range(2 * T) if got[i] != want[i]), None)
+        if bad_at is not None:
+            wrong.append(f"[{at + 4 * bad_at:#x}] = {got[bad_at]}, want {want[bad_at]}")
+    got0, err0 = go(["-ccv-test-wait-unarrived-blocks"])
+    if got0 == want:
+        wrong.append("control: with a never-arrived wait blocking every word was still right")
+    ctl = "deadlocks" if got0 is None and "deadlock" in err0 else (
+        "reads early" if got0 is not None else f"fails ({err0[:60]})")
+    with open(f"{d}/launch.txt", "w") as f:
+        f.write(f"# {name}: {src_path}: one CTA of two warps (O-99; SA-15 (b), SA-23 (4)).\n"
+                "# Nothing ever arrives at barrier 1. Every lane waits on it (C_BAR_WAIT 1)\n"
+                "# without arriving, writes 100 + t at 0x60000 + 4t, meets the other warp at\n"
+                "# barrier 2 (default rule; 1 completion), waits on barrier 1 again, still\n"
+                "# never having arrived, and writes 200 + t at 0x60100 + 4t. Both waits on\n"
+                "# barrier 1 pass at once (O-99); barrier 1 never completes, barrier 2 once.\n"
+                f"# ccv-sim kernel.bin -threads {T} -cta -ctaid 0; no launch block, no pokes; the\n"
+                "# two warps' records are oracle.jsonl and oracle.1.jsonl. 128 words at 0x60000,\n"
+                "# checked exactly (export-kernels.py). Under ccv-sim\n"
+                "# -ccv-test-wait-unarrived-blocks (the wait blocks as before O-99) the CTA\n"
+                "# deadlocks.\n")
+        f.write(f"threads {T}\nwarps {T // 32}\nctas 1\n")
+        f.write("# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).\n"
+                "frame 0\n# By hand, no .ccv_kinfo: no .shared; barrier IDs 0-3.\n"
+                "shared 0\nbarriers 4\n")
+        f.write("cta 0\n")
+    with open(f"{d}/ops.txt", "w") as f:
+        f.write(f"# {name}: opcodes issued by the launch's one CTA of two warps, "
+                f"by ccv-sim's names; {issued} issue groups\n")
+        f.writelines(f"{o:<18} {c}\n" for o, c in sorted(ops.items()))
+    if wrong:
+        print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+        return 1
+    print(f"  PASS  {name}: one CTA of two warps waits twice on a barrier it never arrived "
+          f"at and passes (O-99), 128 words exact; {len(ops)} opcodes, {issued} issue groups; "
+          f"with the old blocking it {ctl}")
+    return 0
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1273,6 +1348,7 @@ def main():
         bad |= export_colwalk(out, tmp)
         bad |= export_spinwarp(out, tmp)
         bad |= export_barphase(out, tmp)
+        bad |= export_barwait_unarrived(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)

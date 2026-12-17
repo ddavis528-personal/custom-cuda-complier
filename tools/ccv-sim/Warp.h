@@ -278,7 +278,13 @@ struct Warp {
   struct BarrierState {
     uint32_t Arrived = 0;                     ///< lanes arrived this epoch
     uint64_t Epoch = 0;                       ///< completions so far
-    std::array<uint64_t, kLanes> ArrivalEpoch{}; ///< epoch each lane arrived in
+    /// Epoch each lane last arrived in; -1 until it first arrives, so a
+    /// bar.wait from a lane that never arrived passes at once (O-99).
+    std::array<int64_t, kLanes> ArrivalEpoch = [] {
+      std::array<int64_t, kLanes> A;
+      A.fill(-1);
+      return A;
+    }();
   };
   std::array<BarrierState, kBarriers> Bar{};
 
