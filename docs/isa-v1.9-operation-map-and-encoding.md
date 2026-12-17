@@ -54,7 +54,8 @@ every table). O-37's long form with `opcode[9:7]` = `000` raises `F-ILLEGAL`. A 
 at `chwidth`=4 raises `F-WIDTH`. A format code reserved at its register's width raises
 `F-FORMAT`. Execute-stage faults are raised only for lanes in issue mask ∩ predicate, which is
 the rule bounds-guarded loads depend on. A misaligned or out-of-image PC, including a `ret` to
-an odd offset, raises `F-FETCH`.
+an odd offset, raises `F-FETCH`, and so does an instruction whose start or end page lies outside
+the kernel's code bounds (O-98).
 
 ### Natural alignment is required (O-58; IS-1)
 
@@ -282,6 +283,16 @@ selectors are defined: 4 and 5 are the core clock's low and high halves (`%clock
 `%clock_hi`), 6 and 7 the global timer's (`%globaltimer`, `%globaltimer_hi`). Normative text in
 §5.12; Format E `01000`+ and `srd` selectors 8–15 stay reserved.
 
+### A kernel's code image lies in one 16 MiB block (O-98; FA-6, IS-29, AR 533)
+
+Adopted by DA on 2026-12-17. A kernel's code image, with everything it calls, lies in one
+2^24-aligned block of its code window, and a launch checks it: a launch whose image does not fit
+is a launch error reported to the host, and starts no CTA. A per-lane PC therefore needs 23
+stored bits, not 31. The block's width is an implementation parameter that may grow; the 4 GiB
+code window and `ret`'s concatenation (§3 Format E) are unchanged. An instruction whose start or
+end page lies outside the kernel's code bounds raises `F-FETCH` at its PC (§12.3). No encoding
+changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -420,8 +431,8 @@ not meet it alone. Always issuing the lowest-PC group fails, because a group spi
 PC starves the higher one it waits for. Holding a divergent branch until groups merge also
 fails, because the held lanes may be the ones the others wait for. So an implementation needs a
 fairness rule with a bound on how long a ready group can be passed over, and room for a PC per
-lane, so no split ever waits. Every lane's PC lies in the warp's one 4 GiB code window (§3
-Format E) and is 16-bit granular, so a per-lane PC needs 31 stored bits, not 48. The ISA
+lane, so no split ever waits. Every lane's PC lies in the kernel's one 16 MiB code block (§3
+Format E, O-98) and is 16-bit granular, so a per-lane PC needs 23 stored bits, not 48. The ISA
 promises no particular schedule. The bound need not be small or fixed, only finite.
 
 **No hardwired always-true predicate.** With only 4 logical predicates and no `PT`
@@ -1731,7 +1742,18 @@ through in another lands at the same offset in the second window, which is defin
 and, for code the driver keeps in one window per context, never arises. Lanes may return to
 different offsets; per-thread PCs (§1) make that ordinary divergence, and it is what lets an
 indirect call be a `call` to a one-instruction `ret` stub. A `ret` target with bit 0 set is
-not 16-bit granular, so the fetch from it raises `F-FETCH` (§12). The link value is a **code** offset, which invariant 11 does not cover: that invariant
+not 16-bit granular, so the fetch from it raises `F-FETCH` (§12).
+
+**A kernel's code image lies in one 16 MiB block — normative (O-98).** Within its window, a
+kernel's image, with everything it calls, lies in one **2^24-aligned block**: its code bounds'
+first and last bytes share address bits [31:24]. The launch checks it, and a launch whose image
+does not fit is a launch error reported to the host, which starts no CTA (as §5.10's are).
+Every PC of the kernel's warps therefore shares bits [47:24], and a lane's PC needs 23 stored
+bits. A `ret` target, an indirect target or a relative target whose 32-bit add carries out of
+the block lies outside the image and raises `F-FETCH` when fetched. The block's width, 2^24
+here, is an implementation parameter, which may grow to the window's 2^32; software may not
+rely on any width below it, and an image larger than an implementation's block cannot launch
+there. The link value is a **code** offset, which invariant 11 does not cover: that invariant
 keeps 48-bit *data* addresses out of the register file, and a 32-bit code offset is an
 ordinary value. Which registers a callee preserves is the ABI's choice, not the ISA's; the
 compiler's calling-convention proposal sets it by measurement.
@@ -3745,6 +3767,8 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
+**O-98 — A kernel's code image lies in one 16 MiB block, and an instruction past the code bounds faults — decided in 1.9.** FA-6, from FA (which owns FET and DEC), asked whether a code image could be bounded below the 4 GiB window, and how an instruction straddling the image's end faults. IS put both to AR first (IS-29); AR 533 answered that FET already checks every issued instruction against the launch's code bounds (AR 480), so the cap's value is storage: a 23-bit lane PC saves about 3,712 flops in FET's checkpoints, plus a row in every parked PC and PC-migration beat. Daniel decided it in IS's session on 2026-12-17, answering IS's two questions. On the cap: "Adopt 2^24 cap (AR's view)". On the straddle: "Adopt, against code_bounds". Adopted (§1, §3 Format E, §12.3): a kernel's image, with everything it calls, lies in one 2^24-aligned block of its code window, checked at launch; a launch whose image does not fit is a launch error reported to the host (whether as a RAU intake cause or a CRU host-contract check is WA's choice). The width is an implementation parameter. An instruction whose start or end page lies outside the code bounds raises `F-FETCH` at its PC; the bounds are page-granular, so bytes past the image's last byte within its last page are not a fault. Cost: a module with more than 16 MiB of code cannot launch on an implementation whose block is 2^24. What lost: images up to 4 GiB within one window; and the carry or borrow flag out of bit 31 that OOE would otherwise raise on a relative redirect (IS rev 226), since FET's per-lane 8-bit compare of the target's bits [31:24] catches a target that leaves the block.
+
 **O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points, which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz. *(Invariant 8, CP-96: Format E's wait operands sit in the canonical `rd` and `rs0` slots and are named by role; the checker's report of `monitor`'s `rbase` and `rindex` is a naming difference, not a moved wire.)*
 
 ---
@@ -5746,7 +5770,7 @@ raises an execute-stage fault, whatever its operand values.
 
 | Code | Stage | Cause |
 |---|---|---|
-| `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E) |
+| `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
 | `F-ILLEGAL` | Decode | Reserved opcode point; reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
 | `F-WIDTH` | Dispatch | Memory access (Formats D, D′, M, M′) whose `rdata` is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
