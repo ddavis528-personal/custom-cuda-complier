@@ -41,6 +41,7 @@ public:
   bool TestIgnoreCount = false;
   bool TestBarPhaseInvert = false;   // -ccv-test-bar-phase-invert
   bool TestWaitUnarrivedBlocks = false; // -ccv-test-wait-unarrived-blocks
+  bool TestReservedLegal = false;        // -ccv-test-reserved-legal
   /// TI-45: register widths a chwidth set to the width the register already
   /// had, which change nothing; by PC when NoopWidthPCs is set.
   uint64_t NoopWidths = 0;
