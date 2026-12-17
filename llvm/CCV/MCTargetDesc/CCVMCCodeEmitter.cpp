@@ -13,6 +13,13 @@
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/Support/MathExtras.h"
 #include "CCVOperandWidths.inc"
+#include "llvm/Support/CommandLine.h"
+
+// The negative control for O-100: encode the tied copy in an unread field,
+// as before, so ccv-sim's F-ILLEGAL on it can be seen to fire.
+static llvm::cl::opt<bool> TestKeepUnread("ccv-test-keep-unread",
+    llvm::cl::Hidden,
+    llvm::cl::desc("encode unread fields as selected instead of zero"));
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/Support/EndianStream.h"
@@ -161,8 +168,18 @@ void CCVMCCodeEmitter::encodeInstruction(const MCInst &MI,
                                          SmallVectorImpl<char> &CB,
                                          SmallVectorImpl<MCFixup> &Fixups,
                                          const MCSubtargetInfo &STI) const {
-  verifyImmediatesFit(MI, MCII.getName(MI.getOpcode()));
+  StringRef Name = MCII.getName(MI.getOpcode());
+  verifyImmediatesFit(MI, Name);
   uint64_t Bits = getBinaryCodeForInstr(MI, Fixups, STI);
+  // O-100 (FA-29 (1)): a field the instruction never reads is zero. Selection
+  // ties an unread operand (ADD's rs2, a one-source op's rs1) to a read source
+  // so register allocation sees one value; the encoding must not carry that
+  // copy, and the decoder faults a nonzero one (F-ILLEGAL).
+  for (unsigned J = 0; !TestKeepUnread && J != CCVNumInstOperands; ++J)
+    if (Name == CCVInstOperandTable[J].Inst) {
+      Bits &= ~uint64_t(CCVInstOperandTable[J].UnreadMask);
+      break;
+    }
   unsigned Size = MCII.get(MI.getOpcode()).getSize();
   assert((Size == 2 || Size == 4 || Size == 6) &&
          "CCV instructions are 16, 32 or 48 bits (§2)");

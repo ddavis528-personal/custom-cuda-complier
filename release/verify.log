@@ -288,7 +288,7 @@ checked 449 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 225 findings and 99 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 226 findings and 100 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -341,6 +341,7 @@ checked 449 instructions
   PASS  bar.wait from a lane that never arrived passes at once, before and after another barrier completes, 128 words exact (O-99; control: error: deadlock -- 64 lanes blocked at a barrier with no lan)
   PASS  -bar-epochs writes each allocated barrier's final epoch, 8 lines exact (SA-22 (b), TI-859; control: 2 0 0 2 1 0 2 2 0 2 3 0 2 4 0 2 5 0 2 6 0 2 7 0)
   PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, 11 cases (FA-28 (2); control differs in 8)
+  PASS  nonzero unread fields and Format K spare bits are F-ILLEGAL; ccv-as and the emitter zero them, 16 cases (O-100, FA-29 (1); control differs in 7)
 
   --- narrow FP (CP-6) ---
   PASS  narrow FP in a kernel: E4M3, E5M2, E2M1, FP16 ffma, BF16 ffma.acc, a saturating conversion, compressed and predicated forms

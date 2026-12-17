@@ -998,13 +998,22 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // ---- F-ILLEGAL for reserved fields and values (§12.3; FA-28 (2)) -------
   // Decode, whole instruction, independent of the predicate, and ahead of
   // F-BARRIER: barrier IDs 16-63 are reserved (O-59), as are bar.wait's
-  // [15:14] and fence scopes 3-7 (O-73). -ccv-test-reserved-legal lets them
-  // through, as before.
+  // [15:14] and fence scopes 3-7 (O-73), and Format K's spare bits (O-100):
+  // bar.arrive [15:14], ret [11:8], fence [15:13], exit [15:8].
+  // -ccv-test-reserved-legal lets them through, as before.
   if (!TestReservedLegal) {
     bool Illegal = false;
     switch (Op) {
-    case CCV::BAR_INIT: case CCV::C_BAR_ARRIVE:
+    case CCV::BAR_INIT:
       Illegal = (unsigned(MI.getOperand(0).getImm()) & 0x3f) >= 16;
+      break;
+    case CCV::C_BAR_ARRIVE: {               // [15:14] spare (O-100)
+      unsigned P = unsigned(MI.getOperand(0).getImm());
+      Illegal = (P & 0x3f) >= 16 || (P >> 6) != 0;
+      break;
+    }
+    case CCV::C_RET:                        // [11:8] spare (O-100)
+      Illegal = (unsigned(MI.getOperand(0).getImm()) & 0xf) != 0;
       break;
     case CCV::C_BAR_WAIT: {
       unsigned P = unsigned(MI.getOperand(0).getImm());
@@ -1014,8 +1023,13 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     case CCV::BAR_WAIT_PHASE:
       Illegal = (unsigned(MI.getOperand(1).getImm()) & 0x3f) >= 16;
       break;
-    case CCV::C_FENCE:
-      Illegal = (unsigned(MI.getOperand(0).getImm()) & 7) >= 3;
+    case CCV::C_FENCE: {                    // [15:13] spare (O-100)
+      unsigned P = unsigned(MI.getOperand(0).getImm());
+      Illegal = (P & 7) >= 3 || (P >> 5) != 0;
+      break;
+    }
+    case CCV::C_EXIT:                       // [15:8] spare (O-100); main.cpp's
+      Illegal = MI.getOperand(0).getImm() != 0; // unread mask catches it first
       break;
     default: break;
     }
@@ -1138,7 +1152,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // repeatedly, and narrow-width arithmetic is exactly where it would not show.
   if (!isWidthAware(Op) && !GenericFp)
     for (unsigned I = 0, N = MI.getNumOperands(); I != N; ++I)
-      if (MI.getOperand(I).isReg()) {
+      if (MI.getOperand(I).isReg() && !isUnread(Op, I)) {
         unsigned R = regOf(MI, I);
         if (R < kGPRs && W.ChWidth[R] != 0)
           return {Result::Unimplemented, 0};
@@ -1165,7 +1179,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     // the measured narrow fraction of every loop that has one.
     const bool IsCmp = isCompare(Op);
     for (unsigned I = 0, N = MI.getNumOperands(); I != N; ++I) {
-      if (IsCmp && I == 1)
+      if ((IsCmp && I == 1) || isUnread(Op, I))
         continue;
       if (MI.getOperand(I).isReg()) {
         unsigned R = regOf(MI, I);

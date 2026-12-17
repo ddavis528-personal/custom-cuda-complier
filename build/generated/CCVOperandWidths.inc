@@ -2,909 +2,910 @@
 // Per-instruction operand info, in MCInst operand order (outs then ins):
 // the width of the field each operand is encoded into, and whether that
 // field is signed. Operands that are not encoded fields get width 0.
-struct CCVOperandInfo { unsigned Bits; bool Signed; };
+struct CCVOperandInfo { unsigned Bits; bool Signed; bool Unread; };
 struct CCVInstOperands { const char *Inst; unsigned NumOperands;
-                         const CCVOperandInfo *Operands; };
+                         const CCVOperandInfo *Operands;
+                         unsigned long long UnreadMask; };
 
-static const CCVOperandInfo Operands_ABS[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ADD[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ADDI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ADDI48[] = {{4, false}, {4, false}, {29, false}};
-static const CCVOperandInfo Operands_ADDI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_ADDI_PP[] = {{4, false}, {2, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_ADDI_W16[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ADD_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ADD_PP[] = {{4, false}, {2, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ADD_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_AND[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ANDI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ANDI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_ANDN[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ANDNI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ANDNI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_AND_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_AND_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_ADD_F_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_ADD_F_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_ADD_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_ADD_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_AND_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_AND_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_EXCH_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_EXCH_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MAX_S_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MAX_S_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MAX_U_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MAX_U_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MIN_S_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MIN_S_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MIN_U_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_MIN_U_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_OR_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_OR_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_XOR_G[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_ATOM_XOR_S[] = {{4, false}, {4, false}, {4, false}, {1, false}, {4, true}, {4, false}};
-static const CCVOperandInfo Operands_BALLOT[] = {{4, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_BAR_INIT[] = {{6, false}, {10, false}};
-static const CCVOperandInfo Operands_BAR_WAIT_PHASE[] = {{3, false}, {6, false}, {2, false}};
-static const CCVOperandInfo Operands_BRA[] = {{21, true}};
-static const CCVOperandInfo Operands_BRA_PRED[] = {{3, false}, {18, true}};
-static const CCVOperandInfo Operands_BREV[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CALL[] = {{4, false}, {17, true}};
-static const CCVOperandInfo Operands_CAS_G[] = {{4, false}, {2, false}, {3, false}, {4, false}, {4, false}, {1, false}, {11, true}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CAS_S[] = {{4, false}, {2, false}, {3, false}, {4, false}, {4, false}, {1, false}, {11, true}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CHWIDTH_MULTI[] = {{16, false}, {2, false}};
-static const CCVOperandInfo Operands_CLZ[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_COS_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W16_32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W16_8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_4[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W4_32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R0_W8_32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S0_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R0_W16_8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R0_W32_8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S1_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S2_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D0_S3_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R0_W8_32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S0_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S1_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S2_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D1_S3_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S0_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S1_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S3_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D2_S3_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S0_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R1_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R2_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S1_R3_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S2_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S2_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S3_R0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_D3_S3_R0_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_F32_S32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_F32_S32_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_F32_U32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_F32_U32_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_S32_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_S32_F32_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_SEXT[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_U32_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_CVT_U32_F32_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ABS[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ADD[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ADDI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_AND[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ANDI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ANDN[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_BAR_ARRIVE[] = {{8, false}};
-static const CCVOperandInfo Operands_C_BAR_WAIT[] = {{8, false}};
-static const CCVOperandInfo Operands_C_BRA[] = {{8, true}};
-static const CCVOperandInfo Operands_C_CHWIDTH[] = {{4, false}, {2, false}};
-static const CCVOperandInfo Operands_C_EXIT[] = {{8, false}};
-static const CCVOperandInfo Operands_C_FADD[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_FENCE[] = {{8, false}};
-static const CCVOperandInfo Operands_C_FMAX[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_FMIN[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_FMUL[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_LD_GLOBAL[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MAX_S[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MAX_U[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MIN_S[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MIN_U[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MOV[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_MUL_LO[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_NEG[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_NOT[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_OR[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ORI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_RECONV[] = {{8, false}};
-static const CCVOperandInfo Operands_C_RET[] = {{8, false}};
-static const CCVOperandInfo Operands_C_SHL[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SHLI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SHR[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SHRI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SRA[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SRAI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_ST_GLOBAL[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SUB[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_SUBI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_XOR[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_C_XORI[] = {{4, false}, {0, false}, {4, false}};
-static const CCVOperandInfo Operands_DP2_BF16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_DP2_F16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_DP4_ACC[] = {{4, false}, {0, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_DP4_E4M3[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_DP4_E5M2[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_DP4_SS[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_EX2_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FABS_F0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FABS_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FADD[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FADD_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FADD_F1_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FADD_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FADD_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FFMA_ACC_F0[] = {{4, false}, {0, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FFMA_ACC_F1[] = {{4, false}, {0, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FFMA_F0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FFMA_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMAX[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMAX_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMIN[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMIN_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMUL[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMUL_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMUL_F1_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMUL_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FMUL_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FNEG_F0[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FNEG_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FSUB[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FSUB_F1[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FSUB_F1_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FSUB_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_FSUB_W8[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_LD_GLOBAL[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_IDX[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_IDX_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_IDX_W8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_SLOT[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_SLOT_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_SLOT_W8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_W16[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_GLOBAL_W8[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_LOCAL[] = {{4, false}, {17, false}};
-static const CCVOperandInfo Operands_LD_PRED_G[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_PRED_LOCAL[] = {{4, false}, {17, false}};
-static const CCVOperandInfo Operands_LD_PRED_S[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_SHARED[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_SHARED_IDX[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_LD_SHARED_W16[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LD_SHARED_W8[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_LG2_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MADLO[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MADLO_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAD_ACC[] = {{4, false}, {0, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAX_S[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAX_S_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAX_S_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAX_U[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MAX_U_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MIN_S[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MIN_S_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MIN_S_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MIN_U[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MIN_U_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MONITOR[] = {{3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MOVI[] = {{4, false}, {17, false}};
-static const CCVOperandInfo Operands_MOVI48[] = {{4, false}, {33, false}};
-static const CCVOperandInfo Operands_MOV_P[] = {{4, false}, {0, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MULI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_MULI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_MUL_HI_S[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MUL_HI_S_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MUL_HI_U[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MUL_HI_U_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MUL_LO[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_MWAIT[] = {{3, false}, {4, false}};
-static const CCVOperandInfo Operands_NANOWAIT[] = {{3, false}, {4, false}};
-static const CCVOperandInfo Operands_NEG[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_OR[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_ORI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ORI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_OR_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_OR_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_PACKI[] = {{4, false}, {0, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_PACKI_Z[] = {{4, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_PAND[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_PMOV[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_PMOV_IMM[] = {{2, false}, {32, false}};
-static const CCVOperandInfo Operands_POPC[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_POR[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_PXOR[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_RCP_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_RCP_F32_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_RCP_U32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_RSQRT_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SEL[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_EQ_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_EQ_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_EQ_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_EQ_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE_U[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_U_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GE_U_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GE_U_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT_U[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_U_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_GT_U_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_GT_U_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE_U[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_U_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LE_U_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LE_U_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT_U[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_U_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_LT_U_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_LT_U_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_NE[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_F[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_F1[] = {{2, false}, {4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_F1_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_F_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_NE_F_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_F_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_NE_I[] = {{2, false}, {4, false}, {3, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SETP_NE_NP[] = {{2, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SETP_NE_NPI[] = {{2, false}, {4, false}, {4, false}, {8, true}};
-static const CCVOperandInfo Operands_SHFL_BFLY[] = {{4, false}, {3, false}, {4, false}, {5, false}};
-static const CCVOperandInfo Operands_SHFL_BFLY_R[] = {{4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHFL_DOWN[] = {{4, false}, {3, false}, {4, false}, {5, false}};
-static const CCVOperandInfo Operands_SHFL_DOWN_R[] = {{4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHFL_IDX[] = {{4, false}, {3, false}, {4, false}, {5, false}};
-static const CCVOperandInfo Operands_SHFL_IDX_R[] = {{4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHFL_UP[] = {{4, false}, {3, false}, {4, false}, {5, false}};
-static const CCVOperandInfo Operands_SHFL_UP_R[] = {{4, false}, {3, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHL[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHLI[] = {{4, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_SHLI_P[] = {{4, false}, {3, false}, {4, false}, {10, false}};
-static const CCVOperandInfo Operands_SHL_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHR[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SHRI[] = {{4, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_SHRI_P[] = {{4, false}, {3, false}, {4, false}, {10, false}};
-static const CCVOperandInfo Operands_SHR_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SIN_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SQRT_F32[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SRA[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SRAI[] = {{4, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_SRAI_P[] = {{4, false}, {3, false}, {4, false}, {10, false}};
-static const CCVOperandInfo Operands_SRA_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SRD[] = {{4, false}, {4, false}};
-static const CCVOperandInfo Operands_ST_GLOBAL[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_IDX[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_IDX_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_IDX_W8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_SLOT[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_SLOT_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_SLOT_W8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_W16[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_GLOBAL_W8[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_LOCAL[] = {{4, false}, {17, false}};
-static const CCVOperandInfo Operands_ST_PRED_G[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_PRED_LOCAL[] = {{4, false}, {17, false}};
-static const CCVOperandInfo Operands_ST_PRED_S[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_SHARED[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_SHARED_IDX[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_ST_SHARED_W16[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_ST_SHARED_W8[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_SUB[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SUBI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_SUBI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_SUB_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SUB_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S16_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S8_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U16_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U8_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_ST_16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_ST_16_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_ST_8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_GLOBAL_ST_8_W16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_LD_S16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_LD_S8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_LD_U16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_LD_U8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_ST_16[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_SZ_SHARED_ST_8[] = {{4, false}, {4, false}, {4, false}, {1, false}, {8, true}};
-static const CCVOperandInfo Operands_UNBALLOT[] = {{2, false}, {3, false}, {4, false}};
-static const CCVOperandInfo Operands_UNPACKI[] = {{4, false}, {4, false}, {13, false}};
-static const CCVOperandInfo Operands_VOTE_ALL[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_VOTE_ANY[] = {{2, false}, {3, false}, {3, false}};
-static const CCVOperandInfo Operands_XOR[] = {{4, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_XORI[] = {{4, false}, {4, false}, {13, true}};
-static const CCVOperandInfo Operands_XORI_P[] = {{4, false}, {3, false}, {4, false}, {10, true}};
-static const CCVOperandInfo Operands_XOR_P[] = {{4, false}, {3, false}, {4, false}, {4, false}, {4, false}};
-static const CCVOperandInfo Operands_XOR_W16[] = {{4, false}, {4, false}, {4, false}, {4, false}};
+static const CCVOperandInfo Operands_ABS[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_ADD[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ADDI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ADDI48[] = {{4, false, false}, {4, false, false}, {29, false, false}};
+static const CCVOperandInfo Operands_ADDI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_ADDI_PP[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ADDI_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ADD_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ADD_PP[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ADD_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_AND[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ANDI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ANDI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_ANDN[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ANDNI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ANDNI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_AND_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_AND_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ATOM_ADD_F_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_ADD_F_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_ADD_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_ADD_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_AND_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_AND_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_EXCH_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_EXCH_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MAX_S_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MAX_S_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MAX_U_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MAX_U_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MIN_S_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MIN_S_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MIN_U_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_MIN_U_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_OR_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_OR_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_XOR_G[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ATOM_XOR_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {4, true, false}, {4, false, false}};
+static const CCVOperandInfo Operands_BALLOT[] = {{4, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_BAR_INIT[] = {{6, false, false}, {10, false, false}};
+static const CCVOperandInfo Operands_BAR_WAIT_PHASE[] = {{3, false, false}, {6, false, false}, {2, false, false}};
+static const CCVOperandInfo Operands_BRA[] = {{21, true, false}};
+static const CCVOperandInfo Operands_BRA_PRED[] = {{3, false, false}, {18, true, false}};
+static const CCVOperandInfo Operands_BREV[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CALL[] = {{4, false, false}, {17, true, false}};
+static const CCVOperandInfo Operands_CAS_G[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {11, true, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_CAS_S[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {11, true, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_CHWIDTH_MULTI[] = {{16, false, false}, {2, false, false}};
+static const CCVOperandInfo Operands_CLZ[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_COS_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W16_32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W16_8[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_16[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_4[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W32_8[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W4_32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R0_W8_32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S0_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R0_W16_8[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R0_W32_8[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S1_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S2_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D0_S3_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R0_W8_32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S0_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S1_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S2_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D1_S3_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S0_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S1_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S3_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D2_S3_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S0_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R1_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R2[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R2_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R3[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S1_R3_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S2_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S2_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S3_R0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_D3_S3_R0_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_F32_S32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_F32_S32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_F32_U32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_F32_U32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_S32_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_S32_F32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_SEXT[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_U32_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_CVT_U32_F32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_C_ABS[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ADD[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ADDI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_AND[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ANDI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ANDN[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_BAR_ARRIVE[] = {{8, false, false}};
+static const CCVOperandInfo Operands_C_BAR_WAIT[] = {{8, false, false}};
+static const CCVOperandInfo Operands_C_BRA[] = {{8, true, false}};
+static const CCVOperandInfo Operands_C_CHWIDTH[] = {{4, false, false}, {2, false, false}};
+static const CCVOperandInfo Operands_C_EXIT[] = {{8, false, true}};
+static const CCVOperandInfo Operands_C_FADD[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_FENCE[] = {{8, false, false}};
+static const CCVOperandInfo Operands_C_FMAX[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_FMIN[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_FMUL[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_LD_GLOBAL[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MAX_S[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MAX_U[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MIN_S[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MIN_U[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MOV[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MUL_LO[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_NEG[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_NOT[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_OR[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ORI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_RECONV[] = {{8, false, false}};
+static const CCVOperandInfo Operands_C_RET[] = {{8, false, false}};
+static const CCVOperandInfo Operands_C_SHL[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SHLI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SHR[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SHRI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SRA[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SRAI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ST_GLOBAL[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SUB[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_SUBI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_XOR[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_XORI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP2_BF16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP2_F16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_ACC[] = {{4, false, false}, {0, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_E4M3[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_E5M2[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_SS[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_EX2_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_FABS_F0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_FABS_F1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_FADD[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FADD_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FADD_F1_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FADD_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FADD_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FFMA_ACC_F0[] = {{4, false, false}, {0, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_FFMA_ACC_F1[] = {{4, false, false}, {0, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_FFMA_F0[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_FFMA_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_FMAX[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMAX_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMIN[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMIN_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMUL[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMUL_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMUL_F1_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMUL_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FMUL_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FNEG_F0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_FNEG_F1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_FSUB[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FSUB_F1[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FSUB_F1_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FSUB_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_FSUB_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_LD_GLOBAL[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_IDX[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_IDX_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_IDX_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_SLOT[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_SLOT_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_SLOT_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_GLOBAL_W8[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_LOCAL[] = {{4, false, false}, {17, false, false}};
+static const CCVOperandInfo Operands_LD_PRED_G[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_PRED_LOCAL[] = {{4, false, false}, {17, false, false}};
+static const CCVOperandInfo Operands_LD_PRED_S[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_SHARED[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_SHARED_IDX[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_LD_SHARED_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LD_SHARED_W8[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_LG2_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_MADLO[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_MADLO_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_MAD_ACC[] = {{4, false, false}, {0, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_MAX_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MAX_S_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MAX_S_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MAX_U[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MAX_U_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MIN_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MIN_S_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MIN_S_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MIN_U[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MIN_U_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MONITOR[] = {{3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_MOVI[] = {{4, false, false}, {17, false, false}};
+static const CCVOperandInfo Operands_MOVI48[] = {{4, false, false}, {33, false, false}};
+static const CCVOperandInfo Operands_MOV_P[] = {{4, false, false}, {0, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_MULI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_MULI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_MUL_HI_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MUL_HI_S_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MUL_HI_U[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MUL_HI_U_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MUL_LO[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_MWAIT[] = {{3, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_NANOWAIT[] = {{3, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_NEG[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_OR[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_ORI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ORI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_OR_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_OR_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_PACKI[] = {{4, false, false}, {0, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_PACKI_Z[] = {{4, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_PAND[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_PMOV[] = {{2, false, false}, {3, false, false}, {3, false, true}};
+static const CCVOperandInfo Operands_PMOV_IMM[] = {{2, false, false}, {32, false, false}};
+static const CCVOperandInfo Operands_POPC[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_POR[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_PXOR[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_RCP_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_RCP_F32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_RCP_U32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_RSQRT_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_SEL[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SETP_EQ[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_EQ_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_EQ_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_EQ_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE_U[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_U_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GE_U_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GE_U_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT_U[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_U_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_GT_U_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_GT_U_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE_U[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_U_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LE_U_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LE_U_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT_U[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_U_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_LT_U_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_LT_U_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_NE[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_F[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_F1[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_F1_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_F_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_NE_F_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_F_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_NE_I[] = {{2, false, false}, {4, false, true}, {3, false, false}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SETP_NE_NP[] = {{2, false, false}, {4, false, true}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SETP_NE_NPI[] = {{2, false, false}, {4, false, true}, {4, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SHFL_BFLY[] = {{4, false, false}, {3, false, false}, {4, false, false}, {5, false, false}};
+static const CCVOperandInfo Operands_SHFL_BFLY_R[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SHFL_DOWN[] = {{4, false, false}, {3, false, false}, {4, false, false}, {5, false, false}};
+static const CCVOperandInfo Operands_SHFL_DOWN_R[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SHFL_IDX[] = {{4, false, false}, {3, false, false}, {4, false, false}, {5, false, false}};
+static const CCVOperandInfo Operands_SHFL_IDX_R[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SHFL_UP[] = {{4, false, false}, {3, false, false}, {4, false, false}, {5, false, false}};
+static const CCVOperandInfo Operands_SHFL_UP_R[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_SHL[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SHLI[] = {{4, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_SHLI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, false, false}};
+static const CCVOperandInfo Operands_SHL_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SHR[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SHRI[] = {{4, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_SHRI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, false, false}};
+static const CCVOperandInfo Operands_SHR_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SIN_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_SQRT_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_SRA[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SRAI[] = {{4, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_SRAI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, false, false}};
+static const CCVOperandInfo Operands_SRA_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SRD[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_IDX[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_IDX_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_IDX_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_SLOT[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_SLOT_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_SLOT_W8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_GLOBAL_W8[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_LOCAL[] = {{4, false, false}, {17, false, false}};
+static const CCVOperandInfo Operands_ST_PRED_G[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_PRED_LOCAL[] = {{4, false, false}, {17, false, false}};
+static const CCVOperandInfo Operands_ST_PRED_S[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_SHARED[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_SHARED_IDX[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_ST_SHARED_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_ST_SHARED_W8[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_SUB[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SUBI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_SUBI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_SUB_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SUB_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S16_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_S8_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U16_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_LD_U8_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_ST_16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_ST_16_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_ST_8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_GLOBAL_ST_8_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_LD_S16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_LD_S8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_LD_U16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_LD_U8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_ST_16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_SZ_SHARED_ST_8[] = {{4, false, false}, {4, false, false}, {4, false, false}, {1, false, false}, {8, true, false}};
+static const CCVOperandInfo Operands_UNBALLOT[] = {{2, false, false}, {3, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_UNPACKI[] = {{4, false, false}, {4, false, false}, {13, false, false}};
+static const CCVOperandInfo Operands_VOTE_ALL[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_VOTE_ANY[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_XOR[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_XORI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
+static const CCVOperandInfo Operands_XORI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
+static const CCVOperandInfo Operands_XOR_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
+static const CCVOperandInfo Operands_XOR_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
 
 static const CCVInstOperands CCVInstOperandTable[] = {
-  {"ABS", 4, Operands_ABS},
-  {"ADD", 4, Operands_ADD},
-  {"ADDI", 3, Operands_ADDI},
-  {"ADDI48", 3, Operands_ADDI48},
-  {"ADDI_P", 4, Operands_ADDI_P},
-  {"ADDI_PP", 5, Operands_ADDI_PP},
-  {"ADDI_W16", 3, Operands_ADDI_W16},
-  {"ADD_P", 5, Operands_ADD_P},
-  {"ADD_PP", 6, Operands_ADD_PP},
-  {"ADD_W16", 4, Operands_ADD_W16},
-  {"AND", 4, Operands_AND},
-  {"ANDI", 3, Operands_ANDI},
-  {"ANDI_P", 4, Operands_ANDI_P},
-  {"ANDN", 4, Operands_ANDN},
-  {"ANDNI", 3, Operands_ANDNI},
-  {"ANDNI_P", 4, Operands_ANDNI_P},
-  {"AND_P", 5, Operands_AND_P},
-  {"AND_W16", 4, Operands_AND_W16},
-  {"ATOM_ADD_F_G", 6, Operands_ATOM_ADD_F_G},
-  {"ATOM_ADD_F_S", 6, Operands_ATOM_ADD_F_S},
-  {"ATOM_ADD_G", 6, Operands_ATOM_ADD_G},
-  {"ATOM_ADD_S", 6, Operands_ATOM_ADD_S},
-  {"ATOM_AND_G", 6, Operands_ATOM_AND_G},
-  {"ATOM_AND_S", 6, Operands_ATOM_AND_S},
-  {"ATOM_EXCH_G", 6, Operands_ATOM_EXCH_G},
-  {"ATOM_EXCH_S", 6, Operands_ATOM_EXCH_S},
-  {"ATOM_MAX_S_G", 6, Operands_ATOM_MAX_S_G},
-  {"ATOM_MAX_S_S", 6, Operands_ATOM_MAX_S_S},
-  {"ATOM_MAX_U_G", 6, Operands_ATOM_MAX_U_G},
-  {"ATOM_MAX_U_S", 6, Operands_ATOM_MAX_U_S},
-  {"ATOM_MIN_S_G", 6, Operands_ATOM_MIN_S_G},
-  {"ATOM_MIN_S_S", 6, Operands_ATOM_MIN_S_S},
-  {"ATOM_MIN_U_G", 6, Operands_ATOM_MIN_U_G},
-  {"ATOM_MIN_U_S", 6, Operands_ATOM_MIN_U_S},
-  {"ATOM_OR_G", 6, Operands_ATOM_OR_G},
-  {"ATOM_OR_S", 6, Operands_ATOM_OR_S},
-  {"ATOM_XOR_G", 6, Operands_ATOM_XOR_G},
-  {"ATOM_XOR_S", 6, Operands_ATOM_XOR_S},
-  {"BALLOT", 3, Operands_BALLOT},
-  {"BAR_INIT", 2, Operands_BAR_INIT},
-  {"BAR_WAIT_PHASE", 3, Operands_BAR_WAIT_PHASE},
-  {"BRA", 1, Operands_BRA},
-  {"BRA_PRED", 2, Operands_BRA_PRED},
-  {"BREV", 4, Operands_BREV},
-  {"CALL", 2, Operands_CALL},
-  {"CAS_G", 9, Operands_CAS_G},
-  {"CAS_S", 9, Operands_CAS_S},
-  {"CHWIDTH_MULTI", 2, Operands_CHWIDTH_MULTI},
-  {"CLZ", 4, Operands_CLZ},
-  {"COS_F32", 4, Operands_COS_F32},
-  {"CVT_D0_S0_R0", 4, Operands_CVT_D0_S0_R0},
-  {"CVT_D0_S0_R0_P", 5, Operands_CVT_D0_S0_R0_P},
-  {"CVT_D0_S0_R0_W16_32", 4, Operands_CVT_D0_S0_R0_W16_32},
-  {"CVT_D0_S0_R0_W16_8", 4, Operands_CVT_D0_S0_R0_W16_8},
-  {"CVT_D0_S0_R0_W32_16", 4, Operands_CVT_D0_S0_R0_W32_16},
-  {"CVT_D0_S0_R0_W32_4", 4, Operands_CVT_D0_S0_R0_W32_4},
-  {"CVT_D0_S0_R0_W32_8", 4, Operands_CVT_D0_S0_R0_W32_8},
-  {"CVT_D0_S0_R0_W4_32", 4, Operands_CVT_D0_S0_R0_W4_32},
-  {"CVT_D0_S0_R0_W8_32", 4, Operands_CVT_D0_S0_R0_W8_32},
-  {"CVT_D0_S0_R1", 4, Operands_CVT_D0_S0_R1},
-  {"CVT_D0_S0_R1_P", 5, Operands_CVT_D0_S0_R1_P},
-  {"CVT_D0_S0_R2", 4, Operands_CVT_D0_S0_R2},
-  {"CVT_D0_S0_R2_P", 5, Operands_CVT_D0_S0_R2_P},
-  {"CVT_D0_S0_R3", 4, Operands_CVT_D0_S0_R3},
-  {"CVT_D0_S0_R3_P", 5, Operands_CVT_D0_S0_R3_P},
-  {"CVT_D0_S1_R0", 4, Operands_CVT_D0_S1_R0},
-  {"CVT_D0_S1_R0_P", 5, Operands_CVT_D0_S1_R0_P},
-  {"CVT_D0_S1_R0_W16_8", 4, Operands_CVT_D0_S1_R0_W16_8},
-  {"CVT_D0_S1_R0_W32_8", 4, Operands_CVT_D0_S1_R0_W32_8},
-  {"CVT_D0_S1_R1", 4, Operands_CVT_D0_S1_R1},
-  {"CVT_D0_S1_R1_P", 5, Operands_CVT_D0_S1_R1_P},
-  {"CVT_D0_S1_R2", 4, Operands_CVT_D0_S1_R2},
-  {"CVT_D0_S1_R2_P", 5, Operands_CVT_D0_S1_R2_P},
-  {"CVT_D0_S1_R3", 4, Operands_CVT_D0_S1_R3},
-  {"CVT_D0_S1_R3_P", 5, Operands_CVT_D0_S1_R3_P},
-  {"CVT_D0_S2_R1", 4, Operands_CVT_D0_S2_R1},
-  {"CVT_D0_S2_R1_P", 5, Operands_CVT_D0_S2_R1_P},
-  {"CVT_D0_S2_R2", 4, Operands_CVT_D0_S2_R2},
-  {"CVT_D0_S2_R2_P", 5, Operands_CVT_D0_S2_R2_P},
-  {"CVT_D0_S2_R3", 4, Operands_CVT_D0_S2_R3},
-  {"CVT_D0_S2_R3_P", 5, Operands_CVT_D0_S2_R3_P},
-  {"CVT_D0_S3_R1", 4, Operands_CVT_D0_S3_R1},
-  {"CVT_D0_S3_R1_P", 5, Operands_CVT_D0_S3_R1_P},
-  {"CVT_D0_S3_R2", 4, Operands_CVT_D0_S3_R2},
-  {"CVT_D0_S3_R2_P", 5, Operands_CVT_D0_S3_R2_P},
-  {"CVT_D0_S3_R3", 4, Operands_CVT_D0_S3_R3},
-  {"CVT_D0_S3_R3_P", 5, Operands_CVT_D0_S3_R3_P},
-  {"CVT_D1_S0_R0", 4, Operands_CVT_D1_S0_R0},
-  {"CVT_D1_S0_R0_P", 5, Operands_CVT_D1_S0_R0_P},
-  {"CVT_D1_S0_R0_W8_32", 4, Operands_CVT_D1_S0_R0_W8_32},
-  {"CVT_D1_S0_R1", 4, Operands_CVT_D1_S0_R1},
-  {"CVT_D1_S0_R1_P", 5, Operands_CVT_D1_S0_R1_P},
-  {"CVT_D1_S0_R2", 4, Operands_CVT_D1_S0_R2},
-  {"CVT_D1_S0_R2_P", 5, Operands_CVT_D1_S0_R2_P},
-  {"CVT_D1_S0_R3", 4, Operands_CVT_D1_S0_R3},
-  {"CVT_D1_S0_R3_P", 5, Operands_CVT_D1_S0_R3_P},
-  {"CVT_D1_S1_R0", 4, Operands_CVT_D1_S1_R0},
-  {"CVT_D1_S1_R0_P", 5, Operands_CVT_D1_S1_R0_P},
-  {"CVT_D1_S1_R1", 4, Operands_CVT_D1_S1_R1},
-  {"CVT_D1_S1_R1_P", 5, Operands_CVT_D1_S1_R1_P},
-  {"CVT_D1_S1_R2", 4, Operands_CVT_D1_S1_R2},
-  {"CVT_D1_S1_R2_P", 5, Operands_CVT_D1_S1_R2_P},
-  {"CVT_D1_S1_R3", 4, Operands_CVT_D1_S1_R3},
-  {"CVT_D1_S1_R3_P", 5, Operands_CVT_D1_S1_R3_P},
-  {"CVT_D1_S2_R0", 4, Operands_CVT_D1_S2_R0},
-  {"CVT_D1_S2_R0_P", 5, Operands_CVT_D1_S2_R0_P},
-  {"CVT_D1_S2_R1", 4, Operands_CVT_D1_S2_R1},
-  {"CVT_D1_S2_R1_P", 5, Operands_CVT_D1_S2_R1_P},
-  {"CVT_D1_S2_R2", 4, Operands_CVT_D1_S2_R2},
-  {"CVT_D1_S2_R2_P", 5, Operands_CVT_D1_S2_R2_P},
-  {"CVT_D1_S2_R3", 4, Operands_CVT_D1_S2_R3},
-  {"CVT_D1_S2_R3_P", 5, Operands_CVT_D1_S2_R3_P},
-  {"CVT_D1_S3_R0", 4, Operands_CVT_D1_S3_R0},
-  {"CVT_D1_S3_R0_P", 5, Operands_CVT_D1_S3_R0_P},
-  {"CVT_D1_S3_R1", 4, Operands_CVT_D1_S3_R1},
-  {"CVT_D1_S3_R1_P", 5, Operands_CVT_D1_S3_R1_P},
-  {"CVT_D1_S3_R2", 4, Operands_CVT_D1_S3_R2},
-  {"CVT_D1_S3_R2_P", 5, Operands_CVT_D1_S3_R2_P},
-  {"CVT_D1_S3_R3", 4, Operands_CVT_D1_S3_R3},
-  {"CVT_D1_S3_R3_P", 5, Operands_CVT_D1_S3_R3_P},
-  {"CVT_D2_S0_R0", 4, Operands_CVT_D2_S0_R0},
-  {"CVT_D2_S0_R0_P", 5, Operands_CVT_D2_S0_R0_P},
-  {"CVT_D2_S0_R2", 4, Operands_CVT_D2_S0_R2},
-  {"CVT_D2_S0_R2_P", 5, Operands_CVT_D2_S0_R2_P},
-  {"CVT_D2_S0_R3", 4, Operands_CVT_D2_S0_R3},
-  {"CVT_D2_S0_R3_P", 5, Operands_CVT_D2_S0_R3_P},
-  {"CVT_D2_S1_R0", 4, Operands_CVT_D2_S1_R0},
-  {"CVT_D2_S1_R0_P", 5, Operands_CVT_D2_S1_R0_P},
-  {"CVT_D2_S1_R1", 4, Operands_CVT_D2_S1_R1},
-  {"CVT_D2_S1_R1_P", 5, Operands_CVT_D2_S1_R1_P},
-  {"CVT_D2_S1_R2", 4, Operands_CVT_D2_S1_R2},
-  {"CVT_D2_S1_R2_P", 5, Operands_CVT_D2_S1_R2_P},
-  {"CVT_D2_S1_R3", 4, Operands_CVT_D2_S1_R3},
-  {"CVT_D2_S1_R3_P", 5, Operands_CVT_D2_S1_R3_P},
-  {"CVT_D2_S3_R0", 4, Operands_CVT_D2_S3_R0},
-  {"CVT_D2_S3_R0_P", 5, Operands_CVT_D2_S3_R0_P},
-  {"CVT_D3_S0_R0", 4, Operands_CVT_D3_S0_R0},
-  {"CVT_D3_S0_R0_P", 5, Operands_CVT_D3_S0_R0_P},
-  {"CVT_D3_S0_R2", 4, Operands_CVT_D3_S0_R2},
-  {"CVT_D3_S0_R2_P", 5, Operands_CVT_D3_S0_R2_P},
-  {"CVT_D3_S0_R3", 4, Operands_CVT_D3_S0_R3},
-  {"CVT_D3_S0_R3_P", 5, Operands_CVT_D3_S0_R3_P},
-  {"CVT_D3_S1_R0", 4, Operands_CVT_D3_S1_R0},
-  {"CVT_D3_S1_R0_P", 5, Operands_CVT_D3_S1_R0_P},
-  {"CVT_D3_S1_R1", 4, Operands_CVT_D3_S1_R1},
-  {"CVT_D3_S1_R1_P", 5, Operands_CVT_D3_S1_R1_P},
-  {"CVT_D3_S1_R2", 4, Operands_CVT_D3_S1_R2},
-  {"CVT_D3_S1_R2_P", 5, Operands_CVT_D3_S1_R2_P},
-  {"CVT_D3_S1_R3", 4, Operands_CVT_D3_S1_R3},
-  {"CVT_D3_S1_R3_P", 5, Operands_CVT_D3_S1_R3_P},
-  {"CVT_D3_S2_R0", 4, Operands_CVT_D3_S2_R0},
-  {"CVT_D3_S2_R0_P", 5, Operands_CVT_D3_S2_R0_P},
-  {"CVT_D3_S3_R0", 4, Operands_CVT_D3_S3_R0},
-  {"CVT_D3_S3_R0_P", 5, Operands_CVT_D3_S3_R0_P},
-  {"CVT_F32_S32", 4, Operands_CVT_F32_S32},
-  {"CVT_F32_S32_P", 5, Operands_CVT_F32_S32_P},
-  {"CVT_F32_U32", 4, Operands_CVT_F32_U32},
-  {"CVT_F32_U32_P", 5, Operands_CVT_F32_U32_P},
-  {"CVT_S32_F32", 4, Operands_CVT_S32_F32},
-  {"CVT_S32_F32_P", 5, Operands_CVT_S32_F32_P},
-  {"CVT_SEXT", 4, Operands_CVT_SEXT},
-  {"CVT_U32_F32", 4, Operands_CVT_U32_F32},
-  {"CVT_U32_F32_P", 5, Operands_CVT_U32_F32_P},
-  {"C_ABS", 2, Operands_C_ABS},
-  {"C_ADD", 3, Operands_C_ADD},
-  {"C_ADDI", 3, Operands_C_ADDI},
-  {"C_AND", 3, Operands_C_AND},
-  {"C_ANDI", 3, Operands_C_ANDI},
-  {"C_ANDN", 3, Operands_C_ANDN},
-  {"C_BAR_ARRIVE", 1, Operands_C_BAR_ARRIVE},
-  {"C_BAR_WAIT", 1, Operands_C_BAR_WAIT},
-  {"C_BRA", 1, Operands_C_BRA},
-  {"C_CHWIDTH", 2, Operands_C_CHWIDTH},
-  {"C_EXIT", 1, Operands_C_EXIT},
-  {"C_FADD", 3, Operands_C_FADD},
-  {"C_FENCE", 1, Operands_C_FENCE},
-  {"C_FMAX", 3, Operands_C_FMAX},
-  {"C_FMIN", 3, Operands_C_FMIN},
-  {"C_FMUL", 3, Operands_C_FMUL},
-  {"C_LD_GLOBAL", 2, Operands_C_LD_GLOBAL},
-  {"C_MAX_S", 3, Operands_C_MAX_S},
-  {"C_MAX_U", 3, Operands_C_MAX_U},
-  {"C_MIN_S", 3, Operands_C_MIN_S},
-  {"C_MIN_U", 3, Operands_C_MIN_U},
-  {"C_MOV", 2, Operands_C_MOV},
-  {"C_MUL_LO", 3, Operands_C_MUL_LO},
-  {"C_NEG", 2, Operands_C_NEG},
-  {"C_NOT", 2, Operands_C_NOT},
-  {"C_OR", 3, Operands_C_OR},
-  {"C_ORI", 3, Operands_C_ORI},
-  {"C_RECONV", 1, Operands_C_RECONV},
-  {"C_RET", 1, Operands_C_RET},
-  {"C_SHL", 3, Operands_C_SHL},
-  {"C_SHLI", 3, Operands_C_SHLI},
-  {"C_SHR", 3, Operands_C_SHR},
-  {"C_SHRI", 3, Operands_C_SHRI},
-  {"C_SRA", 3, Operands_C_SRA},
-  {"C_SRAI", 3, Operands_C_SRAI},
-  {"C_ST_GLOBAL", 2, Operands_C_ST_GLOBAL},
-  {"C_SUB", 3, Operands_C_SUB},
-  {"C_SUBI", 3, Operands_C_SUBI},
-  {"C_XOR", 3, Operands_C_XOR},
-  {"C_XORI", 3, Operands_C_XORI},
-  {"DP2_BF16", 4, Operands_DP2_BF16},
-  {"DP2_F16", 4, Operands_DP2_F16},
-  {"DP4_ACC", 4, Operands_DP4_ACC},
-  {"DP4_E4M3", 4, Operands_DP4_E4M3},
-  {"DP4_E5M2", 4, Operands_DP4_E5M2},
-  {"DP4_SS", 4, Operands_DP4_SS},
-  {"EX2_F32", 4, Operands_EX2_F32},
-  {"FABS_F0", 4, Operands_FABS_F0},
-  {"FABS_F1", 4, Operands_FABS_F1},
-  {"FADD", 4, Operands_FADD},
-  {"FADD_F1", 4, Operands_FADD_F1},
-  {"FADD_F1_W8", 4, Operands_FADD_F1_W8},
-  {"FADD_P", 5, Operands_FADD_P},
-  {"FADD_W8", 4, Operands_FADD_W8},
-  {"FFMA_ACC_F0", 4, Operands_FFMA_ACC_F0},
-  {"FFMA_ACC_F1", 4, Operands_FFMA_ACC_F1},
-  {"FFMA_F0", 4, Operands_FFMA_F0},
-  {"FFMA_F1", 4, Operands_FFMA_F1},
-  {"FMAX", 4, Operands_FMAX},
-  {"FMAX_F1", 4, Operands_FMAX_F1},
-  {"FMIN", 4, Operands_FMIN},
-  {"FMIN_F1", 4, Operands_FMIN_F1},
-  {"FMUL", 4, Operands_FMUL},
-  {"FMUL_F1", 4, Operands_FMUL_F1},
-  {"FMUL_F1_W8", 4, Operands_FMUL_F1_W8},
-  {"FMUL_P", 5, Operands_FMUL_P},
-  {"FMUL_W8", 4, Operands_FMUL_W8},
-  {"FNEG_F0", 4, Operands_FNEG_F0},
-  {"FNEG_F1", 4, Operands_FNEG_F1},
-  {"FSUB", 4, Operands_FSUB},
-  {"FSUB_F1", 4, Operands_FSUB_F1},
-  {"FSUB_F1_W8", 4, Operands_FSUB_F1_W8},
-  {"FSUB_P", 5, Operands_FSUB_P},
-  {"FSUB_W8", 4, Operands_FSUB_W8},
-  {"LD_GLOBAL", 3, Operands_LD_GLOBAL},
-  {"LD_GLOBAL_IDX", 5, Operands_LD_GLOBAL_IDX},
-  {"LD_GLOBAL_IDX_W16", 5, Operands_LD_GLOBAL_IDX_W16},
-  {"LD_GLOBAL_IDX_W8", 5, Operands_LD_GLOBAL_IDX_W8},
-  {"LD_GLOBAL_P", 4, Operands_LD_GLOBAL_P},
-  {"LD_GLOBAL_SLOT", 5, Operands_LD_GLOBAL_SLOT},
-  {"LD_GLOBAL_SLOT_W16", 5, Operands_LD_GLOBAL_SLOT_W16},
-  {"LD_GLOBAL_SLOT_W8", 5, Operands_LD_GLOBAL_SLOT_W8},
-  {"LD_GLOBAL_W16", 3, Operands_LD_GLOBAL_W16},
-  {"LD_GLOBAL_W8", 3, Operands_LD_GLOBAL_W8},
-  {"LD_LOCAL", 2, Operands_LD_LOCAL},
-  {"LD_PRED_G", 3, Operands_LD_PRED_G},
-  {"LD_PRED_LOCAL", 2, Operands_LD_PRED_LOCAL},
-  {"LD_PRED_S", 3, Operands_LD_PRED_S},
-  {"LD_SHARED", 3, Operands_LD_SHARED},
-  {"LD_SHARED_IDX", 5, Operands_LD_SHARED_IDX},
-  {"LD_SHARED_W16", 3, Operands_LD_SHARED_W16},
-  {"LD_SHARED_W8", 3, Operands_LD_SHARED_W8},
-  {"LG2_F32", 4, Operands_LG2_F32},
-  {"MADLO", 4, Operands_MADLO},
-  {"MADLO_P", 5, Operands_MADLO_P},
-  {"MAD_ACC", 4, Operands_MAD_ACC},
-  {"MAX_S", 4, Operands_MAX_S},
-  {"MAX_S_P", 5, Operands_MAX_S_P},
-  {"MAX_S_W16", 4, Operands_MAX_S_W16},
-  {"MAX_U", 4, Operands_MAX_U},
-  {"MAX_U_P", 5, Operands_MAX_U_P},
-  {"MIN_S", 4, Operands_MIN_S},
-  {"MIN_S_P", 5, Operands_MIN_S_P},
-  {"MIN_S_W16", 4, Operands_MIN_S_W16},
-  {"MIN_U", 4, Operands_MIN_U},
-  {"MIN_U_P", 5, Operands_MIN_U_P},
-  {"MONITOR", 3, Operands_MONITOR},
-  {"MOVI", 2, Operands_MOVI},
-  {"MOVI48", 2, Operands_MOVI48},
-  {"MOV_P", 6, Operands_MOV_P},
-  {"MULI", 3, Operands_MULI},
-  {"MULI_P", 4, Operands_MULI_P},
-  {"MUL_HI_S", 4, Operands_MUL_HI_S},
-  {"MUL_HI_S_P", 5, Operands_MUL_HI_S_P},
-  {"MUL_HI_U", 4, Operands_MUL_HI_U},
-  {"MUL_HI_U_P", 5, Operands_MUL_HI_U_P},
-  {"MUL_LO", 4, Operands_MUL_LO},
-  {"MWAIT", 2, Operands_MWAIT},
-  {"NANOWAIT", 2, Operands_NANOWAIT},
-  {"NEG", 4, Operands_NEG},
-  {"OR", 4, Operands_OR},
-  {"ORI", 3, Operands_ORI},
-  {"ORI_P", 4, Operands_ORI_P},
-  {"OR_P", 5, Operands_OR_P},
-  {"OR_W16", 4, Operands_OR_W16},
-  {"PACKI", 4, Operands_PACKI},
-  {"PACKI_Z", 3, Operands_PACKI_Z},
-  {"PAND", 3, Operands_PAND},
-  {"PMOV", 3, Operands_PMOV},
-  {"PMOV_IMM", 2, Operands_PMOV_IMM},
-  {"POPC", 4, Operands_POPC},
-  {"POR", 3, Operands_POR},
-  {"PXOR", 3, Operands_PXOR},
-  {"RCP_F32", 4, Operands_RCP_F32},
-  {"RCP_F32_P", 5, Operands_RCP_F32_P},
-  {"RCP_U32", 4, Operands_RCP_U32},
-  {"RSQRT_F32", 4, Operands_RSQRT_F32},
-  {"SEL", 5, Operands_SEL},
-  {"SETP_EQ", 5, Operands_SETP_EQ},
-  {"SETP_EQ_F", 5, Operands_SETP_EQ_F},
-  {"SETP_EQ_F1", 5, Operands_SETP_EQ_F1},
-  {"SETP_EQ_F1_NP", 4, Operands_SETP_EQ_F1_NP},
-  {"SETP_EQ_F_I", 5, Operands_SETP_EQ_F_I},
-  {"SETP_EQ_F_NP", 4, Operands_SETP_EQ_F_NP},
-  {"SETP_EQ_F_NPI", 4, Operands_SETP_EQ_F_NPI},
-  {"SETP_EQ_I", 5, Operands_SETP_EQ_I},
-  {"SETP_EQ_NP", 4, Operands_SETP_EQ_NP},
-  {"SETP_EQ_NPI", 4, Operands_SETP_EQ_NPI},
-  {"SETP_GE", 5, Operands_SETP_GE},
-  {"SETP_GE_F", 5, Operands_SETP_GE_F},
-  {"SETP_GE_F1", 5, Operands_SETP_GE_F1},
-  {"SETP_GE_F1_NP", 4, Operands_SETP_GE_F1_NP},
-  {"SETP_GE_F_I", 5, Operands_SETP_GE_F_I},
-  {"SETP_GE_F_NP", 4, Operands_SETP_GE_F_NP},
-  {"SETP_GE_F_NPI", 4, Operands_SETP_GE_F_NPI},
-  {"SETP_GE_I", 5, Operands_SETP_GE_I},
-  {"SETP_GE_NP", 4, Operands_SETP_GE_NP},
-  {"SETP_GE_NPI", 4, Operands_SETP_GE_NPI},
-  {"SETP_GE_U", 5, Operands_SETP_GE_U},
-  {"SETP_GE_U_I", 5, Operands_SETP_GE_U_I},
-  {"SETP_GE_U_NP", 4, Operands_SETP_GE_U_NP},
-  {"SETP_GE_U_NPI", 4, Operands_SETP_GE_U_NPI},
-  {"SETP_GT", 5, Operands_SETP_GT},
-  {"SETP_GT_F", 5, Operands_SETP_GT_F},
-  {"SETP_GT_F1", 5, Operands_SETP_GT_F1},
-  {"SETP_GT_F1_NP", 4, Operands_SETP_GT_F1_NP},
-  {"SETP_GT_F_I", 5, Operands_SETP_GT_F_I},
-  {"SETP_GT_F_NP", 4, Operands_SETP_GT_F_NP},
-  {"SETP_GT_F_NPI", 4, Operands_SETP_GT_F_NPI},
-  {"SETP_GT_I", 5, Operands_SETP_GT_I},
-  {"SETP_GT_NP", 4, Operands_SETP_GT_NP},
-  {"SETP_GT_NPI", 4, Operands_SETP_GT_NPI},
-  {"SETP_GT_U", 5, Operands_SETP_GT_U},
-  {"SETP_GT_U_I", 5, Operands_SETP_GT_U_I},
-  {"SETP_GT_U_NP", 4, Operands_SETP_GT_U_NP},
-  {"SETP_GT_U_NPI", 4, Operands_SETP_GT_U_NPI},
-  {"SETP_LE", 5, Operands_SETP_LE},
-  {"SETP_LE_F", 5, Operands_SETP_LE_F},
-  {"SETP_LE_F1", 5, Operands_SETP_LE_F1},
-  {"SETP_LE_F1_NP", 4, Operands_SETP_LE_F1_NP},
-  {"SETP_LE_F_I", 5, Operands_SETP_LE_F_I},
-  {"SETP_LE_F_NP", 4, Operands_SETP_LE_F_NP},
-  {"SETP_LE_F_NPI", 4, Operands_SETP_LE_F_NPI},
-  {"SETP_LE_I", 5, Operands_SETP_LE_I},
-  {"SETP_LE_NP", 4, Operands_SETP_LE_NP},
-  {"SETP_LE_NPI", 4, Operands_SETP_LE_NPI},
-  {"SETP_LE_U", 5, Operands_SETP_LE_U},
-  {"SETP_LE_U_I", 5, Operands_SETP_LE_U_I},
-  {"SETP_LE_U_NP", 4, Operands_SETP_LE_U_NP},
-  {"SETP_LE_U_NPI", 4, Operands_SETP_LE_U_NPI},
-  {"SETP_LT", 5, Operands_SETP_LT},
-  {"SETP_LT_F", 5, Operands_SETP_LT_F},
-  {"SETP_LT_F1", 5, Operands_SETP_LT_F1},
-  {"SETP_LT_F1_NP", 4, Operands_SETP_LT_F1_NP},
-  {"SETP_LT_F_I", 5, Operands_SETP_LT_F_I},
-  {"SETP_LT_F_NP", 4, Operands_SETP_LT_F_NP},
-  {"SETP_LT_F_NPI", 4, Operands_SETP_LT_F_NPI},
-  {"SETP_LT_I", 5, Operands_SETP_LT_I},
-  {"SETP_LT_NP", 4, Operands_SETP_LT_NP},
-  {"SETP_LT_NPI", 4, Operands_SETP_LT_NPI},
-  {"SETP_LT_U", 5, Operands_SETP_LT_U},
-  {"SETP_LT_U_I", 5, Operands_SETP_LT_U_I},
-  {"SETP_LT_U_NP", 4, Operands_SETP_LT_U_NP},
-  {"SETP_LT_U_NPI", 4, Operands_SETP_LT_U_NPI},
-  {"SETP_NE", 5, Operands_SETP_NE},
-  {"SETP_NE_F", 5, Operands_SETP_NE_F},
-  {"SETP_NE_F1", 5, Operands_SETP_NE_F1},
-  {"SETP_NE_F1_NP", 4, Operands_SETP_NE_F1_NP},
-  {"SETP_NE_F_I", 5, Operands_SETP_NE_F_I},
-  {"SETP_NE_F_NP", 4, Operands_SETP_NE_F_NP},
-  {"SETP_NE_F_NPI", 4, Operands_SETP_NE_F_NPI},
-  {"SETP_NE_I", 5, Operands_SETP_NE_I},
-  {"SETP_NE_NP", 4, Operands_SETP_NE_NP},
-  {"SETP_NE_NPI", 4, Operands_SETP_NE_NPI},
-  {"SHFL_BFLY", 4, Operands_SHFL_BFLY},
-  {"SHFL_BFLY_R", 4, Operands_SHFL_BFLY_R},
-  {"SHFL_DOWN", 4, Operands_SHFL_DOWN},
-  {"SHFL_DOWN_R", 4, Operands_SHFL_DOWN_R},
-  {"SHFL_IDX", 4, Operands_SHFL_IDX},
-  {"SHFL_IDX_R", 4, Operands_SHFL_IDX_R},
-  {"SHFL_UP", 4, Operands_SHFL_UP},
-  {"SHFL_UP_R", 4, Operands_SHFL_UP_R},
-  {"SHL", 4, Operands_SHL},
-  {"SHLI", 3, Operands_SHLI},
-  {"SHLI_P", 4, Operands_SHLI_P},
-  {"SHL_P", 5, Operands_SHL_P},
-  {"SHR", 4, Operands_SHR},
-  {"SHRI", 3, Operands_SHRI},
-  {"SHRI_P", 4, Operands_SHRI_P},
-  {"SHR_P", 5, Operands_SHR_P},
-  {"SIN_F32", 4, Operands_SIN_F32},
-  {"SQRT_F32", 4, Operands_SQRT_F32},
-  {"SRA", 4, Operands_SRA},
-  {"SRAI", 3, Operands_SRAI},
-  {"SRAI_P", 4, Operands_SRAI_P},
-  {"SRA_P", 5, Operands_SRA_P},
-  {"SRD", 2, Operands_SRD},
-  {"ST_GLOBAL", 3, Operands_ST_GLOBAL},
-  {"ST_GLOBAL_IDX", 5, Operands_ST_GLOBAL_IDX},
-  {"ST_GLOBAL_IDX_W16", 5, Operands_ST_GLOBAL_IDX_W16},
-  {"ST_GLOBAL_IDX_W8", 5, Operands_ST_GLOBAL_IDX_W8},
-  {"ST_GLOBAL_SLOT", 5, Operands_ST_GLOBAL_SLOT},
-  {"ST_GLOBAL_SLOT_W16", 5, Operands_ST_GLOBAL_SLOT_W16},
-  {"ST_GLOBAL_SLOT_W8", 5, Operands_ST_GLOBAL_SLOT_W8},
-  {"ST_GLOBAL_W16", 3, Operands_ST_GLOBAL_W16},
-  {"ST_GLOBAL_W8", 3, Operands_ST_GLOBAL_W8},
-  {"ST_LOCAL", 2, Operands_ST_LOCAL},
-  {"ST_PRED_G", 3, Operands_ST_PRED_G},
-  {"ST_PRED_LOCAL", 2, Operands_ST_PRED_LOCAL},
-  {"ST_PRED_S", 3, Operands_ST_PRED_S},
-  {"ST_SHARED", 3, Operands_ST_SHARED},
-  {"ST_SHARED_IDX", 5, Operands_ST_SHARED_IDX},
-  {"ST_SHARED_W16", 3, Operands_ST_SHARED_W16},
-  {"ST_SHARED_W8", 3, Operands_ST_SHARED_W8},
-  {"SUB", 4, Operands_SUB},
-  {"SUBI", 3, Operands_SUBI},
-  {"SUBI_P", 4, Operands_SUBI_P},
-  {"SUB_P", 5, Operands_SUB_P},
-  {"SUB_W16", 4, Operands_SUB_W16},
-  {"SZ_GLOBAL_LD_S16", 5, Operands_SZ_GLOBAL_LD_S16},
-  {"SZ_GLOBAL_LD_S16_W16", 5, Operands_SZ_GLOBAL_LD_S16_W16},
-  {"SZ_GLOBAL_LD_S8", 5, Operands_SZ_GLOBAL_LD_S8},
-  {"SZ_GLOBAL_LD_S8_W16", 5, Operands_SZ_GLOBAL_LD_S8_W16},
-  {"SZ_GLOBAL_LD_U16", 5, Operands_SZ_GLOBAL_LD_U16},
-  {"SZ_GLOBAL_LD_U16_W16", 5, Operands_SZ_GLOBAL_LD_U16_W16},
-  {"SZ_GLOBAL_LD_U8", 5, Operands_SZ_GLOBAL_LD_U8},
-  {"SZ_GLOBAL_LD_U8_W16", 5, Operands_SZ_GLOBAL_LD_U8_W16},
-  {"SZ_GLOBAL_ST_16", 5, Operands_SZ_GLOBAL_ST_16},
-  {"SZ_GLOBAL_ST_16_W16", 5, Operands_SZ_GLOBAL_ST_16_W16},
-  {"SZ_GLOBAL_ST_8", 5, Operands_SZ_GLOBAL_ST_8},
-  {"SZ_GLOBAL_ST_8_W16", 5, Operands_SZ_GLOBAL_ST_8_W16},
-  {"SZ_SHARED_LD_S16", 5, Operands_SZ_SHARED_LD_S16},
-  {"SZ_SHARED_LD_S8", 5, Operands_SZ_SHARED_LD_S8},
-  {"SZ_SHARED_LD_U16", 5, Operands_SZ_SHARED_LD_U16},
-  {"SZ_SHARED_LD_U8", 5, Operands_SZ_SHARED_LD_U8},
-  {"SZ_SHARED_ST_16", 5, Operands_SZ_SHARED_ST_16},
-  {"SZ_SHARED_ST_8", 5, Operands_SZ_SHARED_ST_8},
-  {"UNBALLOT", 3, Operands_UNBALLOT},
-  {"UNPACKI", 3, Operands_UNPACKI},
-  {"VOTE_ALL", 3, Operands_VOTE_ALL},
-  {"VOTE_ANY", 3, Operands_VOTE_ANY},
-  {"XOR", 4, Operands_XOR},
-  {"XORI", 3, Operands_XORI},
-  {"XORI_P", 4, Operands_XORI_P},
-  {"XOR_P", 5, Operands_XOR_P},
-  {"XOR_W16", 4, Operands_XOR_W16},
+  {"ABS", 4, Operands_ABS, 0x7f80000ull},
+  {"ADD", 4, Operands_ADD, 0x7800000ull},
+  {"ADDI", 3, Operands_ADDI, 0x0ull},
+  {"ADDI48", 3, Operands_ADDI48, 0x0ull},
+  {"ADDI_P", 4, Operands_ADDI_P, 0x0ull},
+  {"ADDI_PP", 5, Operands_ADDI_PP, 0x0ull},
+  {"ADDI_W16", 3, Operands_ADDI_W16, 0x0ull},
+  {"ADD_P", 5, Operands_ADD_P, 0x7800000ull},
+  {"ADD_PP", 6, Operands_ADD_PP, 0x7800000ull},
+  {"ADD_W16", 4, Operands_ADD_W16, 0x7800000ull},
+  {"AND", 4, Operands_AND, 0x7800000ull},
+  {"ANDI", 3, Operands_ANDI, 0x0ull},
+  {"ANDI_P", 4, Operands_ANDI_P, 0x0ull},
+  {"ANDN", 4, Operands_ANDN, 0x7800000ull},
+  {"ANDNI", 3, Operands_ANDNI, 0x0ull},
+  {"ANDNI_P", 4, Operands_ANDNI_P, 0x0ull},
+  {"AND_P", 5, Operands_AND_P, 0x7800000ull},
+  {"AND_W16", 4, Operands_AND_W16, 0x7800000ull},
+  {"ATOM_ADD_F_G", 6, Operands_ATOM_ADD_F_G, 0x0ull},
+  {"ATOM_ADD_F_S", 6, Operands_ATOM_ADD_F_S, 0x0ull},
+  {"ATOM_ADD_G", 6, Operands_ATOM_ADD_G, 0x0ull},
+  {"ATOM_ADD_S", 6, Operands_ATOM_ADD_S, 0x0ull},
+  {"ATOM_AND_G", 6, Operands_ATOM_AND_G, 0x0ull},
+  {"ATOM_AND_S", 6, Operands_ATOM_AND_S, 0x0ull},
+  {"ATOM_EXCH_G", 6, Operands_ATOM_EXCH_G, 0x0ull},
+  {"ATOM_EXCH_S", 6, Operands_ATOM_EXCH_S, 0x0ull},
+  {"ATOM_MAX_S_G", 6, Operands_ATOM_MAX_S_G, 0x0ull},
+  {"ATOM_MAX_S_S", 6, Operands_ATOM_MAX_S_S, 0x0ull},
+  {"ATOM_MAX_U_G", 6, Operands_ATOM_MAX_U_G, 0x0ull},
+  {"ATOM_MAX_U_S", 6, Operands_ATOM_MAX_U_S, 0x0ull},
+  {"ATOM_MIN_S_G", 6, Operands_ATOM_MIN_S_G, 0x0ull},
+  {"ATOM_MIN_S_S", 6, Operands_ATOM_MIN_S_S, 0x0ull},
+  {"ATOM_MIN_U_G", 6, Operands_ATOM_MIN_U_G, 0x0ull},
+  {"ATOM_MIN_U_S", 6, Operands_ATOM_MIN_U_S, 0x0ull},
+  {"ATOM_OR_G", 6, Operands_ATOM_OR_G, 0x0ull},
+  {"ATOM_OR_S", 6, Operands_ATOM_OR_S, 0x0ull},
+  {"ATOM_XOR_G", 6, Operands_ATOM_XOR_G, 0x0ull},
+  {"ATOM_XOR_S", 6, Operands_ATOM_XOR_S, 0x0ull},
+  {"BALLOT", 3, Operands_BALLOT, 0x0ull},
+  {"BAR_INIT", 2, Operands_BAR_INIT, 0x0ull},
+  {"BAR_WAIT_PHASE", 3, Operands_BAR_WAIT_PHASE, 0x0ull},
+  {"BRA", 1, Operands_BRA, 0x0ull},
+  {"BRA_PRED", 2, Operands_BRA_PRED, 0x0ull},
+  {"BREV", 4, Operands_BREV, 0x7f80000ull},
+  {"CALL", 2, Operands_CALL, 0x0ull},
+  {"CAS_G", 9, Operands_CAS_G, 0x0ull},
+  {"CAS_S", 9, Operands_CAS_S, 0x0ull},
+  {"CHWIDTH_MULTI", 2, Operands_CHWIDTH_MULTI, 0x0ull},
+  {"CLZ", 4, Operands_CLZ, 0x7f80000ull},
+  {"COS_F32", 4, Operands_COS_F32, 0x7f80000ull},
+  {"CVT_D0_S0_R0", 4, Operands_CVT_D0_S0_R0, 0x7f80000ull},
+  {"CVT_D0_S0_R0_P", 5, Operands_CVT_D0_S0_R0_P, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W16_32", 4, Operands_CVT_D0_S0_R0_W16_32, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W16_8", 4, Operands_CVT_D0_S0_R0_W16_8, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W32_16", 4, Operands_CVT_D0_S0_R0_W32_16, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W32_4", 4, Operands_CVT_D0_S0_R0_W32_4, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W32_8", 4, Operands_CVT_D0_S0_R0_W32_8, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W4_32", 4, Operands_CVT_D0_S0_R0_W4_32, 0x7f80000ull},
+  {"CVT_D0_S0_R0_W8_32", 4, Operands_CVT_D0_S0_R0_W8_32, 0x7f80000ull},
+  {"CVT_D0_S0_R1", 4, Operands_CVT_D0_S0_R1, 0x7f80000ull},
+  {"CVT_D0_S0_R1_P", 5, Operands_CVT_D0_S0_R1_P, 0x7f80000ull},
+  {"CVT_D0_S0_R2", 4, Operands_CVT_D0_S0_R2, 0x7f80000ull},
+  {"CVT_D0_S0_R2_P", 5, Operands_CVT_D0_S0_R2_P, 0x7f80000ull},
+  {"CVT_D0_S0_R3", 4, Operands_CVT_D0_S0_R3, 0x7f80000ull},
+  {"CVT_D0_S0_R3_P", 5, Operands_CVT_D0_S0_R3_P, 0x7f80000ull},
+  {"CVT_D0_S1_R0", 4, Operands_CVT_D0_S1_R0, 0x7f80000ull},
+  {"CVT_D0_S1_R0_P", 5, Operands_CVT_D0_S1_R0_P, 0x7f80000ull},
+  {"CVT_D0_S1_R0_W16_8", 4, Operands_CVT_D0_S1_R0_W16_8, 0x7f80000ull},
+  {"CVT_D0_S1_R0_W32_8", 4, Operands_CVT_D0_S1_R0_W32_8, 0x7f80000ull},
+  {"CVT_D0_S1_R1", 4, Operands_CVT_D0_S1_R1, 0x7f80000ull},
+  {"CVT_D0_S1_R1_P", 5, Operands_CVT_D0_S1_R1_P, 0x7f80000ull},
+  {"CVT_D0_S1_R2", 4, Operands_CVT_D0_S1_R2, 0x7f80000ull},
+  {"CVT_D0_S1_R2_P", 5, Operands_CVT_D0_S1_R2_P, 0x7f80000ull},
+  {"CVT_D0_S1_R3", 4, Operands_CVT_D0_S1_R3, 0x7f80000ull},
+  {"CVT_D0_S1_R3_P", 5, Operands_CVT_D0_S1_R3_P, 0x7f80000ull},
+  {"CVT_D0_S2_R1", 4, Operands_CVT_D0_S2_R1, 0x7f80000ull},
+  {"CVT_D0_S2_R1_P", 5, Operands_CVT_D0_S2_R1_P, 0x7f80000ull},
+  {"CVT_D0_S2_R2", 4, Operands_CVT_D0_S2_R2, 0x7f80000ull},
+  {"CVT_D0_S2_R2_P", 5, Operands_CVT_D0_S2_R2_P, 0x7f80000ull},
+  {"CVT_D0_S2_R3", 4, Operands_CVT_D0_S2_R3, 0x7f80000ull},
+  {"CVT_D0_S2_R3_P", 5, Operands_CVT_D0_S2_R3_P, 0x7f80000ull},
+  {"CVT_D0_S3_R1", 4, Operands_CVT_D0_S3_R1, 0x7f80000ull},
+  {"CVT_D0_S3_R1_P", 5, Operands_CVT_D0_S3_R1_P, 0x7f80000ull},
+  {"CVT_D0_S3_R2", 4, Operands_CVT_D0_S3_R2, 0x7f80000ull},
+  {"CVT_D0_S3_R2_P", 5, Operands_CVT_D0_S3_R2_P, 0x7f80000ull},
+  {"CVT_D0_S3_R3", 4, Operands_CVT_D0_S3_R3, 0x7f80000ull},
+  {"CVT_D0_S3_R3_P", 5, Operands_CVT_D0_S3_R3_P, 0x7f80000ull},
+  {"CVT_D1_S0_R0", 4, Operands_CVT_D1_S0_R0, 0x7f80000ull},
+  {"CVT_D1_S0_R0_P", 5, Operands_CVT_D1_S0_R0_P, 0x7f80000ull},
+  {"CVT_D1_S0_R0_W8_32", 4, Operands_CVT_D1_S0_R0_W8_32, 0x7f80000ull},
+  {"CVT_D1_S0_R1", 4, Operands_CVT_D1_S0_R1, 0x7f80000ull},
+  {"CVT_D1_S0_R1_P", 5, Operands_CVT_D1_S0_R1_P, 0x7f80000ull},
+  {"CVT_D1_S0_R2", 4, Operands_CVT_D1_S0_R2, 0x7f80000ull},
+  {"CVT_D1_S0_R2_P", 5, Operands_CVT_D1_S0_R2_P, 0x7f80000ull},
+  {"CVT_D1_S0_R3", 4, Operands_CVT_D1_S0_R3, 0x7f80000ull},
+  {"CVT_D1_S0_R3_P", 5, Operands_CVT_D1_S0_R3_P, 0x7f80000ull},
+  {"CVT_D1_S1_R0", 4, Operands_CVT_D1_S1_R0, 0x7f80000ull},
+  {"CVT_D1_S1_R0_P", 5, Operands_CVT_D1_S1_R0_P, 0x7f80000ull},
+  {"CVT_D1_S1_R1", 4, Operands_CVT_D1_S1_R1, 0x7f80000ull},
+  {"CVT_D1_S1_R1_P", 5, Operands_CVT_D1_S1_R1_P, 0x7f80000ull},
+  {"CVT_D1_S1_R2", 4, Operands_CVT_D1_S1_R2, 0x7f80000ull},
+  {"CVT_D1_S1_R2_P", 5, Operands_CVT_D1_S1_R2_P, 0x7f80000ull},
+  {"CVT_D1_S1_R3", 4, Operands_CVT_D1_S1_R3, 0x7f80000ull},
+  {"CVT_D1_S1_R3_P", 5, Operands_CVT_D1_S1_R3_P, 0x7f80000ull},
+  {"CVT_D1_S2_R0", 4, Operands_CVT_D1_S2_R0, 0x7f80000ull},
+  {"CVT_D1_S2_R0_P", 5, Operands_CVT_D1_S2_R0_P, 0x7f80000ull},
+  {"CVT_D1_S2_R1", 4, Operands_CVT_D1_S2_R1, 0x7f80000ull},
+  {"CVT_D1_S2_R1_P", 5, Operands_CVT_D1_S2_R1_P, 0x7f80000ull},
+  {"CVT_D1_S2_R2", 4, Operands_CVT_D1_S2_R2, 0x7f80000ull},
+  {"CVT_D1_S2_R2_P", 5, Operands_CVT_D1_S2_R2_P, 0x7f80000ull},
+  {"CVT_D1_S2_R3", 4, Operands_CVT_D1_S2_R3, 0x7f80000ull},
+  {"CVT_D1_S2_R3_P", 5, Operands_CVT_D1_S2_R3_P, 0x7f80000ull},
+  {"CVT_D1_S3_R0", 4, Operands_CVT_D1_S3_R0, 0x7f80000ull},
+  {"CVT_D1_S3_R0_P", 5, Operands_CVT_D1_S3_R0_P, 0x7f80000ull},
+  {"CVT_D1_S3_R1", 4, Operands_CVT_D1_S3_R1, 0x7f80000ull},
+  {"CVT_D1_S3_R1_P", 5, Operands_CVT_D1_S3_R1_P, 0x7f80000ull},
+  {"CVT_D1_S3_R2", 4, Operands_CVT_D1_S3_R2, 0x7f80000ull},
+  {"CVT_D1_S3_R2_P", 5, Operands_CVT_D1_S3_R2_P, 0x7f80000ull},
+  {"CVT_D1_S3_R3", 4, Operands_CVT_D1_S3_R3, 0x7f80000ull},
+  {"CVT_D1_S3_R3_P", 5, Operands_CVT_D1_S3_R3_P, 0x7f80000ull},
+  {"CVT_D2_S0_R0", 4, Operands_CVT_D2_S0_R0, 0x7f80000ull},
+  {"CVT_D2_S0_R0_P", 5, Operands_CVT_D2_S0_R0_P, 0x7f80000ull},
+  {"CVT_D2_S0_R2", 4, Operands_CVT_D2_S0_R2, 0x7f80000ull},
+  {"CVT_D2_S0_R2_P", 5, Operands_CVT_D2_S0_R2_P, 0x7f80000ull},
+  {"CVT_D2_S0_R3", 4, Operands_CVT_D2_S0_R3, 0x7f80000ull},
+  {"CVT_D2_S0_R3_P", 5, Operands_CVT_D2_S0_R3_P, 0x7f80000ull},
+  {"CVT_D2_S1_R0", 4, Operands_CVT_D2_S1_R0, 0x7f80000ull},
+  {"CVT_D2_S1_R0_P", 5, Operands_CVT_D2_S1_R0_P, 0x7f80000ull},
+  {"CVT_D2_S1_R1", 4, Operands_CVT_D2_S1_R1, 0x7f80000ull},
+  {"CVT_D2_S1_R1_P", 5, Operands_CVT_D2_S1_R1_P, 0x7f80000ull},
+  {"CVT_D2_S1_R2", 4, Operands_CVT_D2_S1_R2, 0x7f80000ull},
+  {"CVT_D2_S1_R2_P", 5, Operands_CVT_D2_S1_R2_P, 0x7f80000ull},
+  {"CVT_D2_S1_R3", 4, Operands_CVT_D2_S1_R3, 0x7f80000ull},
+  {"CVT_D2_S1_R3_P", 5, Operands_CVT_D2_S1_R3_P, 0x7f80000ull},
+  {"CVT_D2_S3_R0", 4, Operands_CVT_D2_S3_R0, 0x7f80000ull},
+  {"CVT_D2_S3_R0_P", 5, Operands_CVT_D2_S3_R0_P, 0x7f80000ull},
+  {"CVT_D3_S0_R0", 4, Operands_CVT_D3_S0_R0, 0x7f80000ull},
+  {"CVT_D3_S0_R0_P", 5, Operands_CVT_D3_S0_R0_P, 0x7f80000ull},
+  {"CVT_D3_S0_R2", 4, Operands_CVT_D3_S0_R2, 0x7f80000ull},
+  {"CVT_D3_S0_R2_P", 5, Operands_CVT_D3_S0_R2_P, 0x7f80000ull},
+  {"CVT_D3_S0_R3", 4, Operands_CVT_D3_S0_R3, 0x7f80000ull},
+  {"CVT_D3_S0_R3_P", 5, Operands_CVT_D3_S0_R3_P, 0x7f80000ull},
+  {"CVT_D3_S1_R0", 4, Operands_CVT_D3_S1_R0, 0x7f80000ull},
+  {"CVT_D3_S1_R0_P", 5, Operands_CVT_D3_S1_R0_P, 0x7f80000ull},
+  {"CVT_D3_S1_R1", 4, Operands_CVT_D3_S1_R1, 0x7f80000ull},
+  {"CVT_D3_S1_R1_P", 5, Operands_CVT_D3_S1_R1_P, 0x7f80000ull},
+  {"CVT_D3_S1_R2", 4, Operands_CVT_D3_S1_R2, 0x7f80000ull},
+  {"CVT_D3_S1_R2_P", 5, Operands_CVT_D3_S1_R2_P, 0x7f80000ull},
+  {"CVT_D3_S1_R3", 4, Operands_CVT_D3_S1_R3, 0x7f80000ull},
+  {"CVT_D3_S1_R3_P", 5, Operands_CVT_D3_S1_R3_P, 0x7f80000ull},
+  {"CVT_D3_S2_R0", 4, Operands_CVT_D3_S2_R0, 0x7f80000ull},
+  {"CVT_D3_S2_R0_P", 5, Operands_CVT_D3_S2_R0_P, 0x7f80000ull},
+  {"CVT_D3_S3_R0", 4, Operands_CVT_D3_S3_R0, 0x7f80000ull},
+  {"CVT_D3_S3_R0_P", 5, Operands_CVT_D3_S3_R0_P, 0x7f80000ull},
+  {"CVT_F32_S32", 4, Operands_CVT_F32_S32, 0x7f80000ull},
+  {"CVT_F32_S32_P", 5, Operands_CVT_F32_S32_P, 0x7f80000ull},
+  {"CVT_F32_U32", 4, Operands_CVT_F32_U32, 0x7f80000ull},
+  {"CVT_F32_U32_P", 5, Operands_CVT_F32_U32_P, 0x7f80000ull},
+  {"CVT_S32_F32", 4, Operands_CVT_S32_F32, 0x7f80000ull},
+  {"CVT_S32_F32_P", 5, Operands_CVT_S32_F32_P, 0x7f80000ull},
+  {"CVT_SEXT", 4, Operands_CVT_SEXT, 0x7f80000ull},
+  {"CVT_U32_F32", 4, Operands_CVT_U32_F32, 0x7f80000ull},
+  {"CVT_U32_F32_P", 5, Operands_CVT_U32_F32_P, 0x7f80000ull},
+  {"C_ABS", 2, Operands_C_ABS, 0x0ull},
+  {"C_ADD", 3, Operands_C_ADD, 0x0ull},
+  {"C_ADDI", 3, Operands_C_ADDI, 0x0ull},
+  {"C_AND", 3, Operands_C_AND, 0x0ull},
+  {"C_ANDI", 3, Operands_C_ANDI, 0x0ull},
+  {"C_ANDN", 3, Operands_C_ANDN, 0x0ull},
+  {"C_BAR_ARRIVE", 1, Operands_C_BAR_ARRIVE, 0x0ull},
+  {"C_BAR_WAIT", 1, Operands_C_BAR_WAIT, 0x0ull},
+  {"C_BRA", 1, Operands_C_BRA, 0x0ull},
+  {"C_CHWIDTH", 2, Operands_C_CHWIDTH, 0x0ull},
+  {"C_EXIT", 1, Operands_C_EXIT, 0xff00ull},
+  {"C_FADD", 3, Operands_C_FADD, 0x0ull},
+  {"C_FENCE", 1, Operands_C_FENCE, 0x0ull},
+  {"C_FMAX", 3, Operands_C_FMAX, 0x0ull},
+  {"C_FMIN", 3, Operands_C_FMIN, 0x0ull},
+  {"C_FMUL", 3, Operands_C_FMUL, 0x0ull},
+  {"C_LD_GLOBAL", 2, Operands_C_LD_GLOBAL, 0x0ull},
+  {"C_MAX_S", 3, Operands_C_MAX_S, 0x0ull},
+  {"C_MAX_U", 3, Operands_C_MAX_U, 0x0ull},
+  {"C_MIN_S", 3, Operands_C_MIN_S, 0x0ull},
+  {"C_MIN_U", 3, Operands_C_MIN_U, 0x0ull},
+  {"C_MOV", 2, Operands_C_MOV, 0x0ull},
+  {"C_MUL_LO", 3, Operands_C_MUL_LO, 0x0ull},
+  {"C_NEG", 2, Operands_C_NEG, 0x0ull},
+  {"C_NOT", 2, Operands_C_NOT, 0x0ull},
+  {"C_OR", 3, Operands_C_OR, 0x0ull},
+  {"C_ORI", 3, Operands_C_ORI, 0x0ull},
+  {"C_RECONV", 1, Operands_C_RECONV, 0x0ull},
+  {"C_RET", 1, Operands_C_RET, 0x0ull},
+  {"C_SHL", 3, Operands_C_SHL, 0x0ull},
+  {"C_SHLI", 3, Operands_C_SHLI, 0x0ull},
+  {"C_SHR", 3, Operands_C_SHR, 0x0ull},
+  {"C_SHRI", 3, Operands_C_SHRI, 0x0ull},
+  {"C_SRA", 3, Operands_C_SRA, 0x0ull},
+  {"C_SRAI", 3, Operands_C_SRAI, 0x0ull},
+  {"C_ST_GLOBAL", 2, Operands_C_ST_GLOBAL, 0x0ull},
+  {"C_SUB", 3, Operands_C_SUB, 0x0ull},
+  {"C_SUBI", 3, Operands_C_SUBI, 0x0ull},
+  {"C_XOR", 3, Operands_C_XOR, 0x0ull},
+  {"C_XORI", 3, Operands_C_XORI, 0x0ull},
+  {"DP2_BF16", 4, Operands_DP2_BF16, 0x0ull},
+  {"DP2_F16", 4, Operands_DP2_F16, 0x0ull},
+  {"DP4_ACC", 4, Operands_DP4_ACC, 0x0ull},
+  {"DP4_E4M3", 4, Operands_DP4_E4M3, 0x0ull},
+  {"DP4_E5M2", 4, Operands_DP4_E5M2, 0x0ull},
+  {"DP4_SS", 4, Operands_DP4_SS, 0x0ull},
+  {"EX2_F32", 4, Operands_EX2_F32, 0x7f80000ull},
+  {"FABS_F0", 4, Operands_FABS_F0, 0x7f80000ull},
+  {"FABS_F1", 4, Operands_FABS_F1, 0x7f80000ull},
+  {"FADD", 4, Operands_FADD, 0x7800000ull},
+  {"FADD_F1", 4, Operands_FADD_F1, 0x7800000ull},
+  {"FADD_F1_W8", 4, Operands_FADD_F1_W8, 0x7800000ull},
+  {"FADD_P", 5, Operands_FADD_P, 0x7800000ull},
+  {"FADD_W8", 4, Operands_FADD_W8, 0x7800000ull},
+  {"FFMA_ACC_F0", 4, Operands_FFMA_ACC_F0, 0x0ull},
+  {"FFMA_ACC_F1", 4, Operands_FFMA_ACC_F1, 0x0ull},
+  {"FFMA_F0", 4, Operands_FFMA_F0, 0x0ull},
+  {"FFMA_F1", 4, Operands_FFMA_F1, 0x0ull},
+  {"FMAX", 4, Operands_FMAX, 0x7800000ull},
+  {"FMAX_F1", 4, Operands_FMAX_F1, 0x7800000ull},
+  {"FMIN", 4, Operands_FMIN, 0x7800000ull},
+  {"FMIN_F1", 4, Operands_FMIN_F1, 0x7800000ull},
+  {"FMUL", 4, Operands_FMUL, 0x7800000ull},
+  {"FMUL_F1", 4, Operands_FMUL_F1, 0x7800000ull},
+  {"FMUL_F1_W8", 4, Operands_FMUL_F1_W8, 0x7800000ull},
+  {"FMUL_P", 5, Operands_FMUL_P, 0x7800000ull},
+  {"FMUL_W8", 4, Operands_FMUL_W8, 0x7800000ull},
+  {"FNEG_F0", 4, Operands_FNEG_F0, 0x7f80000ull},
+  {"FNEG_F1", 4, Operands_FNEG_F1, 0x7f80000ull},
+  {"FSUB", 4, Operands_FSUB, 0x7800000ull},
+  {"FSUB_F1", 4, Operands_FSUB_F1, 0x7800000ull},
+  {"FSUB_F1_W8", 4, Operands_FSUB_F1_W8, 0x7800000ull},
+  {"FSUB_P", 5, Operands_FSUB_P, 0x7800000ull},
+  {"FSUB_W8", 4, Operands_FSUB_W8, 0x7800000ull},
+  {"LD_GLOBAL", 3, Operands_LD_GLOBAL, 0x0ull},
+  {"LD_GLOBAL_IDX", 5, Operands_LD_GLOBAL_IDX, 0x0ull},
+  {"LD_GLOBAL_IDX_W16", 5, Operands_LD_GLOBAL_IDX_W16, 0x0ull},
+  {"LD_GLOBAL_IDX_W8", 5, Operands_LD_GLOBAL_IDX_W8, 0x0ull},
+  {"LD_GLOBAL_P", 4, Operands_LD_GLOBAL_P, 0x0ull},
+  {"LD_GLOBAL_SLOT", 5, Operands_LD_GLOBAL_SLOT, 0x0ull},
+  {"LD_GLOBAL_SLOT_W16", 5, Operands_LD_GLOBAL_SLOT_W16, 0x0ull},
+  {"LD_GLOBAL_SLOT_W8", 5, Operands_LD_GLOBAL_SLOT_W8, 0x0ull},
+  {"LD_GLOBAL_W16", 3, Operands_LD_GLOBAL_W16, 0x0ull},
+  {"LD_GLOBAL_W8", 3, Operands_LD_GLOBAL_W8, 0x0ull},
+  {"LD_LOCAL", 2, Operands_LD_LOCAL, 0x0ull},
+  {"LD_PRED_G", 3, Operands_LD_PRED_G, 0x0ull},
+  {"LD_PRED_LOCAL", 2, Operands_LD_PRED_LOCAL, 0x0ull},
+  {"LD_PRED_S", 3, Operands_LD_PRED_S, 0x0ull},
+  {"LD_SHARED", 3, Operands_LD_SHARED, 0x0ull},
+  {"LD_SHARED_IDX", 5, Operands_LD_SHARED_IDX, 0x0ull},
+  {"LD_SHARED_W16", 3, Operands_LD_SHARED_W16, 0x0ull},
+  {"LD_SHARED_W8", 3, Operands_LD_SHARED_W8, 0x0ull},
+  {"LG2_F32", 4, Operands_LG2_F32, 0x7f80000ull},
+  {"MADLO", 4, Operands_MADLO, 0x0ull},
+  {"MADLO_P", 5, Operands_MADLO_P, 0x0ull},
+  {"MAD_ACC", 4, Operands_MAD_ACC, 0x0ull},
+  {"MAX_S", 4, Operands_MAX_S, 0x7800000ull},
+  {"MAX_S_P", 5, Operands_MAX_S_P, 0x7800000ull},
+  {"MAX_S_W16", 4, Operands_MAX_S_W16, 0x7800000ull},
+  {"MAX_U", 4, Operands_MAX_U, 0x7800000ull},
+  {"MAX_U_P", 5, Operands_MAX_U_P, 0x7800000ull},
+  {"MIN_S", 4, Operands_MIN_S, 0x7800000ull},
+  {"MIN_S_P", 5, Operands_MIN_S_P, 0x7800000ull},
+  {"MIN_S_W16", 4, Operands_MIN_S_W16, 0x7800000ull},
+  {"MIN_U", 4, Operands_MIN_U, 0x7800000ull},
+  {"MIN_U_P", 5, Operands_MIN_U_P, 0x7800000ull},
+  {"MONITOR", 3, Operands_MONITOR, 0x0ull},
+  {"MOVI", 2, Operands_MOVI, 0x0ull},
+  {"MOVI48", 2, Operands_MOVI48, 0x0ull},
+  {"MOV_P", 6, Operands_MOV_P, 0x7f80000ull},
+  {"MULI", 3, Operands_MULI, 0x0ull},
+  {"MULI_P", 4, Operands_MULI_P, 0x0ull},
+  {"MUL_HI_S", 4, Operands_MUL_HI_S, 0x7800000ull},
+  {"MUL_HI_S_P", 5, Operands_MUL_HI_S_P, 0x7800000ull},
+  {"MUL_HI_U", 4, Operands_MUL_HI_U, 0x7800000ull},
+  {"MUL_HI_U_P", 5, Operands_MUL_HI_U_P, 0x7800000ull},
+  {"MUL_LO", 4, Operands_MUL_LO, 0x7800000ull},
+  {"MWAIT", 2, Operands_MWAIT, 0x0ull},
+  {"NANOWAIT", 2, Operands_NANOWAIT, 0x0ull},
+  {"NEG", 4, Operands_NEG, 0x7f80000ull},
+  {"OR", 4, Operands_OR, 0x7800000ull},
+  {"ORI", 3, Operands_ORI, 0x0ull},
+  {"ORI_P", 4, Operands_ORI_P, 0x0ull},
+  {"OR_P", 5, Operands_OR_P, 0x7800000ull},
+  {"OR_W16", 4, Operands_OR_W16, 0x7800000ull},
+  {"PACKI", 4, Operands_PACKI, 0x0ull},
+  {"PACKI_Z", 3, Operands_PACKI_Z, 0x0ull},
+  {"PAND", 3, Operands_PAND, 0x0ull},
+  {"PMOV", 3, Operands_PMOV, 0xe000ull},
+  {"PMOV_IMM", 2, Operands_PMOV_IMM, 0x0ull},
+  {"POPC", 4, Operands_POPC, 0x7f80000ull},
+  {"POR", 3, Operands_POR, 0x0ull},
+  {"PXOR", 3, Operands_PXOR, 0x0ull},
+  {"RCP_F32", 4, Operands_RCP_F32, 0x7f80000ull},
+  {"RCP_F32_P", 5, Operands_RCP_F32_P, 0x7f80000ull},
+  {"RCP_U32", 4, Operands_RCP_U32, 0x7f80000ull},
+  {"RSQRT_F32", 4, Operands_RSQRT_F32, 0x7f80000ull},
+  {"SEL", 5, Operands_SEL, 0x7800000ull},
+  {"SETP_EQ", 5, Operands_SETP_EQ, 0x7800ull},
+  {"SETP_EQ_F", 5, Operands_SETP_EQ_F, 0x7800ull},
+  {"SETP_EQ_F1", 5, Operands_SETP_EQ_F1, 0x7800ull},
+  {"SETP_EQ_F1_NP", 4, Operands_SETP_EQ_F1_NP, 0x7800ull},
+  {"SETP_EQ_F_I", 5, Operands_SETP_EQ_F_I, 0x7800ull},
+  {"SETP_EQ_F_NP", 4, Operands_SETP_EQ_F_NP, 0x7800ull},
+  {"SETP_EQ_F_NPI", 4, Operands_SETP_EQ_F_NPI, 0x7800ull},
+  {"SETP_EQ_I", 5, Operands_SETP_EQ_I, 0x7800ull},
+  {"SETP_EQ_NP", 4, Operands_SETP_EQ_NP, 0x7800ull},
+  {"SETP_EQ_NPI", 4, Operands_SETP_EQ_NPI, 0x7800ull},
+  {"SETP_GE", 5, Operands_SETP_GE, 0x7800ull},
+  {"SETP_GE_F", 5, Operands_SETP_GE_F, 0x7800ull},
+  {"SETP_GE_F1", 5, Operands_SETP_GE_F1, 0x7800ull},
+  {"SETP_GE_F1_NP", 4, Operands_SETP_GE_F1_NP, 0x7800ull},
+  {"SETP_GE_F_I", 5, Operands_SETP_GE_F_I, 0x7800ull},
+  {"SETP_GE_F_NP", 4, Operands_SETP_GE_F_NP, 0x7800ull},
+  {"SETP_GE_F_NPI", 4, Operands_SETP_GE_F_NPI, 0x7800ull},
+  {"SETP_GE_I", 5, Operands_SETP_GE_I, 0x7800ull},
+  {"SETP_GE_NP", 4, Operands_SETP_GE_NP, 0x7800ull},
+  {"SETP_GE_NPI", 4, Operands_SETP_GE_NPI, 0x7800ull},
+  {"SETP_GE_U", 5, Operands_SETP_GE_U, 0x7800ull},
+  {"SETP_GE_U_I", 5, Operands_SETP_GE_U_I, 0x7800ull},
+  {"SETP_GE_U_NP", 4, Operands_SETP_GE_U_NP, 0x7800ull},
+  {"SETP_GE_U_NPI", 4, Operands_SETP_GE_U_NPI, 0x7800ull},
+  {"SETP_GT", 5, Operands_SETP_GT, 0x7800ull},
+  {"SETP_GT_F", 5, Operands_SETP_GT_F, 0x7800ull},
+  {"SETP_GT_F1", 5, Operands_SETP_GT_F1, 0x7800ull},
+  {"SETP_GT_F1_NP", 4, Operands_SETP_GT_F1_NP, 0x7800ull},
+  {"SETP_GT_F_I", 5, Operands_SETP_GT_F_I, 0x7800ull},
+  {"SETP_GT_F_NP", 4, Operands_SETP_GT_F_NP, 0x7800ull},
+  {"SETP_GT_F_NPI", 4, Operands_SETP_GT_F_NPI, 0x7800ull},
+  {"SETP_GT_I", 5, Operands_SETP_GT_I, 0x7800ull},
+  {"SETP_GT_NP", 4, Operands_SETP_GT_NP, 0x7800ull},
+  {"SETP_GT_NPI", 4, Operands_SETP_GT_NPI, 0x7800ull},
+  {"SETP_GT_U", 5, Operands_SETP_GT_U, 0x7800ull},
+  {"SETP_GT_U_I", 5, Operands_SETP_GT_U_I, 0x7800ull},
+  {"SETP_GT_U_NP", 4, Operands_SETP_GT_U_NP, 0x7800ull},
+  {"SETP_GT_U_NPI", 4, Operands_SETP_GT_U_NPI, 0x7800ull},
+  {"SETP_LE", 5, Operands_SETP_LE, 0x7800ull},
+  {"SETP_LE_F", 5, Operands_SETP_LE_F, 0x7800ull},
+  {"SETP_LE_F1", 5, Operands_SETP_LE_F1, 0x7800ull},
+  {"SETP_LE_F1_NP", 4, Operands_SETP_LE_F1_NP, 0x7800ull},
+  {"SETP_LE_F_I", 5, Operands_SETP_LE_F_I, 0x7800ull},
+  {"SETP_LE_F_NP", 4, Operands_SETP_LE_F_NP, 0x7800ull},
+  {"SETP_LE_F_NPI", 4, Operands_SETP_LE_F_NPI, 0x7800ull},
+  {"SETP_LE_I", 5, Operands_SETP_LE_I, 0x7800ull},
+  {"SETP_LE_NP", 4, Operands_SETP_LE_NP, 0x7800ull},
+  {"SETP_LE_NPI", 4, Operands_SETP_LE_NPI, 0x7800ull},
+  {"SETP_LE_U", 5, Operands_SETP_LE_U, 0x7800ull},
+  {"SETP_LE_U_I", 5, Operands_SETP_LE_U_I, 0x7800ull},
+  {"SETP_LE_U_NP", 4, Operands_SETP_LE_U_NP, 0x7800ull},
+  {"SETP_LE_U_NPI", 4, Operands_SETP_LE_U_NPI, 0x7800ull},
+  {"SETP_LT", 5, Operands_SETP_LT, 0x7800ull},
+  {"SETP_LT_F", 5, Operands_SETP_LT_F, 0x7800ull},
+  {"SETP_LT_F1", 5, Operands_SETP_LT_F1, 0x7800ull},
+  {"SETP_LT_F1_NP", 4, Operands_SETP_LT_F1_NP, 0x7800ull},
+  {"SETP_LT_F_I", 5, Operands_SETP_LT_F_I, 0x7800ull},
+  {"SETP_LT_F_NP", 4, Operands_SETP_LT_F_NP, 0x7800ull},
+  {"SETP_LT_F_NPI", 4, Operands_SETP_LT_F_NPI, 0x7800ull},
+  {"SETP_LT_I", 5, Operands_SETP_LT_I, 0x7800ull},
+  {"SETP_LT_NP", 4, Operands_SETP_LT_NP, 0x7800ull},
+  {"SETP_LT_NPI", 4, Operands_SETP_LT_NPI, 0x7800ull},
+  {"SETP_LT_U", 5, Operands_SETP_LT_U, 0x7800ull},
+  {"SETP_LT_U_I", 5, Operands_SETP_LT_U_I, 0x7800ull},
+  {"SETP_LT_U_NP", 4, Operands_SETP_LT_U_NP, 0x7800ull},
+  {"SETP_LT_U_NPI", 4, Operands_SETP_LT_U_NPI, 0x7800ull},
+  {"SETP_NE", 5, Operands_SETP_NE, 0x7800ull},
+  {"SETP_NE_F", 5, Operands_SETP_NE_F, 0x7800ull},
+  {"SETP_NE_F1", 5, Operands_SETP_NE_F1, 0x7800ull},
+  {"SETP_NE_F1_NP", 4, Operands_SETP_NE_F1_NP, 0x7800ull},
+  {"SETP_NE_F_I", 5, Operands_SETP_NE_F_I, 0x7800ull},
+  {"SETP_NE_F_NP", 4, Operands_SETP_NE_F_NP, 0x7800ull},
+  {"SETP_NE_F_NPI", 4, Operands_SETP_NE_F_NPI, 0x7800ull},
+  {"SETP_NE_I", 5, Operands_SETP_NE_I, 0x7800ull},
+  {"SETP_NE_NP", 4, Operands_SETP_NE_NP, 0x7800ull},
+  {"SETP_NE_NPI", 4, Operands_SETP_NE_NPI, 0x7800ull},
+  {"SHFL_BFLY", 4, Operands_SHFL_BFLY, 0x0ull},
+  {"SHFL_BFLY_R", 4, Operands_SHFL_BFLY_R, 0x0ull},
+  {"SHFL_DOWN", 4, Operands_SHFL_DOWN, 0x0ull},
+  {"SHFL_DOWN_R", 4, Operands_SHFL_DOWN_R, 0x0ull},
+  {"SHFL_IDX", 4, Operands_SHFL_IDX, 0x0ull},
+  {"SHFL_IDX_R", 4, Operands_SHFL_IDX_R, 0x0ull},
+  {"SHFL_UP", 4, Operands_SHFL_UP, 0x0ull},
+  {"SHFL_UP_R", 4, Operands_SHFL_UP_R, 0x0ull},
+  {"SHL", 4, Operands_SHL, 0x7800000ull},
+  {"SHLI", 3, Operands_SHLI, 0x0ull},
+  {"SHLI_P", 4, Operands_SHLI_P, 0x0ull},
+  {"SHL_P", 5, Operands_SHL_P, 0x7800000ull},
+  {"SHR", 4, Operands_SHR, 0x7800000ull},
+  {"SHRI", 3, Operands_SHRI, 0x0ull},
+  {"SHRI_P", 4, Operands_SHRI_P, 0x0ull},
+  {"SHR_P", 5, Operands_SHR_P, 0x7800000ull},
+  {"SIN_F32", 4, Operands_SIN_F32, 0x7f80000ull},
+  {"SQRT_F32", 4, Operands_SQRT_F32, 0x7f80000ull},
+  {"SRA", 4, Operands_SRA, 0x7800000ull},
+  {"SRAI", 3, Operands_SRAI, 0x0ull},
+  {"SRAI_P", 4, Operands_SRAI_P, 0x0ull},
+  {"SRA_P", 5, Operands_SRA_P, 0x7800000ull},
+  {"SRD", 2, Operands_SRD, 0x0ull},
+  {"ST_GLOBAL", 3, Operands_ST_GLOBAL, 0x0ull},
+  {"ST_GLOBAL_IDX", 5, Operands_ST_GLOBAL_IDX, 0x0ull},
+  {"ST_GLOBAL_IDX_W16", 5, Operands_ST_GLOBAL_IDX_W16, 0x0ull},
+  {"ST_GLOBAL_IDX_W8", 5, Operands_ST_GLOBAL_IDX_W8, 0x0ull},
+  {"ST_GLOBAL_SLOT", 5, Operands_ST_GLOBAL_SLOT, 0x0ull},
+  {"ST_GLOBAL_SLOT_W16", 5, Operands_ST_GLOBAL_SLOT_W16, 0x0ull},
+  {"ST_GLOBAL_SLOT_W8", 5, Operands_ST_GLOBAL_SLOT_W8, 0x0ull},
+  {"ST_GLOBAL_W16", 3, Operands_ST_GLOBAL_W16, 0x0ull},
+  {"ST_GLOBAL_W8", 3, Operands_ST_GLOBAL_W8, 0x0ull},
+  {"ST_LOCAL", 2, Operands_ST_LOCAL, 0x0ull},
+  {"ST_PRED_G", 3, Operands_ST_PRED_G, 0x0ull},
+  {"ST_PRED_LOCAL", 2, Operands_ST_PRED_LOCAL, 0x0ull},
+  {"ST_PRED_S", 3, Operands_ST_PRED_S, 0x0ull},
+  {"ST_SHARED", 3, Operands_ST_SHARED, 0x0ull},
+  {"ST_SHARED_IDX", 5, Operands_ST_SHARED_IDX, 0x0ull},
+  {"ST_SHARED_W16", 3, Operands_ST_SHARED_W16, 0x0ull},
+  {"ST_SHARED_W8", 3, Operands_ST_SHARED_W8, 0x0ull},
+  {"SUB", 4, Operands_SUB, 0x7800000ull},
+  {"SUBI", 3, Operands_SUBI, 0x0ull},
+  {"SUBI_P", 4, Operands_SUBI_P, 0x0ull},
+  {"SUB_P", 5, Operands_SUB_P, 0x7800000ull},
+  {"SUB_W16", 4, Operands_SUB_W16, 0x7800000ull},
+  {"SZ_GLOBAL_LD_S16", 5, Operands_SZ_GLOBAL_LD_S16, 0x0ull},
+  {"SZ_GLOBAL_LD_S16_W16", 5, Operands_SZ_GLOBAL_LD_S16_W16, 0x0ull},
+  {"SZ_GLOBAL_LD_S8", 5, Operands_SZ_GLOBAL_LD_S8, 0x0ull},
+  {"SZ_GLOBAL_LD_S8_W16", 5, Operands_SZ_GLOBAL_LD_S8_W16, 0x0ull},
+  {"SZ_GLOBAL_LD_U16", 5, Operands_SZ_GLOBAL_LD_U16, 0x0ull},
+  {"SZ_GLOBAL_LD_U16_W16", 5, Operands_SZ_GLOBAL_LD_U16_W16, 0x0ull},
+  {"SZ_GLOBAL_LD_U8", 5, Operands_SZ_GLOBAL_LD_U8, 0x0ull},
+  {"SZ_GLOBAL_LD_U8_W16", 5, Operands_SZ_GLOBAL_LD_U8_W16, 0x0ull},
+  {"SZ_GLOBAL_ST_16", 5, Operands_SZ_GLOBAL_ST_16, 0x0ull},
+  {"SZ_GLOBAL_ST_16_W16", 5, Operands_SZ_GLOBAL_ST_16_W16, 0x0ull},
+  {"SZ_GLOBAL_ST_8", 5, Operands_SZ_GLOBAL_ST_8, 0x0ull},
+  {"SZ_GLOBAL_ST_8_W16", 5, Operands_SZ_GLOBAL_ST_8_W16, 0x0ull},
+  {"SZ_SHARED_LD_S16", 5, Operands_SZ_SHARED_LD_S16, 0x0ull},
+  {"SZ_SHARED_LD_S8", 5, Operands_SZ_SHARED_LD_S8, 0x0ull},
+  {"SZ_SHARED_LD_U16", 5, Operands_SZ_SHARED_LD_U16, 0x0ull},
+  {"SZ_SHARED_LD_U8", 5, Operands_SZ_SHARED_LD_U8, 0x0ull},
+  {"SZ_SHARED_ST_16", 5, Operands_SZ_SHARED_ST_16, 0x0ull},
+  {"SZ_SHARED_ST_8", 5, Operands_SZ_SHARED_ST_8, 0x0ull},
+  {"UNBALLOT", 3, Operands_UNBALLOT, 0x0ull},
+  {"UNPACKI", 3, Operands_UNPACKI, 0x0ull},
+  {"VOTE_ALL", 3, Operands_VOTE_ALL, 0x0ull},
+  {"VOTE_ANY", 3, Operands_VOTE_ANY, 0x0ull},
+  {"XOR", 4, Operands_XOR, 0x7800000ull},
+  {"XORI", 3, Operands_XORI, 0x0ull},
+  {"XORI_P", 4, Operands_XORI_P, 0x0ull},
+  {"XOR_P", 5, Operands_XOR_P, 0x7800000ull},
+  {"XOR_W16", 4, Operands_XOR_W16, 0x7800000ull},
 };
 static const unsigned CCVNumInstOperands = 449;

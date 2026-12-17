@@ -7,7 +7,7 @@
         SRD              R3, 1   # 0x0008
         MADLO            R4, R3, R1, R2   # 0x000a
         LD_GLOBAL        R3, R0, 56   # 0x000e
-        SETP_LT_NPI      P0, R1, R3, 1   # 0x0012
+        SETP_LT_NPI      P0, R0, R3, 1   # 0x0012
         ST_LOCAL         R4, 12   # 0x0016
         BRA_PRED         0, L02b2   # 0x001a
         C_MUL_LO         R4, R3   # 0x001e
@@ -22,7 +22,7 @@
         MOVI             R9, 124   # 0x003c
         MOVI             R11, 0   # 0x0040
         BRA              L028c   # 0x0044
-L0048:  ADD              R10, R4, R6, R4   # 0x0048
+L0048:  ADD              R10, R4, R6, R0   # 0x0048
         C_SHLI           R10, 2   # 0x004c
         C_BAR_ARRIVE     0   # 0x004e
         C_BAR_WAIT       0   # 0x0050
@@ -182,17 +182,17 @@ L0048:  ADD              R10, R4, R6, R4   # 0x0048
         LD_SHARED        R12, R9, 0   # 0x0276
         FFMA_ACC_F0      R11, R10, R12   # 0x027a
         ADDI             R6, R6, 32   # 0x027c
-        SETP_LT_NP       P0, R10, R6, R3   # 0x0280
+        SETP_LT_NP       P0, R0, R6, R3   # 0x0280
         C_BAR_ARRIVE     0   # 0x0284
         C_BAR_WAIT       0   # 0x0286
         BRA_PRED         4, L02b6   # 0x0288
 L028c:  MOVI             R10, 31   # 0x028c
-        SETP_LT_U_NP     P0, R10, R10, R2   # 0x0290
+        SETP_LT_U_NP     P0, R0, R10, R2   # 0x0290
         BRA_PRED         0, L0048   # 0x0294
-        ADD              R10, R2, R6, R2   # 0x0298
+        ADD              R10, R2, R6, R0   # 0x0298
         C_SHLI           R10, 2   # 0x029c
         LD_GLOBAL        R12, R0, 52   # 0x029e
-        ADD              R10, R12, R10, R12   # 0x02a2
+        ADD              R10, R12, R10, R0   # 0x02a2
         LD_GLOBAL_SLOT   R10, 2, R10, 0, 0   # 0x02a6
         ST_SHARED        R10, R7, 0   # 0x02aa
         BRA              L0048   # 0x02ae

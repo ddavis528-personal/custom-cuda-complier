@@ -4,21 +4,21 @@
         SRD              R1, 1   # 0x0000
         C_SHLI           R1, 8   # 0x0002
         SRD              R0, 0   # 0x0004
-        ADD              R2, R1, R0, R1   # 0x0006
+        ADD              R2, R1, R0, R0   # 0x0006
         C_SHLI           R2, 2   # 0x000a
         MOVI             R3, 2   # 0x000c
         LD_GLOBAL        R4, R3, 36   # 0x0010
-        ADD              R2, R4, R2, R4   # 0x0014
+        ADD              R2, R4, R2, R0   # 0x0014
         ADDI             R4, R0, 1   # 0x0018
         ST_GLOBAL_SLOT   R4, 0, R2, 0, 0   # 0x001c
         LD_GLOBAL        R2, R3, 40   # 0x0020
         ANDI             R3, R0, -32   # 0x0024
-        SETP_NE_NPI      P0, R3, R3, 32   # 0x0028
+        SETP_NE_NPI      P0, R0, R3, 32   # 0x0028
         BRA_PRED         0, L0036   # 0x002c
         ADD              R2, R0, R2, R0   # 0x0030
         C_BRA            L0044   # 0x0034
 L0036:  MOVI             R2, 31   # 0x0036
-        SETP_LT_U_NP     P0, R2, R2, R0   # 0x003a
+        SETP_LT_U_NP     P0, R0, R2, R0   # 0x003a
         C_MOV            R2, R0   # 0x003e
         BRA_PRED         0, L004a   # 0x0040
 L0044:  C_SHLI           R2, 2   # 0x0044

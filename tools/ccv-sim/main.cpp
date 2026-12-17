@@ -30,6 +30,7 @@
 #include "llvm/Support/Format.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/MC/MCInstrDesc.h"
+#include "CCVOperandWidths.inc"
 #include <algorithm>
 
 using namespace llvm;
@@ -182,8 +183,9 @@ static cl::opt<bool> TestWaitUnarrivedBlocks(
 // FA-28 (2)'s control: barrier IDs 16-63, bar.wait's [15:14] and fence
 // scopes 3-7 pass decode, as before.
 static cl::opt<bool> TestReservedLegal("ccv-test-reserved-legal", cl::Hidden,
-    cl::desc("let reserved barrier IDs, bar.wait bits and fence scopes "
-             "through, to test that F-ILLEGAL is caught"));
+    cl::desc("let reserved barrier IDs, bar.wait bits, fence scopes, "
+             "Format K spare bits and nonzero unread fields through, to test "
+             "that F-ILLEGAL is caught"));
 // SA-22 (b), TI-859: the final Epoch of each allocated barrier, one line
 // '<ctaid> <id> <epoch>' per id, for the core's barriers_end. Every warp of a
 // -cta run holds the same Epoch (a completion retires the barrier for all).
@@ -331,6 +333,25 @@ int main(int argc, char **argv) {
   MCTargetOptions Opts;
   std::unique_ptr<const MCAsmInfo> MAI(T->createMCAsmInfo(*MRI, TT.str(), Opts));
   std::unique_ptr<const MCInstrInfo> MII(T->createMCInstrInfo());
+  // O-100: the bits of each instruction's fields it never reads (ADD's rs2, a
+  // one-source op's rs1, exit's payload, pmov's ps1), which must be zero.
+  std::vector<uint64_t> UnreadMask(MII->getNumOpcodes(), 0);
+  std::vector<uint32_t> UnreadOps(MII->getNumOpcodes(), 0);
+  {
+    StringMap<unsigned> ByName;
+    for (unsigned J = 0; J != CCVNumInstOperands; ++J)
+      ByName[CCVInstOperandTable[J].Inst] = J;
+    for (unsigned Op = 0, N = MII->getNumOpcodes(); Op != N; ++Op) {
+      auto It = ByName.find(MII->getName(Op));
+      if (It == ByName.end())
+        continue;
+      const auto &E = CCVInstOperandTable[It->second];
+      UnreadMask[Op] = E.UnreadMask;
+      for (unsigned K = 0; K != E.NumOperands && K != 32; ++K)
+        if (E.Operands[K].Unread)
+          UnreadOps[Op] |= 1u << K;
+    }
+  }
   nfp::TestFtz = TestFpFtz;
   nfp::TestNoSaturate = TestFpNoSat;
   nfp::TestDpChained = TestFpDpChained;
@@ -406,6 +427,7 @@ int main(int argc, char **argv) {
 
   Interp I;
   I.BarrierCount = std::min(unsigned(Barriers), 16u);
+  I.UnreadOps = UnreadOps;
   I.LaneContexts = LaneContexts;
   if (!PrivWindows || (PrivWindows & (PrivWindows - 1))) {
     errs() << "error: -priv-windows must be a power of two (O-83)\n";
@@ -807,6 +829,15 @@ int main(int argc, char **argv) {
     if (DisAsm->getInstruction(MI, Size, Bytes, Target, nulls()) !=
         MCDisassembler::Success)
       { int Rc = fault("F-ILLEGAL", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
+    // F-ILLEGAL for a nonzero field the instruction never reads (O-100;
+    // FA-29 (1)): the decoder takes the encoding, the ISA does not.
+    if (!TestReservedLegal && UnreadMask[MI.getOpcode()]) {
+      uint64_t Raw = 0;
+      for (unsigned I = 0; I != Size; ++I)
+        Raw |= uint64_t(Bytes[I]) << (8 * I);
+      if (Raw & UnreadMask[MI.getOpcode()])
+        { int Rc = fault("F-ILLEGAL", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
+    }
 
     if (Trace) {
       std::string S; raw_string_ostream OS(S);
@@ -913,6 +944,8 @@ int main(int argc, char **argv) {
           // Format C's `rd` is a def in the descriptor that no compare writes;
           // listing it would give the skeleton a false dependency.
           if (K == 1 && Interp::isCompare(MI.getOpcode())) continue;
+          // O-100: an unread field decodes as R0 and is no use.
+          if (I.isUnread(MI.getOpcode(), K)) continue;
           addTo(K < D.getNumDefs() ? Defs : Uses, regName(Op.getReg()));
           continue;
         }

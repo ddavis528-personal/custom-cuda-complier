@@ -25,7 +25,7 @@
         C_SHLI           R4, 2   # 0x004e
         ST_SHARED        R7, R4, 0   # 0x0050
         MOVI             R2, 63   # 0x0054
-        SUB              R3, R2, R0, R2   # 0x0058
+        SUB              R3, R2, R0, R0   # 0x0058
         MOVI             R2, 2   # 0x005c
         LD_GLOBAL        R2, R2, 36   # 0x0060
         C_BAR_ARRIVE     0   # 0x0064
@@ -112,8 +112,8 @@
         LD_SHARED_IDX    R3, R7, R3, 1, 0   # 0x0160
         MAD_ACC          R3, R4, R5   # 0x0164
         C_SHLI           R1, 6   # 0x0166
-        ADD              R0, R1, R0, R1   # 0x0168
+        ADD              R0, R1, R0, R0   # 0x0168
         C_SHLI           R0, 2   # 0x016c
-        ADD              R0, R2, R0, R2   # 0x016e
+        ADD              R0, R2, R0, R0   # 0x016e
         ST_GLOBAL_SLOT   R3, 0, R0, 0, 0   # 0x0172
         C_EXIT           0   # 0x0176

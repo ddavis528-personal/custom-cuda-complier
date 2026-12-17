@@ -5,37 +5,37 @@
         MOVI             R4, 2   # 0x0006
         LD_GLOBAL_P      R1, 3, R4, 60   # 0x000a
         SHFL_IDX         R1, 7, R1, 0   # 0x000e
-        RCP_U32          R0, R1, R1, R1   # 0x0012
-        MUL_LO           R2, R0, R1, R1   # 0x0016
+        RCP_U32          R0, R1, R0, R0   # 0x0012
+        MUL_LO           R2, R0, R1, R0   # 0x0016
         C_NEG            R2, R2   # 0x001a
         MUL_HI_U_P       R2, 3, R0, R2, R0   # 0x001c
         ADD_P            R2, 3, R0, R2, R0   # 0x0020
         SRD              R0, 1   # 0x0024
         MUL_HI_U_P       R5, 3, R0, R2, R0   # 0x0026
         SHFL_IDX         R5, 7, R5, 0   # 0x002a
-        MUL_LO           R2, R5, R1, R1   # 0x002e
+        MUL_LO           R2, R5, R1, R0   # 0x002e
         SUB_P            R2, 3, R0, R2, R0   # 0x0032
         SHFL_IDX         R2, 7, R2, 0   # 0x0036
-        SETP_LE_U_NP     P0, R3, R1, R2   # 0x003a
+        SETP_LE_U_NP     P0, R0, R1, R2   # 0x003a
         ADDI_P           R3, 3, R5, 1   # 0x003e
         PAND             P0, 0, 3   # 0x0042
-        MOV_P            R5, 0, R3, R3, R3   # 0x0044
-        SUB_P            R3, 3, R2, R1, R2   # 0x0048
-        MOV_P            R2, 0, R3, R3, R3   # 0x004c
+        MOV_P            R5, 0, R3, R0, R0   # 0x0044
+        SUB_P            R3, 3, R2, R1, R0   # 0x0048
+        MOV_P            R2, 0, R3, R0, R0   # 0x004c
         SHFL_IDX         R2, 7, R2, 0   # 0x0050
-        SETP_LE_U_NP     P0, R2, R1, R2   # 0x0054
+        SETP_LE_U_NP     P0, R0, R1, R2   # 0x0054
         ADDI_P           R2, 3, R5, 1   # 0x0058
         PAND             P0, 0, 3   # 0x005c
-        MOV_P            R5, 0, R2, R2, R2   # 0x005e
+        MOV_P            R5, 0, R2, R0, R0   # 0x005e
         SHFL_IDX         R5, 7, R5, 0   # 0x0062
-        MUL_LO           R2, R5, R1, R1   # 0x0066
+        MUL_LO           R2, R5, R1, R0   # 0x0066
         SUB_P            R7, 3, R0, R2, R0   # 0x006a
         SHFL_IDX         R7, 7, R7, 0   # 0x006e
         SRD              R6, 0   # 0x0072
         C_MOV            R1, R6   # 0x0074
         C_SHRI           R1, 3   # 0x0076
         MOVI48           R3, 536870910   # 0x0078
-        AND              R8, R1, R3, R1   # 0x007e
+        AND              R8, R1, R3, R0   # 0x007e
         C_MOV            R3, R6   # 0x0082
         C_SHLI           R3, 1   # 0x0084
         ANDI             R9, R3, 30   # 0x0086
@@ -44,7 +44,7 @@
         ST_LOCAL         R7, 152   # 0x008e
         LD_GLOBAL_P      R10, 3, R4, 56   # 0x0092
         SHFL_IDX         R10, 7, R10, 0   # 0x0096
-        SETP_LT_NPI      P0, R3, R10, 1   # 0x009a
+        SETP_LT_NPI      P0, R0, R10, 1   # 0x009a
         ST_LOCAL         R5, 148   # 0x009e
         ST_LOCAL         R8, 156   # 0x00a2
         ST_LOCAL         R9, 160   # 0x00a6
@@ -55,24 +55,24 @@
         C_SHLI           R2, 5   # 0x00b6
         SUB              R7, R0, R2, R0   # 0x00b8
         ANDI             R0, R6, 15   # 0x00bc
-        ADD              R2, R5, R0, R5   # 0x00c0
+        ADD              R2, R5, R0, R0   # 0x00c0
         C_SHLI           R0, 2   # 0x00c4
         C_MOV            R4, R6   # 0x00c6
         C_SHRI           R4, 4   # 0x00c8
         MADLO            R2, R10, R2, R4   # 0x00ca
         ST_LOCAL         R2, 124   # 0x00ce
         C_SHLI           R4, 6   # 0x00d2
-        OR               R0, R4, R0, R4   # 0x00d4
+        OR               R0, R4, R0, R0   # 0x00d4
         ST_LOCAL         R0, 128   # 0x00d8
         C_SHLI           R3, 2   # 0x00dc
         C_MOV            R0, R6   # 0x00de
         C_SHRI           R0, 5   # 0x00e0
         ADDI             R2, R6, 128   # 0x00e2
         C_SHRI           R2, 5   # 0x00e6
-        MUL_LO           R4, R10, R2, R2   # 0x00e8
+        MUL_LO           R4, R10, R2, R0   # 0x00e8
         ST_LOCAL         R4, 140   # 0x00ec
         C_SHLI           R2, 7   # 0x00f0
-        OR               R14, R2, R3, R2   # 0x00f2
+        OR               R14, R2, R3, R0   # 0x00f2
         MUL_LO           R2, R10, R0, R0   # 0x00f6
         ST_LOCAL         R2, 132   # 0x00fa
         C_SHLI           R0, 7   # 0x00fe
@@ -251,44 +251,44 @@ L0226:  C_BAR_ARRIVE     0   # 0x0226
         ADDI_P           R12, 3, R12, 8   # 0x0364
         SHFL_IDX         R12, 7, R12, 0   # 0x0368
         C_MOV            R10, R8   # 0x036c
-        SETP_LT_NP       P0, R2, R12, R10   # 0x036e
+        SETP_LT_NP       P0, R0, R12, R10   # 0x036e
         C_BAR_ARRIVE     0   # 0x0372
         C_BAR_WAIT       0   # 0x0374
         BRA_PRED         4, L0414   # 0x0376
 L037a:  C_MOV            R8, R10   # 0x037a
         MOVI             R2, 128   # 0x037c
-        SETP_LT_U_NP     P0, R2, R6, R2   # 0x0380
+        SETP_LT_U_NP     P0, R0, R6, R2   # 0x0380
         BRA_PRED         4, L03a8   # 0x0384
         LD_LOCAL         R2, 124   # 0x0388
         C_ADD            R2, R12   # 0x038c
         C_SHLI           R2, 2   # 0x038e
         MOVI             R3, 2   # 0x0390
         LD_GLOBAL        R10, R3, 44   # 0x0394
-        ADD              R2, R10, R2, R10   # 0x0398
+        ADD              R2, R10, R2, R0   # 0x0398
         LD_GLOBAL_SLOT   R2, 1, R2, 0, 0   # 0x039c
         LD_LOCAL         R3, 128   # 0x03a0
         ST_SHARED        R2, R3, 0   # 0x03a4
 L03a8:  MOVI             R2, 255   # 0x03a8
-        SETP_LT_U_NP     P0, R2, R2, R6   # 0x03ac
+        SETP_LT_U_NP     P0, R0, R2, R6   # 0x03ac
         BRA_PRED         0, L0226   # 0x03b0
         LD_LOCAL         R2, 132   # 0x03b4
         C_ADD            R2, R7   # 0x03b8
         C_SHLI           R2, 2   # 0x03ba
         MOVI             R3, 2   # 0x03bc
         LD_GLOBAL        R10, R3, 52   # 0x03c0
-        ADD              R2, R10, R2, R10   # 0x03c4
+        ADD              R2, R10, R2, R0   # 0x03c4
         LD_GLOBAL_SLOT   R2, 2, R2, 0, 0   # 0x03c8
         LD_LOCAL         R3, 136   # 0x03cc
         ST_SHARED        R2, R3, 0   # 0x03d0
         MOVI             R2, 128   # 0x03d4
-        SETP_LT_U_NP     P0, R2, R6, R2   # 0x03d8
+        SETP_LT_U_NP     P0, R0, R6, R2   # 0x03d8
         BRA_PRED         4, L0226   # 0x03dc
         LD_LOCAL         R2, 140   # 0x03e0
         C_ADD            R2, R7   # 0x03e4
         C_SHLI           R2, 2   # 0x03e6
         MOVI             R3, 2   # 0x03e8
         LD_GLOBAL        R3, R3, 52   # 0x03ec
-        ADD              R2, R3, R2, R3   # 0x03f0
+        ADD              R2, R3, R2, R0   # 0x03f0
         LD_GLOBAL_SLOT   R2, 2, R2, 0, 0   # 0x03f4
         LD_LOCAL         R3, 144   # 0x03f8
         ST_SHARED        R2, R3, 0   # 0x03fc
@@ -299,7 +299,7 @@ L0404:  MOVI             R0, 0   # 0x0404
         MOVI             R15, 0   # 0x0410
 L0414:  LD_LOCAL         R2, 152   # 0x0414
         LD_LOCAL         R3, 160   # 0x0418
-        OR               R2, R3, R2, R3   # 0x041c
+        OR               R2, R3, R2, R0   # 0x041c
         LD_LOCAL         R3, 148   # 0x0420
         LD_LOCAL         R4, 156   # 0x0424
         C_ADD            R3, R4   # 0x0428
@@ -308,14 +308,14 @@ L0414:  LD_LOCAL         R2, 152   # 0x0414
         MOVI             R5, 2   # 0x0430
         LD_GLOBAL_P      R5, 3, R5, 36   # 0x0434
         SHFL_IDX         R5, 7, R5, 0   # 0x0438
-        ADD              R4, R5, R4, R5   # 0x043c
+        ADD              R4, R5, R4, R0   # 0x043c
         ST_GLOBAL_SLOT   R15, 0, R4, 0, 0   # 0x0440
         C_ADDI           R4, 4   # 0x0444
         ST_GLOBAL_SLOT   R14, 0, R4, 0, 0   # 0x0446
         C_ORI            R3, 1   # 0x044a
         MAD_ACC          R2, R3, R10   # 0x044c
         C_SHLI           R2, 2   # 0x044e
-        ADD              R2, R5, R2, R5   # 0x0450
+        ADD              R2, R5, R2, R0   # 0x0450
         ST_GLOBAL_SLOT   R1, 0, R2, 0, 0   # 0x0454
         ADDI             R1, R2, 4   # 0x0458
         ST_GLOBAL_SLOT   R0, 0, R1, 0, 0   # 0x045c

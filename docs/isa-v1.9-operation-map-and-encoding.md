@@ -301,6 +301,12 @@ barrier since its CTA started has no arrival to retire, and leaves the wait at o
 Format E's barriers). No per-lane state is needed beyond what O-27 already keeps. No encoding
 changes.
 
+### Unallocated Format K bits and unused register fields are reserved (O-100; FA-28)
+
+Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `fence`, `vote`)
+and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
+are reserved: must be zero, `F-ILLEGAL` at decode (§3, §12). The compiler emits zeros there.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -748,7 +754,9 @@ or format code marked reserved must not be used. An instruction that sets a rese
 uses a reserved point or value, raises `F-ILLEGAL` at decode, whole instruction, whatever its
 predicate. The rule is stated once here rather than in every row; a "reserved" anywhere in §3
 or §4 carries it. Reserved rather than ignored, because an ignored field can never be given
-meaning later: code that happened to set it would change behaviour.
+meaning later: code that happened to set it would change behaviour. A register field an
+instruction neither reads nor writes (an `rs2` its operation has no second source for,
+`pmov`'s `ps1`) is reserved in the same way for that instruction (O-100).
 
 ### Format J — compressed accumulate (16-bit)
 
@@ -831,6 +839,11 @@ coalesced kernels to be worth four opcode points.
 Points 32–47: `add`, `sub`, `and`, `or`, `xor`, `shl`, `shr`, `sra`, `min.s`, `max.s`,
 `mov` (small constant materialization), and 5 reserved. Immediate signedness is
 opcode-defined, as in Format B.
+
+**Bits of `[15:8]` that a row leaves unallocated are reserved (O-100).** They are
+`chwidth`'s `[15:14]`, `bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, all of `exit`'s `[15:8]`,
+`fence`'s `[15:13]`, and `vote.any`'s and `vote.all`'s `[15:13]`; `bar.wait`'s two spare bits
+are reserved in its row.
 
 **Predicate logic — points 60–63.** The only predicate-to-predicate operations in the
 ISA. Both sources carry a 2-bit address and a negate bit, in the same shape as the
@@ -3778,6 +3791,8 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
+**O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]` and `vote`'s `[15:13]`), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
+
 **O-99 — A `bar.wait #id` from a lane that never arrived passes at once — decided in 1.9.** SA-15 (b), from SA. The ISA said what the compressed `bar.wait #id` does for a lane that last arrived in the current or an earlier phase, but not for a lane that has never arrived at that barrier since its CTA started (O-88). Daniel decided it in IS's session on 2026-12-17, answering IS's question: "Pass at once (Recommended)". Adopted (§3, beside Format E's barriers): such a lane has no pending arrival to retire (O-27), so it leaves the wait at once, as a lane whose last arrival's phase has completed does. Cost: none in the encoding or in hardware state. ccv-sim, which blocks such a lane until the current phase completes, changes to match (CP). What lost: blocking until the current phase completes, which needs a per-lane ever-arrived bit for every barrier and gives a wait from a lane that never arrived a meaning no CUDA program relies on.
 
 ---
@@ -5802,7 +5817,9 @@ has no form for); reserved field bits nonzero (Format I `[47:37]`, `bar.wait`'s 
 every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 8–15, `fence` scopes 3–7,
 the meaningless-rounding points of the conversion product); and non-canonical encodings (A′ long
 with `opcode[9:7]` = `000`, O-37). Must-be-zero rather than ignored: an ignored field can never
-be given meaning, because code that happened to set it would change behaviour.
+be given meaning, because code that happened to set it would change behaviour. Since O-100
+the reserved field bits include every Format K bit its row leaves unallocated, and any register
+field the instruction neither reads nor writes.
 
 **`F-WIDTH`, `F-FORMAT` and `F-BARRIER` are the well-formed instructions whose state names
 nothing.** `F-BARRIER` checks the barrier ID, an immediate, against the CTA's allocated count,

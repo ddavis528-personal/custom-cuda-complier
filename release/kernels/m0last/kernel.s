@@ -8,7 +8,7 @@
         C_SHLI           R0, 2   # 0x0008
         MOVI             R2, 2   # 0x000a
         LD_GLOBAL        R2, R2, 36   # 0x000e
-        ADD              R0, R2, R0, R2   # 0x0012
+        ADD              R0, R2, R0, R0   # 0x0012
         ADDI             R2, R1, 1   # 0x0016
         ST_GLOBAL_SLOT   R2, 0, R0, 0, 0   # 0x001a
         C_MOV            R0, R1   # 0x001e
