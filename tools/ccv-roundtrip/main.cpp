@@ -235,6 +235,11 @@ int main(int argc, char **argv) {
                                         Decoded.getNumOperands());
            I != N; ++I) {
         const MCOperand &A = MI.getOperand(I), &B = Decoded.getOperand(I);
+        // An unread field encodes as zero (O-100); its operand decodes as r0
+        // or 0 whatever the MCInst held.
+        if (const CCVOperandInfo *OI = operandInfo(Name, I))
+          if (OI->Unread)
+            continue;
         if (A.isReg() && B.isReg() && A.getReg() != B.getReg())
           Bad = "register operands changed";
         else if (A.isImm() && B.isImm() && A.getImm() != B.getImm())
