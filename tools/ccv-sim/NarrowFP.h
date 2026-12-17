@@ -42,9 +42,11 @@ enum class Round { RN = 0, RZ = 1, RM = 2, RP = 3 };
 /// and for run-tests.sh's fp-canon, -ccv-test-fp-host-nan (FP32 NaN results
 /// from host arithmetic, the rule O-66 replaced), and for mixed-width.s,
 /// -ccv-test-mixed-by-value (integer sources extended at their own width, the
-/// reading O-67 replaced).
+/// reading O-67 replaced), and for check-dp-fp.sh, -ccv-test-dp-chained (an FP
+/// dot product summed by a chain of add()s, which IS-30 found jams a term more
+/// than 127 bits down into a sticky that survives cancellation).
 inline bool TestFtz = false, TestNoSaturate = false, TestHostNaN = false,
-            TestByValue = false;
+            TestByValue = false, TestDpChained = false;
 /// ccv-sim -sfu-error-ulps: how far, in O-70's units, the FP SFU's results may
 /// be from exact (sfu::evalWithin); 0 is correctly rounded.
 inline unsigned SfuErrorUlps = 0;

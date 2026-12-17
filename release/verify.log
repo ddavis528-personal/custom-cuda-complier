@@ -33,8 +33,8 @@ checked 449 instructions
   INVARIANT-8  ATOM_XOR_S: rindex (slot rs1) at [26:23], invariant 8 says [22:19]
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 24 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -62,7 +62,8 @@ checked 449 instructions
   launch-block ABI constants agree
   PASS  launch ABI agrees across all four copies (base 0x20000, args +32, slot stride 8)
   FP packed dot product, exact-sum reference
-  PASS  dp2.bf16: 5 cases match an exactly-summed reference
+  PASS  dp2.bf16: 9 cases match an exactly-summed reference, bit for bit
+  PASS  control -ccv-test-dp-chained is caught: 4 wide-span cases wrong
   sgemm executes and computes a matrix product
   PASS  sgemm: 4x8 of C correct against a matrix-product reference
   local array addressed two ways
@@ -286,7 +287,7 @@ checked 449 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 220 findings and 97 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 222 findings and 98 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -370,6 +371,8 @@ checked 449 instructions
 
   --- the fault model (ISA v1.9 section 12) ---
   PASS  faults: F-ALIGN precise and predicate-gated, F-WIDTH ignores the predicate, F-ILLEGAL, F-FETCH, F-BARRIER
+  PASS  O-98: a straddle past the last page is F-FETCH, within it decodes; an image across a 2^24 block is refused
+  PASS  controls -ccv-test-fetch-straddle-illegal and -ccv-test-no-launch-limits are caught: 3 of 3
   PASS  F-RO: .const and the launch window, any byte, per lane and gated, precise; loads and the limit itself do not fault; the oracle records the faulting instruction and the state after it
   PASS  F-ADDR: a .global sum at or past 2^48, or below 0, faults per lane and precisely; 2^48 - 4 does not; so does monitor's line, guarded or not
 
