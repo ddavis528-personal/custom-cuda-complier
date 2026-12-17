@@ -294,6 +294,13 @@ end page lies outside the kernel's code bounds raises `F-FETCH` at its PC (§12.
 page-granular, and the code page's size is an implementation parameter like the block's width
 (CP-104). No encoding changes.
 
+### A wait from a lane that never arrived passes at once (O-99; SA-15)
+
+Adopted by DA on 2026-12-17. A lane that issues `bar.wait #id` without having arrived at that
+barrier since its CTA started has no arrival to retire, and leaves the wait at once (§3, beside
+Format E's barriers). No per-lane state is needed beyond what O-27 already keeps. No encoding
+changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -1829,7 +1836,8 @@ sets the next phase's count. A count no phase can reach, such as one above the C
 count, never completes, and the waiting lanes hang. That is defined behaviour, not a fault.
 
 The compressed `bar.wait #id` holds each of its lanes until the phase that lane last arrived in
-has completed. `bar.wait.phase` holds its guarded lanes until the barrier's phase parity equals
+has completed. A lane that has not arrived at the barrier since its CTA started (O-88) has no
+arrival to retire, and leaves `bar.wait #id` at once (O-99). `bar.wait.phase` holds its guarded lanes until the barrier's phase parity equals
 `ps`. A lane waits at one ID at a time. Nothing else restricts how barriers are used: a warp's
 lanes may have arrivals pending at several IDs at once, converged or diverged, and its groups
 may wait at different IDs. O-27's double buffer does the first in every iteration.
@@ -3767,6 +3775,10 @@ at or above the CTA's allocated count raises `F-BARRIER`, a ninth cause, at disp
 OOE against a count RAU supplies. What lost: 64 barriers per CTA, which would widen the ID to 6
 bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which has no fault
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
+
+---
+
+**O-99 — A `bar.wait #id` from a lane that never arrived passes at once — decided in 1.9.** SA-15 (b), from SA. The ISA said what the compressed `bar.wait #id` does for a lane that last arrived in the current or an earlier phase, but not for a lane that has never arrived at that barrier since its CTA started (O-88). Daniel decided it in IS's session on 2026-12-17, answering IS's question: "Pass at once (Recommended)". Adopted (§3, beside Format E's barriers): such a lane has no pending arrival to retire (O-27), so it leaves the wait at once, as a lane whose last arrival's phase has completed does. Cost: none in the encoding or in hardware state. ccv-sim, which blocks such a lane until the current phase completes, changes to match (CP). What lost: blocking until the current phase completes, which needs a per-lane ever-arrived bit for every barrier and gives a wait from a lane that never arrived a meaning no CUDA program relies on.
 
 ---
 

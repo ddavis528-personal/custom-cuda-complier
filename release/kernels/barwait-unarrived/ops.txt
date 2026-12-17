@@ -1,0 +1,8 @@
+# barwait-unarrived: opcodes issued by the launch's one CTA of two warps, by ccv-sim's names; 26 issue groups
+ADDI               6
+C_BAR_ARRIVE       2
+C_BAR_WAIT         6
+C_EXIT             2
+MOVI               4
+SRD                2
+ST_GLOBAL_IDX      4

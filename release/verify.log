@@ -33,8 +33,8 @@ checked 449 instructions
   INVARIANT-8  ATOM_XOR_S: rindex (slot rs1) at [26:23], invariant 8 says [22:19]
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 24 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -216,6 +216,7 @@ checked 449 instructions
   PASS  colwalk-p128b: one CTA of 128 threads, pitch 128 B, 8576 B of input, matches the reference bit for bit; 18 opcodes, 1904 issue groups; without in.bin it fails
   PASS  spinwarp: one CTA of eight warps, seven spinning on warp 7's flag, every result exact; 20 opcodes, 3053 issue groups; with warp 7 starved it hits the step limit
   PASS  barphase: one CTA of two warps, a counted arrive split across phases and bar.wait.phase by parity 1/0/1, 96 words exact; 16 opcodes, 72 issue groups; with the parity inverted it reads early
+  PASS  barwait-unarrived: one CTA of two warps waits twice on a barrier it never arrived at and passes (O-99), 128 words exact; 7 opcodes, 26 issue groups; with the old blocking it deadlocks
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0bar16: 5 CTAs of 64 threads, 512 B of .shared and 16 barriers by .ccv_kinfo; every word exact
@@ -287,7 +288,7 @@ checked 449 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 222 findings and 98 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 223 findings and 99 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -337,6 +338,7 @@ checked 449 instructions
   PASS  pmov #lanemask writes only the issuing group's lanes (RA-19, invariant 10; control writes all 32)
   PASS  shfl up/down/bfly and the register index, vote, ballot and the diagonal unballot (O-85; controls: wrap, issue mask, lowest lane)
   PASS  bar.wait.phase: a counted arrive split across phases, diverged groups in different phases, parity 1/0/1 waits, 96 words exact (control: parity inverted, 100 101 102 103 104 105 106 107 108 109 ...)
+  PASS  bar.wait from a lane that never arrived passes at once, before and after another barrier completes, 128 words exact (O-99; control: error: deadlock -- 64 lanes blocked at a barrier with no lan)
 
   --- narrow FP (CP-6) ---
   PASS  narrow FP in a kernel: E4M3, E5M2, E2M1, FP16 ffma, BF16 ffma.acc, a saturating conversion, compressed and predicated forms

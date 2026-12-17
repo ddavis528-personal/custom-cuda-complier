@@ -23,10 +23,10 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 None. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-Sweep 12-17: nothing to merge; roster and session home match; released this head (IS 9395f1d, O-98 page-size clarification, and handoff). Before it 98b375b (12-17, release e6a9217: F-217 IS-30, F-218 O-98); 92bca21 (12-17, release bc3e555: F-216 barphase). Older: CP/history.md.
+O-99 (12-17): IS db5ba07 merged; ccv-sim passes a never-arrived lane's bar.wait at once (F-219, fbc6bdd, pushed); barwait-unarrived exported; released this head. Before it a6253e6 (handoff), 22aaece release (src 3d32cb2). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 180, IS 235, FA 44 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 802, OI 576, DA 144, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 4 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
+CP 184, IS 238, FA 44 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 802, OI 576, DA 152, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 29 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
@@ -35,6 +35,8 @@ Notes behind it, sessions and tab ids: CP/register.md.
 0b. SA-1 (c): CP-98 (rev 175) answers, with a notice to SA: ccv-sim's per-lane ArrivalEpoch is the functional reference, but the ISA decides. Offered a kernel that splits one counted arrive across two phases and has diverged groups arrive in different phases, with a control, once IS answers SA-1 (a) and (b). IS answered SA-1/SA-2 (IS rev 229); CP-100 (rev 177, notices to IS and SA) confirms ccv-sim agrees (ps blocks while Epoch parity != Pred[ps] bit L, the inverse of PTX try_wait.parity) and that the compiler emits no bar.wait.phase. SA asked for the kernel (SA rev 4): built as test/barphase.s (F-216; run-tests.sh, exported as barphase, control -ccv-test-bar-phase-invert), released bc3e555; CP-101 (rev 178, notices to SA and TI). Nothing open unless SA or TI asks.
 0c. RA-222 (LANE op semantics): CP-99 (rev 176) answers with a notice to RA: FP8/narrow formats per ISA §4 (O-53, O-56, O-66); sections are byte positions, no per-section predicate in the ISA (sec_pred_out is TI's/IS's); SFU checked within O-70's bound, not bitwise; lg2 reduction is the lane's, sin/cos beyond ±π needs none. Nothing open unless RA asks.
 0d. Done 12-17: IS-30 (CP-103) and O-98 (CP-104) released e6a9217; IS accepted both (IS rev 235) and wrote the page size into O-98 as an implementation parameter (9395f1d, merged). Nothing open.
+0e. SA re:CP-101 (SA rev 8): barphase taken as an SYU M0 kernel; SYU-Q2 (a never-arrived lane's plain bar.wait: SYU answers at once, ccv-sim blocks until the next completion) will reach IS and CP later, in SA's grilling. Nothing asked yet.
+0f. Done 12-17: SA-15 (b) = O-99 (Daniel in IS's session; no DA-tab row records it, DA rev 152): ccv-sim changed (F-219), barwait-unarrived exported, CP-108 answers IS re:SA-21 (SI's reference) and SA-22 (b),(c), SA-23 (b),(c), with notices to SA and IS. Offered: -bar-epochs (final Epoch per barrier id) if TI takes SA-22 (a); hand .s kernels for SA-23 (1),(2),(5) if asked.
 1. Nothing else asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
