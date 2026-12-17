@@ -50,6 +50,8 @@ static cl::opt<bool> TestFpFtz("ccv-test-fp-ftz", cl::Hidden,
     cl::desc("flush subnormal FP results to zero, to test that it is caught"));
 static cl::opt<bool> TestFpNoSat("ccv-test-fp-no-saturate", cl::Hidden,
     cl::desc("narrow FP overflow gives NaN, to test that it is caught"));
+static cl::opt<bool> TestFpDpChained("ccv-test-dp-chained", cl::Hidden,
+    cl::desc("sum FP dot products by chained adds (IS-30), to test that it is caught"));
 // TI-35: the hardware warp context srd #2 (%lanectx) reports (O-64). The core
 // gives each resident warp its own, so one run standing for one warp of a
 // multi-CTA launch takes the context that warp will have. The value is only a
@@ -173,6 +175,18 @@ static cl::opt<bool> TestBarPhaseInvert("ccv-test-bar-phase-invert", cl::Hidden,
              "parity sense is caught"));
 static cl::opt<uint64_t> CodeBase("code-base", cl::init(0x1000),
                                   cl::desc("load address for the kernel"));
+// O-98: code bounds are page-granular and the image lies in one aligned
+// block. The ISA leaves both widths to the implementation; the defaults are
+// the core's (CCV_L_PAGE_SHIFT, 64 KiB pages) and the ISA's 2^24 block.
+static cl::opt<unsigned> CodePageShift("code-page-shift", cl::init(16),
+    cl::desc("log2 of the code bounds' page size (O-98)"));
+static cl::opt<unsigned> CodeBlockShift("code-block-shift", cl::init(24),
+    cl::desc("log2 of the aligned block a kernel's image must lie in (O-98)"));
+// O-98's control: an instruction straddling the image's end decodes from the
+// image alone, so it is F-ILLEGAL, as before O-98.
+static cl::opt<bool> TestStraddleIllegal("ccv-test-fetch-straddle-illegal",
+    cl::Hidden, cl::desc("decode an instruction straddling the image's end "
+                         "from the image alone, to test that O-98 is caught"));
 static cl::opt<uint64_t> Entry(
     "entry", cl::init(0),
     cl::desc("the kernel's offset in the image: device functions come before "
@@ -299,6 +313,7 @@ int main(int argc, char **argv) {
   std::unique_ptr<const MCInstrInfo> MII(T->createMCInstrInfo());
   nfp::TestFtz = TestFpFtz;
   nfp::TestNoSaturate = TestFpNoSat;
+  nfp::TestDpChained = TestFpDpChained;
   nfp::TestHostNaN = TestFpHostNaN;
   sfu::TestTruncate = TestSfuTruncate;
   nfp::TestAtomNoIndex = TestAtomNoIndex;
@@ -351,6 +366,23 @@ int main(int argc, char **argv) {
   auto Buf = MemoryBuffer::getFile(InputFile);
   if (!Buf) { errs() << "error: cannot read " << InputFile << "\n"; return 1; }
   StringRef Code = (*Buf)->getBuffer();
+  // O-98: the image, with everything it calls, lies in one 2^CodeBlockShift-
+  // aligned block of its window; a launch whose image does not fit is a launch
+  // error, which starts no CTA.
+  if (CodePageShift < 1 || CodePageShift > 32 || CodeBlockShift < CodePageShift ||
+      CodeBlockShift > 32) {
+    errs() << "error: want 1 <= -code-page-shift <= -code-block-shift <= 32\n";
+    return 1;
+  }
+  if (!Code.empty() && !TestNoLaunchLimits &&
+      (CodeBase >> CodeBlockShift) !=
+          ((CodeBase + Code.size() - 1) >> CodeBlockShift)) {
+    errs() << "error: the code image [0x" << utohexstr(CodeBase) << ", 0x"
+           << utohexstr(CodeBase + Code.size()) << ") is not in one 2^"
+           << unsigned(CodeBlockShift) << "-aligned block; no core can launch "
+           << "it (O-98)\n";
+    return 1;
+  }
 
   Interp I;
   I.BarrierCount = std::min(unsigned(Barriers), 16u);
@@ -729,6 +761,20 @@ int main(int argc, char **argv) {
       { int Rc = fault("F-FETCH", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
     ArrayRef<uint8_t> Bytes(reinterpret_cast<const uint8_t *>(Code.data()) + Off,
                             Code.size() - Off);
+    // O-98: an instruction whose end page lies past the image's last page is
+    // F-FETCH at its PC. The bounds are page-granular, so one that ends past
+    // the image within its last page decodes normally; ccv-sim reads those
+    // bytes as zero. The length is bits [1:0] of the first halfword (§3).
+    std::array<uint8_t, 6> Pad{};
+    const unsigned Len = (uint8_t(Code[Off]) & 3) == 0 ? 4
+                       : (uint8_t(Code[Off]) & 3) == 3 ? 6 : 2;
+    if (Off + Len > Code.size() && !TestStraddleIllegal) {
+      const uint64_t LastPage = (CodeBase + Code.size() - 1) >> CodePageShift;
+      if (((Target + Len - 1) >> CodePageShift) != LastPage)
+        { int Rc = fault("F-FETCH", Target, Mask, 0); if (Rc >= 0) return Rc; continue; }
+      std::copy(Bytes.begin(), Bytes.end(), Pad.begin());
+      Bytes = ArrayRef<uint8_t>(Pad.data(), Len);
+    }
 
     MCInst MI;
     uint64_t Size = 0;

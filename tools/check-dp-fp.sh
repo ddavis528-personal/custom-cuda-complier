@@ -54,6 +54,37 @@ cases = [
     (1.0, 1.0, -1.0, 1.0, 16777216.0),       # +1 then -1 is NOT a no-op at 2^24
 ]
 
+# IS-30: terms more than 127 bits apart. A sum that aligns them in a fixed
+# 128-bit window jams the small product into a sticky bit; when the accumulator
+# then cancels the large one, the sticky survives as a nonzero result (ccv-sim
+# gave 0x00800000 for the first). Raw bits: (rs0, rs1, acc), lane 0 the low half.
+raw = [
+    (0x0D803F80, 0x0D803F80, 0xBF800000),    # 1 + 2^-200 - 1: exactly +0 in FP32
+    (0x1C803F80, 0x1C803F80, 0xBF800000),    # 1 + 2^-140 - 1: the subnormal 2^-140
+    (0x1C803F80, 0x9C803F80, 0xBF800000),    # 1 - 2^-140 - 1: its negative
+    (0x3F801C80, 0x3F801C80, 0xBF800000),    # the same with the lanes swapped
+]
+
+def round32(x):                    # an exact Fraction -> FP32 bits, RN-even
+    if x == 0:
+        return None
+    s, a = (0x80000000 if x < 0 else 0), abs(x)
+    e = a.numerator.bit_length() - a.denominator.bit_length()
+    if Fraction(2) ** e > a: e -= 1
+    if Fraction(2) ** (e + 1) <= a: e += 1
+    lsb = max(e, -126) - 23
+    q = a / Fraction(2) ** lsb
+    m = q.numerator // q.denominator
+    r = q - m
+    if r > Fraction(1, 2) or (r == Fraction(1, 2) and m & 1): m += 1
+    if m >> 24: m >>= 1; lsb += 1
+    if m == 0: return s
+    be = lsb + 23 + 127 if m >> 23 else 0
+    return s | 0x7f800000 if be >= 255 else s | (be << 23) | (m & 0x7fffff)
+
+def fval(bits):                    # FP32 or BF16 (as the top half) bits, finite
+    return Fraction(i2f(bits))
+
 asm, want = [], []
 # r0 holds the output window; r1/r2 the packed operands; r3 the accumulator.
 asm.append("MOVI48 R0, 3")
@@ -69,7 +100,18 @@ for i, (a0, b0, a1, b1, acc) in enumerate(cases):
     exact = (Fraction(bf16_val(bf16(a0))) * Fraction(bf16_val(bf16(b0))) +
              Fraction(bf16_val(bf16(a1))) * Fraction(bf16_val(bf16(b1))) +
              Fraction(acc))
-    want.append(struct.unpack("<f", struct.pack("<f", float(exact)))[0])
+    want.append(round32(exact))
+for j, (pa, pb, acc) in enumerate(raw):
+    i = len(cases) + j
+    asm.append(f"MOVI48 R1, {pa}")
+    asm.append(f"MOVI48 R2, {pb}")
+    asm.append(f"MOVI48 R3, {acc}")
+    asm.append("DP2_BF16 R3, R1, R2, R3")
+    asm.append(f"ST_GLOBAL R3, R0, {i * 4}")
+    exact = sum(fval((pa >> k & 0xffff) << 16) * fval((pb >> k & 0xffff) << 16)
+                for k in (0, 16)) + fval(acc)
+    w = round32(exact)
+    want.append(w if w is not None else 0)   # +0: the terms' signs differ
 asm.append("C_EXIT 0")
 
 open(f"{TMP}/t.s", "w").write("\n".join(asm) + "\n")
@@ -79,21 +121,32 @@ if r.returncode:
     print("  FAIL  could not assemble the dp2 test")
     print("  " + (r.stderr.strip() or r.stdout.strip())[:300]); sys.exit(1)
 
-peeks = [x for i in range(len(cases)) for x in ("-peek", hex(OUT + i * 4))]
-r = subprocess.run(["build/ccv-sim", f"{TMP}/t.bin", "-poke", f"{hex(LAUNCH)}=32",
-                    *peeks], capture_output=True, text=True)
-got = [int(x) for x in re.findall(r"= (\d+)", r.stdout)]
-if len(got) != len(cases):
-    print(f"  FAIL  simulator returned {len(got)} words, expected {len(cases)}")
-    print("  " + (r.stderr.strip() or r.stdout.strip())[:300]); sys.exit(1)
+def run(*flags):
+    peeks = [x for i in range(len(want)) for x in ("-peek", hex(OUT + i * 4))]
+    r = subprocess.run(["build/ccv-sim", f"{TMP}/t.bin", "-poke", f"{hex(LAUNCH)}=32",
+                        *peeks, *flags], capture_output=True, text=True)
+    got = [int(x) for x in re.findall(r"= (\d+)", r.stdout)]
+    if len(got) != len(want):
+        print(f"  FAIL  simulator returned {len(got)} words, expected {len(want)}")
+        print("  " + (r.stderr.strip() or r.stdout.strip())[:300]); sys.exit(1)
+    return got
 
+# Compared as bits, so a zero's sign counts.
 bad = 0
-for i, w in enumerate(want):
-    v = i2f(got[i])
-    if v != w:
-        print(f"  FAIL  case {i}: dp2.bf16 = {v!r}, want {w!r} (exact sum, one rounding)")
+for i, (g, w) in enumerate(zip(run(), want)):
+    if g != w:
+        print(f"  FAIL  case {i}: dp2.bf16 = {g:#010x}, want {w:#010x} (exact sum, one rounding)")
         bad = 1
 if bad:
     sys.exit(1)
-print(f"  PASS  dp2.bf16: {len(cases)} cases match an exactly-summed reference")
+print(f"  PASS  dp2.bf16: {len(want)} cases match an exactly-summed reference, bit for bit")
+
+# The control: the chained sum IS-30 found must get every wide-span case wrong.
+got = run("-ccv-test-dp-chained")
+caught = [i for i in range(len(cases), len(want)) if got[i] != want[i]]
+if len(caught) != len(raw):
+    print(f"  FAIL  control -ccv-test-dp-chained gets wide-span cases "
+          f"{sorted(set(range(len(cases), len(want))) - set(caught))} right")
+    sys.exit(1)
+print(f"  PASS  control -ccv-test-dp-chained is caught: {len(raw)} wide-span cases wrong")
 PY

@@ -663,6 +663,34 @@ run_faults() {
   [ $bad -eq 0 ] && echo "  PASS  faults: F-ALIGN precise and predicate-gated, F-WIDTH ignores the predicate, F-ILLEGAL, F-FETCH, F-BARRIER" \
                  || { echo "  FAIL  the fault model"; return 1; }
 }
+# O-98: code bounds are page-granular (64 KiB pages, the core's). An
+# instruction whose end page lies past the image's is F-FETCH at its PC; one
+# ending past the image within its last page decodes. An image outside one
+# 2^24-aligned block is a launch error. The control decodes a straddling
+# instruction from the image alone (F-ILLEGAL, as before O-98).
+run_straddle() {
+  local bad=0 out rc ctl=0 base want
+  python3 "$AS" "$JSON" test/faults/straddle.s "$TMP/st.bin" >/dev/null || return 1
+  head -c 6 "$TMP/st.bin" > "$TMP/st6.bin"
+  for pair in "0xfffa:FAULT F-FETCH  pc=0xfffe  lanes=ffffffff" \
+              "0x1000:FAULT F-FETCH  pc=0x1008  lanes=ffffffff"; do
+    base=${pair%%:*}; want=${pair#*:}
+    out=$("$SIM" "$TMP/st6.bin" -code-base=$base 2>&1); rc=$?
+    [ $rc -eq 3 ] && grep -qF "$want" <<< "$out" \
+      || { echo "    straddle at $base: want '$want' (status 3), got status $rc: $out"; bad=1; }
+    out=$("$SIM" "$TMP/st6.bin" -code-base=$base -ccv-test-fetch-straddle-illegal 2>&1)
+    grep -qF "$want" <<< "$out" || ctl=$((ctl + 1))
+  done
+  out=$("$SIM" "$TMP/st6.bin" -code-base=0xfffffc 2>&1); rc=$?
+  [ $rc -eq 1 ] && grep -q "not in one 2^24-aligned block" <<< "$out" \
+    || { echo "    an image across a 2^24 boundary launched: status $rc: $out"; bad=1; }
+  out=$("$SIM" "$TMP/st6.bin" -code-base=0xfffffc -ccv-test-no-launch-limits 2>&1)
+  grep -q "not in one" <<< "$out" || ctl=$((ctl + 1))
+  [ $bad -eq 0 ] && echo "  PASS  O-98: a straddle past the last page is F-FETCH, within it decodes; an image across a 2^24 block is refused" \
+                 || { echo "  FAIL  O-98's fetch bounds"; return 1; }
+  [ $ctl -eq 3 ] && echo "  PASS  controls -ccv-test-fetch-straddle-illegal and -ccv-test-no-launch-limits are caught: 3 of 3" \
+                 || { echo "  FAIL  O-98's controls: $ctl of 3 caught"; return 1; }
+}
 # F-RO (O-51, O-61; TI-26): a store any byte of which is read-only -- the
 # .const range, here [0x50000, 0x50006) by -const-range, or the whole launch
 # window -- faults per lane, gated, after F-ALIGN; loads, and a store starting
@@ -726,6 +754,7 @@ PY
 echo
 echo "  --- the fault model (ISA v1.9 section 12) ---"
 run_faults || fail=1
+run_straddle || fail=1
 run_ro || fail=1
 # F-ADDR (O-75): a .global address is the exact sum, and one outside
 # [0, 2^48) faults, per lane and precisely; the last word below 2^48 is

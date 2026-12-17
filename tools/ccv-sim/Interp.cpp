@@ -600,8 +600,12 @@ static bool formatReserved(const FpInfo &I, const uint8_t *Widths) {
 
 /// O-44's FP dot products: rs2 (FP32) plus the products of rs0's and rs1's
 /// elements, summed exactly and rounded once into FP32 -- normative, since an
-/// FP reduction's order is observable. Exact through NarrowFP.h: every product
-/// of two 16- or 8-bit elements is exact in 128 bits, and so is their sum.
+/// FP reduction's order is observable. Every term is M x 2^E with E >= -266
+/// (two BF16 subnormals' product) and the sum's magnitude is below 2^260, so a
+/// 576-bit two's-complement accumulator holds it with no rounding at all. A
+/// chain of add()s does not: it jams a term more than 127 bits below another
+/// into a sticky bit, and a later cancellation leaves that sticky as a wrong
+/// nonzero result (IS-30: x=y=0x0D803F80, acc=-1 gave 0x00800000, not +0).
 static uint32_t dpLane(unsigned Op, uint32_t X, uint32_t Y, uint32_t Acc) {
   using namespace nfp;
   unsigned W, Code, N;
@@ -612,13 +616,95 @@ static uint32_t dpLane(unsigned Op, uint32_t X, uint32_t Y, uint32_t Acc) {
   default:            W = 2, Code = 1, N = 4; break;   // DP4_E5M2
   }
   const Format F = *format(W, Code), F32 = *format(0, 0);
-  unsigned Bits = 32 / N;
-  Value S = mul(decode(F, X & ((1u << Bits) - 1)), decode(F, Y & ((1u << Bits) - 1)));
-  for (unsigned K = 1; K != N; ++K)
-    S = add(S, mul(decode(F, (X >> (Bits * K)) & ((1u << Bits) - 1)),
-                   decode(F, (Y >> (Bits * K)) & ((1u << Bits) - 1))),
-            Round::RN);
-  return encode(F32, add(S, decode(F32, Acc), Round::RN), Round::RN);
+  const unsigned Bits = 32 / N, Mask = (1u << Bits) - 1;
+  if (TestDpChained) {                   // the control: the chain IS-30 found
+    Value S = mul(decode(F, X & Mask), decode(F, Y & Mask));
+    for (unsigned K = 1; K != N; ++K)
+      S = add(S, mul(decode(F, (X >> (Bits * K)) & Mask),
+                     decode(F, (Y >> (Bits * K)) & Mask)), Round::RN);
+    return encode(F32, add(S, decode(F32, Acc), Round::RN), Round::RN);
+  }
+  Value T[5];
+  for (unsigned K = 0; K != N; ++K)
+    T[K] = mul(decode(F, (X >> (Bits * K)) & Mask),
+               decode(F, (Y >> (Bits * K)) & Mask));
+  T[N] = decode(F32, Acc);
+
+  // NaN and infinity first: IEEE's, as the sum of the terms in any order.
+  bool PInf = false, NInf = false;
+  for (unsigned K = 0; K <= N; ++K) {
+    if (T[K].K == Value::NaN)
+      return F32.NaN;
+    if (T[K].K == Value::Inf)
+      (T[K].Neg ? NInf : PInf) = true;
+  }
+  if (PInf && NInf)
+    return F32.NaN;
+  if (PInf || NInf) {
+    Value V;
+    V.K = Value::Inf;
+    V.Neg = NInf;
+    return encode(F32, V, Round::RN);
+  }
+
+  constexpr int Base = -266, Limbs = 9;  // bit 0 of the accumulator is 2^-266
+  uint64_t L[Limbs] = {};
+  bool AllZero = true, AllNeg = true;
+  for (unsigned K = 0; K <= N; ++K) {
+    const Value &V = T[K];
+    AllNeg = AllNeg && V.Neg;
+    if (V.M == 0)
+      continue;
+    AllZero = false;
+    unsigned P = unsigned(V.E - Base);   // M is at most 24 bits wide
+    unsigned Li = P / 64, Sh = P % 64;
+    u128 Part = u128(uint64_t(V.M)) << Sh;
+    uint64_t Add[2] = {uint64_t(Part), uint64_t(Part >> 64)};
+    if (!V.Neg) {
+      unsigned C = 0;
+      for (unsigned I = Li; I != Limbs; ++I) {
+        uint64_t A = I - Li < 2 ? Add[I - Li] : 0;
+        u128 S = u128(L[I]) + A + C;
+        L[I] = uint64_t(S);
+        C = unsigned(S >> 64);
+      }
+    } else {
+      unsigned B = 0;
+      for (unsigned I = Li; I != Limbs; ++I) {
+        uint64_t A = I - Li < 2 ? Add[I - Li] : 0;
+        u128 D = u128(L[I]) - A - B;
+        L[I] = uint64_t(D);
+        B = unsigned(D >> 64) & 1;
+      }
+    }
+  }
+
+  Value S;
+  S.Neg = L[Limbs - 1] >> 63;
+  if (S.Neg) {                           // the magnitude, two's complement
+    unsigned C = 1;
+    for (unsigned I = 0; I != Limbs; ++I) {
+      u128 V = u128(~L[I]) + C;
+      L[I] = uint64_t(V);
+      C = unsigned(V >> 64);
+    }
+  }
+  int Top = Limbs - 1;
+  while (Top >= 0 && !L[Top])
+    --Top;
+  if (Top < 0) {                         // exactly zero: IEEE's sign under RN
+    S.Neg = AllZero && AllNeg;
+    return encode(F32, S, Round::RN);
+  }
+  int H = Top * 64 + 63 - __builtin_clzll(L[Top]);
+  int Lo = std::max(0, H - 126);         // keep 127 bits; the rest is sticky
+  auto Bit = [&](int I) { return (L[I / 64] >> (I % 64)) & 1; };
+  for (int I = H; I >= Lo; --I)
+    S.M = S.M << 1 | Bit(I);
+  for (int I = 0; I != Lo && !S.Sticky; ++I)
+    S.Sticky = Bit(I);
+  S.E = Lo + Base;
+  return encode(F32, S, Round::RN);
 }
 
 static unsigned fpRelation(unsigned Op, unsigned &Code);
@@ -1245,14 +1331,8 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // two implementations rounding differently would show up as a convergence
   // drift rather than as a test failure.
   //
-  // Summed in long double, which carries a 64-bit mantissa where FP32 carries
-  // 24 and the widest product here needs 22. That is exact for every input
-  // whose addends span less than about forty binades. It is NOT exact in the
-  // absolute worst case: BF16 has FP32's full exponent range, so a sum of
-  // values from 2^-126 to 2^127 would need a few hundred bits, and no
-  // fixed-width accumulator delivers that. Stated rather than glossed -- the
-  // rule is what the hardware must implement, and this is how far the model
-  // checks it.
+  // dpLane sums exactly in a 576-bit accumulator, which holds every term's
+  // full span (BF16 products reach 2^-266 to 2^255), and rounds once (IS-30).
   case CCV::DP2_BF16:
   case CCV::DP2_F16:
   case CCV::DP4_E4M3:
