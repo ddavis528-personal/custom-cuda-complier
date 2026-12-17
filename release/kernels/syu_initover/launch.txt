@@ -1,0 +1,19 @@
+# syu_initover: test/syu-initover.s: one CTA of 2 warps, by hand (TI-862 (3)).
+# SA-23 (2), O-74: warp 1 arrives at barrier 2 under count 0 and parks on its
+# wait; warp 0 runs bar.init 2, 24 over the 32 arrivals, which completes phase 0
+# at once, releases lanes 0-23 and carries 24-31 into phase 1; a second
+# bar.init 2, 40 is not met until warp 0's own arrive (8 + 32). out0 (0x60000)
+# and out1 (0x70000) are 32 words each. Under ccv-sim
+# -ccv-test-bar-init-no-recheck the CTA deadlocks.
+# ccv-sim kernel.bin -threads 64 -cta -ctaid 0 -barriers 5; no launch block,
+# no pokes; the warps' records are oracle.jsonl, oracle.1.jsonl, ... Words and final
+# epochs checked exactly (export-kernels.py); barriers_end: #0 0, #1 0, #2 2, #3 1, #4 1.
+threads 64
+warps 2
+ctas 1
+# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
+frame 0
+# By hand, no .ccv_kinfo: barrier IDs 0-4.
+shared 0
+barriers 5
+cta 0

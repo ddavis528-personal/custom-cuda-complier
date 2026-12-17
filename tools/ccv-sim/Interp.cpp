@@ -100,8 +100,12 @@ void Interp::arrive(Warp &W, unsigned Id, uint32_t Mask) {
     B.ArrivalEpoch[L] = int64_t(B.Epoch);
     B.Arrived |= 1u << L;
     C.Arrivals.push_back({&W, L});
-    if (C.Count && C.Arrivals.size() == C.Count)
+    if (C.Count && C.Arrivals.size() == C.Count) {
       retire();                        // later lanes are the next phase's
+      // SA-23 (1)'s control: the lanes past the nth are dropped instead.
+      if (TestCountDrop)
+        break;
+    }
   }
   if (!C.Count)
     retireIfComplete(W, Id);
@@ -114,6 +118,8 @@ void Interp::initBarrier(Warp &W, unsigned Id, unsigned N) {
     retireIfComplete(W, Id);
     return;
   }
+  if (TestInitNoRecheck)               // SA-23 (2)'s control: the arrivals
+    return;                            // made are not re-checked
   // At once: the arrivals already made meet the new count, the first n
   // complete the phase and the rest are the next phase's, as if each had
   // arrived after it -- repeatedly, if they fill it too.

@@ -180,6 +180,18 @@ static cl::opt<bool> TestWaitUnarrivedBlocks(
     "ccv-test-wait-unarrived-blocks", cl::Hidden,
     cl::desc("block a never-arrived lane's bar.wait until the first "
              "completion, to test that O-99 is caught"));
+// SA-23's controls for test/syu-barcount1.s, syu-initover.s, syu-partexit.s
+// (TI-862 (3)): a count drops the lanes of one arrive past the nth; bar.init
+// does not re-check the arrivals already made; an exit re-checks no barrier.
+static cl::opt<bool> TestCountDrop("ccv-test-bar-count-drop", cl::Hidden,
+    cl::desc("drop the lanes of an arrive past a count's nth, to test that "
+             "the next phases' arrivals are caught"));
+static cl::opt<bool> TestInitNoRecheck("ccv-test-bar-init-no-recheck",
+    cl::Hidden, cl::desc("let bar.init leave the arrivals already made "
+                         "unchecked, to test that it is caught"));
+static cl::opt<bool> TestBarNoExit("ccv-test-bar-no-exit", cl::Hidden,
+    cl::desc("re-check no barrier when lanes exit, to test that an exit's "
+             "coverage is caught"));
 // FA-28 (2)'s control: barrier IDs 16-63, bar.wait's [15:14] and fence
 // scopes 3-7 pass decode, as before.
 // F-223's control: min.s/max.s imm4 (Format K points 40, 41) sign-extended,
@@ -496,6 +508,8 @@ int main(int argc, char **argv) {
   I.TestIgnoreCount = TestIgnoreCount;
   I.TestBarPhaseInvert = TestBarPhaseInvert;
   I.TestWaitUnarrivedBlocks = TestWaitUnarrivedBlocks;
+  I.TestCountDrop = TestCountDrop;
+  I.TestInitNoRecheck = TestInitNoRecheck;
   I.TestReservedLegal = TestReservedLegal;
   I.TestKSignedImm = TestKSignedImm;
   std::vector<uint64_t> LaunchEpochs;
@@ -1207,7 +1221,7 @@ int main(int argc, char **argv) {
       // that has left never arrives. Re-check every barrier against the lanes
       // that remain.
       W.Stalled = 0;
-      if (live())
+      if (live() && !TestBarNoExit)
         for (unsigned Id = 0; Id != kBarriers; ++Id)
           if (std::any_of(Warps.begin(), Warps.end(),
                           [&](const Warp &X) { return X.Bar[Id].Arrived; }))

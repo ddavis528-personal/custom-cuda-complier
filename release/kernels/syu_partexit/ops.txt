@@ -1,0 +1,13 @@
+# syu_partexit: opcodes issued by the launch's one CTA of 2 warps, by ccv-sim's names; 36 issue groups
+ADDI               1
+ANDI               2
+BAR_INIT           2
+BRA_PRED           2
+C_BAR_ARRIVE       5
+C_BAR_WAIT         7
+C_EXIT             3
+LD_GLOBAL_IDX      2
+MOVI               5
+SETP_LT_NPI        2
+SRD                2
+ST_GLOBAL_IDX      3

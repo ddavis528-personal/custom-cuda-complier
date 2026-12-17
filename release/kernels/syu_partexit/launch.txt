@@ -1,0 +1,18 @@
+# syu_partexit: test/syu-partexit.s: one CTA of 2 warps, by hand (TI-862 (3)).
+# SA-23 (5), OA 699 (a): warp 0's lanes 0-15 branch on P0 to exit while lanes
+# 16-31 and warp 1 wait at the default barrier 0; barrier 1 (count 64) makes the
+# exit the last event, so its coverage completes barrier 0's phase. out[t] at
+# 0x60000 + 4t. Under ccv-sim -ccv-test-bar-no-exit (bar-no-exit) the CTA
+# deadlocks.
+# ccv-sim kernel.bin -threads 64 -cta -ctaid 0 -barriers 2; no launch block,
+# no pokes; the warps' records are oracle.jsonl, oracle.1.jsonl, ... Words and final
+# epochs checked exactly (export-kernels.py); barriers_end: #0 1, #1 1.
+threads 64
+warps 2
+ctas 1
+# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
+frame 0
+# By hand, no .ccv_kinfo: barrier IDs 0-1.
+shared 0
+barriers 2
+cta 0
