@@ -23,10 +23,10 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 None. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-92bca21 (12-17, release bc3e555: F-216 barphase). Before it b1c1d03 (12-15, release ec0bae5: IS e497475 merge, handoff); d839fda (12-15, release 040a255: O-97, F-215). Older: CP/history.md.
+98b375b (12-17, release e6a9217: F-217 IS-30 dp2.bf16 exact sum, F-218 O-98 fetch bounds; IS 1af2db9 merged as e0e27f2). Before it 92bca21 (12-17, release bc3e555: F-216 barphase); b1c1d03 (12-15, release ec0bae5). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 178, IS 229, OA 663, AR 513, TI 802, OI 576, DA 144, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 4 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
+CP 180, IS 232, FA 44 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 802, OI 576, DA 144, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 4 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
@@ -34,6 +34,7 @@ Notes behind it, sessions and tab ids: CP/register.md.
 0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. IS e497475 (invariant 8 names Format E's wait operands by slot) merged 12-15; the two check-encoding warnings stay. TI-811 (rev 802): MONITOR load:1, mem [] fine; core's part B pins 040a255. Closed by CP-97 (rev 173-174, re IS rev 222): no alias override; MONITOR's two check-encoding warnings stay (a naming difference). Nothing open on O-97. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
 0b. SA-1 (c): CP-98 (rev 175) answers, with a notice to SA: ccv-sim's per-lane ArrivalEpoch is the functional reference, but the ISA decides. Offered a kernel that splits one counted arrive across two phases and has diverged groups arrive in different phases, with a control, once IS answers SA-1 (a) and (b). IS answered SA-1/SA-2 (IS rev 229); CP-100 (rev 177, notices to IS and SA) confirms ccv-sim agrees (ps blocks while Epoch parity != Pred[ps] bit L, the inverse of PTX try_wait.parity) and that the compiler emits no bar.wait.phase. SA asked for the kernel (SA rev 4): built as test/barphase.s (F-216; run-tests.sh, exported as barphase, control -ccv-test-bar-phase-invert), released bc3e555; CP-101 (rev 178, notices to SA and TI). Nothing open unless SA or TI asks.
 0c. RA-222 (LANE op semantics): CP-99 (rev 176) answers with a notice to RA: FP8/narrow formats per ISA §4 (O-53, O-56, O-66); sections are byte positions, no per-section predicate in the ISA (sec_pred_out is TI's/IS's); SFU checked within O-70's bound, not bitwise; lg2 reduction is the lane's, sin/cos beyond ±π needs none. Nothing open unless RA asks.
+0d. IS-30 and FA-21/O-98: CP-103 (rev 180, notices to IS and TI) answers IS-30, released e6a9217. CP-104 (rev 180, notices to FA and IS) says CP-102 is overtaken by O-98; ccv-sim checks the end page (-code-page-shift, default 16) and refuses an image outside one 2^24 block. It asks IS whether the ISA should name the page size. Open only for IS's answer.
 1. Nothing else asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
