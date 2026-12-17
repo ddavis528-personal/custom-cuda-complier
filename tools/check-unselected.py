@@ -81,6 +81,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # position rather than a reshuffle.
 # --------------------------------------------------------------------------
 UNREACHABLE = {
+    # -- design: Format K points the compressor leaves alone (F-223) ----------
+    # ISA v1.9 section 3 defines them; IS asked (rev 244, O-100) that the
+    # toolchain decode, disassemble and simulate all eleven, and left the
+    # compressor free not to emit them. CCVCompress.cpp's table maps none:
+    # fadd.f1/fmul.f1 and the shared ld/st, min.s/max.s imm4, mov imm4,
+    # call.short (+-256 B), vote.any/vote.all/ballot. test/formatk-points.s.
+    **{n: ("design", "Format K point the compressor does not map "
+                     "(CCVCompress.cpp); assembly-only, F-223")
+       for n in """C_FADD_F1 C_FMUL_F1 C_LD_SHARED C_ST_SHARED C_MIN_SI
+                   C_MAX_SI C_MOVI C_CALL C_VOTE_ANY C_VOTE_ALL
+                   C_BALLOT""".split()},
+
     # -- design: the compiler chose a different route and cannot reach these --
     # CCVISelDAGToDAG.cpp selects SETGT/SETGE as LT/LE with the operands
     # swapped, for every signedness and for float. That makes the entire gt/ge

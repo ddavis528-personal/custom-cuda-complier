@@ -469,22 +469,30 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(14),	// C_AND
     UINT64_C(138),	// C_ANDI
     UINT64_C(26),	// C_ANDN
+    UINT64_C(238),	// C_BALLOT
     UINT64_C(206),	// C_BAR_ARRIVE
     UINT64_C(210),	// C_BAR_WAIT
     UINT64_C(198),	// C_BRA
+    UINT64_C(202),	// C_CALL
     UINT64_C(194),	// C_CHWIDTH
     UINT64_C(218),	// C_EXIT
     UINT64_C(74),	// C_FADD
+    UINT64_C(78),	// C_FADD_F1
     UINT64_C(226),	// C_FENCE
     UINT64_C(94),	// C_FMAX
     UINT64_C(90),	// C_FMIN
     UINT64_C(82),	// C_FMUL
+    UINT64_C(86),	// C_FMUL_F1
     UINT64_C(98),	// C_LD_GLOBAL
+    UINT64_C(106),	// C_LD_SHARED
     UINT64_C(50),	// C_MAX_S
+    UINT64_C(166),	// C_MAX_SI
     UINT64_C(54),	// C_MAX_U
     UINT64_C(42),	// C_MIN_S
+    UINT64_C(162),	// C_MIN_SI
     UINT64_C(46),	// C_MIN_U
     UINT64_C(58),	// C_MOV
+    UINT64_C(170),	// C_MOVI
     UINT64_C(10),	// C_MUL_LO
     UINT64_C(62),	// C_NEG
     UINT64_C(66),	// C_NOT
@@ -499,8 +507,11 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(38),	// C_SRA
     UINT64_C(158),	// C_SRAI
     UINT64_C(102),	// C_ST_GLOBAL
+    UINT64_C(110),	// C_ST_SHARED
     UINT64_C(6),	// C_SUB
     UINT64_C(134),	// C_SUBI
+    UINT64_C(234),	// C_VOTE_ALL
+    UINT64_C(230),	// C_VOTE_ANY
     UINT64_C(22),	// C_XOR
     UINT64_C(146),	// C_XORI
     UINT64_C(134219008),	// DP2_BF16
@@ -807,7 +818,8 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       Value |= op;
       break;
     }
-    case CCV::C_BRA: {
+    case CCV::C_BRA:
+    case CCV::C_CALL: {
       // op: off
       op = getBranch8OpValue(MI, 0, Fixups, STI);
       op &= UINT64_C(255);
@@ -824,6 +836,20 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       // op: payload
       op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
       op &= UINT64_C(255);
+      op <<= 8;
+      Value |= op;
+      break;
+    }
+    case CCV::C_VOTE_ALL:
+    case CCV::C_VOTE_ANY: {
+      // op: pd
+      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
+      op &= UINT64_C(3);
+      op <<= 11;
+      Value |= op;
+      // op: ps
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
+      op &= UINT64_C(7);
       op <<= 8;
       Value |= op;
       break;
@@ -1541,6 +1567,19 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       Value |= op;
       break;
     }
+    case CCV::C_BALLOT: {
+      // op: rd
+      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 12;
+      Value |= op;
+      // op: ps
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
+      op &= UINT64_C(7);
+      op <<= 8;
+      Value |= op;
+      break;
+    }
     case CCV::DP4_ACC:
     case CCV::FFMA_ACC_F0:
     case CCV::FFMA_ACC_F1:
@@ -1562,8 +1601,23 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       Value |= op;
       break;
     }
+    case CCV::C_MOVI: {
+      // op: rd
+      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 8;
+      Value |= op;
+      // op: imm
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
+      op &= UINT64_C(15);
+      op <<= 12;
+      Value |= op;
+      break;
+    }
     case CCV::C_ADDI:
     case CCV::C_ANDI:
+    case CCV::C_MAX_SI:
+    case CCV::C_MIN_SI:
     case CCV::C_ORI:
     case CCV::C_SHLI:
     case CCV::C_SHRI:
@@ -1583,7 +1637,9 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       break;
     }
     case CCV::C_LD_GLOBAL:
-    case CCV::C_ST_GLOBAL: {
+    case CCV::C_LD_SHARED:
+    case CCV::C_ST_GLOBAL:
+    case CCV::C_ST_SHARED: {
       // op: rd
       op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
       op &= UINT64_C(15);
@@ -1616,9 +1672,11 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     case CCV::C_AND:
     case CCV::C_ANDN:
     case CCV::C_FADD:
+    case CCV::C_FADD_F1:
     case CCV::C_FMAX:
     case CCV::C_FMIN:
     case CCV::C_FMUL:
+    case CCV::C_FMUL_F1:
     case CCV::C_MAX_S:
     case CCV::C_MAX_U:
     case CCV::C_MIN_S:
@@ -2079,7 +2137,8 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       }
       break;
     }
-    case CCV::C_BRA: {
+    case CCV::C_BRA:
+    case CCV::C_CALL: {
       switch (OpNum) {
       case 0:
         // op: off
@@ -2096,6 +2155,18 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       switch (OpNum) {
       case 0:
         // op: payload
+        return 8;
+      }
+      break;
+    }
+    case CCV::C_VOTE_ALL:
+    case CCV::C_VOTE_ANY: {
+      switch (OpNum) {
+      case 0:
+        // op: pd
+        return 11;
+      case 1:
+        // op: ps
         return 8;
       }
       break;
@@ -2642,6 +2713,17 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       }
       break;
     }
+    case CCV::C_BALLOT: {
+      switch (OpNum) {
+      case 0:
+        // op: rd
+        return 12;
+      case 1:
+        // op: ps
+        return 8;
+      }
+      break;
+    }
     case CCV::DP4_ACC:
     case CCV::FFMA_ACC_F0:
     case CCV::FFMA_ACC_F1:
@@ -2659,8 +2741,21 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       }
       break;
     }
+    case CCV::C_MOVI: {
+      switch (OpNum) {
+      case 0:
+        // op: rd
+        return 8;
+      case 1:
+        // op: imm
+        return 12;
+      }
+      break;
+    }
     case CCV::C_LD_GLOBAL:
-    case CCV::C_ST_GLOBAL: {
+    case CCV::C_LD_SHARED:
+    case CCV::C_ST_GLOBAL:
+    case CCV::C_ST_SHARED: {
       switch (OpNum) {
       case 0:
         // op: rd
@@ -2709,6 +2804,8 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
     }
     case CCV::C_ADDI:
     case CCV::C_ANDI:
+    case CCV::C_MAX_SI:
+    case CCV::C_MIN_SI:
     case CCV::C_ORI:
     case CCV::C_SHLI:
     case CCV::C_SHRI:
@@ -2729,9 +2826,11 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
     case CCV::C_AND:
     case CCV::C_ANDN:
     case CCV::C_FADD:
+    case CCV::C_FADD_F1:
     case CCV::C_FMAX:
     case CCV::C_FMIN:
     case CCV::C_FMUL:
+    case CCV::C_FMUL_F1:
     case CCV::C_MAX_S:
     case CCV::C_MAX_U:
     case CCV::C_MIN_S:

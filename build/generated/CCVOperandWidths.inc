@@ -176,22 +176,30 @@ static const CCVOperandInfo Operands_C_ADDI[] = {{4, false, false}, {0, false, f
 static const CCVOperandInfo Operands_C_AND[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_ANDI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_ANDN[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_BALLOT[] = {{4, false, false}, {3, false, false}};
 static const CCVOperandInfo Operands_C_BAR_ARRIVE[] = {{8, false, false}};
 static const CCVOperandInfo Operands_C_BAR_WAIT[] = {{8, false, false}};
 static const CCVOperandInfo Operands_C_BRA[] = {{8, true, false}};
+static const CCVOperandInfo Operands_C_CALL[] = {{8, true, false}};
 static const CCVOperandInfo Operands_C_CHWIDTH[] = {{4, false, false}, {2, false, false}};
 static const CCVOperandInfo Operands_C_EXIT[] = {{8, false, true}};
 static const CCVOperandInfo Operands_C_FADD[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_FADD_F1[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_FENCE[] = {{8, false, false}};
 static const CCVOperandInfo Operands_C_FMAX[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_FMIN[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_FMUL[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_FMUL_F1[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_LD_GLOBAL[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_LD_SHARED[] = {{4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MAX_S[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MAX_SI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MAX_U[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MIN_S[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MIN_SI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MIN_U[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MOV[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_MOVI[] = {{4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_MUL_LO[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_NEG[] = {{4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_NOT[] = {{4, false, false}, {4, false, false}};
@@ -206,8 +214,11 @@ static const CCVOperandInfo Operands_C_SHRI[] = {{4, false, false}, {0, false, f
 static const CCVOperandInfo Operands_C_SRA[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_SRAI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_ST_GLOBAL[] = {{4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_ST_SHARED[] = {{4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_SUB[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_SUBI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_C_VOTE_ALL[] = {{2, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_C_VOTE_ANY[] = {{2, false, false}, {3, false, false}};
 static const CCVOperandInfo Operands_C_XOR[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_C_XORI[] = {{4, false, false}, {0, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_DP2_BF16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
@@ -627,22 +638,30 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"C_AND", 3, Operands_C_AND, 0x0ull},
   {"C_ANDI", 3, Operands_C_ANDI, 0x0ull},
   {"C_ANDN", 3, Operands_C_ANDN, 0x0ull},
+  {"C_BALLOT", 2, Operands_C_BALLOT, 0x0ull},
   {"C_BAR_ARRIVE", 1, Operands_C_BAR_ARRIVE, 0x0ull},
   {"C_BAR_WAIT", 1, Operands_C_BAR_WAIT, 0x0ull},
   {"C_BRA", 1, Operands_C_BRA, 0x0ull},
+  {"C_CALL", 1, Operands_C_CALL, 0x0ull},
   {"C_CHWIDTH", 2, Operands_C_CHWIDTH, 0x0ull},
   {"C_EXIT", 1, Operands_C_EXIT, 0xff00ull},
   {"C_FADD", 3, Operands_C_FADD, 0x0ull},
+  {"C_FADD_F1", 3, Operands_C_FADD_F1, 0x0ull},
   {"C_FENCE", 1, Operands_C_FENCE, 0x0ull},
   {"C_FMAX", 3, Operands_C_FMAX, 0x0ull},
   {"C_FMIN", 3, Operands_C_FMIN, 0x0ull},
   {"C_FMUL", 3, Operands_C_FMUL, 0x0ull},
+  {"C_FMUL_F1", 3, Operands_C_FMUL_F1, 0x0ull},
   {"C_LD_GLOBAL", 2, Operands_C_LD_GLOBAL, 0x0ull},
+  {"C_LD_SHARED", 2, Operands_C_LD_SHARED, 0x0ull},
   {"C_MAX_S", 3, Operands_C_MAX_S, 0x0ull},
+  {"C_MAX_SI", 3, Operands_C_MAX_SI, 0x0ull},
   {"C_MAX_U", 3, Operands_C_MAX_U, 0x0ull},
   {"C_MIN_S", 3, Operands_C_MIN_S, 0x0ull},
+  {"C_MIN_SI", 3, Operands_C_MIN_SI, 0x0ull},
   {"C_MIN_U", 3, Operands_C_MIN_U, 0x0ull},
   {"C_MOV", 2, Operands_C_MOV, 0x0ull},
+  {"C_MOVI", 2, Operands_C_MOVI, 0x0ull},
   {"C_MUL_LO", 3, Operands_C_MUL_LO, 0x0ull},
   {"C_NEG", 2, Operands_C_NEG, 0x0ull},
   {"C_NOT", 2, Operands_C_NOT, 0x0ull},
@@ -657,8 +676,11 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"C_SRA", 3, Operands_C_SRA, 0x0ull},
   {"C_SRAI", 3, Operands_C_SRAI, 0x0ull},
   {"C_ST_GLOBAL", 2, Operands_C_ST_GLOBAL, 0x0ull},
+  {"C_ST_SHARED", 2, Operands_C_ST_SHARED, 0x0ull},
   {"C_SUB", 3, Operands_C_SUB, 0x0ull},
   {"C_SUBI", 3, Operands_C_SUBI, 0x0ull},
+  {"C_VOTE_ALL", 2, Operands_C_VOTE_ALL, 0x0ull},
+  {"C_VOTE_ANY", 2, Operands_C_VOTE_ANY, 0x0ull},
   {"C_XOR", 3, Operands_C_XOR, 0x0ull},
   {"C_XORI", 3, Operands_C_XORI, 0x0ull},
   {"DP2_BF16", 4, Operands_DP2_BF16, 0x0ull},
@@ -908,4 +930,4 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"XOR_P", 5, Operands_XOR_P, 0x7800000ull},
   {"XOR_W16", 4, Operands_XOR_W16, 0x7800000ull},
 };
-static const unsigned CCVNumInstOperands = 449;
+static const unsigned CCVNumInstOperands = 460;

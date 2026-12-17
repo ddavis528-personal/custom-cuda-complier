@@ -1,12 +1,12 @@
   gen-register-info    ok (735 lines)
-  gen-instr-info       ok (6436 lines)
-  gen-emitter          ok (3131 lines)
-  gen-disassembler     ok (1831 lines)
-  gen-asm-writer       ok (2256 lines)
+  gen-instr-info       ok (6520 lines)
+  gen-emitter          ok (3230 lines)
+  gen-disassembler     ok (1868 lines)
+  gen-asm-writer       ok (2271 lines)
   gen-dag-isel         ok (2190 lines)
   gen-callingconv      ok (92 lines)
 
-checked 449 instructions
+checked 460 instructions
 
   EXEMPT       CHWIDTH_MULTI: Format I metadata: register mask, no canonical slots
   EXEMPT       PMOV_IMM: Format I metadata: pd at [9:8], excluded by invariant 8 (v1.4)
@@ -33,10 +33,11 @@ checked 449 instructions
   INVARIANT-8  ATOM_XOR_S: rindex (slot rs1) at [26:23], invariant 8 says [22:19]
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
+  INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
-0 error(s), 24 invariant-8 deviation(s)
+0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
   listing 1: 20 instructions, 512 bits, 25.6 b/instr, fixed-32 640, peak live 4
   listing 2: 13 instructions, 352 bits, 27.1 b/instr, fixed-32 416, peak live 4
@@ -280,7 +281,7 @@ checked 449 instructions
   dp4 against a four-MAC reference
   PASS  dp4: 32 lanes correct against a four-MAC reference (1 dp4 instruction(s) emitted)
   every instruction has a production path
-  PASS  468 instructions, all with a production path (isel 90, pass 185, mc 1, declared 192)
+  PASS  479 instructions, all with a production path (isel 90, pass 185, mc 1, declared 203)
   the production-path gate catches its own cases
   PASS  removing the bra.short pattern (with insertBranch also removed) fails the check
   PASS  removing the immediate-compare mapping fails the check
@@ -288,7 +289,7 @@ checked 449 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 226 findings and 100 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 227 findings and 100 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -307,8 +308,8 @@ checked 449 instructions
   PASS  fused-corpus sweep matches the tool
   encode -> decode round trip
 
-  CCV instructions     : 449
-  round trips          : 28736 (64 random operand sets each)
+  CCV instructions     : 460
+  round trips          : 29440 (64 random operand sets each)
   non-CCV opcodes      : 290 (LLVM pseudos and GlobalISel generics, no encoding)
   unbuildable operands : 0
   failures             : 0
@@ -338,6 +339,7 @@ checked 449 instructions
   PASS  pmov #lanemask writes only the issuing group's lanes (RA-19, invariant 10; control writes all 32)
   PASS  shfl up/down/bfly and the register index, vote, ballot and the diagonal unballot (O-85; controls: wrap, issue mask, lowest lane)
   PASS  bar.wait.phase: a counted arrive split across phases, diverged groups in different phases, parity 1/0/1 waits, 96 words exact (control: parity inverted, 100 101 102 103 104 105 106 107 108 109 ...)
+  PASS  the eleven Format K points decode, disassemble and simulate (F-223; controls: signed imm4, 14 patched words F-ILLEGAL)
   PASS  bar.wait from a lane that never arrived passes at once, before and after another barrier completes, 128 words exact (O-99; control: error: deadlock -- 64 lanes blocked at a barrier with no lan)
   PASS  -bar-epochs writes each allocated barrier's final epoch, 8 lines exact (SA-22 (b), TI-859; control: 2 0 0 2 1 0 2 2 0 2 3 0 2 4 0 2 5 0 2 6 0 2 7 0)
   PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, 11 cases (FA-28 (2); control differs in 8)
