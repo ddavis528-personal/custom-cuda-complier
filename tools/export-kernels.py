@@ -1334,6 +1334,123 @@ def export_barwait_unarrived(out, tmp):
     return 0
 
 
+SYU_SA23 = {
+    # name: (source, threads, barriers, .shared bytes, {window: words of out},
+    #        final epochs per barrier id, control flag, what the control does,
+    #        the launch note)
+    "syu_barcount1": (
+        "test/syu-barcount1.s", 128, 3, 512,
+        {6: [100 + (t + 32) % 128 for t in range(128)]},
+        [0, 128, 1], "-ccv-test-bar-count-drop", "drops an arrive's lanes past the nth",
+        "SA-23 (1): bar.init 1, 1 and every warp's 32 lanes arrive at once, so one\n"
+        "# arrive completes 32 phases (k = 32) and barrier 1 ends at Epoch 128 (AR 564's\n"
+        "# worst case for the 31-cycle hold). Barrier 2 (default rule) orders the .shared\n"
+        "# slots (100 + t) before each warp reads the next warp's: out[t] at 0x60000 + 4t.\n"
+        "# Under ccv-sim -ccv-test-bar-count-drop barrier 1 ends at Epoch 4."),
+    "syu_initover": (
+        "test/syu-initover.s", 64, 5, 0,
+        {6: [100 + l if l < 24 else 400 + l for l in range(32)],
+         7: [100 + l if l < 24 else 0 for l in range(32)]},
+        [0, 0, 2, 1, 1], "-ccv-test-bar-init-no-recheck", "lets bar.init skip the arrivals made",
+        "SA-23 (2), O-74: warp 1 arrives at barrier 2 under count 0 and parks on its\n"
+        "# wait; warp 0 runs bar.init 2, 24 over the 32 arrivals, which completes phase 0\n"
+        "# at once, releases lanes 0-23 and carries 24-31 into phase 1; a second\n"
+        "# bar.init 2, 40 is not met until warp 0's own arrive (8 + 32). out0 (0x60000)\n"
+        "# and out1 (0x70000) are 32 words each. Under ccv-sim\n"
+        "# -ccv-test-bar-init-no-recheck the CTA deadlocks."),
+    "syu_partexit": (
+        "test/syu-partexit.s", 64, 2, 0,
+        {6: [0 if t < 16 else 100 + t % 16 for t in range(64)]},
+        [1, 1], "-ccv-test-bar-no-exit", "re-checks no barrier at an exit",
+        "SA-23 (5), OA 699 (a): warp 0's lanes 0-15 branch on P0 to exit while lanes\n"
+        "# 16-31 and warp 1 wait at the default barrier 0; barrier 1 (count 64) makes the\n"
+        "# exit the last event, so its coverage completes barrier 0's phase. out[t] at\n"
+        "# 0x60000 + 4t. Under ccv-sim -ccv-test-bar-no-exit (bar-no-exit) the CTA\n"
+        "# deadlocks."),
+}
+
+
+def export_syu_sa23(out, tmp):
+    """SA-23 (1), (2), (5) (TI-862 (3)): syu_barcount1, syu_initover and
+    syu_partexit, by hand. Each word and each barrier's final epoch is
+    checked; each control must change an epoch or deadlock."""
+    bad = 0
+    for name, (src_path, T, nbar, shared, outs, epochs, flag, what, note) in SYU_SA23.items():
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        src = open(os.path.join(ROOT, src_path)).read()
+        open(f"{d}/kernel.s", "w").write(
+            f"# {name}: {src_path}, by hand (SA-23; TI-862 (3)); ccv-as source.\n"
+            "# Load at ccv-sim's -code-base; entry at offset 0.\n" + src)
+        subprocess.run([sys.executable, f"{ROOT}/tools/ccv-as.py", JSON, f"{d}/kernel.s",
+                        f"{d}/kernel.bin"], check=True, capture_output=True)
+
+        def go(extra, oracle=None):
+            args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-cta", "-ctaid", "0",
+                    "-barriers", str(nbar), "-bar-epochs", f"{tmp}/sy.e", *extra]
+            if shared:
+                args += ["-shared-bytes", str(shared)]
+            for w in outs:
+                args += ["-dump", f"{w << 16:#x},{4 * len(outs[w])},{tmp}/sy.{w}"]
+            if oracle:
+                args += ["-oracle", oracle]
+            r = subprocess.run(args, capture_output=True, text=True)
+            if r.returncode:
+                return None, None, (r.stderr or r.stdout).strip()
+            words = {w: list(struct.unpack(f"<{len(v)}I", open(f"{tmp}/sy.{w}", "rb").read()))
+                     for w, v in outs.items()}
+            ep = [int(x.split()[2]) for x in open(f"{tmp}/sy.e").read().split("\n") if x.strip()]
+            return words, ep, ""
+
+        ops, issued, wrong = collections.Counter(), 0, []
+        got, ep, err = go([], f"{tmp}/sy.jsonl")
+        if got is None:
+            wrong.append(f"the CTA did not run: {err}")
+        else:
+            for w in range(T // 32):
+                for line in open(f"{tmp}/sy.jsonl" if w == 0 else f"{tmp}/sy.{w}.jsonl"):
+                    if line.startswith('{"seq"'):
+                        issued += 1
+                        ops[json.loads(line)["op"]] += 1
+            for win, v in outs.items():
+                i = next((i for i in range(len(v)) if got[win][i] != v[i]), None)
+                if i is not None:
+                    wrong.append(f"[{(win << 16) + 4 * i:#x}] = {got[win][i]}, want {v[i]}")
+            if ep != epochs:
+                wrong.append(f"final epochs {ep}, want {epochs}")
+        g0, e0, err0 = go([flag])
+        if g0 == got and e0 == epochs:
+            wrong.append(f"control: with {flag} every word and epoch was still right")
+        ctl = "deadlocks" if g0 is None and "deadlock" in err0 else (
+            f"ends with epochs {e0}" if g0 is not None else f"fails ({err0[:60]})")
+        with open(f"{d}/launch.txt", "w") as f:
+            f.write(f"# {name}: {src_path}: one CTA of {T // 32} warps, by hand (TI-862 (3)).\n"
+                    f"# {note}\n"
+                    f"# ccv-sim kernel.bin -threads {T} -cta -ctaid 0 -barriers {nbar}"
+                    + (f" -shared-bytes {shared}" if shared else "") +
+                    "; no launch block,\n# no pokes; the warps' records are oracle.jsonl, "
+                    "oracle.1.jsonl, ... Words and final\n# epochs checked exactly "
+                    "(export-kernels.py); barriers_end: "
+                    + ", ".join(f"#{i} {e}" for i, e in enumerate(epochs)) + ".\n")
+            f.write(f"threads {T}\nwarps {T // 32}\nctas 1\n")
+            f.write("# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).\n"
+                    f"frame 0\n# By hand, no .ccv_kinfo: barrier IDs 0-{nbar - 1}.\n"
+                    f"shared {shared}\nbarriers {nbar}\n")
+            f.write("cta 0\n")
+        with open(f"{d}/ops.txt", "w") as f:
+            f.write(f"# {name}: opcodes issued by the launch's one CTA of {T // 32} warps, "
+                    f"by ccv-sim's names; {issued} issue groups\n")
+            f.writelines(f"{o:<18} {c}\n" for o, c in sorted(ops.items()))
+        if wrong:
+            print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+            bad = 1
+            continue
+        print(f"  PASS  {name}: one CTA of {T // 32} warps, {sum(map(len, outs.values()))} words and "
+              f"{nbar} final epochs exact; {len(ops)} opcodes, {issued} issue groups; the control "
+              f"({what}) {ctl}")
+    return bad
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1349,6 +1466,7 @@ def main():
         bad |= export_spinwarp(out, tmp)
         bad |= export_barphase(out, tmp)
         bad |= export_barwait_unarrived(out, tmp)
+        bad |= export_syu_sa23(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)
