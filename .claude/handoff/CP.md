@@ -1,6 +1,6 @@
 # CP handoff (compiler implementation)
 
-Updated 2026-12-16. Keep this current at every task's end; it is what
+Updated 2026-12-17. Keep this current at every task's end; it is what
 survives a compaction. The repo's rules are in its docs and skills; this holds
 CP's. Front page (tiers per core's .claude/handoff/README.md,
 IN-35; Daniel asked CP to follow it, 2026-12-13). Detail is in
@@ -26,13 +26,14 @@ None. Branch tip and release: see Last snapshot.
 b1c1d03 (12-15, release ec0bae5: IS e497475 merge, handoff). Before it d839fda (12-15, release 040a255: O-97, F-215); b178cbd (12-14, release 07ae692). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 174, IS 219, OA 663, AR 513, TI 802, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6)
+CP 175, IS 219, OA 663, AR 513, TI 802, OI 576, DA 144, RA 214, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 2 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
 0a. Done 12-15 (Daniel approved): compaction window 200000 installed; .claude/compact-windows.json is core's copy, checked each sweep like the roster (CP/sweep.md).
 0. O-97 (TI-802): F-215 released 040a255 (src d839fda); CP-96 (rev 172) answers with the record names, notices to TI and IS. IS e497475 (invariant 8 names Format E's wait operands by slot) merged 12-15; the two check-encoding warnings stay. TI-811 (rev 802): MONITOR load:1, mem [] fine; core's part B pins 040a255. Closed by CP-97 (rev 173-174, re IS rev 222): no alias override; MONITOR's two check-encoding warnings stay (a naming difference). Nothing open on O-97. Intrinsics (__nanosleep, clock, clock64): Daniel 12-15, assembly-only until a workload asks.
-1. Nothing asked of CP in the register. Core pins 5979d07 (TI-787).
+0b. SA-1 (c): CP-98 (rev 175) answers, with a notice to SA: ccv-sim's per-lane ArrivalEpoch is the functional reference, but the ISA decides. Offered a kernel that splits one counted arrive across two phases and has diverged groups arrive in different phases, with a control, once IS answers SA-1 (a) and (b). Waits on SA.
+1. Nothing else asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
 4. TI-49 (2), (3) are OA's to rule; nothing for CP until then.
