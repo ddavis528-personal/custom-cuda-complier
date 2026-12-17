@@ -634,6 +634,28 @@ class FormatKchw<bits<6> opc, dag outs, dag ins, string asm>
   let Inst{15-14} = 0;
 }
 
+// vote.any / vote.all (points 57-58): `ps` at [10:8] (2-bit address +
+// negate), `pd` at [12:11]; [15:13] reserved (O-100). Unguarded: Format K
+// carries no qualifier, so the guard is true (§3, O-85).
+class FormatKvote<bits<6> opc, dag outs, dag ins, string asm>
+    : CCVInstK<opc, outs, ins, asm> {
+  bits<2> pd; bits<3> ps;
+  let Inst{10-8}  = ps;
+  let Inst{12-11} = pd;
+  let Inst{15-13} = 0;
+}
+
+// ballot rd (point 59): `ps` at [10:8], `rd` at [15:12] -- not the canonical
+// [11:8], which §3's row gives to `ps`. [11] is unallocated, so reserved
+// (O-100's rule; the row's list does not name it).
+class FormatKballot<bits<6> opc, dag outs, dag ins, string asm>
+    : CCVInstK<opc, outs, ins, asm> {
+  bits<4> rd; bits<3> ps;
+  let Inst{10-8}  = ps;
+  let Inst{11}    = 0;
+  let Inst{15-12} = rd;
+}
+
 class FormatKraw<bits<6> opc, dag outs, dag ins, string asm>
     : CCVInstK<opc, outs, ins, asm> {
   bits<8> payload;

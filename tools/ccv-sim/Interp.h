@@ -41,6 +41,16 @@ public:
   bool TestIgnoreCount = false;
   bool TestBarPhaseInvert = false;   // -ccv-test-bar-phase-invert
   bool TestWaitUnarrivedBlocks = false; // -ccv-test-wait-unarrived-blocks
+  bool TestReservedLegal = false;        // -ccv-test-reserved-legal
+  bool TestKSignedImm = false;           // -ccv-test-k-signed-imm (F-223)
+  /// O-100: by opcode, a bit per MCInst operand the instruction never reads
+  /// (ADD's rs2, a one-source op's rs1, MOV_P's rs1 and rs2). Their fields
+  /// are zero, so they decode as R0, whose width says nothing about this
+  /// instruction: the width guard and the width code skip them.
+  std::vector<uint32_t> UnreadOps;
+  bool isUnread(unsigned Op, unsigned I) const {
+    return Op < UnreadOps.size() && I < 32 && ((UnreadOps[Op] >> I) & 1);
+  }
   /// TI-45: register widths a chwidth set to the width the register already
   /// had, which change nothing; by PC when NoopWidthPCs is set.
   uint64_t NoopWidths = 0;

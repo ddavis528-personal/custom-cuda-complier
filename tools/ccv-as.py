@@ -13,7 +13,12 @@ the two, which is the independent-decoder property roadmap F-6 asked for.
 A real assembly grammar arrives with -gen-asm-matcher; this exists so the
 simulator can be fed text kernels now.
 
-Usage: ccv-as.py <ccv.json> <input.s> <output.bin>
+Operands are written even where the instruction never reads them (ADD's rs2,
+a one-source op's rs1: O-100). Such a field encodes as zero, which the
+decoder requires (F-ILLEGAL otherwise). --raw-unread encodes it as written,
+which only ccv-sim's negative tests want.
+
+Usage: ccv-as.py [--raw-unread] <ccv.json> <input.s> <output.bin>
 """
 import json, re, sys
 
@@ -38,11 +43,22 @@ def load(jsonpath):
             m = re.match(r'\s*\$(\w+)\s*=\s*\$(\w+)', c)
             if m:
                 tied.add(m.group(2) if m.group(2) != m.group(1) else m.group(1))
-        insts[k] = {"size": v["Size"], "bits": v["Inst"], "ops": ops, "tied": tied}
+        # An unread operand: one the assembly string never spells and no
+        # constraint ties (O-100). Its field must be zero.
+        spelled = set(re.findall(r'\$\{?(\w+)', v.get("AsmString", "")))
+        alltied = {n for c in re.findall(r'\$(\w+)\s*=\s*\$(\w+)',
+                                         v.get("Constraints", "")) for n in c}
+        unread = {o for o in ops if o not in spelled and o not in alltied}
+        insts[k] = {"size": v["Size"], "bits": v["Inst"], "ops": ops, "tied": tied,
+                    "unread": unread}
     return insts
+
+RAW_UNREAD = False
 
 def encode(inst, values):
     """Place operand values into the instruction's bit map."""
+    if not RAW_UNREAD:
+        values = {k: (0 if k in inst["unread"] else v) for k, v in values.items()}
     word = 0
     for i, b in enumerate(inst["bits"]):
         if isinstance(b, int):
@@ -133,14 +149,23 @@ def assemble(insts, text):
     return bytes(out)
 
 def main():
-    insts = load(sys.argv[1])
+    global RAW_UNREAD
+    args = sys.argv[1:]
+    if args and args[0] == "--raw-unread":
+        RAW_UNREAD = True
+        args = args[1:]
+    if len(args) != 3:
+        print("usage: ccv-as.py [--raw-unread] <ccv.json> <input.s> <output.bin>",
+              file=sys.stderr)
+        return 2
+    insts = load(args[0])
     try:
-        code = assemble(insts, open(sys.argv[2]).read())
+        code = assemble(insts, open(args[1]).read())
     except AsmError as e:
         print(f"ccv-as: {e}", file=sys.stderr)
         return 1
-    open(sys.argv[3], "wb").write(code)
-    print(f"  assembled {sys.argv[2]}: {len(code)} bytes")
+    open(args[2], "wb").write(code)
+    print(f"  assembled {args[1]}: {len(code)} bytes")
     return 0
 
 if __name__ == "__main__":

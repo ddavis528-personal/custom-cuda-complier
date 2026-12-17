@@ -280,6 +280,151 @@ run_barwait_unarrived() {
     echo "  FAIL  barwait-unarrived: got '${got:0:80}', want '${want:0:80}' (control: '${ctl:0:60}')"; return 1
   fi
 }
+run_bar_epochs() {
+  # SA-22 (b), TI-859: -bar-epochs writes each allocated barrier's final
+  # Epoch as '<ctaid> <id> <epoch>'. The control writes the launch state.
+  python3 "$AS" "$JSON" test/barepochs.s "$TMP/be.bin" >/dev/null || return 1
+  local want got ctl
+  want="2 0 2 2 1 0 2 2 0 2 3 3 2 4 0 2 5 1 2 6 0 2 7 0"
+  be_run() {
+    rm -f "$TMP/be.txt"
+    "$SIM" "$TMP/be.bin" -threads 64 -cta -barriers 8 -ctaid 2 -bar-epochs "$TMP/be.txt" "$@" >/dev/null 2>&1
+    [ -f "$TMP/be.txt" ] && xargs < "$TMP/be.txt"
+  }
+  got=$(be_run); ctl=$(be_run -ccv-test-bar-epochs-launch)
+  if [ "$got" = "$want" ] && [ -n "$ctl" ] && [ "$ctl" != "$want" ]; then
+    echo "  PASS  -bar-epochs writes each allocated barrier's final epoch, 8 lines exact (SA-22 (b), TI-859; control: $ctl)"
+  else
+    echo "  FAIL  bar-epochs: got '$got', want '$want' (control: '$ctl')"; return 1
+  fi
+}
+run_formatk_points() {
+  # F-223 (IS rev 244, O-100): the eleven Format K points ISA v1.9 defines and
+  # the compressor does not emit decode, disassemble and simulate; each result
+  # beside its full-size twin or its value. Controls: min.s/max.s imm4
+  # sign-extended changes max.s -5, 15; every new word with its opcode patched
+  # to reserved point 29, and vote's [15:13] and ballot's [11] set, are
+  # F-ILLEGAL.
+  python3 "$AS" "$JSON" test/formatk-points.s "$TMP/fk.bin" >/dev/null || return 1
+  local a peeks="" f got want ok=1 n=0 m off
+  for a in 000 004 008 00c 010 014 018 01c 020 024 028 02c 030 404 408 40c; do peeks="$peeks -peek 0x90$a"; done
+  for f in "" -ccv-test-k-signed-imm; do
+    got=$("$SIM" "$TMP/fk.bin" $peeks $f 2>&1 | grep -oP '\] = \K\d+' | tr '\n' ' ')
+    case "$f" in
+      "") want="57 57 44 44 4660 22136 4294967291 15 11 7 1 65535 4294901760 4294967295 0 4294967295 " ;;
+      *)  want="57 57 44 44 4660 22136 4294967291 4294967295 11 7 1 65535 4294901760 4294967295 0 4294967295 " ;;
+    esac
+    [ "$got" = "$want" ] || { echo "  FAIL  formatk-points ${f:-(none)}: got '$got', want '$want'"; ok=0; }
+  done
+  python3 tools/ccv-dis.py "$JSON" "$TMP/fk.bin" --check >/dev/null 2>&1 || { echo "  FAIL  formatk-points: ccv-dis --check"; ok=0; }
+  # Patch: opcode to 29 (|0x74 into [7:2], keeping [1:0]), or a spare bit.
+  for m in "C_FADD_F1|op" "C_FMUL_F1|op" "C_LD_SHARED|op" "C_ST_SHARED|op" "C_MIN_SI|op" \
+           "C_MAX_SI|op" "C_MOVI|op" "C_CALL|op" "C_VOTE_ANY|op" "C_VOTE_ALL|op" "C_BALLOT|op" \
+           "C_VOTE_ANY|h:0x20" "C_VOTE_ALL|h:0x80" "C_BALLOT|h:0x08"; do
+    off=$(python3 tools/ccv-dis.py "$JSON" "$TMP/fk.bin" | grep -m1 -P "^\S*\s+${m%%|*}\s" | grep -oP '# 0x\K[0-9a-f]+')
+    [ -n "$off" ] || { echo "  FAIL  formatk-points: ${m%%|*} not in the listing"; ok=0; continue; }
+    python3 -c "
+import sys; d=bytearray(open(sys.argv[1],'rb').read()); o=int(sys.argv[3],16); k=sys.argv[4]
+if k=='op': d[o]=(d[o]&3)|(29<<2)
+else: d[o+1]|=int(k[2:],16)
+open(sys.argv[2],'wb').write(d)" "$TMP/fk.bin" "$TMP/fkp.bin" "$off" "${m#*|}"
+    got=$("$SIM" "$TMP/fkp.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    [ "$got" = F-ILLEGAL ] || { echo "  FAIL  formatk-points: ${m%%|*} patched ${m#*|} got $got, want F-ILLEGAL"; ok=0; }
+    n=$((n + 1))
+  done
+  [ $ok = 1 ] && echo "  PASS  the eleven Format K points decode, disassemble and simulate (F-223; controls: signed imm4, $n patched words F-ILLEGAL)"
+  [ $ok = 1 ]
+}
+run_reserved_illegal() {
+  # FA-28 (2), §12.3: barrier IDs 16-63 (O-59), bar.wait's [15:14] and fence
+  # scopes 3-7 (O-73) are F-ILLEGAL at decode, ahead of F-BARRIER; legal
+  # neighbours are not. Run with -barriers 4. The control lets the reserved
+  # ones through, to F-BARRIER or no fault.
+  local ins want got ctl n=0 bad=0 i=0 ctlbad=0
+  for ins in "C_BAR_ARRIVE 16|F-ILLEGAL|F-BARRIER" "C_BAR_WAIT 63|F-ILLEGAL|F-BARRIER" \
+             "C_BAR_WAIT 64|F-ILLEGAL|none" "C_BAR_WAIT 128|F-ILLEGAL|none" \
+             "BAR_INIT 16, 32|F-ILLEGAL|F-BARRIER" "BAR_WAIT_PHASE 1, 16, 1|F-ILLEGAL|F-BARRIER" \
+             "C_FENCE 3|F-ILLEGAL|none" "C_FENCE 7|F-ILLEGAL|none" \
+             "C_FENCE 2|none|none" "C_BAR_WAIT 15|F-BARRIER|F-BARRIER" "C_BAR_ARRIVE 3|none|none"; do
+    i=$((i + 1))
+    printf '        %s\n        C_EXIT 0\n' "${ins%%|*}" > "$TMP/ri.s"
+    python3 "$AS" "$JSON" "$TMP/ri.s" "$TMP/ri.bin" >/dev/null || return 1
+    want=${ins#*|}
+    got=$("$SIM" "$TMP/ri.bin" -barriers 4 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    ctl=$("$SIM" "$TMP/ri.bin" -barriers 4 -ccv-test-reserved-legal 2>&1 | grep -oP 'FAULT \K\S+'); ctl=${ctl:-none}
+    n=$((n + 1))
+    [ "$got" = "${want%%|*}" ] || { echo "  FAIL  reserved-illegal: '${ins%%|*}' got $got, want ${want%%|*}"; bad=1; }
+    [ "$ctl" = "${want#*|}" ] || { echo "  FAIL  reserved-illegal control: '${ins%%|*}' got $ctl, want ${want#*|}"; bad=1; }
+    [ "$got" != "$ctl" ] && ctlbad=$((ctlbad + 1))
+  done
+  [ $bad = 0 ] || return 1
+  echo "  PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, $n cases (FA-28 (2); control differs in $ctlbad)"
+}
+run_unread_illegal() {
+  # O-100, FA-29 (1): a nonzero field the instruction never reads is
+  # F-ILLEGAL, as are Format K's spare bits (bar.arrive [15:14], ret [11:8],
+  # fence [15:13], exit [15:8]). ccv-as --raw-unread keeps the field as
+  # written; without it ccv-as zeroes it, as the compiler's emitter does. The
+  # control lets them through. chwidth [15:14] already fails to decode, so it
+  # has no control; its unpatched word is the legal neighbour. Then the
+  # compiler: integer-divide.ll ties ADD's unread rs2 to a source, and the
+  # emitter's control (-ccv-test-keep-unread) encodes that copy again.
+  local ins want got ctl n=0 bad=0 ctlbad=0
+  for ins in "ADD R1, R2, R3, R4|F-ILLEGAL|none" "ADD R1, R2, R3, R0|none|none" \
+             "FNEG_F0 R1, R2, R3, R0|F-ILLEGAL|none" "FNEG_F0 R1, R2, R0, R0|none|none" \
+             "PMOV P1, P0, P2|F-ILLEGAL|none" "PMOV P1, P0, P0|none|none" \
+             "C_BAR_ARRIVE 64|F-ILLEGAL|none" "C_FENCE 0x20|F-ILLEGAL|none" \
+             "C_FENCE 0x18|none|none" "C_RET 1|F-ILLEGAL|F-FETCH" "C_RET 0x10|F-FETCH|F-FETCH"; do
+    printf '        %s\n        C_EXIT 0\n' "${ins%%|*}" > "$TMP/ui.s"
+    python3 "$AS" --raw-unread "$JSON" "$TMP/ui.s" "$TMP/ui.bin" >/dev/null || return 1
+    want=${ins#*|}
+    got=$("$SIM" "$TMP/ui.bin" -barriers 4 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    ctl=$("$SIM" "$TMP/ui.bin" -barriers 4 -ccv-test-reserved-legal 2>&1 | grep -oP 'FAULT \K\S+'); ctl=${ctl:-none}
+    n=$((n + 1))
+    [ "$got" = "${want%%|*}" ] || { echo "  FAIL  unread-illegal: '${ins%%|*}' got $got, want ${want%%|*}"; bad=1; }
+    [ "$ctl" = "${want#*|}" ] || { echo "  FAIL  unread-illegal control: '${ins%%|*}' got $ctl, want ${want#*|}"; bad=1; }
+    [ "$got" != "$ctl" ] && ctlbad=$((ctlbad + 1))
+  done
+  # exit's payload: nonzero is F-ILLEGAL; ccv-as without --raw-unread zeroes it.
+  printf '        C_EXIT 5\n' > "$TMP/ui.s"
+  python3 "$AS" --raw-unread "$JSON" "$TMP/ui.s" "$TMP/ui.bin" >/dev/null || return 1
+  got=$("$SIM" "$TMP/ui.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+  ctl=$("$SIM" "$TMP/ui.bin" -ccv-test-reserved-legal 2>&1 | grep -oP 'FAULT \K\S+'); ctl=${ctl:-none}
+  [ "$got/$ctl" = "F-ILLEGAL/none" ] || { echo "  FAIL  unread-illegal: exit 5 got $got/$ctl, want F-ILLEGAL/none"; bad=1; }
+  python3 "$AS" "$JSON" "$TMP/ui.s" "$TMP/ui.bin" >/dev/null || return 1
+  got=$("$SIM" "$TMP/ui.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+  [ "$got" = none ] || { echo "  FAIL  unread-illegal: ccv-as did not zero exit's payload (got $got)"; bad=1; }
+  n=$((n + 2))
+  # chwidth [15:14]: patch bit 14 and bit 15 of the assembled word.
+  printf '        C_CHWIDTH R2, 1\n        C_EXIT 0\n' > "$TMP/ui.s"
+  python3 "$AS" "$JSON" "$TMP/ui.s" "$TMP/ui.bin" >/dev/null || return 1
+  got=$("$SIM" "$TMP/ui.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+  [ "$got" = none ] || { echo "  FAIL  unread-illegal: chwidth R2, 1 got $got, want none"; bad=1; }
+  for b in 0x40 0x80; do
+    python3 -c "import sys; d=bytearray(open(sys.argv[1],'rb').read()); d[1]|=$b; open(sys.argv[2],'wb').write(d)" \
+      "$TMP/ui.bin" "$TMP/uip.bin"
+    got=$("$SIM" "$TMP/uip.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    [ "$got" = F-ILLEGAL ] || { echo "  FAIL  unread-illegal: chwidth with bit $b<<8 got $got, want F-ILLEGAL"; bad=1; }
+    n=$((n + 1))
+  done
+  # The compiler: zero unread fields, and the control that encodes the copy.
+  if [ -x build/ccv-llc ]; then
+    local f
+    for f in "" -ccv-test-keep-unread; do
+      build/ccv-llc test/accept/integer-divide.ll -o "$TMP/ui.o" -obj $f 2>/dev/null &&
+        llvm-objcopy -O binary --only-section=.text "$TMP/ui.o" "$TMP/ui.bin" || return 1
+      got=$("$SIM" "$TMP/ui.bin" -poke 0x20020=3 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+      if [ -z "$f" ]; then
+        [ "$got" = none ] || { echo "  FAIL  unread-illegal: integer-divide.ll got $got, want none"; bad=1; }
+      else
+        [ "$got" = F-ILLEGAL ] || { echo "  FAIL  unread-illegal control: integer-divide.ll $f got $got, want F-ILLEGAL"; bad=1; }
+      fi
+    done
+    n=$((n + 1)); ctlbad=$((ctlbad + 1))
+  fi
+  [ $bad = 0 ] || return 1
+  echo "  PASS  nonzero unread fields and Format K spare bits are F-ILLEGAL; ccv-as and the emitter zero them, $n cases (O-100, FA-29 (1); control differs in $ctlbad)"
+}
 run_pmov_merge() {
   # RA-19 (invariant 10, O-62): a diverged group's pmov #lanemask leaves the
   # other group's lanes alone. The control is the ungated write.
@@ -299,7 +444,11 @@ run_pred_spill || fail=1
 run_pmov_merge || fail=1
 run_collectives || fail=1
 run_barphase || fail=1
+run_formatk_points || fail=1
 run_barwait_unarrived || fail=1
+run_bar_epochs || fail=1
+run_reserved_illegal || fail=1
+run_unread_illegal || fail=1
 
 # --- one warp of a CTA of several (TI-29) ----------------------------------
 run_warp() {
@@ -660,7 +809,7 @@ run_load_dump || fail=1
 # Each case names the record it must produce. A fault exits 3, distinct from a
 # simulator error (1), so the status is checked too.
 run_faults() {
-  local bad=0 t want out rc
+  local bad=0 t want out rc extra
   for pair in "precise:FAULT F-ALIGN  pc=0x1018  lanes=aaaaaaaa  addr=0x50005" \
               "gated:" \
               "gated-on:FAULT F-ALIGN  pc=0x100c  lanes=ffffffff  addr=0x50001" \
@@ -671,7 +820,8 @@ run_faults() {
               "barrier:FAULT F-BARRIER  pc=0x1000  lanes=ffffffff"; do
     t=${pair%%:*}; want=${pair#*:}
     python3 "$AS" "$JSON" "test/faults/$t.s" "$TMP/f.bin" >/dev/null || { bad=1; continue; }
-    out=$("$SIM" "$TMP/f.bin" -poke 0x50000=57005 -peek 0x50000 2>&1); rc=$?
+    extra=; [ "$t" = barrier ] && extra="-barriers 15"
+    out=$("$SIM" "$TMP/f.bin" $extra -poke 0x50000=57005 -peek 0x50000 2>&1); rc=$?
     if [ -z "$want" ]; then
       if [ $rc -ne 0 ] || grep -q FAULT <<< "$out"; then
         echo "    $t: faulted or failed where nothing executes the access: $out"; bad=1; fi
