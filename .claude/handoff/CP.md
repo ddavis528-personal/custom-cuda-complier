@@ -23,7 +23,7 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 None. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-98b375b (12-17, release e6a9217: F-217 IS-30 dp2.bf16 exact sum, F-218 O-98 fetch bounds; IS 1af2db9 merged as e0e27f2). Before it 92bca21 (12-17, release bc3e555: F-216 barphase); b1c1d03 (12-15, release ec0bae5). Older: CP/history.md.
+Sweep 12-17: nothing to merge; roster and session home match; released this head (IS 9395f1d, O-98 page-size clarification, and handoff). Before it 98b375b (12-17, release e6a9217: F-217 IS-30, F-218 O-98); 92bca21 (12-17, release bc3e555: F-216 barphase). Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
 CP 180, IS 235, FA 44 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 802, OI 576, DA 144, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 4 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
