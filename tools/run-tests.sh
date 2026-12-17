@@ -298,6 +298,43 @@ run_bar_epochs() {
     echo "  FAIL  bar-epochs: got '$got', want '$want' (control: '$ctl')"; return 1
   fi
 }
+run_formatk_points() {
+  # F-223 (IS rev 244, O-100): the eleven Format K points ISA v1.9 defines and
+  # the compressor does not emit decode, disassemble and simulate; each result
+  # beside its full-size twin or its value. Controls: min.s/max.s imm4
+  # sign-extended changes max.s -5, 15; every new word with its opcode patched
+  # to reserved point 29, and vote's [15:13] and ballot's [11] set, are
+  # F-ILLEGAL.
+  python3 "$AS" "$JSON" test/formatk-points.s "$TMP/fk.bin" >/dev/null || return 1
+  local a peeks="" f got want ok=1 n=0 m off
+  for a in 000 004 008 00c 010 014 018 01c 020 024 028 02c 030 404 408 40c; do peeks="$peeks -peek 0x90$a"; done
+  for f in "" -ccv-test-k-signed-imm; do
+    got=$("$SIM" "$TMP/fk.bin" $peeks $f 2>&1 | grep -oP '\] = \K\d+' | tr '\n' ' ')
+    case "$f" in
+      "") want="57 57 44 44 4660 22136 4294967291 15 11 7 1 65535 4294901760 4294967295 0 4294967295 " ;;
+      *)  want="57 57 44 44 4660 22136 4294967291 4294967295 11 7 1 65535 4294901760 4294967295 0 4294967295 " ;;
+    esac
+    [ "$got" = "$want" ] || { echo "  FAIL  formatk-points ${f:-(none)}: got '$got', want '$want'"; ok=0; }
+  done
+  python3 tools/ccv-dis.py "$JSON" "$TMP/fk.bin" --check >/dev/null 2>&1 || { echo "  FAIL  formatk-points: ccv-dis --check"; ok=0; }
+  # Patch: opcode to 29 (|0x74 into [7:2], keeping [1:0]), or a spare bit.
+  for m in "C_FADD_F1|op" "C_FMUL_F1|op" "C_LD_SHARED|op" "C_ST_SHARED|op" "C_MIN_SI|op" \
+           "C_MAX_SI|op" "C_MOVI|op" "C_CALL|op" "C_VOTE_ANY|op" "C_VOTE_ALL|op" "C_BALLOT|op" \
+           "C_VOTE_ANY|h:0x20" "C_VOTE_ALL|h:0x80" "C_BALLOT|h:0x08"; do
+    off=$(python3 tools/ccv-dis.py "$JSON" "$TMP/fk.bin" | grep -m1 -P "^\S*\s+${m%%|*}\s" | grep -oP '# 0x\K[0-9a-f]+')
+    [ -n "$off" ] || { echo "  FAIL  formatk-points: ${m%%|*} not in the listing"; ok=0; continue; }
+    python3 -c "
+import sys; d=bytearray(open(sys.argv[1],'rb').read()); o=int(sys.argv[3],16); k=sys.argv[4]
+if k=='op': d[o]=(d[o]&3)|(29<<2)
+else: d[o+1]|=int(k[2:],16)
+open(sys.argv[2],'wb').write(d)" "$TMP/fk.bin" "$TMP/fkp.bin" "$off" "${m#*|}"
+    got=$("$SIM" "$TMP/fkp.bin" 2>&1 | grep -oP 'FAULT \K\S+'); got=${got:-none}
+    [ "$got" = F-ILLEGAL ] || { echo "  FAIL  formatk-points: ${m%%|*} patched ${m#*|} got $got, want F-ILLEGAL"; ok=0; }
+    n=$((n + 1))
+  done
+  [ $ok = 1 ] && echo "  PASS  the eleven Format K points decode, disassemble and simulate (F-223; controls: signed imm4, $n patched words F-ILLEGAL)"
+  [ $ok = 1 ]
+}
 run_reserved_illegal() {
   # FA-28 (2), §12.3: barrier IDs 16-63 (O-59), bar.wait's [15:14] and fence
   # scopes 3-7 (O-73) are F-ILLEGAL at decode, ahead of F-BARRIER; legal
@@ -407,6 +444,7 @@ run_pred_spill || fail=1
 run_pmov_merge || fail=1
 run_collectives || fail=1
 run_barphase || fail=1
+run_formatk_points || fail=1
 run_barwait_unarrived || fail=1
 run_bar_epochs || fail=1
 run_reserved_illegal || fail=1

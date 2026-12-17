@@ -1099,7 +1099,9 @@ defm C_MIN_U  : CAlu<11, "min.u">;
 defm C_MAX_S  : CAlu<12, "max.s">;
 defm C_MAX_U  : CAlu<13, "max.u">;
 defm C_FADD   : CAlu<18, "fadd">;
+defm C_FADD_F1 : CAlu<19, "fadd.f1">;
 defm C_FMUL   : CAlu<20, "fmul">;
+defm C_FMUL_F1 : CAlu<21, "fmul.f1">;
 defm C_FMIN   : CAlu<22, "fmin">;
 defm C_FMAX   : CAlu<23, "fmax">;
 
@@ -1118,17 +1120,29 @@ defm C_XORI : CAluI<36, "xor">;
 defm C_SHLI : CAluI<37, "shl">;
 defm C_SHRI : CAluI<38, "shr">;
 defm C_SRAI : CAluI<39, "sra">;
+// 40-41 compare signed against the immediate, which is the same unsigned
+// 0-15 as the rest of the range (CP-112 asks IS to confirm).
+defm C_MIN_SI : CAluI<40, "min.s">;
+defm C_MAX_SI : CAluI<41, "max.s">;
 }
+// Point 42: small constant materialization. Not destructive: rd is written
+// with the immediate, zero-extended, at its width, as `movi` does.
+def C_MOVI : FormatKri<42, (outs GPR:$rd), (ins uimm4:$imm), "mov $rd, $imm">;
+// Points 43-47 are reserved.
 def C_NEG  : FormatKrr<15, (outs GPR:$rd), (ins GPR:$rs), "neg $rd, $rs">;
 def C_NOT  : FormatKrr<16, (outs GPR:$rd), (ins GPR:$rs), "not $rd, $rs">;
 def C_ABS  : FormatKrr<17, (outs GPR:$rd), (ins GPR:$rs), "abs $rd, $rs">;
 def C_MOV  : FormatKrr<14, (outs GPR:$rd), (ins GPR:$rs), "mov $rd, $rs">;
 
 // Compressed load/store, implicit zero offset (points 24-27).
-let mayLoad = 1 in
+let mayLoad = 1 in {
 def C_LD_GLOBAL : FormatKmem<24, (outs GPR:$rd), (ins GPR:$rbase), "ld.global $rd, [$rbase]">;
-let mayStore = 1 in
+def C_LD_SHARED : FormatKmem<26, (outs GPR:$rd), (ins GPR:$rbase), "ld.shared $rd, [$rbase]">;
+}
+let mayStore = 1 in {
 def C_ST_GLOBAL : FormatKmem<25, (outs), (ins GPR:$rd, GPR:$rbase), "st.global $rd, [$rbase]">;
+def C_ST_SHARED : FormatKmem<27, (outs), (ins GPR:$rd, GPR:$rbase), "st.shared $rd, [$rbase]">;
+}
 
 // srd -- identity / dynamic state read (v1.3, O-18). Point 28.
 //
@@ -1162,6 +1176,10 @@ def C_CHWIDTH : FormatKchw<48, (outs), (ins GPR:$rd, uimm2:$width),
 // question, so the assembler relaxes it to Format E's `bra` when it does not.
 let isBranch = 1, isTerminator = 1, isBarrier = 1 in
 def C_BRA : FormatKbra<49, (outs), (ins brtarget8:$off), "bra.short $off">;
+// §3 point 50: the offset takes all eight bits, so the link register is R14,
+// implicitly (the ABI's). ±256 B; the compiler emits `call` (F-223).
+let isCall = 1, Defs = [R14] in
+def C_CALL : FormatKbra<50, (outs), (ins brtarget8:$off), "call.short $off">;
 let hasSideEffects = 1, mayLoad = 1, mayStore = 1 in {
 def C_BAR_ARRIVE : FormatKraw<51, (outs), (ins uimm8:$payload), "bar.arrive $payload">;
 def C_BAR_WAIT   : FormatKraw<52, (outs), (ins uimm8:$payload), "bar.wait $payload">;
@@ -1178,6 +1196,14 @@ def C_FENCE   : FormatKraw<56, (outs), (ins uimm8:$payload), "fence $payload">;
 
 // Predicate logic (v1.3, O-20). Points 60-63. Three points reach every
 // two-input boolean function; the fourth buys rename-time copy elision.
+// Unguarded collectives (points 57-59): the guard is true (O-85), so the
+// participating lanes are the issue mask. The predicated forms are Format G.
+let hasSideEffects = 1 in {
+def C_VOTE_ANY : FormatKvote<57, (outs PR:$pd), (ins psrc:$ps), "vote.any $pd, $ps">;
+def C_VOTE_ALL : FormatKvote<58, (outs PR:$pd), (ins psrc:$ps), "vote.all $pd, $ps">;
+def C_BALLOT   : FormatKballot<59, (outs GPR:$rd), (ins psrc:$ps), "ballot $rd, $ps">;
+}
+
 def PAND : FormatKplog<60, (outs PR:$pd), (ins psrc:$ps0, psrc:$ps1), "pand $pd, $ps0, $ps1">;
 def POR  : FormatKplog<61, (outs PR:$pd), (ins psrc:$ps0, psrc:$ps1), "por $pd, $ps0, $ps1">;
 def PXOR : FormatKplog<62, (outs PR:$pd), (ins psrc:$ps0, psrc:$ps1), "pxor $pd, $ps0, $ps1">;

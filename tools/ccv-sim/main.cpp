@@ -182,6 +182,10 @@ static cl::opt<bool> TestWaitUnarrivedBlocks(
              "completion, to test that O-99 is caught"));
 // FA-28 (2)'s control: barrier IDs 16-63, bar.wait's [15:14] and fence
 // scopes 3-7 pass decode, as before.
+// F-223's control: min.s/max.s imm4 (Format K points 40, 41) sign-extended,
+// not zero-extended, so test/formatk-points.s's max.s -5, 15 changes.
+static cl::opt<bool> TestKSignedImm("ccv-test-k-signed-imm", cl::Hidden,
+    cl::desc("sign-extend the imm4 of compressed min.s/max.s"));
 static cl::opt<bool> TestReservedLegal("ccv-test-reserved-legal", cl::Hidden,
     cl::desc("let reserved barrier IDs, bar.wait bits, fence scopes, "
              "Format K spare bits and nonzero unread fields through, to test "
@@ -493,6 +497,7 @@ int main(int argc, char **argv) {
   I.TestBarPhaseInvert = TestBarPhaseInvert;
   I.TestWaitUnarrivedBlocks = TestWaitUnarrivedBlocks;
   I.TestReservedLegal = TestReservedLegal;
+  I.TestKSignedImm = TestKSignedImm;
   std::vector<uint64_t> LaunchEpochs;
   for (unsigned Id = 0; Id != I.BarrierCount; ++Id)
     LaunchEpochs.push_back(Warps.front().Bar[Id].Epoch);

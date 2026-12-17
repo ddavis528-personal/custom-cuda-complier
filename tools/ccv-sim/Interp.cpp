@@ -344,6 +344,7 @@ static bool isWidthAware(unsigned Op) {
   case CCV::LD_GLOBAL: case CCV::ST_GLOBAL:
   case CCV::LD_LOCAL: case CCV::ST_LOCAL:
   case CCV::C_LD_GLOBAL: case CCV::C_ST_GLOBAL:
+  case CCV::C_LD_SHARED: case CCV::C_ST_SHARED:
   case CCV::LD_GLOBAL_IDX: case CCV::ST_GLOBAL_IDX:
   case CCV::LD_GLOBAL_SLOT: case CCV::ST_GLOBAL_SLOT:
   case CCV::LD_SHARED: case CCV::ST_SHARED:
@@ -366,11 +367,15 @@ static bool isWidthAware(unsigned Op) {
   case CCV::C_MAX_S: case CCV::C_MAX_U:
   case CCV::C_ADDI: case CCV::C_SUBI: case CCV::C_ANDI: case CCV::C_ORI:
   case CCV::C_XORI: case CCV::C_SHLI: case CCV::C_SHRI: case CCV::C_SRAI:
+  case CCV::C_MIN_SI: case CCV::C_MAX_SI: case CCV::C_MOVI:
   // Predicate logic reads and writes only predicates. Its operands are P
   // numbers, which the guard below would read as GPR numbers, refusing a
   // `pxor p0, ...` whenever r0 happened to be narrow.
   case CCV::PAND: case CCV::POR: case CCV::PXOR: case CCV::PMOV:
   case CCV::PMOV_IMM:
+  // Format K's unguarded collectives, as Format G's (F-223): vote reads and
+  // writes predicates only; ballot writes its rd at rd's width.
+  case CCV::C_VOTE_ANY: case CCV::C_VOTE_ALL: case CCV::C_BALLOT:
     return true;
   default:
     break;
@@ -511,6 +516,10 @@ static FpInfo fpInfo(unsigned Op) {
     bin(Op == CCV::C_FADD ? CCV::FADD : Op == CCV::C_FMUL ? CCV::FMUL
         : Op == CCV::C_FMIN ? CCV::FMIN : CCV::FMAX, 0, true);
     I.A = 0; I.B = 2;                   // destructive: rd op rs
+    return I;
+  case CCV::C_FADD_F1: case CCV::C_FMUL_F1:   // points 19, 21 (F-223)
+    bin(Op == CCV::C_FADD_F1 ? CCV::FADD : CCV::FMUL, 1, false);
+    I.A = 0; I.B = 2;
     return I;
   case CCV::FNEG_F0: case CCV::FABS_F0: case CCV::FNEG_F1: case CCV::FABS_F1:
     I.K = FpInfo::Un;
@@ -1899,10 +1908,13 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // pointers are 32 bits and rely on it: `buf[t - 64]` becomes the base
   // buf - 256 plus t * 4, which only reaches buf through the wrap.
   case CCV::LD_SHARED:
-  case CCV::ST_SHARED: {
-    bool IsLoad = Op == CCV::LD_SHARED;
+  case CCV::ST_SHARED:
+  case CCV::C_LD_SHARED:                // points 26-27: zero offset (F-223)
+  case CCV::C_ST_SHARED: {
+    bool IsLoad = Op == CCV::LD_SHARED || Op == CCV::C_LD_SHARED;
+    bool Compressed = Op == CCV::C_LD_SHARED || Op == CCV::C_ST_SHARED;
     unsigned Data = regOf(MI, 0), Base = regOf(MI, 1);
-    int64_t Off = MI.getOperand(2).getImm();
+    int64_t Off = Compressed ? 0 : MI.getOperand(2).getImm();
     // §3 takes transfer size from rdata's chwidth here exactly as it does for
     // .global. These two were on the width-aware list while still calling
     // read32/write32 -- the list is a CLAIM about the code below it, and
@@ -1999,10 +2011,12 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     break;
   }
   case CCV::C_ADDI: case CCV::C_SUBI: case CCV::C_ANDI: case CCV::C_ORI:
-  case CCV::C_XORI: case CCV::C_SHLI: case CCV::C_SHRI: case CCV::C_SRAI: {
+  case CCV::C_XORI: case CCV::C_SHLI: case CCV::C_SHRI: case CCV::C_SRAI:
+  case CCV::C_MIN_SI: case CCV::C_MAX_SI: {
     // The reg-imm points mirror the reg-reg operation, so reuse it. The 4-bit
-    // immediate is unsigned (§3).
+    // immediate is unsigned (§3); min.s/max.s compare rd signed against it.
     static const std::pair<unsigned, unsigned> Map[] = {
+        {CCV::C_MIN_SI, CCV::C_MIN_S}, {CCV::C_MAX_SI, CCV::C_MAX_S},
         {CCV::C_ADDI, CCV::C_ADD}, {CCV::C_SUBI, CCV::C_SUB},
         {CCV::C_ANDI, CCV::C_AND}, {CCV::C_ORI,  CCV::C_OR},
         {CCV::C_XORI, CCV::C_XOR}, {CCV::C_SHLI, CCV::C_SHL},
@@ -2012,10 +2026,24 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     unsigned D = regOf(MI, 0);
     uint32_t Imm = uint32_t(MI.getOperand(2).getImm());
     uint8_t WD = W.ChWidth[D];
+    // imm4 is zero-extended for every point, min.s/max.s (40, 41) too: the
+    // compare is signed, the immediate 0-15 (CP-112 asks IS to confirm).
+    if (TestKSignedImm && (Op == CCV::C_MIN_SI || Op == CCV::C_MAX_SI))
+      Imm = uint32_t(int32_t(Imm << 28) >> 28);
     forEachLane([&](unsigned L) {
-      uint32_t X = RR == CCV::C_SRA ? sextTo32(W.GPR[D][L], WD)
-                                    : narrow(W.GPR[D][L], WD);
+      bool S = RR == CCV::C_SRA || RR == CCV::C_MIN_S || RR == CCV::C_MAX_S;
+      uint32_t X = S ? sextTo32(W.GPR[D][L], WD) : narrow(W.GPR[D][L], WD);
       W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(RR, X, Imm), WD);
+    });
+    break;
+  }
+  case CCV::C_MOVI: {
+    // Point 42: rd = imm4, zero-extended, at rd's width, as movi (F-223).
+    unsigned D = regOf(MI, 0);
+    uint32_t Imm = uint32_t(MI.getOperand(1).getImm());
+    uint8_t WD = W.ChWidth[D];
+    forEachLane([&](unsigned L) {
+      W.GPR[D][L] = writeElem(W.GPR[D][L], Imm, WD);
     });
     break;
   }
@@ -2152,6 +2180,29 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     forEachLane([&](unsigned L) {
       if ((G >> L) & 1)
         W.GPR[D][L] = writeElem(W.GPR[D][L], B, WD);
+    });
+    break;
+  }
+  // Format K's unguarded forms (points 57-59, F-223): the guard is true, so
+  // the participating lanes are the issue mask (O-85). Same results as above.
+  case CCV::C_VOTE_ANY:
+  case CCV::C_VOTE_ALL: {
+    unsigned D = regOf(MI, 0);
+    uint32_t G = Mask;
+    uint32_t S = guardMask(W, uint32_t(MI.getOperand(1).getImm()));
+    R.Active = G; R.ActiveSet = true;
+    bool V = Op == CCV::C_VOTE_ANY ? (S & G) != 0 : (S & G) == G;
+    W.Pred[D] = (W.Pred[D] & ~G) | (V ? G : 0);
+    break;
+  }
+  case CCV::C_BALLOT: {
+    unsigned D = regOf(MI, 0);
+    uint32_t G = Mask;
+    uint32_t B = guardMask(W, uint32_t(MI.getOperand(1).getImm())) & G;
+    R.Active = G; R.ActiveSet = true;
+    uint8_t WD = W.ChWidth[D];
+    forEachLane([&](unsigned L) {
+      W.GPR[D][L] = writeElem(W.GPR[D][L], B, WD);
     });
     break;
   }
@@ -2337,6 +2388,14 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     forEachLane([&](unsigned L) { W.GPR[D][L] = Link; });
     R.Kind = Result::Branch;
     R.Target = PC + Size + 2 * MI.getOperand(1).getImm();
+    break;
+  }
+  // call.short (point 50): call with the link register fixed at R14 (§3).
+  case CCV::C_CALL: {
+    uint32_t Link = uint32_t(PC + Size);
+    forEachLane([&](unsigned L) { W.GPR[CCV::R14 - CCV::R0][L] = Link; });
+    R.Kind = Result::Branch;
+    R.Target = PC + Size + 2 * MI.getOperand(0).getImm();
     break;
   }
   case CCV::C_RET: {
