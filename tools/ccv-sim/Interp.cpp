@@ -1152,7 +1152,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // repeatedly, and narrow-width arithmetic is exactly where it would not show.
   if (!isWidthAware(Op) && !GenericFp)
     for (unsigned I = 0, N = MI.getNumOperands(); I != N; ++I)
-      if (MI.getOperand(I).isReg()) {
+      if (MI.getOperand(I).isReg() && !isUnread(Op, I)) {
         unsigned R = regOf(MI, I);
         if (R < kGPRs && W.ChWidth[R] != 0)
           return {Result::Unimplemented, 0};
@@ -1179,7 +1179,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     // the measured narrow fraction of every loop that has one.
     const bool IsCmp = isCompare(Op);
     for (unsigned I = 0, N = MI.getNumOperands(); I != N; ++I) {
-      if (IsCmp && I == 1)
+      if ((IsCmp && I == 1) || isUnread(Op, I))
         continue;
       if (MI.getOperand(I).isReg()) {
         unsigned R = regOf(MI, I);

@@ -336,14 +336,20 @@ int main(int argc, char **argv) {
   // O-100: the bits of each instruction's fields it never reads (ADD's rs2, a
   // one-source op's rs1, exit's payload, pmov's ps1), which must be zero.
   std::vector<uint64_t> UnreadMask(MII->getNumOpcodes(), 0);
+  std::vector<uint32_t> UnreadOps(MII->getNumOpcodes(), 0);
   {
-    StringMap<uint64_t> ByName;
+    StringMap<unsigned> ByName;
     for (unsigned J = 0; J != CCVNumInstOperands; ++J)
-      ByName[CCVInstOperandTable[J].Inst] = CCVInstOperandTable[J].UnreadMask;
+      ByName[CCVInstOperandTable[J].Inst] = J;
     for (unsigned Op = 0, N = MII->getNumOpcodes(); Op != N; ++Op) {
       auto It = ByName.find(MII->getName(Op));
-      if (It != ByName.end())
-        UnreadMask[Op] = It->second;
+      if (It == ByName.end())
+        continue;
+      const auto &E = CCVInstOperandTable[It->second];
+      UnreadMask[Op] = E.UnreadMask;
+      for (unsigned K = 0; K != E.NumOperands && K != 32; ++K)
+        if (E.Operands[K].Unread)
+          UnreadOps[Op] |= 1u << K;
     }
   }
   nfp::TestFtz = TestFpFtz;
@@ -421,6 +427,7 @@ int main(int argc, char **argv) {
 
   Interp I;
   I.BarrierCount = std::min(unsigned(Barriers), 16u);
+  I.UnreadOps = UnreadOps;
   I.LaneContexts = LaneContexts;
   if (!PrivWindows || (PrivWindows & (PrivWindows - 1))) {
     errs() << "error: -priv-windows must be a power of two (O-83)\n";
@@ -937,6 +944,8 @@ int main(int argc, char **argv) {
           // Format C's `rd` is a def in the descriptor that no compare writes;
           // listing it would give the skeleton a false dependency.
           if (K == 1 && Interp::isCompare(MI.getOpcode())) continue;
+          // O-100: an unread field decodes as R0 and is no use.
+          if (I.isUnread(MI.getOpcode(), K)) continue;
           addTo(K < D.getNumDefs() ? Defs : Uses, regName(Op.getReg()));
           continue;
         }
