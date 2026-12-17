@@ -97,7 +97,7 @@ void Interp::arrive(Warp &W, unsigned Id, uint32_t Mask) {
     // nothing; under a count every arrival counts.
     if (!C.Count && ((B.Arrived >> L) & 1))
       continue;
-    B.ArrivalEpoch[L] = B.Epoch;
+    B.ArrivalEpoch[L] = int64_t(B.Epoch);
     B.Arrived |= 1u << L;
     C.Arrivals.push_back({&W, L});
     if (C.Count && C.Arrivals.size() == C.Count)
@@ -132,7 +132,7 @@ void Interp::initBarrier(Warp &W, unsigned Id, unsigned N) {
     C.Arrivals.clear();
     for (auto [X, L] : Carry) {
       auto &B = X->Bar[Id];
-      B.ArrivalEpoch[L] = B.Epoch;
+      B.ArrivalEpoch[L] = int64_t(B.Epoch);
       B.Arrived |= 1u << L;
       C.Arrivals.push_back({X, L});
     }
@@ -2330,12 +2330,17 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
 
   case CCV::C_BAR_WAIT: {
     // O-27: the epoch is tracked in hardware, so the wait carries no phase and
-    // means "wait until the arrival I just made has retired".
+    // means "wait until the arrival I just made has retired". O-99: a lane
+    // that never arrived has none to retire and passes at once; the control
+    // treats it as arrived in phase 0, ccv-sim's behaviour before O-99.
     unsigned Id = unsigned(MI.getOperand(0).getImm()) & 0x3f;
     auto &B = W.Bar[Id];
     uint32_t Blocked = 0;
     forEachLane([&](unsigned L) {
-      if (B.Epoch <= B.ArrivalEpoch[L])
+      int64_t Last = B.ArrivalEpoch[L];
+      if (Last < 0 && TestWaitUnarrivedBlocks)
+        Last = 0;
+      if (int64_t(B.Epoch) <= Last)
         Blocked |= 1u << L;
     });
     if (Blocked) {
