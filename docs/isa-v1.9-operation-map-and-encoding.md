@@ -307,6 +307,12 @@ Format K bits a row does not allocate (`chwidth`, `bar.arrive`, `ret`, `exit`, `
 `ballot`) and a register field an instruction neither reads nor writes (an unused `rs2`, `pmov`'s `ps1`)
 are reserved: must be zero, `F-ILLEGAL` at decode (§3, §12). The compiler emits zeros there.
 
+### Format K's imm4 is unsigned for every op (O-101; CP-112, IS-31, AR 571)
+
+Format K's 4-bit immediate is a zero-extended `uimm4` (0–15) for every op at points 32–47;
+`min.s` and `max.s` compare signed against it. A negative clamp bound uses the 32-bit form.
+No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -837,8 +843,9 @@ offset (`rd` = data, `rs` = base). Precomputed-address access is common enough i
 coalesced kernels to be worth four opcode points.
 
 Points 32–47: `add`, `sub`, `and`, `or`, `xor`, `shl`, `shr`, `sra`, `min.s`, `max.s`,
-`mov` (small constant materialization), and 5 reserved. Immediate signedness is
-opcode-defined, as in Format B.
+`mov` (small constant materialization), and 5 reserved. Every Format K immediate is a
+zero-extended `uimm4`, 0–15, whatever its op (O-101); `min.s` and `max.s` compare signed
+against that zero-extended value, so a negative bound takes the 32-bit form.
 
 **Bits of `[15:8]` that a row leaves unallocated are reserved (O-100).** They are
 `chwidth`'s `[15:14]`, `bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, all of `exit`'s `[15:8]`,
@@ -3790,6 +3797,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-101 — Format K's imm4 is unsigned for every op — decided in 1.9.** CP-112 (a), from CP: the ISA said Format K's immediate signedness was opcode-defined, as in Format B, but named no rule for `min.s` and `max.s`, the two Format K ops with a signed compare. IS put it to AR first (IS-31); AR 571 answered for an unsigned `uimm4`: clamp bounds are mostly small positive numbers (`max(x,1)`, `min(x,7)`, `min(x,15)`), and one zero-extend rule for every Format K immediate, as `mov`'s already is, leaves DEC's Format K expander without a per-opcode extend select. Daniel decided it in IS's session on 2026-12-17, answering IS's question: "uimm4, signed compare (Recommended)". Adopted (§3 Format K): every Format K immediate is zero-extended to 0–15; `min.s` and `max.s` compare signed against that value. Cost: a negative bound takes the 32-bit form, 2 bytes more. What lost: a sign-extended −8..7 immediate for the signed ops, which would cover small negative bounds at the price of a per-opcode extend select and the bounds 8–15. No encoding changes; the compiler's encoding as it stands is unchanged.
 
 **O-100 — Unallocated Format K bits and unused register fields are reserved — decided in 1.9.** FA-28 (1), from FA for DEC (EI-9). Some Format K bits were neither allocated nor marked reserved (`bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, `exit`'s `[15:8]`, `fence`'s `[15:13]`; also `chwidth`'s `[15:14]`, `vote`'s `[15:13]` and `ballot`'s `[11]`, the last named in the lists after the decision, CP-112), and the ISA did not say whether a register field an instruction does not use (an unused `rs2`, `pmov`'s `ps1`) may hold anything. Daniel decided it in IS's session on 2026-12-17, answering IS's questions: for the Format K bits, "Reserved, F-ILLEGAL (Recommended)"; for unused register fields, "Must-be-zero (Recommended)". Adopted (§3's preamble and Format K, §12): both are reserved, must be zero, and raise `F-ILLEGAL` at decode, by §3's rule. Cost: DEC checks each opcode's unused fields, and the compiler emits zeros in them. What lost: don't-care decode, which is cheaper by a few gates but leaves those bits unusable for any later meaning.
 
