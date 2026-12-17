@@ -20,13 +20,13 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 - No dates on tasks or promises (TI 461).
 
 ## Runs in flight
-None. Branch tip and release: see Last snapshot.
+None. Background Bash tasks here end at once with no output (12-17): wait on a gate or release in the foreground, polling its log in 10-minute chunks. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-F-220/F-221 (12-17): ccv-sim -bar-epochs FILE (SA-22 (b), TI-859) and F-ILLEGAL for barrier IDs 16-63, bar.wait [15:14], fence scopes 3-7 (FA-28 (2)); released b552bc9 (src 7100967); CP-109 (rev 185) reports it, notices to TI, FA, IS. Before it O-99 (12-17), released 3b64540 (src daef3e5): IS db5ba07 merged; ccv-sim passes a never-arrived lane's bar.wait at once (F-219, fbc6bdd, pushed); barwait-unarrived exported; released this head. Before it a6253e6 (handoff), 22aaece release (src 3d32cb2). Older: CP/history.md.
+O-100 / F-222 (12-17): unread fields encode as zero (emitter, ccv-as), ccv-sim F-ILLEGAL on nonzero unread bits and Format K spares, and skips unread operands in its width checks and trace uses; released 4612bc6 (src 199579c, branch pushed); CP-111 (rev 187), notices to FA, IS, TI. Before it F-220/F-221, released b552bc9 (src 7100967), CP-109. Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
-CP 186, IS 241, FA 68 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 849, OI 576, DA 152, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 33 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
+CP 187, IS 243, FA 68 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 849, OI 576, DA 152, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 33 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
 Notes behind it, sessions and tab ids: CP/register.md.
 
 ## Open work, most urgent first
@@ -36,7 +36,7 @@ Notes behind it, sessions and tab ids: CP/register.md.
 0c. RA-222 (LANE op semantics): CP-99 (rev 176) answers with a notice to RA: FP8/narrow formats per ISA §4 (O-53, O-56, O-66); sections are byte positions, no per-section predicate in the ISA (sec_pred_out is TI's/IS's); SFU checked within O-70's bound, not bitwise; lg2 reduction is the lane's, sin/cos beyond ±π needs none. Nothing open unless RA asks.
 0d. Done 12-17: IS-30 (CP-103) and O-98 (CP-104) released e6a9217; IS accepted both (IS rev 235) and wrote the page size into O-98 as an implementation parameter (9395f1d, merged). Nothing open.
 0e. SA re:CP-101 (SA rev 8): barphase taken as an SYU M0 kernel; SYU-Q2 (a never-arrived lane's plain bar.wait: SYU answers at once, ccv-sim blocks until the next completion) will reach IS and CP later, in SA's grilling. Nothing asked yet.
-0g. O-100 rest (FA-28 (1); IS rev 240/241, ISA 2a9722e on ccr-3868632d-p8esoz, not merged): F-ILLEGAL for bar.arrive [15:14], chwidth [15:14], ret [11:8], exit [15:8], fence [15:13], vote.any/all [15:13], nonzero unused register fields. Waits on IS's compiler commit (zeros in unused fields; the compiler ties unread rs2 to rs0 today). Also FA-29 (1), CP-110 (rev 186; FA: 82 words in 14 kernels where a read source is copied into the unread rs2 of ADD, MUL_LO, SEL, FNEG_F0, _P forms and others): the fix is in the .td definitions (fix the field at 0, drop the operand); CP offered to build it if IS prefers. Then merge --no-ff, build with tests+controls plus a check that no exported kernel has a nonzero unused field, roadmap row, gate, release, row with notices to IS, FA, TI.
+0g. Done 12-17: O-100 released 4612bc6 (src 199579c); CP-111 (rev 187) answers FA-29 (1), FA-28 (1), IS rev 242-243, notices to FA, IS, TI. Nothing open unless they ask.
 0f. Done 12-17: SA-15 (b) = O-99 (Daniel in IS's session; no DA-tab row records it, DA rev 152): ccv-sim changed (F-219), barwait-unarrived exported, CP-108 answers IS re:SA-21 (SI's reference) and SA-22 (b),(c), SA-23 (b),(c), with notices to SA and IS. Offered: -bar-epochs (final Epoch per barrier id) if TI takes SA-22 (a); hand .s kernels for SA-23 (1),(2),(5) if asked.
 1. Nothing else asked of CP in the register. Core pins 5979d07 (TI-787).
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
