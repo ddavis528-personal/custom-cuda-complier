@@ -1,6 +1,6 @@
 # CP handoff (compiler implementation)
 
-Updated 2026-12-17. Keep this current at every task's end; it is what
+Updated 2026-12-19. Keep this current at every task's end; it is what
 survives a compaction. The repo's rules are in its docs and skills; this holds
 CP's. Front page (tiers per core's .claude/handoff/README.md,
 IN-35; Daniel asked CP to follow it, 2026-12-13). Detail is in
@@ -20,10 +20,11 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 - No dates on tasks or promises (TI 461).
 
 ## Runs in flight
+Fresh container (12-19 sweep): apt-get install -y llvm-18-dev llvm-18-tools libzstd-dev libcurl4-openssl-dev libedit-dev libxml2-dev zlib1g-dev libffi-dev; then cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release -DLLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm -DCMAKE_PROJECT_INCLUDE=<file holding enable_language(C)> (LLVM 18's config runs a C check; the project enables only CXX); ninja -C build. /home/user/.claude is gone after a container change: the session-home re-run needs Daniel's approval (precedent 11-19).
 None. Background Bash tasks here end at once with no output (12-17): wait on a gate or release in the foreground, polling its log in 10-minute chunks. Branch tip and release: see Last snapshot.
 
 ## Last snapshot
-F-225 (12-17): O-102 in ccv-sim, syu_initover rewritten; released 7596190 (src a676cd0); CP-115. Before it F-224 (12-17): SA-23 (1), (2), (5) hand kernels (test/syu-barcount1.s, syu-initover.s, syu-partexit.s; exported syu_*; controls -ccv-test-bar-count-drop, -bar-init-no-recheck, -bar-no-exit), released 40b24d4 (src 37d1249); CP-113 (rev 189), notices to TI and SA; SA accepted (SA rev 34, SYU tab rev 96 S12 cites them), no change asked. Before it F-223 (12-17): the eleven Format K points (19, 21, 26, 27, 40-42, 50, 57-59) defined, decoded and simulated, compressor maps none (check-unselected: design); test/formatk-points.s; released ff12450 (src cb43a9a); CP-112 (rev 188), notice to IS. Before it O-100 / F-222 (12-17): unread fields encode as zero (emitter, ccv-as), ccv-sim F-ILLEGAL on nonzero unread bits and Format K spares, and skips unread operands in its width checks and trace uses; released 4612bc6 (src 199579c, branch pushed); CP-111 (rev 187), notices to FA, IS, TI. Before it F-220/F-221, released b552bc9 (src 7100967), CP-109. Older: CP/history.md.
+Sweep 12-19: nothing to merge; roster (FA, FI, EI, SA, LI added) and compact-windows (others' windows; CP stays 200k) copied from core; session-home --check rc=1 (new container, /home/user/.claude absent), asked Daniel. Released this head. F-225 (12-17): O-102 in ccv-sim, syu_initover rewritten; released 7596190 (src a676cd0); CP-115. Before it F-224 (12-17): SA-23 (1), (2), (5) hand kernels (test/syu-barcount1.s, syu-initover.s, syu-partexit.s; exported syu_*; controls -ccv-test-bar-count-drop, -bar-init-no-recheck, -bar-no-exit), released 40b24d4 (src 37d1249); CP-113 (rev 189), notices to TI and SA; SA accepted (SA rev 34, SYU tab rev 96 S12 cites them), no change asked. Before it F-223 (12-17): the eleven Format K points (19, 21, 26, 27, 40-42, 50, 57-59) defined, decoded and simulated, compressor maps none (check-unselected: design); test/formatk-points.s; released ff12450 (src cb43a9a); CP-112 (rev 188), notice to IS. Before it O-100 / F-222 (12-17): unread fields encode as zero (emitter, ccv-as), ccv-sim F-ILLEGAL on nonzero unread bits and Format K spares, and skips unread operands in its width checks and trace uses; released 4612bc6 (src 199579c, branch pushed); CP-111 (rev 187), notices to FA, IS, TI. Before it F-220/F-221, released b552bc9 (src 7100967), CP-109. Older: CP/history.md.
 
 ## Register bookmarks (revs read through), scratchpad cp-register-bookmarks.json
 CP 191, IS 250, FA 68 (FA tab f114ad24-72d4, FET/DEC; session_01QPk2jxMKvAaEL9GZtTCYRW), OA 663, AR 513, TI 849, OI 576, DA 155, RA 218, RI 143, MA 550, Conventions 24, MI 221, DI 275, WA 167, WI 117, PI 53, SW 31, IN 37 (IN tab a6dde2ca-33a6), SA 42 (SA tab ea4f0c49-fdb1, SYU architect, DA rev 150; session_01QPk2jvevmidPpWNa6941w1)
