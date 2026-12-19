@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
