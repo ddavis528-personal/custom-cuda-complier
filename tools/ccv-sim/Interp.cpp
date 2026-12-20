@@ -365,6 +365,10 @@ static bool isWidthAware(unsigned Op) {
   case CCV::SRAI:
   case CCV::LD_GLOBAL: case CCV::ST_GLOBAL:
   case CCV::LD_LOCAL: case CCV::ST_LOCAL:
+  // Predicate transfers (MI-240): a predicate is 32 bits at every width
+  // (invariant 5), so the only GPR is rbase, an address operand, which gAddr
+  // reads through addrReg at its element (O-79), as ld.global's.
+  case CCV::LD_PRED_G: case CCV::ST_PRED_G:
   case CCV::C_LD_GLOBAL: case CCV::C_ST_GLOBAL:
   case CCV::C_LD_SHARED: case CCV::C_ST_SHARED:
   case CCV::LD_GLOBAL_IDX: case CCV::ST_GLOBAL_IDX:
