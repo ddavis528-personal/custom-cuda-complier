@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -339,6 +339,7 @@ checked 460 instructions
   --- predicate spill (IS-15) ---
   PASS  ld.pred/st.pred: positional frame, whole-warp words, a clobbered predicate restored
   PASS  ld.pred and st.pred move only the issuing group's lanes (O-62, O-63)
+  PASS  ld.pred and st.pred through an 8- and a 16-bit rbase use its element (MI-240, O-79; control reads 32 bits)
   PASS  pmov #lanemask writes only the issuing group's lanes (RA-19, invariant 10; control writes all 32)
   PASS  shfl up/down/bfly and the register index, vote, ballot and the diagonal unballot (O-85; controls: wrap, issue mask, lowest lane)
   PASS  bar.wait.phase: a counted arrive split across phases, diverged groups in different phases, parity 1/0/1 waits, 96 words exact (control: parity inverted, 100 101 102 103 104 105 106 107 108 109 ...)

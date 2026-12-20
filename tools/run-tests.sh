@@ -214,6 +214,15 @@ run_pred_spill() {
   local r=$(echo "$out" | grep -oP "\[0x90040\] = \K\d+") w=$(echo "$out" | grep -oP "\[0x90050\] = \K\d+")
   [ "$r $w" = "4294901760 0" ] && echo "  PASS  ld.pred and st.pred move only the issuing group's lanes (O-62, O-63)" \
                                || { echo "  FAIL  predicate transfers under divergence: got $r $w, want 4294901760 0"; return 1; }
+  # MI-240 (O-79): an 8-bit and a 16-bit rbase contribute their elements. The
+  # control reads them at 32 bits, which addresses other windows.
+  python3 "$AS" "$JSON" test/pred-narrow-base.s "$TMP/pnb.bin" >/dev/null || return 1
+  local got ctl
+  got=$("$SIM" "$TMP/pnb.bin" -peek 0x90040 -peek 0x90048 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  ctl=$("$SIM" "$TMP/pnb.bin" -peek 0x90040 -peek 0x90048 -ccv-test-address-full-width 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  [ "$got" = "255 255" ] && [ "$ctl" != "255 255" ] \
+    && echo "  PASS  ld.pred and st.pred through an 8- and a 16-bit rbase use its element (MI-240, O-79; control reads 32 bits)" \
+    || { echo "  FAIL  pred-narrow-base: got '$got', want '255 255' (control '$ctl')"; return 1; }
 }
 run_collectives() {
   # O-85 (RA-20): what the collectives compute. Each control changes only the
