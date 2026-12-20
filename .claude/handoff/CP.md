@@ -41,7 +41,7 @@ Notes behind it, sessions and tab ids: CP/register.md.
 0h. Done 12-17: F-223 closed. IS rev 245-248 accepted it; ballot [11] added to O-100 on IS's branch; (a) ruled uimm4 with a signed compare (O-101 on compiler branch ccr-3868632d-p8esoz, merge with the sweep), which is what F-223 built. The ruling is only quoted by IS (re:AR-571); no DA-tab row records it (DA rev 154). Nothing changes, so nothing to verify further.
 0g. Done 12-17: O-100 released 4612bc6 (src 199579c); CP-111 (rev 187) answers FA-29 (1), FA-28 (1), IS rev 242-243, notices to FA, IS, TI. Nothing open unless they ask.
 0f. Done 12-17: SA-15 (b) = O-99 (Daniel in IS's session; no DA-tab row records it, DA rev 152): ccv-sim changed (F-219), barwait-unarrived exported, CP-108 answers IS re:SA-21 (SI's reference) and SA-22 (b),(c), SA-23 (b),(c), with notices to SA and IS. Offered: -bar-epochs (final Epoch per barrier id) if TI takes SA-22 (a). SA-23 (1),(2),(5) kernels built (F-224, CP-113, per TI-862 (3)); nothing open unless TI or SA asks.
-1. Nothing else asked of CP in the register. Core pins f7c1a456 (TI-937); b79c766 (F-226) awaits TI's pin bump, nothing owed by CP.
+1. Nothing else asked of CP in the register. Core pins b79c766 (TI-952, rev 939; F-226). Nothing owed.
 2. Done 12-14: Daniel chose every-other-day merges and releases only; trigger updated, CP-94 (rev 170) answers IN-38. CP reads the register only on a notice (CP/sweep.md).
 3. O-85 lowering of __shfl_*_sync/__ballot_sync/__any_sync/__all_sync (F-118, F-206) is not built; offered to Daniel (history.md, item 4).
 4. TI-49 (2), (3) are OA's to rule; nothing for CP until then.
