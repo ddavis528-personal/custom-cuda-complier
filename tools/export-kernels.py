@@ -21,7 +21,9 @@ spec ccv-grid runs, and the launch.txt ccv-grid writes from it.
 Each CTA is its own run (`-ctaid i`): the kernels are one warp a CTA and the
 CTAs share nothing. The CoreMark-derived workload (AR-20) is exported the same
 way, with its entry, its module data among the pokes and its .const range, and
-checked by replaying launch.txt alone. Results are checked to a relative 1e-5, since ccv-sim's
+checked by replaying launch.txt alone. So is the BVH path tracer (AR 608 (3)),
+twice from one image, at 4 samples a pixel and at 1 (its first pass), its
+results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
 Usage: export-kernels.py <out-dir>   (exit 1 if any kernel's results are wrong)
@@ -296,6 +298,12 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
                 for t in range(threads)]
 
     crcs = go(True, f"{tmp}/cm.jsonl")
+    # AR 608 (3): the multi-iteration form. The same launch with word 0x20030
+    # set to k runs k iterations; FA's warm region is the iterations after the
+    # first (AR 608 (2)). Checked at 2 (uniform seeds); launch.txt lists the
+    # host's CRCs for 1 to 4.
+    multi = {k: subprocess.run([f"{tmp}/host", str(k)], capture_output=True, text=True,
+                               check=True).stdout.strip() for k in range(1, 5)}
     init = json.loads(open(f"{tmp}/cm.jsonl").readline())["init"]
     ops, issued = collections.Counter(), 0
     for line in open(f"{tmp}/cm.jsonl"):
@@ -305,6 +313,10 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
             issued += 1
     control = go(False, f"{tmp}/ctl.jsonl")
     replayed = go(False, f"{tmp}/rp.jsonl", (init["mem"], init.get("const")))
+    it2 = None
+    if not per_lane:
+        it2 = go(False, f"{tmp}/rp.jsonl",
+                 ([(a, 2 if a == LAUNCH + 48 else v) for a, v in init["mem"]], init.get("const")))
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
     open(f"{d}/kernel.s", "w").write(
@@ -322,7 +334,12 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
                 f"{OUTW:#x}, 8 bytes a thread,\n" +
                 (f"# and thread t's must be the host's at seed t ({it} iteration), threads 0..127:\n"
                  + "".join(f"#   {t:2} {w}\n" for t, w in enumerate(wants)) if per_lane else
-                 f"# and must be {wants[0]} ({it} iteration).\n"))
+                 f"# and must be {wants[0]} ({it} iteration).\n") +
+                "# More iterations (AR 608 (3)): set word 0x20030 to k; the final CRC (the\n"
+                "# fourth) changes with k, and with uniform seeds every thread's must be:\n" +
+                "".join(f"#   k={k}: {w}\n" for k, w in multi.items()) +
+                ("# With a seed per lane, thread t's is test/coremark-derived/host.c's '<k> <t>'.\n"
+                 if per_lane else ""))
         f.write(f"threads {threads}\nctas 1\nentry {entry:#x}\n" + frame_line())
         if "const" in init:
             f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
@@ -340,14 +357,17 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
     if replayed != want:
         print(f"  FAIL  {name}: launch.txt alone does not reproduce every lane's CRCs")
         return 1
+    if it2 is not None and it2 != [multi[2]] * threads:
+        print(f"  FAIL  {name}: launch.txt with word 0x20030 = 2 does not give {multi[2]}")
+        return 1
     if control == want:
         print(f"  FAIL  {name}: control: without the data image it still matched")
         return 1
     what = ("each lane its own seed, diverging, gives the host's CRCs at that seed"
             if per_lane else f"{threads} lanes give {wants[0]}")
     print(f"  PASS  {name}: {what}; {len(ops)} opcodes, "
-          f"{issued} issue groups; launch.txt alone reproduces it, data image included; "
-          "without the image it fails")
+          f"{issued} issue groups; launch.txt alone reproduces it, data image included"
+          f"{', and at 2 iterations' if it2 is not None else ''}; without the image it fails")
     return 0
 
 
@@ -1452,6 +1472,138 @@ def export_syu_sa23(out, tmp):
     return bad
 
 
+def export_pathtrace(out, tmp):
+    """The BVH path tracer (AR 608 (3), test/pathtrace): a performance
+    workload whose per-pixel threads diverge on their own rays. Exported
+    twice, one image: pathtrace at 4 samples a pixel and pathtrace-spp1 at 1.
+    The render loop is sample-major and sample 0's rays are the same at any
+    sample count, so pathtrace-spp1 is exactly pathtrace's first pass, and
+    pathtrace's warm region (AR 608 (2): the passes after the first) costs the
+    difference of the two runs. Every pixel's float sums and every thread's
+    BVH-node visit count are checked bit for bit against test/pathtrace/host.c;
+    the pokes are the oracle init record's, the module data image included, and
+    the control runs without the image."""
+    D, W, H, NT, ACC, VIS = f"{ROOT}/test/pathtrace", 16, 16, 32, 16, 64
+    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off")
+    subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel.cu", f"{tmp}/pt.ll"],
+                   env=env, check=True, capture_output=True)
+    subprocess.run(["opt", f"-load-pass-plugin={ROOT}/build/CCVLowerKernelArgs.so",
+                    "-passes=function(infer-address-spaces),ccv-lower-kernel-args,"
+                    "function(instcombine,gvn,simplifycfg)",
+                    "-S", f"{tmp}/pt.ll", "-o", f"{tmp}/pt-lowered.ll"], check=True, capture_output=True)
+    subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", f"-I{D}", "-o",
+                    f"{tmp}/pt-host", f"{D}/host.c", "-lm"], check=True)
+    o = f"{tmp}/pt.o"
+    llc(f"{tmp}/pt-lowered.ll", o)
+    for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
+        subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
+                        f"{tmp}/pt.{sec}"], check=True)
+    entry = next(int(l.split()[0], 16) for l in subprocess.run(
+        ["llvm-nm", o], capture_output=True, text=True, check=True).stdout.splitlines()
+        if " T _Z9pathtrace" in l)
+    src = subprocess.run([sys.executable, f"{ROOT}/tools/ccv-dis.py", JSON,
+                          f"{tmp}/pt.text", "--check"],
+                         capture_output=True, text=True, check=True).stdout
+    image = open(f"{tmp}/pt.text", "rb").read()
+
+    def go(spp, with_data, oracle=None, replay=None):
+        """Every pixel's three sums and every thread's visits, as host.c prints
+        them; with oracle, also (init record, opcode counts, issue groups),
+        streamed through a FIFO (spp 4's trace is some 2.5 GB)."""
+        args = [SIM, f"{tmp}/pt.text", "-entry", hex(entry), "-threads", str(NT),
+                "-max-steps", "400000000",
+                "-dump", f"{ACC << 16:#x},{12 * W * H},{tmp}/pt.acc",
+                "-dump", f"{VIS << 16:#x},{4 * NT},{tmp}/pt.vis"]
+        if replay is not None:                  # launch.txt alone, as TI runs it
+            mem, const = replay
+            if const:
+                args += ["-const-range", f"{const[0]:#x}:{const[1]:#x}"]
+            args += [x for a, v in mem for x in ("-poke", f"{a:#x}={v}")]
+        else:
+            if with_data:
+                args += ["-data", f"{tmp}/pt.ccv_data", "-data-info", f"{tmp}/pt.ccv_info"]
+                if os.path.getsize(f"{tmp}/pt.ccv_reloc"):
+                    args += ["-data-reloc", f"{tmp}/pt.ccv_reloc"]
+            launch = [(0, NT), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
+                      (48, W), (52, H), (56, spp)]
+            args += [x for a, v in launch for x in ("-poke", f"{LAUNCH + a:#x}={v}")]
+        rec = None
+        if oracle:
+            fifo = f"{tmp}/pt.fifo"
+            if os.path.exists(fifo):
+                os.unlink(fifo)
+            os.mkfifo(fifo)
+            p = subprocess.Popen(args + ["-oracle", fifo], stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+            ops, n = collections.Counter(), 0
+            with open(fifo, "rb", buffering=1 << 20) as f:
+                init = json.loads(f.readline())["init"]
+                for line in f:
+                    i = line.find(b'"op":"')
+                    if i >= 0:
+                        ops[line[i + 6:line.index(b'"', i + 6)].decode()] += 1
+                        n += 1
+            rc = p.wait()
+            rec = (init, ops, n)
+        else:
+            rc = subprocess.run(args, capture_output=True).returncode
+        if rc:
+            return None, rec
+        acc, vis = open(f"{tmp}/pt.acc", "rb").read(), open(f"{tmp}/pt.vis", "rb").read()
+        got = [" ".join(f"{x:08x}" for x in struct.unpack_from("<3I", acc, 12 * p))
+               for p in range(W * H)] + [f"v {v}" for v in struct.unpack(f"<{NT}i", vis)]
+        return got, rec
+
+    bad = 0
+    for name, spp in (("pathtrace", 4), ("pathtrace-spp1", 1)):
+        want = subprocess.run([f"{tmp}/pt-host", str(W), str(H), str(spp), str(NT)],
+                              capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
+        got, (init, ops, issued) = go(spp, True, oracle=True)
+        replayed, _ = go(spp, False, replay=(init["mem"], init.get("const")))
+        control, _ = go(spp, False)
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        open(f"{d}/kernel.s", "w").write(
+            f"# {name}: test/pathtrace/kernel.cu, compiled; ccv-as source, reassembled\n"
+            f"# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
+            f"# the kernel's entry is {entry:#x}.\n" + src)
+        open(f"{d}/kernel.bin", "wb").write(image)
+        with open(f"{d}/launch.txt", "w") as f:
+            f.write(f"# {name}: ccv-sim kernel.bin -entry <entry> -threads <T> -const-range <const>\n"
+                    "# followed by the pokes: the launch block and the module's relocated data\n"
+                    "# image (the scene) at its window. Launch words: 0x20020 acc's window\n"
+                    f"# ({ACC:#x}: W*H pixels of three float sums), 0x20028 visits' window ({VIS:#x}:\n"
+                    f"# a word a thread), 0x20030 w ({W}), 0x20034 h ({H}), 0x20038 samples a pixel\n"
+                    f"# ({spp}). Thread t renders pixels t, t+T, ...; every word must equal what\n"
+                    f"# test/pathtrace/host.c prints for '{W} {H} {spp} {NT}'. pathtrace-spp1 is\n"
+                    "# pathtrace's first pass exactly: the warm region (samples 2-4) costs the\n"
+                    "# difference of the two runs.\n")
+            f.write(f"threads {NT}\nctas 1\nentry {entry:#x}\n" + frame_line())
+            if "const" in init:
+                f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
+            f.write("cta 0\n")
+            f.writelines(f"-poke {a:#x}={v}\n" for a, v in init["mem"])
+        with open(f"{d}/ops.txt", "w") as f:
+            f.write(f"# {name}: opcodes issued by one warp of {NT} lanes, "
+                    f"by ccv-sim's names; {issued} issue groups\n")
+            f.writelines(f"{n:<18} {c}\n" for n, c in sorted(ops.items()))
+        if got != want:
+            i = next((i for i in range(len(want)) if not got or got[i] != want[i]), 0)
+            print(f"  FAIL  {name}: line {i}: {got[i] if got else 'did not run'}, want {want[i]}")
+            bad = 1
+        elif replayed != want:
+            print(f"  FAIL  {name}: launch.txt alone does not reproduce every word")
+            bad = 1
+        elif control == want:
+            print(f"  FAIL  {name}: control: without the data image it still matched")
+            bad = 1
+        else:
+            print(f"  PASS  {name}: {W}x{H} at {spp} spp on {NT} diverging lanes, bit-exact with "
+                  f"the host; {len(ops)} opcodes, {issued} issue groups; launch.txt alone "
+                  "reproduces it, scene image included; without the image it fails")
+    return bad
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1468,6 +1620,7 @@ def main():
         bad |= export_barphase(out, tmp)
         bad |= export_barwait_unarrived(out, tmp)
         bad |= export_syu_sa23(out, tmp)
+        bad |= export_pathtrace(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)

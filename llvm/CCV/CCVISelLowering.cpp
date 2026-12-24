@@ -28,6 +28,13 @@ static constexpr unsigned AS_CONST  = 4;
 // promoted to 32 bits by the type legalizer and needs no width, and memory
 // takes O-80's sized forms. -ccv-test-i16-legal puts the 16-bit register class
 // back, whose chwidths a diverged warp then faults on (F-197, F-199).
+// F-227's control: the unordered FP relations reach the selector, which takes
+// their codes as the unsigned integer compares, as before F-227.
+static cl::opt<bool> TestFpUnsignedCC(
+    "ccv-test-fp-unsigned-cc", cl::init(false), cl::Hidden,
+    cl::desc("select float compares by condition code alone (before F-227)"));
+bool llvm::ccvTestFpUnsignedCC() { return TestFpUnsignedCC; }
+
 static cl::opt<bool> TestI16Legal(
     "ccv-test-i16-legal", cl::init(false), cl::Hidden,
     cl::desc("make i16 a legal type at width 16 again, as before F-199"));
@@ -184,6 +191,17 @@ CCVTargetLowering::CCVTargetLowering(const TargetMachine &TM,
   // brcond takes an i1; there is no BRCOND over a GPR bit pattern, because a
   // branch reads the predicate file directly (§3, Format E).
   setOperationAction(ISD::BRCOND, MVT::Other, Legal);
+  // F-227: the unordered FP relations have no setp point (O-26 spends lt.f,
+  // le.f, eq.f and ne.f). Each is its ordered inverse negated -- `ugt` is
+  // !(a <= b), which is what clang makes of `return !(t0 <= t1)` -- and the
+  // legalizer writes it that way. Before this they reached the selector as
+  // SETULT..SETUGE, which are also the unsigned integer codes, and were
+  // selected as an unsigned compare of the floats' bit patterns: wrong for
+  // every negative operand, and silent (the path tracer's box test).
+  if (!TestFpUnsignedCC)
+    for (ISD::CondCode CC :
+         {ISD::SETULT, ISD::SETULE, ISD::SETUGT, ISD::SETUGE})
+      setCondCodeAction(CC, MVT::f32, Expand);
 
   // There is no constant pool: §5.1 gives the AGU a window and an index, and a
   // pool would need a third live pointer plus a relocation kind for it. The

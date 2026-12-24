@@ -245,6 +245,19 @@ if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   ./tools/check-coremark-derived.sh || fail=1
 fi
 
+# AR 608 (3): the BVH path tracer, per-pixel threads that diverge, bit-exact
+# with the host, and F-228's pred/GPR spill-slot invariant, with controls.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  BVH path tracer (AR 608, F-227, F-228)"
+  ./tools/check-pathtrace.sh || fail=1
+fi
+
+# F-227: every selected fcmp relation over every operand class, with a control.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  float compares, ordered and unordered (F-227)"
+  ./tools/check-fcmp.sh || fail=1
+fi
+
 # O-60: forward progress between diverged lanes. A spin-wait on a lane at a
 # higher PC must hang under strict min-PC (the control) and finish under the
 # oracle's fairness rule.

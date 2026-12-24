@@ -120,5 +120,7 @@ public:
   /// tables a switch is compares and bit tests.
   bool areJTsAllowed(const Function *) const override { return false; }
 };
+/// F-227's control flag (-ccv-test-fp-unsigned-cc).
+bool ccvTestFpUnsignedCC();
 } // namespace llvm
 #endif
