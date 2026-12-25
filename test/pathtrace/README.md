@@ -29,10 +29,16 @@ SIMT efficiency near 17%.
 ## Warm region
 
 The loop is sample-major and each sample's seed depends only on the pixel and
-the sample index, so the first pass is the same at any sample count. The
-exports `pathtrace` (16x16, 4 spp) and `pathtrace-spp1` (the same image and
-launch at 1 spp) differ by exactly samples 2-4: the warm region's cost is the
-difference of the two runs. FA defines the warm region (AR 608 (2)).
+the sample index, so the first pass is the same at any sample count. `render`
+runs the first pass apart from the loop over samples 2..spp (`pass` inlined
+twice), so that loop's first instruction issues only once sample 1 is done:
+it is the warm boundary, FA's F17 (8). `tools/export-kernels.py` finds it as
+the first pc where the 1-spp and 4-spp runs part (`warm_scan`), checks it never
+issues in the 1-spp run, and writes it to `pathtrace`'s launch.txt as
+`warm <record pc>` with the warm region's control records (82,632 from 0x4ac6
+at this build; F17 (8) needs 20,000, and the export fails under that).
+`pathtrace-spp1` (the same image and launch at 1 spp) is the cold region alone,
+so the difference of the two runs cross-checks it.
 
 ## Checks
 
