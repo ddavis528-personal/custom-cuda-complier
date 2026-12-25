@@ -71,15 +71,15 @@ questions and only one of them can be measured on both machines.
              |  instr  bytes    b/i |  instr  bytes |  instr  bytes    b/i |  instr
   --------------------------------------------------------------------------------
   vadd       |     20     62   24.8 |     13     42 |     29    152   41.9 |     21
-  saxpy      |     19     64   26.9 |     14     48 |     25    136   43.5 |     19
-  vadd16     |     24     82   27.3 |     17     60 |     29    152   41.9 |     21
-  vadd_loop  |     24     74   24.7 |     16     50 |     35    184   42.1 |     23
-  vadd16_loop |     28     96   27.4 |     20     68 |     35    184   42.1 |     23
-  dot        |     52    162   24.9 |     43    134 |     60    300   40.0 |     46
-  reduce     |     48    150   25.0 |     41    128 |     54    268   39.7 |     41
-  transpose  |     63    220   27.9 |     55    194 |     64    308   38.5 |     43
-  gemv       |    202    712   28.2 |    193    686 |    306   1688   44.1 |    228
-  sgemm      |    386   1370   28.4 |    361   1282 |    238   1376   46.3 |    201
+  saxpy      |     19     62   26.1 |     14     48 |     25    136   43.5 |     19
+  vadd16     |     24     80   26.7 |     17     60 |     29    152   41.9 |     21
+  vadd_loop  |     23     72   25.0 |     16     50 |     35    184   42.1 |     23
+  vadd16_loop |     27     94   27.9 |     20     68 |     35    184   42.1 |     23
+  dot        |     49    158   25.8 |     40    132 |     60    300   40.0 |     46
+  reduce     |     45    146   26.0 |     38    126 |     54    268   39.7 |     41
+  transpose  |     63    216   27.4 |     55    192 |     64    308   38.5 |     43
+  gemv       |    203    718   28.3 |    194    694 |    306   1688   44.1 |    228
+  sgemm      |    373   1332   28.6 |    348   1260 |    238   1376   46.3 |    201
 ```
 
 **Dynamic — instructions actually issued, per thread of work.**
@@ -92,11 +92,11 @@ questions and only one of them can be measured on both machines.
   vadd16         17.0   100%         29 |       544       100%   exact: no backward branch
   vadd_loop      65.0   100%         -- |      2080       100%   has 1 loops; not modelled
   vadd16_loop     69.0   100%         -- |      2208       100%   has 1 loops; not modelled
-  dot            74.9    66%         -- |      2397       100%   has 3 loops; not modelled
-  reduce         72.9    66%         -- |      2333       100%   has 3 loops; not modelled
+  dot            71.9    65%         -- |      2301       100%   has 3 loops; not modelled
+  reduce         69.9    65%         -- |      2237       100%   has 3 loops; not modelled
   transpose      55.0   100%         64 |      1189        68%   exact: no backward branch
-  gemv          192.0   100%         -- |      6144       100%   has 2 loops; not modelled
-  sgemm         514.0   100%         -- |     15875        97%   has 5 loops; not modelled
+  gemv          193.0   100%         -- |      6176       100%   has 2 loops; not modelled
+  sgemm         498.0   100%         -- |     15363        96%   has 5 loops; not modelled
 ```
 
 **CCV's dynamic column is measured** on the simulator — lane-instructions
@@ -327,15 +327,15 @@ GCN5 the counts are within 30% and CCV is *lower* on nine of ten:
 
 | | vadd | saxpy | vadd16 | vadd_loop | vadd16_loop | dot | reduce | transpose | gemv | sgemm |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CCV | 20 | 19 | 24 | 24 | 28 | 52 | 48 | 63 | 202 | 386 |
+| CCV | 20 | 19 | 24 | 23 | 27 | 49 | 45 | 63 | 203 | 373 |
 | GCN | 29 | 25 | 29 | 35 | 35 | 60 | 54 | 64 | 306 | 238 |
 
-`sgemm` is the exception and it is not a small one: 384 against 238. Read it
-beside the same kernel's byte column — 1352 against 1376 — and the shape of the
+`sgemm` is the exception and it is not a small one: 373 against 238. Read it
+beside the same kernel's byte column — 1332 against 1376 — and the shape of the
 trade is exact. The density is not bought with instruction count on nine
 kernels; on the tenth it is, and the tenth is the one with register pressure.
 
-Otherwise **code size lands below GCN on nine of ten kernels** — 166 against 268 bytes on the reduction, and
+Otherwise **code size lands below GCN on nine of ten kernels** — 146 against 268 bytes on the reduction, and
 with the alignment attribute `vadd` is 56 bytes against 152, which is 2.7×.
 
 **This table is not a fair comparison, and the next section is the fair one.**
@@ -374,7 +374,7 @@ emits `.amdhsa_wavefront_size32` and its absence means wave64.
     vadd16               1920           2432           5376           6016           6272           2240
     vadd_loop             200             --             --             --             --             --
     vadd16_loop            272             --             --             --             --             --
-    transpose            6208           4928           9856          12032          11904           4800
+    transpose            6144           4928           9856          12032          11904           4800
 ```
 
 **Two results, and they point opposite ways.**
@@ -407,7 +407,7 @@ unit, one instruction for the whole wavefront.
 
 **`transpose` was the one kernel above GCN on instruction count, and is no
 longer**, and it now
-grew to **63 instructions and 220 bytes** against GCN's 64 and 308 — below on
+grew to **63 instructions and 216 bytes** against GCN's 64 and 308 — below on
 both again after O-45 removed its window loads, and below on issued work at 55
 per thread against 64. For most of this project's life it was far worse
 than that and the explanation on file was wrong, which is worth recording
@@ -608,11 +608,11 @@ had measured that. The simulator now counts it:
   vadd16            17         14       4   0.286        15.0   0.867x
   vadd_loop         65         55       0   0.000        65.0   1.000x
   vadd16_loop       69         58      32   0.552        53.0   1.226x
-  dot              113         92       0   0.000       113.0       --
-  reduce           111         90       0   0.000       111.0       --
+  dot              110         90       0   0.000       110.0       --
+  reduce           108         88       0   0.000       108.0       --
   transpose         55         51       0   0.000        55.0       --
-  gemv             192        186       0   0.000       192.0       --
-  sgemm            514        492       0   0.000       514.0       --
+  gemv             193        187       0   0.000       193.0       --
+  sgemm            498        476       0   0.000       498.0       --
 ```
 
 **`vadd16` is below break-even: 0.867×.** 17 issued instructions, 4 of them
@@ -934,22 +934,22 @@ only testable against an FP32 kernel of the same shape (F-113, F-121):
   FP32 -- test/cuda/sgemm.cu
   tile  accs    instrs     bits b/instr  spills   macs sp/mac  acc-sp  ptr-sp  div/unif
   ---------------------------------------------------------------------------------
-  1x1   1          182     5200    28.6      39     10   3.90       2      20     28/10
-  1x2   2          270     7808    28.9      69     22   3.14       2      50     46/10
-  2x2   4          361    10576    29.3     103     40   2.58       4      78     60/10
-  2x4   8          579    17488    30.2     192     75   2.56      21     116     95/10
-  4x4   16         894    27472    30.7     377    142   2.65     162     152    131/10
-  8x8   64        2514    79232    31.5    1421    521   2.73    1112     272    282/10
+  1x1   1          178     5184    29.1      39     10   3.90       2      20     28/10
+  1x2   2          264     7760    29.4      68     22   3.09       2      50     46/10
+  2x2   4          348    10464    30.1      98     40   2.45       4      72     60/10
+  2x4   8          572    17280    30.2     190     75   2.53      16     116     95/10
+  4x4   16         882    27136    30.8     373    142   2.63     156     152    131/10
+  8x8   64        2508    79248    31.6    1425    521   2.74    1118     272    282/10
 
   INT8 -- test/cuda/igemm.cu, four MACs per dp4
   tile  accs    instrs     bits b/instr  spills   macs sp/mac  acc-sp  ptr-sp  div/unif
   ---------------------------------------------------------------------------------
-  1x1   1          179     5152    28.8      34     34   1.00       2      20     28/10
-  1x2   2          270     7840    29.0      69     70   0.99       2      50     46/10
-  2x2   4          359    10544    29.4     101    136   0.74       4      76     60/10
-  2x4   8          575    17312    30.1     184    267   0.69      18     116     95/10
-  4x4   16         892    27280    30.6     373    526   0.71     154     152    131/10
-  8x8   64        2515    79248    31.5    1423   2057   0.69    1114     272    282/10
+  1x1   1          175     5136    29.3      34     34   1.00       2      20     28/10
+  1x2   2          265     7792    29.4      69     70   0.99       2      50     46/10
+  2x2   4          352    10560    30.0     101    136   0.74       4      76     60/10
+  2x4   8          572    17296    30.2     191    267   0.72      16     116     95/10
+  4x4   16         885    27232    30.8     375    526   0.71     156     152    131/10
+  8x8   64        2504    79168    31.6    1419   2057   0.69    1110     272    282/10
 
   sp/mac is the decision number: memory traffic the register file forced, per
   multiply-accumulate it bought. A bigger tile raises arithmetic intensity as
@@ -1098,8 +1098,8 @@ block:
   decode and fused shapes -- what binds when there is no tile to fill
   kernel         instrs     bits  spills  div/unif   uni-ld
   ------------------------------------------------------------
-  gemv              202     6240       2       6/7       2%
-  gemv8             202     6240       2       6/7       2%
+  gemv              203     6288       4       6/7       2%
+  gemv8             203     6288       4       6/7       2%
   fused NT=1         23      624       0       3/5      26%
   fused NT=4         35      960       0       3/8      26%
   fused NT=8         51     1408       0      3/12      25%
@@ -1109,16 +1109,16 @@ block:
   actually written. The bases become loop-invariant, so they are hoisted
   and have to stay live across the loop instead of for two instructions:
   ------------------------------------------------------------
-  loop NT=1          28      752       0       4/7      21%
-  loop NT=4          40     1088       0      4/10      22%
-  loop NT=8          56     1536       0      4/14      23%
-  loop NT=16         90     2496       0      4/22      26%
+  loop NT=1          27      736       0       4/7      22%
+  loop NT=4          39     1072       0      4/10      23%
+  loop NT=8          55     1520       0      4/14      24%
+  loop NT=16         89     2480       0      4/22      26%
 
   For contrast, the same two columns on the GEMM this was compared against:
   ------------------------------------------------------------
-  sgemm 2x2         361    10576     103     60/10       0%
-  sgemm 2x4         579    17488     192     95/10       0%
-  sgemm 4x4         894    27472     377    131/10       0%
+  sgemm 2x2         348    10464      98     60/10       0%
+  sgemm 2x4         572    17280     190     95/10       0%
+  sgemm 4x4         882    27136     373    131/10       0%
 
   Read the div/unif column first. In `sgemm` the divergent peak alone is several
   times the 16-entry register file -- its addressing is indexed by `threadIdx`,
@@ -1221,14 +1221,14 @@ parameterised on "number of tensors" would have counted as three.
   real fused kernels -- pointer counts fixed by the mathematics, not swept
   kernel         ptrs  scal  instrs    bits  slots  spills uni-sp ptr-sp acc-sp  div/unif
   ---------------------------------------------------------------------------------------
-  swiglu            2     1      39    1040      3       0      0      0      0       3/7
-  rmsnorm           3     2      79    2128      4       0      0      0      0       6/9
-  add_rmsnorm       3     2      84    2256      6       0      0      0      0       8/9
-  rope              4     4     136    3760     13      19     17      0      0     11/15
-  adamw             4     8     121    3456      7      16      6      0      2     10/15
-  dequant           6     1      61    1616      6       0      0      0      0      5/10
-  layernorm         6     2     113    3040      7       0      0      0      0      8/14
-  attn_combine      4     2     216    6208     16       6      4      0      0      3/19
+  swiglu            2     1      38    1008      3       0      0      0      0       3/7
+  rmsnorm           3     2      75    2064      4       0      0      0      0       6/9
+  add_rmsnorm       3     2      80    2192      6       0      0      0      0       8/9
+  rope              4     4     134    3680     13      19     17      0      0     11/15
+  adamw             4     8     119    3408      7      16      6      0      2     10/15
+  dequant           6     1      56    1552      6       0      0      0      0      5/10
+  layernorm         6     2     106    2944      7       0      0      0      0      8/14
+  attn_combine      4     2     211    6176     16       6      4      0      0      3/19
 
   THE POINTER COUNTS ARE 2 TO 6. The synthetic `fused.cu` swept 1 to 16 and the
   conclusions drawn from it -- F-129's case for a uniform register file, F-140's
