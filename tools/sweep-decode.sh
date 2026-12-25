@@ -92,7 +92,7 @@ cat <<'TXT'
   and loop NT=16 spilled 9 transfers on top of 114 instructions -- the one
   shape measured here where a warp-uniform register file would have removed
   essentially all of the traffic. At 8 bytes the form reaches all sixteen, and
-  that row is 92 instructions with NO spill traffic at all.
+  that row is 90 instructions with NO spill traffic at all.
 
   So the honest reading now: uniform pressure in this corpus costs INSTRUCTIONS
   and not spills. That is a real weakening of the measured case for a

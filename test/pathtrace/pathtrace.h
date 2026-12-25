@@ -96,6 +96,78 @@ static CCV_HD inline int trace_bvh(V o, V d, float *t, int *visits) {
   }
 }
 
+#ifdef PT_PROD
+// The production form (AR 612, DA rev 167). The box test is the branch-free
+// slab test production GPU tracers use (Aila and Laine 2009, and its
+// descendants): each slab's entry and exit as one fused multiply-add on the
+// ray's precomputed origin-over-direction, then min/max chains, with no
+// compare until the one that answers hit or miss. *tn gets the entry distance,
+// by which the traversal orders the two children.
+static CCV_HD inline int box_t(const float *b, V oi, V inv, float tmax, float *tn) {
+  float x0 = __builtin_fmaf(b[0], inv.x, -oi.x), x1 = __builtin_fmaf(b[3], inv.x, -oi.x);
+  float y0 = __builtin_fmaf(b[1], inv.y, -oi.y), y1 = __builtin_fmaf(b[4], inv.y, -oi.y);
+  float z0 = __builtin_fmaf(b[2], inv.z, -oi.z), z1 = __builtin_fmaf(b[5], inv.z, -oi.z);
+  float lo = __builtin_fmaxf(__builtin_fmaxf(__builtin_fminf(x0, x1), __builtin_fminf(y0, y1)),
+                             __builtin_fmaxf(__builtin_fminf(z0, z1), 0.0f));
+  float hi = __builtin_fminf(__builtin_fminf(__builtin_fmaxf(x0, x1), __builtin_fmaxf(y0, y1)),
+                             __builtin_fminf(__builtin_fmaxf(z0, z1), tmax));
+  *tn = lo;
+  return lo <= hi;
+}
+
+// The nearest sphere along o + t d, t in (EPS, *t); -1 if none. Aila and
+// Laine's while-while loop: the inner loop walks inner nodes, testing both
+// children's boxes, descending into the nearer hit child and pushing the
+// farther, and popping when neither is hit, until it holds a leaf; the second
+// loop intersects leaves until it pops an inner node. The stack's bottom is a
+// sentinel, so an empty stack needs no test of its own. *visits counts the
+// nodes the loops hold.
+#define SENTINEL (-1)
+static CCV_HD inline int trace_bvh_prod(V o, V d, float *t, int *visits) {
+  int stack[STACK], sp = 1, n = 0, best = -1;
+  stack[0] = SENTINEL;
+  V inv = vec(1.0f / d.x, 1.0f / d.y, 1.0f / d.z);
+  V oi = mul(o, inv);
+  while (n != SENTINEL) {
+    while (n != SENTINEL && node_i[n][1] == 0) {         // an inner node
+      ++*visits;
+      int l = n + 1, r = node_i[n][0];
+      float tl, tr;
+      int hl = box_t(node_f[l], oi, inv, *t, &tl);
+      int hr = box_t(node_f[r], oi, inv, *t, &tr);
+      if (hl && hr) {
+        int near = tr < tl ? r : l;
+        stack[sp++] = tr < tl ? l : r;
+        n = near;
+      } else if (hl | hr) {
+        n = hl ? l : r;
+      } else {
+        n = stack[--sp];
+      }
+    }
+    while (n != SENTINEL && node_i[n][1] != 0) {         // a leaf
+      ++*visits;
+      int a = node_i[n][0], cnt = node_i[n][1];
+      for (int i = a; i < a + cnt; ++i) {
+        V oc = sub(o, vec(sph_f[i][0], sph_f[i][1], sph_f[i][2]));
+        float b = dot(oc, d), r = sph_f[i][3];
+        float disc = __builtin_fmaf(b, b, -__builtin_fmaf(r, -r, dot(oc, oc)));
+        if (disc > 0.0f) {
+          float s = __builtin_sqrtf(disc), u = -b - s;
+          if (u <= EPS) u = s - b;
+          if (u > EPS && u < *t) { *t = u; best = i; }
+        }
+      }
+      n = stack[--sp];
+    }
+  }
+  return best;
+}
+#define TRACE_BVH trace_bvh_prod
+#else
+#define TRACE_BVH trace_bvh
+#endif
+
 // The box's walls: x = -1 red, x = +1 green, y = -1, y = +1, z = -1 and z = +4
 // white. Returns the nearer of the wall hit and *t (always some wall: the box
 // is closed), its normal and colour.
@@ -131,7 +203,7 @@ static CCV_HD inline V radiance(int px, int py, int w, int h, unsigned *s, int *
     float t = 1e30f;
     V n, f, e = vec(0, 0, 0);
     int mat = 0;
-    int id = trace_bvh(o, d, &t, visits);
+    int id = TRACE_BVH(o, d, &t, visits);
     if (trace_walls(o, d, &t, &n, &f) < 0) {
       n = norm(sub(mad(o, d, t), vec(sph_f[id][0], sph_f[id][1], sph_f[id][2])));
       f = vec(sph_f[id][4], sph_f[id][5], sph_f[id][6]);
@@ -177,6 +249,24 @@ static CCV_HD inline V radiance(int px, int py, int w, int h, unsigned *s, int *
   return L;
 }
 
+#ifdef PT_PROD
+// The production form's pixel mapping (AR 612): a warp renders 8 x 4 tiles,
+// lane l pixel (l % 8, l / 8) of its tile, and the warps of the launch take
+// the tiles in turn, as production tracers give a warp a compact screen tile
+// so its rays start coherent. w must be a multiple of 8, h of 4, nt of 32.
+static CCV_HD inline int pass(float *acc, int t, int nt, int w, int h, int k) {
+  int visits = 0, tw = w / 8, lane = t & 31;
+  for (int tile = t >> 5; tile < tw * (h / 4); tile += nt >> 5) {
+    int px = (tile % tw) * 8 + (lane & 7), py = (tile / tw) * 4 + (lane >> 3), p = py * w + px;
+    unsigned s = wang((unsigned)p * 9781u + (unsigned)k * 6271u + 1u);
+    V c = radiance(px, py, w, h, &s, &visits);
+    acc[3 * p + 0] += c.x;
+    acc[3 * p + 1] += c.y;
+    acc[3 * p + 2] += c.z;
+  }
+  return visits;
+}
+#else
 // One pass: thread t of nt renders sample k of pixels t, t + nt, ... of a
 // w x h image, and returns the BVH nodes it visited. render inlines it twice,
 // so the first pass and the rest are separate code (inlined: as a call it
@@ -193,6 +283,8 @@ static CCV_HD inline int pass(float *acc, int t, int nt, int w, int h,
   }
   return visits;
 }
+
+#endif
 
 // Thread t of nt renders its pixels at spp samples each, sample-major: every
 // pixel's sample k before any pixel's k + 1. acc holds each pixel's r, g, b
