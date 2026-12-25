@@ -1,13 +1,39 @@
 //===-- CCVInstrInfo.cpp --------------------------------------------------===//
 #include "CCVInstrInfo.h"
+#include "CCVFrameLowering.h"
 #include "MCTargetDesc/CCVMCTargetDesc.h"
+#include "llvm/CodeGen/MachineFrameInfo.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
+#include "llvm/Support/CommandLine.h"
 #include "llvm/Support/ErrorHandling.h"
 
 #define GET_INSTRINFO_CTOR_DTOR
 #include "CCVGenInstrInfo.inc"
 
 using namespace llvm;
+
+// F-228's control: predicate spill slots stay in the default stack ID, so
+// StackSlotColoring may share one with a GPR's spill slot, as before F-228.
+static cl::opt<bool> TestPredSlotSharing(
+    "ccv-test-pred-slot-sharing", cl::init(false), cl::Hidden,
+    cl::desc("let a predicate's spill slot share a GPR's (before F-228)"));
+
+/// F-228: a predicate's spill slot is warp-scoped storage -- st.pred writes
+/// lane 0's cell with the whole warp's bits, merged on the issue mask (O-63)
+/// -- and a GPR's is per-lane. StackSlotColoring shares slots whose live
+/// ranges are disjoint in the CFG, but under divergence a lane group outside
+/// the predicate's range may be inside the GPR's at the same time, so the
+/// predicate store overwrites lane 0's spilled GPR. Predicate slots get a
+/// stack ID of their own, which StackSlotColoring colors apart; sharing among
+/// them is safe, the merge making each lane's bit its own. The ID is put back
+/// to the default before the frame is laid out (CCVFrameLowering).
+static void markPredSlot(MachineBasicBlock &MBB, int FrameIndex) {
+  if (TestPredSlotSharing)
+    return;
+  MachineFrameInfo &MFI = MBB.getParent()->getFrameInfo();
+  if (MFI.isSpillSlotObjectIndex(FrameIndex))
+    MFI.setStackID(FrameIndex, CCVPredSpillStackID);
+}
 
 /// Spill and reload. The frame pointer holds this thread's `.local` WINDOW
 /// index (O-30), so the frame offset is the whole address computation -- one
@@ -30,6 +56,7 @@ void CCVInstrInfo::storeRegToStackSlot(MachineBasicBlock &MBB,
     // §3: [14:11] is a 4-bit predicate MASK, not a register number, so the
     // register is not known until allocation is done; CCVExpandPseudos makes
     // the mask and the positional displacement from it.
+    markPredSlot(MBB, FrameIndex);
     BuildMI(MBB, MI, DL, get(CCV::PSEUDO_ST_PRED))
         .addReg(SrcReg, getKillRegState(isKill))
         .addFrameIndex(FrameIndex)
@@ -50,6 +77,7 @@ void CCVInstrInfo::loadRegFromStackSlot(MachineBasicBlock &MBB,
                                         Register) const {
   DebugLoc DL = MI != MBB.end() ? MI->getDebugLoc() : DebugLoc();
   if (RC->getID() == CCV::PRRegClassID) {
+    markPredSlot(MBB, FrameIndex);
     BuildMI(MBB, MI, DL, get(CCV::PSEUDO_LD_PRED), DestReg)
         .addFrameIndex(FrameIndex)
         .addImm(0);

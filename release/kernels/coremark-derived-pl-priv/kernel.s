@@ -282,7 +282,7 @@ L03ce:  LD_LOCAL         R2, 16   # 0x03ce
         ADDI             R10, R4, 4   # 0x03ea
         ADD              R11, R5, R10, R0   # 0x03ee
         SETP_LT_U_NP     P0, R0, R11, R9   # 0x03f2
-        ST_PRED_LOCAL    1, 16   # 0x03f6
+        ST_PRED_LOCAL    1, 48   # 0x03f6
         OR               R9, R5, R10, R0   # 0x03fa
         C_ANDN           R9, R11   # 0x03fe
         AND              R10, R5, R10, R0   # 0x0400
@@ -290,7 +290,7 @@ L03ce:  LD_LOCAL         R2, 16   # 0x03ce
         SHRI             R9, R9, 31   # 0x0408
         SHRI             R3, R3, 31   # 0x040c
         SETP_EQ_NP       P0, R0, R9, R3   # 0x0410
-        ST_PRED_LOCAL    1, 20   # 0x0414
+        ST_PRED_LOCAL    1, 52   # 0x0414
         ADD              R9, R6, R9, R0   # 0x0418
         ADD              R3, R6, R3, R0   # 0x041c
         SETP_LT_U_NP     P2, R0, R9, R3   # 0x0420
@@ -309,8 +309,8 @@ L03ce:  LD_LOCAL         R2, 16   # 0x03ce
         SETP_LE_U_NP     P1, R0, R8, R3   # 0x044e
         PAND             P0, 1, 0   # 0x0452
         BRA_PRED         0, L04fe   # 0x0454
-        LD_PRED_LOCAL    1, 16   # 0x0458
-        LD_PRED_LOCAL    2, 16   # 0x045c
+        LD_PRED_LOCAL    1, 48   # 0x0458
+        LD_PRED_LOCAL    2, 48   # 0x045c
         PAND             P0, 1, 0   # 0x0460
         POR              P0, 2, 0   # 0x0462
         BRA_PRED         4, L04fe   # 0x0464

@@ -96,36 +96,36 @@ _Z8int64opsPKjS0_Pji:
 	@p0 mov r1, r5
 	st.local r1, [48]
 	setp.eq p0, r11, r0
-	st.pred.local 1, [12]
+	st.pred.local 1, [148]
 	setp.lt p0, r11, r0
-	st.pred.local 1, [20]
+	st.pred.local 1, [152]
 	setp.lt.u p2, r0, r10
 	pxor p1, 2, 0
-	st.pred.local 4, [52]
-	ld.pred.local 1, [12]
+	st.pred.local 4, [156]
+	ld.pred.local 1, [148]
 	pand p0, 0, 1
-	st.pred.local 1, [64]
+	st.pred.local 1, [168]
 	setp.lt.u p1, r11, r0
 	pxor p2, 2, 1
-	ld.pred.local 1, [12]
+	ld.pred.local 1, [148]
 	pand p0, 0, 2
-	st.pred.local 1, [12]
+	st.pred.local 1, [148]
 	setp.lt.u p0, r2, r3
-	st.pred.local 1, [52]
+	st.pred.local 1, [156]
 	sub r2, r3
 	or r3, r0, r11
 	setp.eq p0, r3, 0
 	or r3, r13, r0
 	setp.eq p2, r3, 0
 	por p0, 2, 0
-	st.pred.local 1, [56]
-	ld.pred.local 1, [12]
+	st.pred.local 1, [160]
+	ld.pred.local 1, [148]
 	pxor p0, 1, 0
-	st.pred.local 1, [12]
-	ld.pred.local 1, [20]
-	ld.pred.local 2, [60]
+	st.pred.local 1, [148]
+	ld.pred.local 1, [152]
+	ld.pred.local 2, [164]
 	pxor p0, 0, 1
-	st.pred.local 1, [20]
+	st.pred.local 1, [152]
 	add r1, r0, r11
 	add r3, r10, r0
 	st.local r3, [76]
@@ -133,30 +133,30 @@ _Z8int64opsPKjS0_Pji:
 	@p2 add r1, r1, 1
 	st.local r1, [68]
 	sub r1, r11, r0
-	ld.pred.local 1, [60]
+	ld.pred.local 1, [164]
 	@p0 add r1, r1, -1
 	st.local r1, [72]
 	movi r1, 63
 	setp.lt.u p2, r1, r2
 	movi r3, 0
-	ld.pred.local 1, [52]
+	ld.pred.local 1, [156]
 	@p0 add r3, r3, -1
 	setp.ne p0, r3, 0
 	pxor p2, 2, 0
 	setp.eq p1, r3, 0
 	pand p1, 1, 2
 	pxor p0, 0, 1
-	ld.pred.local 2, [52]
+	ld.pred.local 2, [156]
 	por p2, 1, 0
 	mov r1, r10
-	ld.pred.local 1, [20]
+	ld.pred.local 1, [152]
 	@p0 mov r1, r0
 	st.local r1, [56]
 	mov r1, r0
 	@p0 mov r1, r11
 	st.local r1, [52]
 	mov r1, r10
-	ld.pred.local 1, [12]
+	ld.pred.local 1, [148]
 	@p0 mov r1, r0
 	st.local r1, [64]
 	mov r1, r0
@@ -299,7 +299,7 @@ LBB0_8:
 	st.local r8, [116]
 	setp.lt.u p2, r0, r8
 	setp.lt.u p0, r5, r3
-	st.pred.local 1, [92]
+	st.pred.local 1, [148]
 	sub r3, r5, r3
 	sub r6, r11, r6
 	or r5, r9, r10
@@ -307,7 +307,7 @@ LBB0_8:
 	or r5, r7, r4
 	setp.eq p0, r5, 0
 	por p0, 0, 1
-	st.pred.local 1, [120]
+	st.pred.local 1, [152]
 	@p2 add r6, r6, -1
 	st.local r6, [84]
 	st.local r15, [104]
@@ -316,14 +316,14 @@ LBB0_8:
 	movi r2, 63
 	setp.lt.u p0, r2, r3
 	movi r5, 0
-	ld.pred.local 2, [88]
+	ld.pred.local 2, [144]
 	@p1 add r5, r5, -1
 	setp.ne p2, r5, 0
 	pxor p0, 0, 2
 	setp.eq p1, r5, 0
 	pand p0, 1, 0
 	pxor p0, 2, 0
-	ld.pred.local 2, [116]
+	ld.pred.local 2, [148]
 	por p0, 1, 0
 	mov r2, r9
 	movi r8, 0

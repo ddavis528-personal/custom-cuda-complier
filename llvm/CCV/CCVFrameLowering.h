@@ -16,6 +16,10 @@
 #include "llvm/CodeGen/TargetFrameLowering.h"
 
 namespace llvm {
+/// F-228: the stack ID a predicate's spill slot carries until the frame is
+/// laid out, so StackSlotColoring never shares it with a GPR's.
+constexpr uint8_t CCVPredSpillStackID = 1;
+
 class CCVFrameLowering : public TargetFrameLowering {
 public:
   CCVFrameLowering()
@@ -37,6 +41,9 @@ public:
   /// so the frame pointer is the only frame register and it never needs an
   /// epilogue.
   bool hasFP(const MachineFunction &MF) const override { return true; }
+  bool isSupportedStackID(TargetStackID::Value ID) const override {
+    return ID == TargetStackID::Default || ID == CCVPredSpillStackID;
+  }
 };
 /// Where F's frame starts below R15, in bytes: the deepest extent any of its
 /// callees' frames reach. Laid out by emitPrologue, callees first.

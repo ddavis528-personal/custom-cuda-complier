@@ -515,6 +515,27 @@ void CCVDAGToDAGISel::Select(SDNode *N) {
     unsigned Opc;
     // gt/ge are lt/le with the operands swapped -- §3 allocates 16 setp points
     // and there is no reason to spend two of them on reversible predicates.
+    // F-227: a float compare never takes an integer point. SETULT..SETUGE
+    // are the unsigned codes for integers and the unordered relations for
+    // floats, and SETLT..SETNE are what the no-NaN flags make of the ordered
+    // ones; selecting by code alone compared float bit patterns as integers.
+    // The unordered relations are expanded (CCVISelLowering), so on floats
+    // only the codes below arrive; the NaN-agnostic ones take the ordered
+    // point, which is one of their two allowed answers.
+    if (LHS.getValueType().isFloatingPoint() && !ccvTestFpUnsignedCC())
+      switch (CC) {
+      case ISD::SETLT: CC = ISD::SETOLT; break;
+      case ISD::SETLE: CC = ISD::SETOLE; break;
+      case ISD::SETGT: CC = ISD::SETOGT; break;
+      case ISD::SETGE: CC = ISD::SETOGE; break;
+      case ISD::SETEQ: CC = ISD::SETOEQ; break;
+      case ISD::SETNE: CC = ISD::SETUNE; break;
+      case ISD::SETOLT: case ISD::SETOLE: case ISD::SETOGT: case ISD::SETOGE:
+      case ISD::SETOEQ: case ISD::SETUNE:
+        break;
+      default:
+        CC = ISD::SETCC_INVALID;  // diagnosed below
+      }
     switch (CC) {
     case ISD::SETLT: Opc = CCV::SETP_LT_NP; break;
     case ISD::SETLE: Opc = CCV::SETP_LE_NP; break;

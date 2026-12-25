@@ -351,7 +351,7 @@ L048a:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x048a
         ADDI             R9, R10, 4   # 0x04b0
         ADD              R11, R5, R9, R0   # 0x04b4
         SETP_LT_U_NP     P0, R0, R11, R1   # 0x04b8
-        ST_PRED_LOCAL    1, 16   # 0x04bc
+        ST_PRED_LOCAL    1, 80   # 0x04bc
         OR               R1, R5, R9, R0   # 0x04c0
         C_ANDN           R1, R11   # 0x04c4
         AND              R9, R5, R9, R0   # 0x04c6
@@ -359,7 +359,7 @@ L048a:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x048a
         SHRI             R1, R1, 31   # 0x04ce
         SHRI             R0, R0, 31   # 0x04d2
         SETP_EQ_NP       P0, R0, R1, R0   # 0x04d6
-        ST_PRED_LOCAL    1, 20   # 0x04da
+        ST_PRED_LOCAL    1, 84   # 0x04da
         ADD              R1, R6, R1, R0   # 0x04de
         ADD              R0, R6, R0, R0   # 0x04e2
         SETP_LT_U_NP     P2, R0, R1, R0   # 0x04e6
@@ -379,8 +379,8 @@ L048a:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x048a
         PAND             P0, 1, 0   # 0x0518
         BRA_PRED         0, L093e   # 0x051a
         C_CHWIDTH        R4, 1   # 0x051e
-        LD_PRED_LOCAL    1, 16   # 0x0520
-        LD_PRED_LOCAL    2, 16   # 0x0524
+        LD_PRED_LOCAL    1, 80   # 0x0520
+        LD_PRED_LOCAL    2, 80   # 0x0524
         PAND             P0, 1, 0   # 0x0528
         POR              P0, 2, 0   # 0x052a
         LD_LOCAL         R11, 32   # 0x052c

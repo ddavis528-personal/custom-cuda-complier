@@ -4,6 +4,12 @@
 # Every lane runs its own context, so AR-20's shapes are -threads 1, 32, and
 # 128 with -warp 0-3; each thread's CRCs are written to window 0x40, 8 bytes a thread,
 # and must be e714 e714 1fd7 8e3a (1 iteration).
+# More iterations (AR 608 (3)): set word 0x20030 to k; the final CRC (the
+# fourth) changes with k, and with uniform seeds every thread's must be:
+#   k=1: e714 e714 1fd7 8e3a
+#   k=2: 72be e714 1fd7 8e3a
+#   k=3: 2e87 e714 1fd7 8e3a
+#   k=4: 9f95 e714 1fd7 8e3a
 threads 32
 ctas 1
 entry 0x332c

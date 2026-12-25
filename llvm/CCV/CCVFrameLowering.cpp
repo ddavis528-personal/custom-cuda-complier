@@ -222,9 +222,14 @@ bool llvm::ccvFrameLaidOut(const Function &F) {
 
 void CCVFrameLowering::processFunctionBeforeFrameFinalized(
     MachineFunction &MF, RegScavenger *) const {
+  MachineFrameInfo &MFI = MF.getFrameInfo();
+  // F-228: StackSlotColoring is done; predicate slots go back to the default
+  // stack ID, so both layouts below place them like any other slot.
+  for (int FI = MFI.getObjectIndexBegin(); FI != MFI.getObjectIndexEnd(); ++FI)
+    if (!MFI.isDeadObjectIndex(FI) && MFI.getStackID(FI) == CCVPredSpillStackID)
+      MFI.setStackID(FI, TargetStackID::Default);
   if (!LocalSpills)
     return;
-  MachineFrameInfo &MFI = MF.getFrameInfo();
   // Above every callee's slots; and at 12 at least, because the predicate
   // forms are positional -- Pi's word is at b + 4i, emitted as b - 4i for a
   // slot at b (CCVRegisterInfo), and the offset is unsigned.

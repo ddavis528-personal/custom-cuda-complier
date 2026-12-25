@@ -132,6 +132,13 @@
 #   125 c03e c03e 5b93 b146
 #   126 c0c0 c0c0 d83f d78a
 #   127 e57b e57b 135a e7a0
+# More iterations (AR 608 (3)): set word 0x20030 to k; the final CRC (the
+# fourth) changes with k, and with uniform seeds every thread's must be:
+#   k=1: e714 e714 1fd7 8e3a
+#   k=2: 72be e714 1fd7 8e3a
+#   k=3: 2e87 e714 1fd7 8e3a
+#   k=4: 9f95 e714 1fd7 8e3a
+# With a seed per lane, thread t's is test/coremark-derived/host.c's '<k> <t>'.
 threads 32
 ctas 1
 entry 0x332c
