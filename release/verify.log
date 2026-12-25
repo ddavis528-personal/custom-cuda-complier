@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -97,6 +97,10 @@ checked 460 instructions
   PASS  ptrmem.cu: 32 pointers read from memory and 32 written, across 4 GiB (39 issue groups)
   PASS  control -ccv-test-no-ptr-carry is caught: 8 wrong; first: slots[3] = 0x0, want 0x100000000
   PASS  control -ccv-test-swap-ptr-halves is caught: 63 wrong; first: slots[0] = 0x10, want 0x50010
+  shared constant offsets and negated compares (F-230)
+  PASS  cseoff.cu: 64 byte and 64 word stores through a shared constant offset, 32 negated compares (49 issue groups)
+  PASS  control -ccv-test-drop-inner-disp is caught: 64 wrong; first: [0x3012d] = 0x0, want 0x1
+  PASS  control -ccv-test-sext-i1-as-zext is caught: 11 wrong; first: [0x41190] = 0x1, want 0xffffffff
   atomics (O-72)
   PASS  the seq_cst atomic is bracketed by two fences, ordering 0 at system scope (O-73)
   PASS  atomics.cu: global and shared histograms (int, and float by atom.add.f32), min/max/or/xor/sub/and, CAS, a 16-bit counter and exchange on 32 lanes (439 issue groups)
@@ -181,7 +185,7 @@ checked 460 instructions
   PASS  IS-25: with 2048 bytes of frame at the region's bottom, size 63488 runs with the frame intact, 63504 gives null and as a constant does not compile (control: a floor of 0 overwrites the frame)
   PASS  CoreMark-derived in the region, frames too (IS-25): 32 lanes give the host's e714 e714 1fd7 8e3a, 1.00 lines a load memop (contiguous control: 27.9; frames in O-64's windows: 1.46)
   PASS  frame-escape.cu: its two escapes, to .shared and .global, are warned and its private uses are not (control: off without IS-25)
-  PASS  no corpus kernel hands a frame pointer to another thread (32 CUDA kernels and CoreMark-derived; CP-67)
+  PASS  no corpus kernel hands a frame pointer to another thread (33 CUDA kernels and CoreMark-derived; CP-67)
   byte memory access (F-161, F-164)
   PASS  bytes.cu: signed and unsigned bytes, a string, .shared, the frame, and 32 packed byte stores on 32 lanes (492 issue groups)
   PASS  control -ccv-test-bytes-at-32 is caught: did not run: FAULT F-ALIGN  pc=0x1086  lanes=eeeeeeee  addr=0x30001  cta=0 warp=0
@@ -223,6 +227,7 @@ checked 460 instructions
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
   PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 83 opcodes, 3224655 issue groups, warm from 0x4ac6 (82632 control records); launch.txt alone reproduces it, scene image included; without the image it fails
   PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 80 opcodes, 689439 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  frontend: 4 files on 1 thread, bit-exact with the host; 69 opcodes, 584515 issue groups, warm from 0x4b42 (88389 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0bar16: 5 CTAs of 64 threads, 512 B of .shared and 16 barriers by .ccv_kinfo; every word exact
@@ -281,6 +286,13 @@ checked 460 instructions
   PASS  control -ccv-test-pred-slot-sharing is caught: 13 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
   PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 23
+  compiler front end (AR 609, F-231)
+  PASS  front end: host and independent reference agree on all 8 files' code and results (256 compiles, none rejected)
+  PASS  control: the reference without constant folding is caught
+  PASS  front end, 32 threads x 2 files: every code byte and result word bit-exact with the host (2447632 issue groups, SIMT efficiency 14.1%, 3846 divergent controls)
+  PASS  front end, 1 thread x 4 files: every code byte and result word bit-exact with the host (584515 issue groups, SIMT efficiency 100.0%, 0 divergent controls)
+  PASS  control -ccv-test-drop-inner-disp is caught: 1632 of 1632 lines wrong; first line 0: r 3 3 9 4 1179370723 1 2 42, want r 524 473 24 0 303366001 5 47 119
+  PASS  control -ccv-test-sext-i1-as-zext is caught: 1614 of 1632 lines wrong; first line 18: r 40 40 11 3 -1299378870 2 4 56, want r 482 447 25 0 164844909 5 41 127
   float compares, ordered and unordered (F-227)
   PASS  681 operand pairs, ten relations each, every operand class
   PASS  control -ccv-test-fp-unsigned-cc is caught: 550 pairs wrong
@@ -303,7 +315,7 @@ checked 460 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 232 findings and 102 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 234 findings and 102 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings

@@ -150,6 +150,12 @@ static cl::opt<bool> TestTruncIgnoreKnown(
     cl::desc("narrow a truncation even when its source is known zero-extended, "
              "to measure what the known bits save"));
 
+// Control for F-230: a sign-extended predicate selected as a zero-extended
+// one, 1 where -1 is meant (tools/check-cseoff.sh).
+static cl::opt<bool> TestSextI1AsZext(
+    "ccv-test-sext-i1-as-zext", cl::init(false), cl::Hidden,
+    cl::desc("select sext i1 -> i32 as zext, 1 rather than -1"));
+
 /// O-72's RMW point for an operation, in §3's order (add, min.s, min.u, max.s,
 /// max.u, and, or, xor, exch, add.f32), and an address space.
 static unsigned atomOpcode(unsigned Kind, bool Shared) {
@@ -628,12 +634,16 @@ void CCVDAGToDAGISel::Select(SDNode *N) {
     return;
   }
   case ISD::ZERO_EXTEND:
-  case ISD::ANY_EXTEND: {
+  case ISD::ANY_EXTEND:
+  case ISD::SIGN_EXTEND: {
     // A predicate as 0 or 1: 0, plus 1 where the predicate holds -- two
     // instructions, where a select of two materialized constants took three.
     // (`x + zext c` itself, a stored pointer's carry (§5.7), is ISD::ADD's.)
     // At 16 bits (NVIDIA's software FP8/FP4 conversions, CP-6 stage 2b) it
     // is the 32-bit 0/1 read at width 16, as `trunc i32 -> i16` is.
+    // Sign-extended it is 0 or -1, the same two instructions adding -1: the
+    // combiner's form of `-(a == b)` and of a mask built from a compare. It
+    // had no selection and aborted the compile (F-230; the CP front end).
     EVT VT = N->getValueType(0);
     if ((VT != MVT::i32 && VT != MVT::i16) ||
         N->getOperand(0).getValueType() != MVT::i1)
@@ -644,7 +654,10 @@ void CCVDAGToDAGISel::Select(SDNode *N) {
                  0);
     SDNode *Bit = CurDAG->getMachineNode(
         CCV::PSEUDO_PADDI, DL, MVT::i32,
-        {Zero, N->getOperand(0), CurDAG->getTargetConstant(1, DL, MVT::i32)});
+        {Zero, N->getOperand(0),
+         CurDAG->getTargetConstant(
+             N->getOpcode() == ISD::SIGN_EXTEND && !TestSextI1AsZext ? -1 : 1,
+             DL, MVT::i32)});
     if (VT == MVT::i16)
       Bit = CurDAG->getMachineNode(TargetOpcode::COPY, DL, MVT::i16,
                                    SDValue(Bit, 0));

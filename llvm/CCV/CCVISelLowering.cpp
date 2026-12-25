@@ -334,6 +334,11 @@ static std::optional<unsigned> matchLaunchSlot(SDValue Win) {
   return std::nullopt;
 }
 
+static cl::opt<bool> TestDropInnerDisp(
+    "ccv-test-drop-inner-disp", cl::init(false), cl::Hidden,
+    cl::desc("match a constant under an unaligned index but drop it "
+             "(tools/check-cseoff.sh's control)"));
+
 /// Match an address onto Format D base+index: (rbase << 16) + (rindex << scale).
 ///
 /// Two shapes arrive, and they are §5.6 and §5.5 respectively:
@@ -434,6 +439,21 @@ static bool matchBaseIdx(SelectionDAG &DAG, const SDLoc &DL, SDValue Addr,
         if (X->getOpcode() == ISD::OR && !isUInt<16>(K->getZExtValue()))
           continue;
         Disp += K->getSExtValue();
+        *X = X->getOperand(0);
+        break;
+      }
+
+  // A constant on the unaligned sum, under the index: (((W << 16) + roffset)
+  // + c) + idx. It is `p[K]` and `p[K + i]` through one pointer, where the
+  // `p + K` node serves both addresses and so has two uses, and the combiner
+  // will not move its constant to the top past the second. Unmatched, the
+  // 64-bit add reached the type legalizer and SEGFAULTED the compiler, as in
+  // F-142 (F-230; the front end's symbol arena, AR 609).
+  for (SDValue *X : {&A, &B})
+    if (X->getOpcode() == ISD::ADD && X->getOperand(0).getOpcode() == ISD::ADD)
+      if (auto *K = dyn_cast<ConstantSDNode>(X->getOperand(1))) {
+        if (!TestDropInnerDisp)
+          Disp += K->getSExtValue();
         *X = X->getOperand(0);
         break;
       }

@@ -15,6 +15,7 @@
   test/cuda/byval.cu                      0         0          0
   test/cuda/calls.cu                     12        54         54
   test/cuda/colwalk.cu                   --
+  test/cuda/cseoff.cu                     0         0          0
   test/cuda/cta-reduce.cu                 0         0          0
   test/cuda/divconst.cu                   0         0          0
   test/cuda/dp4.cu                        0         0          0
@@ -50,7 +51,7 @@
   test/cuda/vadd-aligned.cu               0         0          0
   test/cuda/vadd.cu                       0         0          0
   test/coremark-derived                  37       109         97
-  frame words: 0: 41, 1-32: 4, 33-64: 1, >64: 0 of 46 kernels
+  frame words: 0: 42, 1-32: 4, 33-64: 1, >64: 0 of 47 kernels
 
   frame instructions by kind (static), and functions with a frame object
   kernel                              spill  args  object  fns  w/obj
@@ -60,7 +61,7 @@
   test/cuda/ptrlist.cu                    5     0       4    4      1
   test/coremark-derived                  47     3      59   13      2
   total (kernels with a frame)           76    15      95
-  functions in the corpus: 81, with a frame object: 9
+  functions in the corpus: 85, with a frame object: 9
 
   issued, at each kernel's launch (dynamic)
   kernel                 issue   memops   frame  +lane reg  st idx  idx/mem
