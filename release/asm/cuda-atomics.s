@@ -9,8 +9,7 @@ _Z7atomicsPKjPKfPjPfPii:
 	setp.lt p0, r0, r1
 	movi r0, 2
 	ld.global r2, [r0 + 72]
-	mov r0, r1
-	shl r0, 2
+	shl r0, r1, 2
 	@p0 bra LBB0_2
 	movi r3, 0
 	st.shared r3, [r0 + 0]
@@ -31,7 +30,7 @@ LBB0_2:
 	movi r3, 1
 	atom.add.global r6, [r7, r6, 0, 0], r3
 	ld.global r6, [r2 + 60]
-	add r4, r6, r4
+	add r4, r6
 	ld.global r6, [r2 + 44]
 	add r6, r0
 	ld.global r6, [#1, r6, 0, 0]
@@ -102,7 +101,7 @@ LBB0_4:
 	add r7, r4, r3
 	and r7, r5
 	and r8, r4, r6
-	or r7, r8, r7
+	or r7, r8
 	ld.global r8, [r2 + 64]
 	ld.global r9, [r2 + 68]
 	add r9, r9, 42

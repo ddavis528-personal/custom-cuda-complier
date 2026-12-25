@@ -1,8 +1,8 @@
 # vadd16-128: opcodes issued over the launch's 1 CTAs of four warps, by ccv-sim's names; 96 issue groups
-ADD                8
+ADD                4
 BRA_PRED           4
 CHWIDTH_MULTI      4
-C_ADD              8
+C_ADD              12
 C_EXIT             4
 C_LD_GLOBAL        4
 C_SHLI             4

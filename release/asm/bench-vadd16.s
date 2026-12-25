@@ -24,7 +24,7 @@ _Z6vadd16PsPKsS1_i:
 	ld.global.u16 r12, [r3, r2, 0, 0]
 	add r13, r12, r13
 	ld.global r2, [r0 + 36]
-	add r1, r2, r1
+	add r1, r2
 	ld.global r0, [r0 + 32]
 	st.global.16 r13, [r0, r1, 0, 0]
 LBB0_2:

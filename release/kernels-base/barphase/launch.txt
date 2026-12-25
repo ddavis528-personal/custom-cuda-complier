@@ -1,0 +1,21 @@
+# barphase: test/barphase.s: one CTA of two warps (SA-1; CP-98, CP-100).
+# Barrier 1 counts 24: warp 0's one 32-lane arrive ends phase 0 (lanes 0-15,
+# after warp 1's lanes 0-7) and opens phase 1 (lanes 16-31); warp 0's diverged
+# groups then arrive in phases 1 (lanes 0-7) and 2 (lanes 16-31, after
+# bar.wait.phase parity 0). Warp 1 waits by bar.wait.phase without arriving:
+# parity 1, 0, then 1 (a predicate's lane bit: 1 waits for an odd count of
+# completions, the inverse of PTX try_wait.parity). Barrier 1 completes 3 times.
+# ccv-sim kernel.bin -threads 64 -cta -ctaid 0; no launch block, no pokes; the
+# two warps' records are oracle.jsonl and oracle.1.jsonl. out0, out1, out2 are
+# 32 words each at 0x60000, 0x70000, 0x80000: 100 + l; 200 + l for l < 8, else 0;
+# 300 + l for l >= 16, else 0 -- checked exactly (export-kernels.py). Under
+# ccv-sim -ccv-test-bar-phase-invert a wait passes early or the CTA deadlocks.
+threads 64
+warps 2
+ctas 1
+# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
+frame 0
+# By hand, no .ccv_kinfo: no .shared; barrier IDs 0-3.
+shared 0
+barriers 4
+cta 0

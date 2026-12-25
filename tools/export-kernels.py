@@ -26,7 +26,10 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py <out-dir>   (exit 1 if any kernel's results are wrong)
+Usage: export-kernels.py [--base] <out-dir>   (exit 1 if any kernel's results are wrong)
+
+--base compiles with every PF-73 optimization off (-ccv-opt-base), the code
+before AR 619 (c), for the base twins (tools/check-base-twins.py).
 """
 import collections, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
@@ -41,6 +44,9 @@ LAUNCH = 0x20000
 # carries it as 'frame <F>', and the launch sets the region up from it.
 FRAME = [0]
 KINFO = [(0, 0)]                   # the last compile's kernel: .shared bytes, barriers
+# PF-73 (AR 619 (c)): --base compiles every kernel with -ccv-opt-base, the code
+# before PF-73's optimizations, for the -base twin set beside the optimized one.
+LLC_EXTRA = []
 
 
 def kinfo(o):
@@ -59,7 +65,7 @@ def llc(ll, o, *flags):
     """ccv-llc, as every export compiles, keeping the kernel's frame extent and
     its .ccv_kinfo entry (an export is one kernel)."""
     r = subprocess.run([f"{ROOT}/build/ccv-llc", ll, "-o", o, "-obj", "-ccv-frame-stats",
-                        *flags], check=True, capture_output=True, text=True)
+                        *LLC_EXTRA, *flags], check=True, capture_output=True, text=True)
     sizes = [int(n) for n in re.findall(r"^  frame \S+: (\d+) bytes", r.stderr, re.M)]
     FRAME[0] = max(sizes, default=0)
     ks = kinfo(o)
@@ -2034,7 +2040,11 @@ def export_frontend(out, tmp):
 
 
 def main():
-    out = sys.argv[1]
+    args = sys.argv[1:]
+    if args and args[0] == "--base":
+        LLC_EXTRA.append("-ccv-opt-base")
+        args = args[1:]
+    out = args[0]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         bad |= export_coremark(out, tmp)

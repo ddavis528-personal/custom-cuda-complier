@@ -21,7 +21,7 @@ _Z4keepPPjS_:
 	or r0, r5
 	shr r0, r0, 31
 	shr r3, r3, 16
-	add r0, r3, r0
+	add r0, r3
 	st.global r0, [r1, r2, 0, 4]
 	ret 224
 Lfunc_end1:
@@ -69,32 +69,30 @@ _Z12frame_escapePjPS_:
 	shl r1, r15, 16
 	and r2, r1, r0
 	add r3, r1, r0
-	or r0, r1, r0
+	or r0, r1
 	andn r0, r3
-	or r0, r2, r0
+	or r0, r2
 	shr r0, r0, 31
 	shr r1, r15, 16
-	add r0, r1, r0
-	mov r1, r7
-	shl r1, 3
+	add r0, r1
+	shl r1, r7, 3
 	or r2, r1, 4
 	st.shared r0, [r2 + 0]
 	st.shared r3, [r1 + 0]
-	add r1, r9, r1
-	mov r0, r7
-	shl r0, 2
-	add r0, r8, r0
+	add r1, r9
+	shl r0, r7, 2
+	add r0, r8
 	add r2, r10, 12
 	shl r3, r15, 16
 	and r4, r3, r2
 	add r5, r3, r2
-	or r2, r3, r2
+	or r2, r3
 	andn r2, r5
 	st.global r5, [#1, r1, 0, 0]
-	or r2, r4, r2
+	or r2, r4
 	shr r2, r2, 31
 	shr r3, r15, 16
-	add r2, r3, r2
+	add r2, r3
 	st.global r2, [#1, r1, 0, 4]
 	xor r2, r7, 1
 	shl r2, 3
@@ -122,7 +120,7 @@ _Z12frame_escapePjPS_:
 	@p3 ld.global r5, [r15 + 8]
 	@p3 add r3, r3, r5
 	@!p3 shfl.idx r3, r3, 0
-	add r2, r3, r2
+	add r2, r3
 	ld.global r3, [#1, r1, 0, 4]
 	shl r3, r3, 16
 	ld.global r1, [#1, r1, 0, 0]
@@ -130,7 +128,7 @@ _Z12frame_escapePjPS_:
 	or r3, r5
 	and r1, r4
 	ld.global r1, [r3, r1, 0, 0]
-	add r1, r2, r1
+	add r1, r2
 	st.global r1, [#0, r0, 0, 0]
 	exit
 Lfunc_end2:

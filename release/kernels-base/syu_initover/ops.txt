@@ -1,0 +1,14 @@
+# syu_initover: opcodes issued by the launch's one CTA of 2 warps, by ccv-sim's names; 33 issue groups
+ADDI               1
+ANDI               2
+BAR_INIT           2
+BRA_PRED           2
+C_BAR_ARRIVE       6
+C_BAR_WAIT         6
+C_EXIT             2
+LD_GLOBAL_IDX      1
+MOVI               3
+SETP_EQ_NPI        2
+SHRI               2
+SRD                2
+ST_GLOBAL_IDX      2

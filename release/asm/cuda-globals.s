@@ -27,8 +27,7 @@ _Z7globalsPi:
 	ld.global r4, [r0 + 28]
 	srd r3, 0
 	and r5, r3, 1
-	mov r1, r5
-	shl r1, 3
+	shl r1, r5, 3
 	ld.global r2, [r4, r1, 0, 52]
 	shl r2, r2, 16
 	ld.global r1, [r4, r1, 0, 48]
@@ -41,8 +40,7 @@ _Z7globalsPi:
 	add r1, r6
 	ld.global r6, [r2, r1, 0, 0]
 	ld.global r0, [r0 + 36]
-	mov r1, r3
-	shl r1, 3
+	shl r1, r3, 3
 	add r7, r0, r1
 	mov r1, r3
 	call r14, _Z10via_calleei
@@ -53,10 +51,10 @@ _Z7globalsPi:
 	st.global r0, [#0, r7, 0, 0]
 	ld.global r0, [r4, r5, 1, 16]
 	cvt.f32.s32 r1, r3
-	fmul r0, r1
-	add r1, r7, 4
-	cvt.s32.f32 r0, r0
-	st.global r0, [#0, r1, 0, 0]
+	fmul r1, r0
+	add r0, r7, 4
+	cvt.s32.f32 r1, r1
+	st.global r1, [#0, r0, 0, 0]
 	exit
 Lfunc_end1:
 	.size	_Z7globalsPi, Lfunc_end1-_Z7globalsPi

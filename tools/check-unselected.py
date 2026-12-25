@@ -142,21 +142,21 @@ UNREACHABLE = {
 
     # -- design: the float patterns select the compressed destructive form --
     # CCVInstrPatterns.td matches fadd/fmul/fminnum/fmaxnum straight to
-    # C_FADD/C_FMUL/C_FMIN/C_FMAX per O-8. The three-address Format A forms are
-    # therefore unreachable, and so are the predicated twins of the two that
-    # had them -- O-33 cannot gate a uniform float add or multiply. Measured
-    # rather than assumed: selecting three-address instead is instruction-for-
-    # instruction identical on all eight kernels and two bytes worse in three
-    # of them, and changes no lane-activation count, because the float
-    # arithmetic in these kernels is per-lane data and divergent anyway. F-117.
-    **{n: ("design", "fadd/fmul/fmin/fmax select the compressed two-address "
-                     "form at ISel (CCVInstrPatterns.td); F-117")
-       for n in "FADD FMUL FMIN FMAX FADD_P FMUL_P".split()},
+    # C_FADD/C_FMUL/C_FMIN/C_FMAX per O-8 (F-117: selecting three-address
+    # instead was no better). Since PF-73 (1) the two-address pass converts
+    # one whose tied source stays live to FADD/FMUL/FMIN/FMAX rather than
+    # copy it (CCVInstrInfo::convertToThreeAddress), so those four are
+    # reachable; the predicated twins stay unreachable -- O-33 cannot gate a
+    # uniform float add or multiply.
+    **{n: ("design", "fadd/fmul select the compressed two-address form at "
+                     "ISel (CCVInstrPatterns.td), and the predicated twins have "
+                     "no pattern; F-117")
+       for n in "FADD_P FMUL_P".split()},
 
-    # -- design: `select` does not need `sel` -------------------------------
-    "SEL": ("design", "select lowers to a predicated move whose tied false arm "
-                      "gives the excluded lanes for free under invariant 10, so "
-                      "§4 point 19 is never selected; F-58"),
+    # `sel` (§4 point 19) was design-unreachable (F-58: a select lowers to a
+    # predicated move whose tied false arm gives the excluded lanes for free).
+    # PF-73 (1) converts one whose false arm stays live to it, behind
+    # -ccv-three-addr-sel (off by default, CP-124), so it is reachable.
 
     # -- todo: no lowering in the backend yet -------------------------------
     # The intrinsic surface: the warp vote/ballot group, O-85's shuffle modes

@@ -1,8 +1,9 @@
 # colwalk-p2k: opcodes issued by the launch's one CTA of four warps, by ccv-sim's names; 1924 issue groups
-ADD                328
+ADD                324
 ADDI               128
 ADDI48             132
 BRA_PRED           76
+C_ADD              4
 C_ADDI             72
 C_BRA              4
 C_EXIT             4

@@ -1,18 +1,19 @@
-# rope: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 354 issue groups
-ADD                40
+# rope: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 348 issue groups
+ADD                26
 ADD_P              4
 BRA_PRED           22
-C_ADD              28
+C_ADD              42
 C_ADDI             6
 C_BRA              10
 C_EXIT             2
-C_FMUL             12
-C_MOV              10
+C_FMUL             6
+C_MOV              4
 C_MUL_LO           6
-C_SHLI             26
+C_SHLI             24
 C_SHRI             2
 FFMA_ACC_F0        6
 FFMA_F0            6
+FMUL               6
 FNEG_F0            6
 LD_GLOBAL          12
 LD_GLOBAL_P        12
@@ -28,6 +29,7 @@ SETP_LE_U_NP       6
 SETP_LT_NPI        4
 SETP_LT_U_NP       6
 SHFL_IDX           16
+SHLI               2
 SRD                6
 ST_GLOBAL_SLOT     12
 ST_LOCAL           12

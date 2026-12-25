@@ -4,7 +4,7 @@
 	.type	_Z6add_atiiPKi,@function
 _Z6add_atiiPKi:
 	ld.global r0, [r3, r4, 0, 0]
-	add r1, r2, r1
+	add r1, r2
 	add r1, r0
 	ret 224
 Lfunc_end0:
@@ -19,8 +19,7 @@ _Z9sub_frameiiPKi:
 	mov r5, r14
 	sub r0, r1, r2
 	st.global r0, [r15]
-	mov r0, r1
-	shl r0, 2
+	shl r0, r1, 2
 	sub r0, r2
 	st.global r0, [r15 + 12]
 	mul.lo r0, r1, 3
@@ -75,7 +74,7 @@ _Z5chainii:
 	shl r0, r6, 16
 	sra r1, r0, 16
 	call r14, _Z9half_steps
-	add r1, r2, r1
+	add r1, r2
 	mov r14, r5
 	ret 224
 Lfunc_end4:
@@ -90,8 +89,7 @@ _Z7scratchii:
 	mul.lo r0, r1, 5
 	add r0, r0, 100
 	st.global r0, [r15 + 12]
-	mov r0, r1
-	shl r0, 2
+	shl r0, r1, 2
 	add r0, r0, 100
 	st.global r0, [r15 + 8]
 	mul.lo r0, r1, 3
@@ -110,7 +108,7 @@ Lfunc_end5:
 _Z7narrow3sss:
 	add r0, r2, r1
 	sub r1, r3, r1
-	xor r0, r1, r0
+	xor r0, r1
 	add r0, r3
 	shl r0, r0, 16
 	sra r1, r0, 16
@@ -124,7 +122,7 @@ _Z4sum3PKii:
 	add r0, r2, r3
 	ld.global r2, [r1, r0, 0, 0]
 	ld.global r3, [r1, r0, 0, 4]
-	add r2, r3, r2
+	add r2, r3
 	ld.global r0, [r1, r0, 0, 8]
 	add r1, r2, r0
 	ret 224
@@ -228,9 +226,9 @@ _Z4pickiiiiiPKi:
 	and r1, 3
 	shl r1, 2
 	ld.global r2, [r15]
-	add r1, r2, r1
+	add r1, r2
 	ld.global r1, [r6, r1, 0, 0]
-	add r1, r0, r1
+	add r1, r0
 	ret 224
 Lfunc_end12:
 	.size	_Z4pickiiiiiPKi, Lfunc_end12-_Z4pickiiiiiPKi
@@ -252,8 +250,7 @@ _Z5applyPFiiiPKiEiiS0_:
 	st.global r0, [r15 + 28]
 	add r0, r9, r10
 	st.global r0, [r15 + 20]
-	mov r0, r9
-	shl r0, 1
+	shl r0, r9, 1
 	add r0, r10
 	st.global r0, [r15 + 24]
 	st.global r10, [r15 + 16]
@@ -294,10 +291,9 @@ _Z5callsPKiPii:
 	srd r8, 0
 	setp.le p0, r1, r8
 	@p0 bra LBB14_2
-	mov r1, r8
-	shl r1, 2
+	shl r1, r8, 2
 	ld.global r9, [r0 + 36]
-	add r1, r9, r1
+	add r1, r9
 	ld.global r11, [#0, r1, 0, 0]
 	ld.global r12, [r0 + 44]
 	ld.global r13, [r0 + 40]
@@ -353,8 +349,7 @@ _Z5callsPKiPii:
 	st.local r1, [48]
 	shl r0, r11, 16
 	sra r1, r0, 16
-	mov r0, r11
-	shr r0, 3
+	shr r0, r11, 3
 	shl r0, r0, 16
 	sra r2, r0, 16
 	shl r0, r8, 16
@@ -384,8 +379,7 @@ _Z5callsPKiPii:
 	add r15, r3
 	st.local r1, [32]
 	st.local r2, [40]
-	mov r0, r11
-	sra r0, 2
+	sra r0, r11, 2
 	st.global r0, [r15 + 12]
 	add r0, r8, 11
 	st.global r0, [r15 + 16]
@@ -420,9 +414,9 @@ _Z5callsPKiPii:
 	ld.local r5, [44]
 	add r4, r5
 	ld.local r5, [28]
-	add r4, r5, r4
+	add r4, r5
 	ld.local r5, [36]
-	add r4, r5, r4
+	add r4, r5
 	add r0, r4
 	movi r4, 3
 	ld.local r5, [48]
@@ -434,8 +428,7 @@ _Z5callsPKiPii:
 	add r2, r9, 8
 	st.global r2, [r15]
 	add r7, r0, r1
-	mov r5, r11
-	sra r5, 4
+	sra r5, r11, 4
 	mov r1, r8
 	mov r2, r11
 	movi r4, 13

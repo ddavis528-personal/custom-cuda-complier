@@ -8,10 +8,9 @@ _Z8divconstPiPKii:
 	ld.global r1, [#1, r0, 1, 0]
 	sra r2, r1, 31
 	shr r2, r2, 28
-	add r2, r1, r2
+	add r2, r1
 	shl r0, 3
-	mov r3, r2
-	sra r3, 4
+	sra r3, r2, 4
 	st.global r3, [#0, r0, 1, 0]
 	and r2, r2, -16
 	sub r2, r1, r2
@@ -33,14 +32,13 @@ _Z8divconstPiPKii:
 	or r3, r0, 4
 	st.global r2, [#0, r3, 1, 0]
 	or r2, r0, 5
-	mov r3, r1
-	shr r3, 4
+	shr r3, r1, 4
 	st.global r3, [#0, r2, 1, 0]
 	f48 r2, 613566757
 	mul.hi.u r2, r1, r2
 	sub r3, r1, r2
 	shr r3, 1
-	add r2, r3, r2
+	add r2, r3
 	shr r2, 2
 	or r3, r0, 6
 	st.global r2, [#0, r3, 1, 0]

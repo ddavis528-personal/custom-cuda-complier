@@ -143,12 +143,12 @@
 # records carry it; not an offset like entry) of the first instruction of the
 # loop over iterations 2..k, which the compiler peels off the first. A warp's
 # warm region runs from its first issue there to its exit; run with word
-# 0x20030 at 2 or more. At 2: 498850 control records (branches, returns,
-# the exit) and 2644305 issue groups from it, one warp.
+# 0x20030 at 2 or more. At 2: 533456 control records (branches, returns,
+# the exit) and 2776634 issue groups from it, one warp.
 threads 32
 ctas 1
-entry 0x332c
-warm 0x4580
+entry 0x317c
+warm 0x43c4
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 148
 # The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of

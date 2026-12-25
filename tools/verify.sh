@@ -223,6 +223,16 @@ if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   rm -rf "$EXP"
 fi
 
+# PF-73 (AR 619 (c)): the base twins, every PF-73 flag off, exported and
+# checked byte for byte against the images before PF-73.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  base twins (PF-73)"
+  EXP=$(mktemp -d)
+  python3 tools/export-kernels.py --base "$EXP" >/dev/null || fail=1
+  python3 tools/check-base-twins.py "$EXP" || fail=1
+  rm -rf "$EXP"
+fi
+
 # CP-6: narrow FP in ccv-sim against an independent reference on exact
 # rationals, bit for bit; --quick samples one 8-bit pair in seven (the full
 # run, every pair, is `tools/check-narrow-fp.py`, about five minutes).
@@ -270,6 +280,13 @@ fi
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   echo "  float compares, ordered and unordered (F-227)"
   ./tools/check-fcmp.sh || fail=1
+fi
+
+# PF-73 (1): a tied source that stays live costs no copy, with -ccv-opt-base
+# (the code before PF-73) as the control.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  two-address copies (PF-73 (1))"
+  ./tools/check-three-addr.sh || fail=1
 fi
 
 # O-60: forward progress between diverged lanes. A spin-wait on a lane at a

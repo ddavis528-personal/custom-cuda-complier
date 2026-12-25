@@ -2,11 +2,9 @@
 # reassembled byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's
 # -code-base; entry at offset 0.
         SRD              R0, 0   # 0x0000
-        C_MOV            R3, R0   # 0x0002
-        C_SHRI           R3, 5   # 0x0004
+        SHRI             R3, R0, 5   # 0x0002
         SETP_EQ_NPI      P0, R0, R3, 7   # 0x0006
-        C_MOV            R4, R3   # 0x000a
-        C_SHLI           R4, 8   # 0x000c
+        SHLI             R4, R3, 8   # 0x000a
         MOVI             R1, 64   # 0x000e
         MOV_P            R4, 0, R1, R0, R0   # 0x0012
         MOVI             R1, 2   # 0x0016
@@ -25,29 +23,29 @@ L0040:  MADLO            R2, R2, R6, R5   # 0x0040
         SETP_EQ_NPI      P0, R0, R4, 0   # 0x0048
         BRA_PRED         4, L0040   # 0x004c
 L0050:  SETP_EQ_NPI      P0, R0, R3, 7   # 0x0050
-        BRA_PRED         4, L0074   # 0x0054
+        BRA_PRED         4, L0072   # 0x0054
         C_SHLI           R0, 2   # 0x0058
         MOVI             R3, 2   # 0x005a
         LD_GLOBAL        R3, R3, 44   # 0x005e
-        ADD              R0, R3, R0, R0   # 0x0062
-        ST_GLOBAL_SLOT   R2, 1, R0, 0, 0   # 0x0066
-        MOVI             R0, 1   # 0x006a
-        ST_GLOBAL_SLOT   R0, 0, R1, 0, 0   # 0x006e
-        C_EXIT           0   # 0x0072
-L0074:  MOVI             R3, 1   # 0x0074
-L0078:  ADDI             R3, R3, -1   # 0x0078
-        LD_GLOBAL_SLOT   R4, 0, R1, 0, 0   # 0x007c
-        SETP_EQ_NPI      P0, R0, R4, 0   # 0x0080
-        BRA_PRED         0, L0078   # 0x0084
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x0088
-        MOVI             R1, 0   # 0x008c
-        ADDI_P           R1, 0, R1, 1   # 0x0090
-        MOVI             R3, 31   # 0x0094
-        SETP_LT_U_NP     P0, R0, R3, R0   # 0x0098
-        MOV_P            R1, 0, R2, R0, R0   # 0x009c
-        C_SHLI           R0, 2   # 0x00a0
-        MOVI             R2, 2   # 0x00a2
-        LD_GLOBAL        R2, R2, 44   # 0x00a6
-        ADD              R0, R2, R0, R0   # 0x00aa
-        ST_GLOBAL_SLOT   R1, 1, R0, 0, 0   # 0x00ae
-        C_EXIT           0   # 0x00b2
+        C_ADD            R0, R3   # 0x0062
+        ST_GLOBAL_SLOT   R2, 1, R0, 0, 0   # 0x0064
+        MOVI             R0, 1   # 0x0068
+        ST_GLOBAL_SLOT   R0, 0, R1, 0, 0   # 0x006c
+        C_EXIT           0   # 0x0070
+L0072:  MOVI             R3, 1   # 0x0072
+L0076:  ADDI             R3, R3, -1   # 0x0076
+        LD_GLOBAL_SLOT   R4, 0, R1, 0, 0   # 0x007a
+        SETP_EQ_NPI      P0, R0, R4, 0   # 0x007e
+        BRA_PRED         0, L0076   # 0x0082
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x0086
+        MOVI             R1, 0   # 0x008a
+        ADDI_P           R1, 0, R1, 1   # 0x008e
+        MOVI             R3, 31   # 0x0092
+        SETP_LT_U_NP     P0, R0, R3, R0   # 0x0096
+        MOV_P            R1, 0, R2, R0, R0   # 0x009a
+        C_SHLI           R0, 2   # 0x009e
+        MOVI             R2, 2   # 0x00a0
+        LD_GLOBAL        R2, R2, 44   # 0x00a4
+        C_ADD            R0, R2   # 0x00a8
+        ST_GLOBAL_SLOT   R1, 1, R0, 0, 0   # 0x00aa
+        C_EXIT           0   # 0x00ae

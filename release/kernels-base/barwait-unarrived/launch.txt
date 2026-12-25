@@ -1,0 +1,20 @@
+# barwait-unarrived: test/barwait-unarrived.s: one CTA of two warps (O-99; SA-15 (b), SA-23 (4)).
+# Nothing ever arrives at barrier 1. Every lane waits on it (C_BAR_WAIT 1)
+# without arriving, writes 100 + t at 0x60000 + 4t, meets the other warp at
+# barrier 2 (default rule; 1 completion), waits on barrier 1 again, still
+# never having arrived, and writes 200 + t at 0x60100 + 4t. Both waits on
+# barrier 1 pass at once (O-99); barrier 1 never completes, barrier 2 once.
+# ccv-sim kernel.bin -threads 64 -cta -ctaid 0; no launch block, no pokes; the
+# two warps' records are oracle.jsonl and oracle.1.jsonl. 128 words at 0x60000,
+# checked exactly (export-kernels.py). Under ccv-sim
+# -ccv-test-wait-unarrived-blocks (the wait blocks as before O-99) the CTA
+# deadlocks.
+threads 64
+warps 2
+ctas 1
+# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
+frame 0
+# By hand, no .ccv_kinfo: no .shared; barrier IDs 0-3.
+shared 0
+barriers 4
+cta 0

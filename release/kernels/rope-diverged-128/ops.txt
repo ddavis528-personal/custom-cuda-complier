@@ -1,18 +1,19 @@
-# rope-diverged-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 928 issue groups
-ADD                46
+# rope-diverged-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 922 issue groups
+ADD                32
 ADD_P              16
 BRA_PRED           78
-C_ADD              76
+C_ADD              90
 C_ADDI             30
 C_BRA              22
 C_EXIT             8
-C_FMUL             12
-C_MOV              24
+C_FMUL             6
+C_MOV              18
 C_MUL_LO           24
-C_SHLI             32
+C_SHLI             24
 C_SHRI             8
 FFMA_ACC_F0        6
 FFMA_F0            6
+FMUL               6
 FNEG_F0            6
 LD_GLOBAL          12
 LD_GLOBAL_P        48
@@ -28,6 +29,7 @@ SETP_LE_U_NP       26
 SETP_LT_NPI        16
 SETP_LT_U_NP       6
 SHFL_IDX           64
+SHLI               8
 SRD                24
 ST_GLOBAL_SLOT     12
 ST_LOCAL           48

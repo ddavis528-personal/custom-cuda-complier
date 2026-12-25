@@ -15,17 +15,16 @@
         LD_GLOBAL        R7, R8, 32   # 0x0024
         LD_GLOBAL        R8, R8, 56   # 0x0028
         SETP_LE_U_NP     P0, R0, R8, R1   # 0x002c
-        BRA_PRED         0, L005e   # 0x0030
-L0034:  C_MOV            R9, R1   # 0x0034
-        C_SHLI           R9, 1   # 0x0036
+        BRA_PRED         0, L005c   # 0x0030
+L0034:  SHLI             R9, R1, 1   # 0x0034
         ADD              R10, R4, R9, R0   # 0x0038
         SZ_GLOBAL_LD_U16 R13, R5, R10, 0, 0   # 0x003c
         ADD              R10, R2, R9, R0   # 0x0040
         SZ_GLOBAL_LD_U16 R12, R3, R10, 0, 0   # 0x0044
         ADD              R13, R12, R13, R0   # 0x0048
-        ADD              R9, R6, R9, R0   # 0x004c
-        SZ_GLOBAL_ST_16  R13, R7, R9, 0, 0   # 0x0050
-        C_ADD            R1, R0   # 0x0054
-        SETP_LT_U_NP     P0, R0, R1, R8   # 0x0056
-        BRA_PRED         0, L0034   # 0x005a
-L005e:  C_EXIT           0   # 0x005e
+        C_ADD            R9, R6   # 0x004c
+        SZ_GLOBAL_ST_16  R13, R7, R9, 0, 0   # 0x004e
+        C_ADD            R1, R0   # 0x0052
+        SETP_LT_U_NP     P0, R0, R1, R8   # 0x0054
+        BRA_PRED         0, L0034   # 0x0058
+L005c:  C_EXIT           0   # 0x005c

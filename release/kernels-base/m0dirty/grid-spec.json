@@ -1,0 +1,21 @@
+{
+ "grids": [
+  {
+   "name": "m0dirty",
+   "kernel": "kernel.bin",
+   "object": "kernel.o",
+   "threads": 128,
+   "ctas": 9,
+   "args": [
+    "-poke",
+    "0x20000=128",
+    "-poke",
+    "0x20018=256",
+    "-poke",
+    "0x20020=160",
+    "-poke",
+    "0x20024=0"
+   ]
+  }
+ ]
+}

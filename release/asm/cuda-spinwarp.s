@@ -5,11 +5,9 @@
 	.type	_Z8spinwarpPViPi,@function
 _Z8spinwarpPViPi:
 	srd r0, 0
-	mov r3, r0
-	shr r3, 5
+	shr r3, r0, 5
 	setp.eq p0, r3, 7
-	mov r4, r3
-	shl r4, 8
+	shl r4, r3, 8
 	movi r1, 64
 	@p0 mov r4, r1
 	movi r1, 2
@@ -34,7 +32,7 @@ LBB0_4:
 	shl r0, 2
 	movi r3, 2
 	ld.global r3, [r3 + 44]
-	add r0, r3, r0
+	add r0, r3
 	st.global r2, [#1, r0, 0, 0]
 	movi r0, 1
 	st.global r0, [#0, r1, 0, 0]
@@ -55,7 +53,7 @@ LBB0_6:
 	shl r0, 2
 	movi r2, 2
 	ld.global r2, [r2 + 44]
-	add r0, r2, r0
+	add r0, r2
 	st.global r1, [#1, r0, 0, 0]
 	exit
 Lfunc_end0:

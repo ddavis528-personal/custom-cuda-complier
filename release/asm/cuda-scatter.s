@@ -25,56 +25,56 @@ _Z9scatter_fPKjPKfPfi:
 	add r6, r1, r5
 	ld.global r6, [#0, r6, 0, 0]
 	shl r6, 2
-	add r6, r2, r6
-	add r5, r4, r5
+	add r6, r2
+	add r5, r4
 	ld.global r5, [#1, r5, 0, 0]
 	atom.add.f32.global r5, [r3, r6, 0, 0], r5
 	or r5, r0, 8
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.f32.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 12
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.f32.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 16
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.f32.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 20
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.f32.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 24
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.f32.global r5, [r3, r5, 0, 0], r6
 	or r0, r0, 28
 	add r4, r0
-	add r0, r1, r0
+	add r0, r1
 	ld.global r0, [#0, r0, 0, 0]
 	shl r0, 2
-	add r0, r2, r0
+	add r0, r2
 	ld.global r1, [#1, r4, 0, 0]
 	atom.add.f32.global r0, [r3, r0, 0, 0], r1
 LBB0_2:
@@ -106,56 +106,56 @@ _Z9scatter_iPKjS0_Pji:
 	add r6, r1, r5
 	ld.global r6, [#0, r6, 0, 0]
 	shl r6, 2
-	add r6, r2, r6
-	add r5, r4, r5
+	add r6, r2
+	add r5, r4
 	ld.global r5, [#1, r5, 0, 0]
 	atom.add.global r5, [r3, r6, 0, 0], r5
 	or r5, r0, 8
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 12
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 16
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 20
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.global r5, [r3, r5, 0, 0], r6
 	or r5, r0, 24
 	add r6, r4, r5
-	add r5, r1, r5
+	add r5, r1
 	ld.global r5, [#0, r5, 0, 0]
 	shl r5, 2
-	add r5, r2, r5
+	add r5, r2
 	ld.global r6, [#1, r6, 0, 0]
 	atom.add.global r5, [r3, r5, 0, 0], r6
 	or r0, r0, 28
 	add r4, r0
-	add r0, r1, r0
+	add r0, r1
 	ld.global r0, [#0, r0, 0, 0]
 	shl r0, 2
-	add r0, r2, r0
+	add r0, r2
 	ld.global r1, [#1, r4, 0, 0]
 	atom.add.global r0, [r3, r0, 0, 0], r1
 LBB1_2:

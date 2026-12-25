@@ -8,10 +8,9 @@
         C_SHLI           R0, 2   # 0x0008
         MOVI             R2, 2   # 0x000a
         LD_GLOBAL        R2, R2, 36   # 0x000e
-        ADD              R0, R2, R0, R0   # 0x0012
-        ADDI             R2, R1, 1   # 0x0016
-        ST_GLOBAL_SLOT   R2, 0, R0, 0, 0   # 0x001a
-        C_MOV            R0, R1   # 0x001e
-        C_SHLI           R0, 2   # 0x0020
-        ST_SHARED        R1, R0, 0   # 0x0022
-        C_EXIT           0   # 0x0026
+        C_ADD            R0, R2   # 0x0012
+        ADDI             R2, R1, 1   # 0x0014
+        ST_GLOBAL_SLOT   R2, 0, R0, 0, 0   # 0x0018
+        SHLI             R0, R1, 2   # 0x001c
+        ST_SHARED        R1, R0, 0   # 0x0020
+        C_EXIT           0   # 0x0024

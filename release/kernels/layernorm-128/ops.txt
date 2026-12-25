@@ -1,20 +1,20 @@
-# layernorm-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 2168 issue groups
-ADD                178
+# layernorm-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 2056 issue groups
+ADD                80
 ADDI               8
 BRA_PRED           210
 CVT_F32_S32_P      8
-C_ADD              130
+C_ADD              228
 C_BAR_ARRIVE       74
 C_BAR_WAIT         114
 C_BRA              24
 C_EXIT             8
 C_FADD             72
-C_FMUL             48
-C_MOV              184
-C_SHLI             122
-C_SHRI             56
-FFMA_ACC_F0        64
-FFMA_F0            8
+C_FMUL             40
+C_MOV              72
+C_SHLI             66
+FFMA_ACC_F0        32
+FFMA_F0            40
+FMUL               8
 FNEG_F0            8
 FSUB               32
 LD_GLOBAL          164
@@ -32,6 +32,8 @@ SETP_LE_U_NP       74
 SETP_LT_U_NP       64
 SETP_LT_U_NPI      64
 SHFL_IDX           32
+SHLI               56
+SHRI               56
 SRD                16
 ST_GLOBAL_SLOT     36
 ST_SHARED          40

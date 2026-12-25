@@ -9,7 +9,7 @@
         MADLO            R1, R3, R1, R2   # 0x000e
         LD_GLOBAL        R2, R0, 56   # 0x0012
         SETP_LE_U_NP     P0, R0, R2, R1   # 0x0016
-        BRA_PRED         0, L0050   # 0x001a
+        BRA_PRED         0, L004e   # 0x001a
         C_SHLI           R1, 1   # 0x001e
         LD_GLOBAL        R2, R0, 44   # 0x0020
         C_ADD            R2, R1   # 0x0024
@@ -21,7 +21,7 @@
         SZ_GLOBAL_LD_U16 R12, R3, R2, 0, 0   # 0x0038
         ADD              R13, R12, R13, R0   # 0x003c
         LD_GLOBAL        R2, R0, 36   # 0x0040
-        ADD              R1, R2, R1, R0   # 0x0044
-        LD_GLOBAL        R0, R0, 32   # 0x0048
-        SZ_GLOBAL_ST_16  R13, R0, R1, 0, 0   # 0x004c
-L0050:  C_EXIT           0   # 0x0050
+        C_ADD            R1, R2   # 0x0044
+        LD_GLOBAL        R0, R0, 32   # 0x0046
+        SZ_GLOBAL_ST_16  R13, R0, R1, 0, 0   # 0x004a
+L004e:  C_EXIT           0   # 0x004e

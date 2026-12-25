@@ -1098,11 +1098,19 @@ defm C_MIN_S  : CAlu<10, "min.s">;
 defm C_MIN_U  : CAlu<11, "min.u">;
 defm C_MAX_S  : CAlu<12, "max.s">;
 defm C_MAX_U  : CAlu<13, "max.u">;
+// PF-73 (1): the float forms commute (canonical NaN, O-66; -0 orders below +0,
+// O-56), and when the tied source stays live the two-address pass converts
+// them, and the shifts below, to their three-address twins instead of copying
+// (CCVInstrInfo::convertToThreeAddress).
+let isCommutable = 1, isConvertibleToThreeAddress = 1 in
 defm C_FADD   : CAlu<18, "fadd">;
 defm C_FADD_F1 : CAlu<19, "fadd.f1">;
+let isCommutable = 1, isConvertibleToThreeAddress = 1 in
 defm C_FMUL   : CAlu<20, "fmul">;
 defm C_FMUL_F1 : CAlu<21, "fmul.f1">;
+let isCommutable = 1, isConvertibleToThreeAddress = 1 in
 defm C_FMIN   : CAlu<22, "fmin">;
+let isCommutable = 1, isConvertibleToThreeAddress = 1 in
 defm C_FMAX   : CAlu<23, "fmax">;
 
 // Reg-immediate, points 32-47, 4-bit unsigned immediate. `add` = 32 and
@@ -1117,8 +1125,11 @@ defm C_SUBI : CAluI<33, "sub">;
 defm C_ANDI : CAluI<34, "and">;
 defm C_ORI  : CAluI<35, "or">;
 defm C_XORI : CAluI<36, "xor">;
+let isConvertibleToThreeAddress = 1 in
 defm C_SHLI : CAluI<37, "shl">;
+let isConvertibleToThreeAddress = 1 in
 defm C_SHRI : CAluI<38, "shr">;
+let isConvertibleToThreeAddress = 1 in
 defm C_SRAI : CAluI<39, "sra">;
 // 40-41 compare signed against the immediate, which is the same unsigned
 // 0-15 as the rest of the range (CP-112 asks IS to confirm).
@@ -1281,10 +1292,17 @@ let isPseudo = 1, isCodeGenOnly = 1, Size = 0 in {
   // shape -- `sel rd, a, rd`, a conditional overwrite -- so `sel` itself
   // (§4 point 19) currently buys nothing. It earns its point only on a general
   // three-register select, which nothing has emitted yet. See F-58.
-  let Constraints = "$rd = $false" in
+  //
+  // PF-73 (1): when the false arm stays live past the select, the tie costs a
+  // copy. Then the two-address pass converts the pseudo to PSEUDO_SEL, `sel`'s
+  // general three-register form (CCVInstrInfo::convertToThreeAddress).
+  let Constraints = "$rd = $false", isConvertibleToThreeAddress = 1 in
   def PSEUDO_PMOV : CCVInst<0, (outs GPR:$rd),
                             (ins GPR:$false, PR:$cond, GPR:$a),
                             "# @$cond mov $rd, $a">;
+  def PSEUDO_SEL : CCVInst<0, (outs GPR:$rd),
+                           (ins PR:$cond, GPR:$a, GPR:$false),
+                           "# sel $rd, $cond, $a, $false">;
 
   // `rd = cond ? x + imm : x`, two-address like PSEUDO_PMOV: x plus or minus a
   // predicate (`add x, zext c`) is one predicated add, not a 0/1 materialized

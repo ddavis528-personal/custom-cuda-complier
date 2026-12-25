@@ -1,19 +1,19 @@
-# transpose-n512: opcodes issued over the launch's 256 CTAs, by ccv-sim's names; 174848 issue groups
-ADD                29184
+# transpose-n512: opcodes issued over the launch's 256 CTAs, by ccv-sim's names; 165888 issue groups
+ADD                16640
 ADDI_P             512
 ADD_P              256
 ANDI               512
 BRA_PRED           9728
-C_ADD              12544
+C_ADD              25088
 C_ADDI             8704
 C_BAR_ARRIVE       256
 C_BAR_WAIT         256
 C_EXIT             256
-C_MOV              9472
+C_MOV              512
+C_MUL_LO           512
 C_NEG              256
 C_OR               256
-C_SHLI             26624
-C_SHRI             512
+C_SHLI             17664
 LD_GLOBAL          8192
 LD_GLOBAL_P        256
 LD_GLOBAL_SLOT     8192
@@ -25,7 +25,7 @@ MOVI               1792
 MOV_P              768
 MULI               4352
 MUL_HI_U_P         512
-MUL_LO             1792
+MUL_LO             1280
 PAND               512
 PMOV_IMM           256
 RCP_U32            256
@@ -33,6 +33,8 @@ SETP_EQ_NPI        9216
 SETP_LE_U_NP       512
 SETP_LT_U_NP       512
 SHFL_IDX           1536
+SHLI               8960
+SHRI               512
 SRD                512
 ST_GLOBAL_SLOT     8192
 ST_LOCAL           768

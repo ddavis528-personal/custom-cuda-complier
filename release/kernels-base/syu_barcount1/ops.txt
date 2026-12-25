@@ -1,0 +1,12 @@
+# syu_barcount1: opcodes issued by the launch's one CTA of 4 warps, by ccv-sim's names; 60 issue groups
+ADDI               8
+ANDI               4
+BAR_INIT           4
+C_BAR_ARRIVE       8
+C_BAR_WAIT         8
+C_EXIT             4
+LD_SHARED_IDX      4
+MOVI               8
+SRD                4
+ST_GLOBAL_IDX      4
+ST_SHARED_IDX      4

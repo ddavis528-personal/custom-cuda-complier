@@ -52,8 +52,7 @@ _Z8privbasePjj:
 	@p3 sub r3, r4, r3
 	@p3 and r4, r3, -16
 	@!p3 shfl.idx r4, r4, 0
-	mov r3, r2
-	shl r3, 4
+	shl r3, r2, 4
 	st.global r3, [r1, r4, 0, 0]
 	@p3 or r5, r4, 4
 	@!p3 shfl.idx r5, r5, 0
@@ -84,11 +83,11 @@ _Z8privbasePjj:
 	or r5, r3, 7
 	st.global r5, [r1, r4, 0, 0]
 	add r1, r6, r3
-	add r1, r7, r1
-	add r1, r8, r1
-	add r1, r9, r1
-	add r1, r10, r1
-	add r1, r11, r1
+	add r1, r7
+	add r1, r8
+	add r1, r9
+	add r1, r10
+	add r1, r11
 	add r5, r1
 LBB0_4:
 	shl r2, 2

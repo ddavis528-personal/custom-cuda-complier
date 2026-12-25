@@ -36,7 +36,7 @@ _Z9transposePfPKfi:
 	pand p0, 0, 3
 	@p0 mov r2, r5
 	@!p3 shfl.idx r2, r2, 0
-	mul.lo r3, r2, r3
+	mul.lo r3, r2
 	@p3 sub r3, r4, r3
 	@!p3 shfl.idx r3, r3, 0
 	srd r4, 0
@@ -50,7 +50,7 @@ _Z9transposePfPKfi:
 	shl r6, 2
 	@p3 ld.global r7, [r0 + 44]
 	@!p3 shfl.idx r7, r7, 0
-	add r6, r7, r6
+	add r6, r7
 	ld.global r6, [#1, r6, 0, 0]
 	mul.lo r7, r4, 68
 	st.shared r6, [r7, r5, 1, 0]

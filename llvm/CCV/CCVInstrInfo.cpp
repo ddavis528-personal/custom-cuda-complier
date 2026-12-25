@@ -2,6 +2,8 @@
 #include "CCVInstrInfo.h"
 #include "CCVFrameLowering.h"
 #include "MCTargetDesc/CCVMCTargetDesc.h"
+#include "llvm/CodeGen/LiveIntervals.h"
+#include "llvm/CodeGen/LiveVariables.h"
 #include "llvm/CodeGen/MachineFrameInfo.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
 #include "llvm/Support/CommandLine.h"
@@ -245,4 +247,94 @@ bool CCVInstrInfo::reverseBranchCondition(
   // nothing -- no extra instruction, no extra predicate.
   Cond[1].setImm(Cond[1].getImm() ? 0 : 1);
   return false;
+}
+
+//===----------------------------------------------------------------------===//
+// PF-73 (1): two-address copies.
+//===----------------------------------------------------------------------===//
+
+cl::opt<bool> llvm::CCVOptBase(
+    "ccv-opt-base", cl::init(false), cl::Hidden,
+    cl::desc("turn every PF-73 optimization off: the code before PF-73"));
+
+static cl::opt<bool> ThreeAddr(
+    "ccv-three-addr", cl::init(true), cl::Hidden,
+    cl::desc("PF-73 (1): commute or convert a two-address form, and a select, "
+             "whose tied source stays live, rather than copy it"));
+
+// Off by default: on the per-lane divergent kernels the select's form moves
+// the issue count by tens of percent either way, through block layout and
+// lowest-PC-first reconvergence rather than through the select itself
+// (pathtrace-spp1 +58% with it, pathtrace -15% without), so it waits for
+// layout that reconverges by construction (CP-124).
+static cl::opt<bool> ThreeAddrSel(
+    "ccv-three-addr-sel", cl::init(false), cl::Hidden,
+    cl::desc("PF-73 (1): a select whose false arm stays live becomes sel"));
+
+static unsigned threeAddrTwin(unsigned Opc) {
+  switch (Opc) {
+  case CCV::C_FADD: return CCV::FADD;
+  case CCV::C_FMUL: return CCV::FMUL;
+  case CCV::C_FMIN: return CCV::FMIN;
+  case CCV::C_FMAX: return CCV::FMAX;
+  case CCV::C_SHLI: return CCV::SHLI;
+  case CCV::C_SHRI: return CCV::SHRI;
+  case CCV::C_SRAI: return CCV::SRAI;
+  case CCV::PSEUDO_PMOV: return CCV::PSEUDO_SEL;
+  default: return 0;
+  }
+}
+
+/// isCommutable is set only on the PF-73 float forms; with the optimization
+/// off they do not commute, as before it.
+bool CCVInstrInfo::findCommutedOpIndices(const MachineInstr &MI,
+                                         unsigned &SrcOpIdx1,
+                                         unsigned &SrcOpIdx2) const {
+  if (threeAddrTwin(MI.getOpcode()) && !ccvOptOn(ThreeAddr))
+    return false;
+  return TargetInstrInfo::findCommutedOpIndices(MI, SrcOpIdx1, SrcOpIdx2);
+}
+
+/// The two-address pass calls this when the tied source is live past MI, where
+/// it would otherwise copy the source. Every compressed form ISel picks
+/// outright has a three-address twin, and a select whose false arm stays live
+/// becomes `sel`. The twin is never compressed afterwards: its destination
+/// differs from its source, since the source is still live.
+MachineInstr *CCVInstrInfo::convertToThreeAddress(MachineInstr &MI,
+                                                  LiveVariables *LV,
+                                                  LiveIntervals *LIS) const {
+  unsigned Twin = threeAddrTwin(MI.getOpcode());
+  if (!Twin || !ccvOptOn(ThreeAddr))
+    return nullptr;
+  if (MI.getOpcode() == CCV::PSEUDO_PMOV && !ccvOptOn(ThreeAddrSel))
+    return nullptr;
+  auto use = [](const MachineOperand &MO, bool Kill = true) {
+    return MachineOperand::CreateReg(MO.getReg(), false, false,
+                                     Kill && MO.isKill(), false, MO.isUndef());
+  };
+  const MachineOperand &Dst = MI.getOperand(0);
+  MachineInstrBuilder B =
+      BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), get(Twin))
+          .addReg(Dst.getReg(), RegState::Define | getDeadRegState(Dst.isDead()));
+  switch (MI.getOpcode()) {
+  case CCV::PSEUDO_PMOV: // rd, false, cond, a -> rd, cond, a, false
+    B.add(use(MI.getOperand(2))).add(use(MI.getOperand(3)))
+        .add(use(MI.getOperand(1)));
+    break;
+  case CCV::C_SHLI: case CCV::C_SHRI: case CCV::C_SRAI: // rd, rs, imm
+    B.add(use(MI.getOperand(1))).addImm(MI.getOperand(2).getImm());
+    break;
+  default: // rd, a, b -> rd, a, b, a (rs2 unread, as the selected forms tie it)
+    B.add(use(MI.getOperand(1))).add(use(MI.getOperand(2)))
+        .add(use(MI.getOperand(1), /*Kill=*/false));
+    break;
+  }
+  MachineInstr *NewMI = B;
+  if (LV)
+    for (const MachineOperand &MO : MI.operands())
+      if (MO.isReg() && MO.getReg().isVirtual() && (MO.isKill() || MO.isDead()))
+        LV->replaceKillInstruction(MO.getReg(), MI, *NewMI);
+  if (LIS)
+    LIS->ReplaceMachineInstrInMaps(MI, *NewMI);
+  return NewMI;
 }

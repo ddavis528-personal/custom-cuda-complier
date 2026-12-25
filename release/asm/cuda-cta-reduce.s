@@ -7,8 +7,7 @@ _Z10cta_reducePKjPj:
 	movi r0, 2
 	ld.global r2, [r0 + 36]
 	srd r0, 0
-	mov r1, r0
-	shl r1, 2
+	shl r1, r0, 2
 	add r3, r2, r1
 	movi r2, 0
 	ld.global r3, [#0, r3, 0, 0]
@@ -35,7 +34,7 @@ LBB0_3:
 	movi r2, 256
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_5:
 	movi r2, 31
@@ -46,7 +45,7 @@ LBB0_5:
 	movi r2, 128
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_7:
 	movi r2, 15
@@ -57,7 +56,7 @@ LBB0_7:
 	movi r2, 64
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_9:
 	movi r2, 7
@@ -68,7 +67,7 @@ LBB0_9:
 	movi r2, 32
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_11:
 	movi r2, 3
@@ -79,7 +78,7 @@ LBB0_11:
 	movi r2, 16
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_13:
 	movi r2, 1
@@ -90,7 +89,7 @@ LBB0_13:
 	movi r2, 8
 	ld.shared r2, [r2, r0, 1, 0]
 	ld.shared r3, [r1 + 0]
-	add r2, r3, r2
+	add r2, r3
 	st.shared r2, [r1 + 0]
 LBB0_15:
 	movi r2, 0
@@ -101,16 +100,16 @@ LBB0_15:
 	movi r3, 4
 	ld.shared r3, [r3, r0, 1, 0]
 	ld.shared r4, [r1 + 0]
-	add r3, r4, r3
+	add r3, r4
 	st.shared r3, [r1 + 0]
 LBB0_17:
 	bar.arrive 0
 	bar.wait 0
 	movi r3, 2
 	ld.global r3, [r3 + 44]
-	add r1, r3, r1
+	add r1, r3
 	ld.shared r2, [r2 + 0]
-	add r0, r2, r0
+	add r0, r2
 	st.global r0, [#1, r1, 0, 0]
 	exit
 Lfunc_end0:

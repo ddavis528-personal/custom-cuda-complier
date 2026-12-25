@@ -1,0 +1,18 @@
+# syu_barcount1: test/syu-barcount1.s: one CTA of 4 warps, by hand (TI-862 (3)).
+# SA-23 (1): bar.init 1, 1 and every warp's 32 lanes arrive at once, so one
+# arrive completes 32 phases (k = 32) and barrier 1 ends at Epoch 128 (AR 564's
+# worst case for the 31-cycle hold). Barrier 2 (default rule) orders the .shared
+# slots (100 + t) before each warp reads the next warp's: out[t] at 0x60000 + 4t.
+# Under ccv-sim -ccv-test-bar-count-drop barrier 1 ends at Epoch 4.
+# ccv-sim kernel.bin -threads 128 -cta -ctaid 0 -barriers 3 -shared-bytes 512; no launch block,
+# no pokes; the warps' records are oracle.jsonl, oracle.1.jsonl, ... Words and final
+# epochs checked exactly (export-kernels.py); barriers_end: #0 0, #1 128, #2 1.
+threads 128
+warps 4
+ctas 1
+# F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
+frame 0
+# By hand, no .ccv_kinfo: barrier IDs 0-2.
+shared 512
+barriers 3
+cta 0

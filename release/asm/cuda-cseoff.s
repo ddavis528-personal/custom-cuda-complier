@@ -50,13 +50,11 @@ _Z6cseoffPhPi:
 	ld.global r6, [r0 + 44]
 	movi r2, 1
 	call r14, _Z4maskii
-	mov r0, r4
-	shl r0, 12
+	shl r0, r4, 12
 	add r6, r0
 	add r0, r6, 400
 	st.global r1, [#1, r0, 0, 0]
-	mov r0, r4
-	shl r0, 9
+	shl r0, r4, 9
 	add r2, r3, r0
 	and r0, r4, 7
 	add r3, r0, 1

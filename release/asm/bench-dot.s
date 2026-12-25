@@ -22,42 +22,38 @@ _Z3dotPfPKfS1_i:
 	ld.global r4, [#1, r4, 0, 0]
 	fmul r4, r3
 LBB0_2:
-	mov r3, r1
-	shl r3, 2
+	shl r3, r1, 2
 	st.shared r4, [r3 + 0]
 	bar.arrive 0
 	bar.wait 0
 	setp.lt.u p0, r2, 2
-	@!p0 bra LBB0_3
-LBB0_7:
-	setp.eq p0, r1, 0
-	@p0 bra LBB0_8
-	exit
+	@!p0 bra LBB0_6
 LBB0_3:
-	mov r4, r2
-	bra.short LBB0_4
-LBB0_6:
+	setp.eq p0, r1, 0
+	@p0 bra LBB0_4
+	exit
+LBB0_8:
 	bar.arrive 0
 	bar.wait 0
 	setp.lt.u p0, r2, 4
 	mov r2, r4
-	@p0 bra LBB0_7
-LBB0_4:
-	shr r4, 1
+	@p0 bra LBB0_3
+LBB0_6:
+	shr r4, r2, 1
 	setp.le.u p0, r4, r1
-	@p0 bra LBB0_6
+	@p0 bra LBB0_8
 	add r5, r4, r1
 	shl r5, 2
 	ld.shared r5, [r5 + 0]
 	ld.shared r6, [r3 + 0]
-	fadd r5, r6
-	st.shared r5, [r3 + 0]
-	bra.short LBB0_6
-LBB0_8:
+	fadd r6, r5
+	st.shared r6, [r3 + 0]
+	bra.short LBB0_8
+LBB0_4:
 	shl r0, 2
 	movi r1, 2
 	ld.global r1, [r1 + 36]
-	add r0, r1, r0
+	add r0, r1
 	movi r1, 0
 	ld.shared r1, [r1 + 0]
 	st.global r1, [#0, r0, 0, 0]

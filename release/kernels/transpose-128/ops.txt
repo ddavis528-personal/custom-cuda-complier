@@ -1,4 +1,4 @@
-# transpose-128: opcodes issued over the launch's 4 CTAs of four warps, by ccv-sim's names; 3904 issue groups
+# transpose-128: opcodes issued over the launch's 4 CTAs of four warps, by ccv-sim's names; 3584 issue groups
 ADD                32
 ADDI               256
 ADDI_P             32
@@ -9,10 +9,9 @@ C_ADD              544
 C_BAR_ARRIVE       16
 C_BAR_WAIT         16
 C_EXIT             16
-C_MOV              592
+C_MOV              272
 C_NEG              16
-C_SHLI             336
-C_SHRI             32
+C_SHLI             48
 C_SUB              32
 LD_GLOBAL          256
 LD_GLOBAL_P        16
@@ -31,6 +30,8 @@ SETP_LE_U_NP       32
 SETP_LT_U_NP       32
 SETP_LT_U_NPI      256
 SHFL_IDX           80
+SHLI               288
+SHRI               32
 SRD                32
 ST_GLOBAL_SLOT     128
 ST_SHARED_IDX      128

@@ -20,14 +20,13 @@ _Z11vadd16_loopPsPKsS1_i:
 	setp.le.u p0, r8, r1
 	@p0 bra LBB0_2
 LBB0_1:
-	mov r9, r1
-	shl r9, 1
+	shl r9, r1, 1
 	add r10, r4, r9
 	ld.global.u16 r13, [r5, r10, 0, 0]
 	add r10, r2, r9
 	ld.global.u16 r12, [r3, r10, 0, 0]
 	add r13, r12, r13
-	add r9, r6, r9
+	add r9, r6
 	st.global.16 r13, [r7, r9, 0, 0]
 	add r1, r0
 	setp.lt.u p0, r1, r8

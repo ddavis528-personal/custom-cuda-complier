@@ -1,18 +1,19 @@
-# rope-diverged: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 406 issue groups
-ADD                40
+# rope-diverged: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 400 issue groups
+ADD                26
 ADD_P              4
 BRA_PRED           30
-C_ADD              40
+C_ADD              54
 C_ADDI             12
 C_BRA              10
 C_EXIT             2
-C_FMUL             12
-C_MOV              12
+C_FMUL             6
+C_MOV              6
 C_MUL_LO           6
-C_SHLI             26
+C_SHLI             24
 C_SHRI             2
 FFMA_ACC_F0        6
 FFMA_F0            6
+FMUL               6
 FNEG_F0            6
 LD_GLOBAL          12
 LD_GLOBAL_P        12
@@ -28,6 +29,7 @@ SETP_LE_U_NP       8
 SETP_LT_NPI        4
 SETP_LT_U_NP       6
 SHFL_IDX           16
+SHLI               2
 SRD                6
 ST_GLOBAL_SLOT     12
 ST_LOCAL           12

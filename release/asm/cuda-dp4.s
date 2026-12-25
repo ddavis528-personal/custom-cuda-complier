@@ -12,7 +12,7 @@ _Z1kPiPKiS1_i:
 	ld.global r3, [r1 + 52]
 	add r3, r0
 	ld.global r1, [r1 + 44]
-	add r0, r1, r0
+	add r0, r1
 	ld.global r0, [#1, r0, 0, 0]
 	ld.global r1, [#2, r3, 0, 0]
 	ld.global r3, [#0, r2, 0, 0]
