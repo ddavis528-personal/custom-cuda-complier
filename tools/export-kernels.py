@@ -1697,6 +1697,197 @@ def export_pathtrace(out, tmp):
     return bad
 
 
+def export_pathtrace_prod(out, tmp):
+    """The path tracer in production form (AR 612, test/pathtrace/kernel-prod.cu:
+    pathtrace.h with PT_PROD): a branch-free min/max slab test, an Aila-Laine
+    while-while traversal that visits the nearer child first, and each warp on
+    an 8 x 4 pixel tile. Exported in two shapes from one image:
+    pathtrace-prod, one warp on a 16 x 16 image, and pathtrace-prod-mw, a CTA
+    of four warps on 32 x 32 (each warp's share of pixels the same), both at 4
+    samples a pixel. Each launch.txt names its warm boundary (F17 (8)): the
+    first instruction of the loop over samples 2-4, found by warm_scan on one
+    warp; the multi-warp form counts each warp's control records from its
+    first issue there, and the boundary must never issue in any warp of the
+    1-spp run. Every pixel and every thread's visit count is checked bit for
+    bit against test/pathtrace/host.c built with PT_PROD; launch.txt alone must
+    reproduce it, and without the module data image it must fail."""
+    import threading
+    D, ACC, VIS, SPP = f"{ROOT}/test/pathtrace", 16, 64, 4
+    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off")
+    subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel-prod.cu", f"{tmp}/pp.ll"],
+                   env=env, check=True, capture_output=True)
+    subprocess.run(["opt", f"-load-pass-plugin={ROOT}/build/CCVLowerKernelArgs.so",
+                    "-passes=function(infer-address-spaces),ccv-lower-kernel-args,"
+                    "function(instcombine,gvn,simplifycfg)",
+                    "-S", f"{tmp}/pp.ll", "-o", f"{tmp}/pp-lowered.ll"], check=True, capture_output=True)
+    subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", "-DPT_PROD", f"-I{D}",
+                    "-o", f"{tmp}/pp-host", f"{D}/host.c", "-lm"], check=True)
+    o = f"{tmp}/pp.o"
+    llc(f"{tmp}/pp-lowered.ll", o)
+    for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
+        subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
+                        f"{tmp}/pp.{sec}"], check=True)
+    entry = next(int(l.split()[0], 16) for l in subprocess.run(
+        ["llvm-nm", o], capture_output=True, text=True, check=True).stdout.splitlines()
+        if " T _Z14pathtrace_prod" in l)
+    src = subprocess.run([sys.executable, f"{ROOT}/tools/ccv-dis.py", JSON,
+                          f"{tmp}/pp.text", "--check"],
+                         capture_output=True, text=True, check=True).stdout
+    image = open(f"{tmp}/pp.text", "rb").read()
+
+    def argv(W, H, NT, spp, with_data=True, replay=None):
+        args = [SIM, f"{tmp}/pp.text", "-entry", hex(entry), "-threads", str(NT),
+                "-max-steps", "2000000000",
+                "-dump", f"{ACC << 16:#x},{12 * W * H},{tmp}/pp.acc",
+                "-dump", f"{VIS << 16:#x},{4 * NT},{tmp}/pp.vis"]
+        if NT > 32:
+            args += ["-cta", "-ctaid", "0"]
+        if replay is not None:                  # launch.txt alone, as TI runs it
+            mem, const = replay
+            if const:
+                args += ["-const-range", f"{const[0]:#x}:{const[1]:#x}"]
+            return args + [x for a, v in mem for x in ("-poke", f"{a:#x}={v}")]
+        if with_data:
+            args += ["-data", f"{tmp}/pp.ccv_data", "-data-info", f"{tmp}/pp.ccv_info"]
+            if os.path.getsize(f"{tmp}/pp.ccv_reloc"):
+                args += ["-data-reloc", f"{tmp}/pp.ccv_reloc"]
+        launch = [(0, NT), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
+                  (48, W), (52, H), (56, spp)]
+        return args + [x for a, v in launch for x in ("-poke", f"{LAUNCH + a:#x}={v}")]
+
+    def result(W, H, NT, rc):
+        if rc:
+            return None
+        acc, vis = open(f"{tmp}/pp.acc", "rb").read(), open(f"{tmp}/pp.vis", "rb").read()
+        return ([" ".join(f"{x:08x}" for x in struct.unpack_from("<3I", acc, 12 * p))
+                 for p in range(W * H)] + [f"v {v}" for v in struct.unpack(f"<{NT}i", vis)])
+
+    def traced(args, NT, warm):
+        """Run with every warp's oracle records through its own FIFO, read
+        concurrently. Returns (rc, warp 0's init record, opcode counts, issue
+        groups, and per warp: [issued at warm, control records and issue
+        groups from its first issue there])."""
+        nw = NT // 32
+        fifos = [f"{tmp}/ppo.jsonl" if w == 0 else f"{tmp}/ppo.{w}.jsonl" for w in range(nw)]
+        for f in fifos:
+            if os.path.exists(f):
+                os.unlink(f)
+            os.mkfifo(f)
+        p = subprocess.Popen(args + ["-oracle", fifos[0]], stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        res = [None] * nw
+
+        def read(w):
+            ops, n, st = collections.Counter(), 0, [False, 0, 0]
+            key = b'"pc":%d,' % warm
+            with open(fifos[w], "rb", buffering=1 << 20) as f:
+                init = json.loads(f.readline())["init"]
+                for line in f:
+                    i = line.find(b'"op":"')
+                    if i < 0:
+                        continue
+                    ops[line[i + 6:line.index(b'"', i + 6)].decode()] += 1
+                    n += 1
+                    if not st[0] and key in line:
+                        st[0] = True
+                    if st[0]:
+                        st[2] += 1
+                        if b'"kind":"advance"' not in line:
+                            st[1] += 1
+            res[w] = (init, ops, n, st)
+        ts = [threading.Thread(target=read, args=(w,)) for w in range(nw)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        rc = p.wait()
+        ops = collections.Counter()
+        for r in res:
+            ops.update(r[1])
+        return rc, res[0][0], ops, sum(r[2] for r in res), [r[3] for r in res]
+
+    # The boundary, from one warp (the same image in both shapes).
+    warm, _, _, warm_bad = warm_scan(argv(16, 16, 32, 1), argv(16, 16, 32, SPP), tmp)
+    bad = 0
+    if warm_bad:
+        print(f"  FAIL  pathtrace-prod: warm boundary: {warm_bad}")
+        return 1
+    for name, W, H, NT in (("pathtrace-prod", 16, 16, 32), ("pathtrace-prod-mw", 32, 32, 128)):
+        nw = NT // 32
+        want = subprocess.run([f"{tmp}/pp-host", str(W), str(H), str(SPP), str(NT)],
+                              capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
+        rc, init, ops, issued, per = traced(argv(W, H, NT, SPP), NT, warm)
+        got = result(W, H, NT, rc)
+        crc, _, _, _, cper = traced(argv(W, H, NT, 1), NT, warm)
+        replayed = result(W, H, NT, subprocess.run(
+            argv(W, H, NT, SPP, replay=(init["mem"], init.get("const"))),
+            capture_output=True).returncode)
+        control = result(W, H, NT, subprocess.run(argv(W, H, NT, SPP, with_data=False),
+                                                  capture_output=True).returncode)
+        res = [s[1] for s in per]
+        groups = [s[2] for s in per]
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        open(f"{d}/kernel.s", "w").write(
+            f"# {name}: test/pathtrace/kernel-prod.cu, compiled; ccv-as source, reassembled\n"
+            f"# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
+            f"# the kernel's entry is {entry:#x}.\n" + src)
+        open(f"{d}/kernel.bin", "wb").write(image)
+        shape = ("one warp" if nw == 1 else
+                 f"one CTA of {nw} warps (-cta -ctaid 0; warp w's records are oracle.<w>.jsonl)")
+        with open(f"{d}/launch.txt", "w") as f:
+            f.write(f"# {name}: the path tracer in production form (AR 612), {shape}.\n"
+                    "# ccv-sim kernel.bin -entry <entry> -threads <T> -const-range <const>,\n"
+                    "# then the pokes: the launch block and the module's relocated data image\n"
+                    "# (the scene). Launch words: 0x20020 acc's window "
+                    f"({ACC:#x}: W*H pixels of three\n# float sums), 0x20028 visits' window "
+                    f"({VIS:#x}: a word a thread), 0x20030 w ({W}),\n# 0x20034 h ({H}), "
+                    f"0x20038 samples a pixel ({SPP}). Warp k renders 8 x 4 tiles k,\n"
+                    f"# k+{nw}, ...; every word must equal what test/pathtrace/host.c "
+                    f"(built -DPT_PROD)\n# prints for '{W} {H} {SPP} {NT}'.\n"
+                    "# warm (FA's F17 (8)): the record pc (code base included) of the first\n"
+                    "# instruction of the loop over samples 2..spp; it never issues in the 1-spp\n"
+                    "# run. A warp's warm region runs from its first issue there to its exit:\n"
+                    f"# {sum(res)} control records (branches, returns, the exit) and "
+                    f"{sum(groups)} issue groups\n# in all" +
+                    (f"; per warp {', '.join(map(str, res))} control records, fewest {min(res)}"
+                     if nw > 1 else "") + ".\n")
+            f.write(f"threads {NT}\n" + (f"warps {nw}\n" if nw > 1 else "") +
+                    f"ctas 1\nentry {entry:#x}\nwarm {warm:#x}\n" + frame_line())
+            if "const" in init:
+                f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
+            f.write("cta 0\n")
+            f.writelines(f"-poke {a:#x}={v}\n" for a, v in init["mem"])
+        with open(f"{d}/ops.txt", "w") as f:
+            f.write(f"# {name}: opcodes issued by {nw} warp{'s' if nw > 1 else ''} of 32 lanes, "
+                    f"by ccv-sim's names; {issued} issue groups\n")
+            f.writelines(f"{n:<18} {c}\n" for n, c in sorted(ops.items()))
+        if got != want:
+            i = next((i for i in range(len(want)) if not got or got[i] != want[i]), 0)
+            print(f"  FAIL  {name}: line {i}: {got[i] if got else 'did not run'}, want {want[i]}")
+            bad = 1
+        elif crc or any(s[0] for s in cper):
+            print(f"  FAIL  {name}: the warm boundary {warm:#x} issues in the 1-spp run (rc {crc})")
+            bad = 1
+        elif not all(s[0] for s in per) or sum(res) < 20000:
+            print(f"  FAIL  {name}: warm region: {sum(res)} control records, under 20000, "
+                  f"or a warp never reached {warm:#x}")
+            bad = 1
+        elif replayed != want:
+            print(f"  FAIL  {name}: launch.txt alone does not reproduce every word")
+            bad = 1
+        elif control == want:
+            print(f"  FAIL  {name}: control: without the data image it still matched")
+            bad = 1
+        else:
+            print(f"  PASS  {name}: {W}x{H} at {SPP} spp on {nw} warp{'s' if nw > 1 else ''}, "
+                  f"bit-exact with the host; {len(ops)} opcodes, {issued} issue groups, warm from "
+                  f"{warm:#x} ({sum(res)} control records" +
+                  (f", fewest in a warp {min(res)}" if nw > 1 else "") +
+                  "); launch.txt alone reproduces it; without the image it fails")
+    return bad
+
+
 def export_frontend(out, tmp):
     """The cut-down compiler front end (AR 609, AR 610, test/frontend): a
     small-C-subset compiler to stack bytecode, single-threaded over the fixed
@@ -1859,6 +2050,7 @@ def main():
         bad |= export_barwait_unarrived(out, tmp)
         bad |= export_syu_sa23(out, tmp)
         bad |= export_pathtrace(out, tmp)
+        bad |= export_pathtrace_prod(out, tmp)
         bad |= export_frontend(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():

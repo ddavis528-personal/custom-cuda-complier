@@ -10,12 +10,12 @@
 # warm (FA's F17 (8)): the record pc (code base included, as the oracle's
 # records carry it; not an offset like entry) of the first instruction of
 # the loop over samples 2..spp. A warp's warm region runs from its first
-# issue there to its exit: 82632 control records (branches, returns,
-# the exit) and 2782768 issue groups.
+# issue there to its exit: 75488 control records (branches, returns,
+# the exit) and 2601525 issue groups.
 threads 32
 ctas 1
 entry 0x0
-warm 0x4ac6
+warm 0x4af6
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 192
 # The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of

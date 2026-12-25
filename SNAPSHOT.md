@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-25-c2b985e
+# Snapshot snapshot-2026-12-25-e9470da
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `c2b985e2e9e4d6f5043ea7ffc7eaab02228faef3`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `e9470da5fe1b13fde527585b107896c4902d4c53`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -24,7 +24,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `c2b985e2e9e4d6f5043ea7ffc7eaab02228faef3` |
+| Source | `ccr-ea1c4e17-tem30u` @ `e9470da5fe1b13fde527585b107896c4902d4c53` |
 | Built | 2026-12-25 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -53,7 +53,7 @@ b989aaf7c443f2f34f15deec100c3fb9f8a1d9863690832c3f7b387b1f446b98  release/asm/cu
 12afa2ef0ff67c8ceac4208bc6771641d730f9b1ac288d91eb8aef3b73078366  release/asm/cuda-divconst.s
 9015411d74710742be2349943699d2cff323c0d1e7deacd980a49b1473c372d8  release/asm/cuda-dp4.s
 d75b4a246415da41b3ac3bb7cd3a759cadbdb3a2d3bcf6d13e208aa5e4c807fd  release/asm/cuda-frame-escape.s
-c86e10417010d6f4e0a08c39a88852945372bee1e213341cb0fdd14b1325a079  release/asm/cuda-fused.s
+e5d709f3afc10b57b805baa74b515634c30f3148f70e4b57a1be8111c05acd09  release/asm/cuda-fused.s
 485daae7e6709bb90ef566adeb41d7df0a5016f47982e36f2941d7dd88b7a53e  release/asm/cuda-gemv.s
 1c4cf794e4d67f83587871040308a9540e2de7b6369737ca0ddd161a306abebc  release/asm/cuda-gemv8.s
 5461f0be78ab65ed6b09647b85ee976ba278fb464be50bf7abf8c102fd95c8ff  release/asm/cuda-globals.s
@@ -76,11 +76,11 @@ fbe2d4fff6222ca9a081338ac3a6829a3d9a225b81e5f403b4e8e7d6e72edd90  release/asm/cu
 013f5838f7143fd3fa6d58f0c0c79cc9a681e4634f5a9299f816e748edd3165a  release/bench/bench.json
 ab481477a2d2d1ae6f47c09c8cbe144533572942fd2c6a691b29b62ccf2c5ee7  release/bench/bench.txt
 b75b80e31a223cb17ae8a86993cc7275b6b63ae5a9609214ebd633e5cd6e08df  release/bench/sweep-coremark.txt
-0529582a0572b0828fefa8b9e57ba448529f16369affe535b1acbb20816662de  release/bench/sweep-decode.txt
+b16e7a43a47f19c90f849ce77150a7ce5fdb496f2127edf7b2f118658beb8817  release/bench/sweep-decode.txt
 7c63429b378c2b09c0b89e7b3ef253b0f6625e99e0c5db8f3d555026139721ba  release/bench/sweep-frames.txt
 28c14ebc8397a6ec18b69bcb5ebe93a64c94cd04b97c971dd526f78ff72f423b  release/bench/sweep-tiles.txt
 07f285859cc3fe3e2e2bf10026087fc264c09c311394fc98809ad9a400ff8dea  release/bin/ccv-sim
-4780c9c0bfe8a670deafc2bedb90e03b9b14bb1929de3e0862c49f6efc50d045  release/bin/ccv-sim.txt
+1d0908d8f7b476119287f05074b8889b01b52cc6545fce4e5f3b5a77e9646eb7  release/bin/ccv-sim.txt
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels/barphase/kernel.s
 bba1713fcb75c73e94204837f13ea41e6377aaea8596fd2a1f00a4270b6b4430  release/kernels/barphase/launch.txt
@@ -217,14 +217,22 @@ e8488d2a08c570cfac4bb4dd1f450722146bbc41ce81fc123fa15f34c634122c  release/kernel
 fe62f86b95cf538c4d0a64da189da2dc05bf0a9bbbac84387ae3e038a4537a3a  release/kernels/m0spm128/kernel.o
 f3702b9ec6b6647dce36bc5405271d06864aeca4a58b6a89287a0bb40539ae78  release/kernels/m0spm128/kernel.s
 03d92323a4925116f40af0c3493d4338331ce73c00716f0b9785314bc12272ad  release/kernels/m0spm128/launch.txt
-b97102c85dcfae9577a24a3c74e111de8303c35b1eb21e74ea748f13f97c7025  release/kernels/pathtrace-spp1/kernel.bin
-3b6736de7e12b5749a40ecdfcc03e95783136be97407a72a2fcd216dbecdd72d  release/kernels/pathtrace-spp1/kernel.s
+37cec4787c35ad4ee2d42687d003ac6139f3c70edea76558225fa487b851ddf2  release/kernels/pathtrace-prod-mw/kernel.bin
+9c22a6204687989b362eb26d01d015b7fa0617c76912ff3269c622196c7c5563  release/kernels/pathtrace-prod-mw/kernel.s
+26491923ad6c527e74615ccb5286029d96229a97746a46debf2ce7341b2e7a56  release/kernels/pathtrace-prod-mw/launch.txt
+cf415fcfc52ca33f2190fdc67a84f50214f5c49ebd8e89ece4fec6e5282c06b0  release/kernels/pathtrace-prod-mw/ops.txt
+37cec4787c35ad4ee2d42687d003ac6139f3c70edea76558225fa487b851ddf2  release/kernels/pathtrace-prod/kernel.bin
+ec1e43b8d4c74d20f189e4cd61c096d45a16575d9698cea1d8d3a828b2d29b9e  release/kernels/pathtrace-prod/kernel.s
+720bc83fff9198b782e6eed2cc21b16b0d6eda25c73b4a15784ec5020ea4aa28  release/kernels/pathtrace-prod/launch.txt
+6761b5aa312f47c07e01f9685dda232228890ca390f2148ef8a54e549735fc39  release/kernels/pathtrace-prod/ops.txt
+279c33c759f84857911022f601540e5d0a5908f2cb6911c098ca028dd98ab0ad  release/kernels/pathtrace-spp1/kernel.bin
+a700f39813bae71d0d1eedc245459bb666923ee8eb4d0cb853268a73305d9965  release/kernels/pathtrace-spp1/kernel.s
 3345140e428bc707f6973f6c399eb1007eb793f7cfe1573e22f5356a3d27ad6e  release/kernels/pathtrace-spp1/launch.txt
-577b48c5ab278c2a695445a6c0e249f5b46ea30fa9664e02e8b58e4d090f42e5  release/kernels/pathtrace-spp1/ops.txt
-b97102c85dcfae9577a24a3c74e111de8303c35b1eb21e74ea748f13f97c7025  release/kernels/pathtrace/kernel.bin
-4d248c6b65f28a1236b95713612365316947734a920ac3fa2fdddcfde8898d1c  release/kernels/pathtrace/kernel.s
-a3d9a74a8d005e0b7eb041330d34e39d7fd0fc64b2410ae5f910a298c88fc96d  release/kernels/pathtrace/launch.txt
-5fe57ca64fa69c4dbb1b804e9806e4af8682508b8b789f782119fef4b04a5dcb  release/kernels/pathtrace/ops.txt
+7d7f4476f0dcfd39b2069a2b495d78d5363a3a258e63d38231d7aa0559661978  release/kernels/pathtrace-spp1/ops.txt
+279c33c759f84857911022f601540e5d0a5908f2cb6911c098ca028dd98ab0ad  release/kernels/pathtrace/kernel.bin
+8adb129c7deed5ee1795c264028ace5e918f88019d770ad0aa976a9cf0f6ffe2  release/kernels/pathtrace/kernel.s
+970536cbf5bae33af72a3269040d757a0e93037a14d41cc06b11ab11c3b153a6  release/kernels/pathtrace/launch.txt
+6047bf59fbc778b092f9bee8e81fb6e8d4e10742c80aec3594ab6a3eb411c48d  release/kernels/pathtrace/ops.txt
 ea24d9bc80fc1d00dfa98f09e19692601e5f193fa85d8d813f869c3edbfa06c3  release/kernels/rope-diverged-128/kernel.bin
 b88ac1d3d851844e69a90fbce443011eed3b21c8810dea3eecf33e5af8e1187e  release/kernels/rope-diverged-128/kernel.s
 cd6e4dd7ad4b66dec0f8fe36db37284e23f73b7fcddc276bc1b5d23abc6e8db6  release/kernels/rope-diverged-128/launch.txt
@@ -296,5 +304,5 @@ b5d939c29f9587bcbe177a7f125eba4f4184ab3e971a7053d451049323c6f285  release/kernel
 ae0f5db3387e19927bc77bbed19717e25291cdd07d6ffb636216a7b687af386f  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 2fc89097566002c110c5a04fb8106ea56bf839b7a224c287086fb673768983b8  release/kernels/vadd16_loop-128/ops.txt
-3b84125d96fc12c284f0809d0c99599c788a778024728fa118153516ecbcf919  release/verify.log
+7ed24dca487ffb3b19d85c54c7ca4d66229b95f40f486fab1fbe6502d0848dea  release/verify.log
 ```

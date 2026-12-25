@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -225,8 +225,10 @@ checked 460 instructions
   PASS  syu_barcount1: one CTA of 4 warps, 128 words and 3 final epochs exact; 11 opcodes, 60 issue groups; the control (drops an arrive's lanes past the nth) ends with epochs [0, 4, 1]
   PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 13 opcodes, 33 issue groups; the control (lets a met bar.init carry arrivals past the nth) deadlocks
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
-  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 83 opcodes, 3224655 issue groups, warm from 0x4ac6 (82632 control records); launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 80 opcodes, 689439 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 3045804 issue groups, warm from 0x4af6 (75488 control records); launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 82 opcodes, 734918 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 91 opcodes, 4036579 issue groups, warm from 0x4d70 (110034 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 91 opcodes, 15967967 issue groups, warm from 0x4d70 (438027 control records, fewest in a warp 94111); launch.txt alone reproduces it; without the image it fails
   PASS  frontend: 4 files on 1 thread, bit-exact with the host; 69 opcodes, 584515 issue groups, warm from 0x4b42 (88389 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
@@ -281,11 +283,14 @@ checked 460 instructions
   PASS  control -ccv-test-no-sized is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x1744  lanes=000000f8  addr=0  cta=0 warp=0
   PASS  no narrow access shares its data register with its address (control -ccv-test-narrow-data-shared: 13 sites)
   BVH path tracer (AR 608, F-227, F-228)
-  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1501592 issue groups, SIMT efficiency 17.0%, 9138 divergent controls)
-  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (3068523 issue groups, SIMT efficiency 33.4%, 12910 divergent controls)
-  PASS  control -ccv-test-pred-slot-sharing is caught: 13 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
+  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1499581 issue groups, SIMT efficiency 17.0%, 9923 divergent controls)
+  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (2989373 issue groups, SIMT efficiency 34.0%, 13734 divergent controls)
+  PASS  control -ccv-test-pred-slot-sharing is caught: 10 of 288 words wrong; first line 32: 00000000 00000010 00000000, want 00000000 00000000 00000000
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
-  PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 23
+  PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 22
+  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (2124660 issue groups, SIMT efficiency 10.6%, 10748 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (1914742 issue groups, SIMT efficiency 11.7%, 10129 divergent controls)
+  PASS  the production slab test is 48 fmin/fmax; control -ccv-test-fminmax-libcall is caught: compile failed: LLVM ERROR: CCV: a call to the library function fmaxf, which this module does not define (F-21)
   compiler front end (AR 609, F-231)
   PASS  front end: host and independent reference agree on all 8 files' code and results (256 compiles, none rejected)
   PASS  control: the reference without constant folding is caught
@@ -315,7 +320,7 @@ checked 460 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 234 findings and 102 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 236 findings and 102 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings

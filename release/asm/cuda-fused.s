@@ -34,11 +34,10 @@ _Z5fusedPfPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_fi:
 	ld.global r3, [#5, r3, 0, 0]
 	ffma.f0 r2, r2, r4, r3
 	movi r3, 0
-	setp.lt.f p0, r3, r2
-	@p0 mov r3, r2
+	fmax r2, r3
 	ld.global r0, [r0 + 36]
 	add r0, r1
-	st.global r3, [#0, r0, 0, 0]
+	st.global r2, [#0, r0, 0, 0]
 LBB0_2:
 	exit
 Lfunc_end0:

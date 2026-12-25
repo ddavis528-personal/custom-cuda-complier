@@ -30,6 +30,10 @@ static constexpr unsigned AS_CONST  = 4;
 // back, whose chwidths a diverged warp then faults on (F-197, F-199).
 // F-227's control: the unordered FP relations reach the selector, which takes
 // their codes as the unsigned integer compares, as before F-227.
+static cl::opt<bool> TestFMinMaxLibcall(
+    "ccv-test-fminmax-libcall", cl::Hidden,
+    cl::desc("leave fminnum/fmaxnum expanded into libm calls, as before F-232, "
+             "to test that it is caught"));
 static cl::opt<bool> TestFpUnsignedCC(
     "ccv-test-fp-unsigned-cc", cl::init(false), cl::Hidden,
     cl::desc("select float compares by condition code alone (before F-227)"));
@@ -129,6 +133,15 @@ CCVTargetLowering::CCVTargetLowering(const TargetMachine &TM,
   setOperationAction(ISD::BR_CC, MVT::f32, Expand);
   setOperationAction(ISD::SELECT_CC, MVT::f32, Expand);
   setOperationAction(ISD::SELECT, MVT::f32, Legal);
+  // fminf and fmaxf are minNum and maxNum (O-56: a NaN operand gives the
+  // other), which is ISD::FMINNUM/FMAXNUM; FMIN and FMAX select them. The
+  // default action expands them into calls to libm's fminf/fmaxf, which a
+  // module never defines (F-21), so the production tracer's slab test (AR 612)
+  // did not compile (F-232). Its control leaves them expanded.
+  if (!TestFMinMaxLibcall) {
+    setOperationAction(ISD::FMINNUM, MVT::f32, Legal);
+    setOperationAction(ISD::FMAXNUM, MVT::f32, Legal);
+  }
   // A compare or select on 16-bit values is done at 32 bits. The compare's
   // operand class is GPR, so CCVInsertChwidth would widen a GPR16 operand
   // first, which zero-extends (O-38) and so gets a signed compare wrong;

@@ -19,6 +19,13 @@
 # pixels at 32 threads); -ccv-test-fp-unsigned-cc selects the unordered float
 # compares as unsigned integer ones, as before F-227, and the box test, which
 # is `!(t0 <= t1)`, then misses.
+#
+# The production form (AR 612, kernel-prod.cu: pathtrace.h with PT_PROD; the
+# branch-free slab test, the while-while traversal, warps on 8 x 4 tiles) is
+# checked the same way, bit for bit against host.c built with PT_PROD, on one
+# warp and on a CTA of two (-cta). Its slab test must compile to fmin and fmax
+# (F-232); control -ccv-test-fminmax-libcall leaves them calls to libm's
+# fminf and fmaxf, which no module defines, and must not compile.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -27,24 +34,28 @@ W=16 H=16 SPP=2
 
 python3 "$D/gen-scene.py" > "$TMP/scene_data.h" && cmp -s "$TMP/scene_data.h" "$D/scene_data.h" ||
   { echo "  FAIL  $D/scene_data.h is not what gen-scene.py writes"; exit 1; }
-CCV_CFLAGS="-Itest/bench -I$D -ffp-contract=off" \
-  ./tools/cuda-to-ir.sh "$D/kernel.cu" "$TMP/k.ll" >/dev/null 2>"$TMP/cc.err" ||
-  { echo "  FAIL  kernel.cu did not compile: $(head -1 "$TMP/cc.err")"; exit 1; }
-opt -load-pass-plugin=build/CCVLowerKernelArgs.so \
-    -passes='function(infer-address-spaces),ccv-lower-kernel-args,function(instcombine,gvn,simplifycfg)' \
-    -S "$TMP/k.ll" -o "$TMP/kl.ll" 2>/dev/null || { echo "  FAIL  the kernel did not lower"; exit 1; }
-cc -O1 -ffp-contract=off -fno-math-errno -I"$D" -o "$TMP/host" "$D/host.c" -lm 2>/dev/null ||
+for k in kernel kernel-prod; do
+  CCV_CFLAGS="-Itest/bench -I$D -ffp-contract=off" \
+    ./tools/cuda-to-ir.sh "$D/$k.cu" "$TMP/$k.ll" >/dev/null 2>"$TMP/cc.err" ||
+    { echo "  FAIL  $k.cu did not compile: $(head -1 "$TMP/cc.err")"; exit 1; }
+  opt -load-pass-plugin=build/CCVLowerKernelArgs.so \
+      -passes='function(infer-address-spaces),ccv-lower-kernel-args,function(instcombine,gvn,simplifycfg)' \
+      -S "$TMP/$k.ll" -o "$TMP/$k-l.ll" 2>/dev/null || { echo "  FAIL  $k did not lower"; exit 1; }
+done
+cc -O1 -ffp-contract=off -fno-math-errno -I"$D" -o "$TMP/host-kernel" "$D/host.c" -lm 2>/dev/null &&
+cc -O1 -ffp-contract=off -fno-math-errno -DPT_PROD -I"$D" -o "$TMP/host-kernel-prod" "$D/host.c" -lm 2>/dev/null ||
   { echo "  FAIL  the host reference did not build"; exit 1; }
+K=kernel
 
-run() {  # run NT [ccv-llc flags]: "ok GROUPS SIMT DIVERGENT" or what went wrong
+run() {  # run NT [ccv-llc flags]: "ok GROUPS SIMT DIVERGENT" or what went wrong; $K is the kernel
   local nt=$1; shift
-  build/ccv-llc "$TMP/kl.ll" -o "$TMP/k.o" -obj "$@" 2>"$TMP/llc.err" ||
+  build/ccv-llc "$TMP/$K-l.ll" -o "$TMP/k.o" -obj "$@" 2>"$TMP/llc.err" ||
     { echo "compile failed: $(head -1 "$TMP/llc.err")"; return; }
   for s in text ccv_data ccv_reloc ccv_info; do
     llvm-objcopy -O binary --only-section=.$s "$TMP/k.o" "$TMP/$s.bin" || return
   done
-  local entry; entry=$(llvm-nm "$TMP/k.o" | awk '/ T _Z9pathtrace/ {print "0x"$1}')
-  "$TMP/host" $W $H $SPP "$nt" > "$TMP/want"
+  local entry; entry=$(llvm-nm "$TMP/k.o" | awk '/ T _Z[0-9]*pathtrace/ {print "0x"$1}')
+  "$TMP/host-$K" $W $H $SPP "$nt" > "$TMP/want"
   python3 - "$TMP" "$entry" $W $H $SPP "$nt" <<'PY'
 import os, re, struct, subprocess, sys
 tmp, entry = sys.argv[1], sys.argv[2]
@@ -52,7 +63,7 @@ W, H, SPP, NT = map(int, sys.argv[3:7])
 ACC, VIS = 16, 64
 a = ["build/ccv-sim", f"{tmp}/text.bin", "-entry", entry, "-threads", str(NT),
      "-data", f"{tmp}/ccv_data.bin", "-data-info", f"{tmp}/ccv_info.bin",
-     "-max-steps", "400000000", "-counters",
+     "-max-steps", "400000000", "-counters"] + (["-cta"] if NT > 32 else []) + [
      "-poke", f"0x20000={NT}", "-poke", "0x20018=256",
      "-poke", f"0x20020={ACC}", "-poke", "0x20024=0", "-poke", f"0x20028={VIS}", "-poke", "0x2002c=0",
      "-poke", f"0x20030={W}", "-poke", f"0x20034={H}", "-poke", f"0x20038={SPP}",
@@ -106,7 +117,7 @@ done
 # F-228 on the assembly: no pred-spill cell (slot + 4i for each predicate i of
 # the mask) is a GPR-spill cell.
 overlap() {
-  build/ccv-llc "$TMP/kl.ll" -o "$TMP/k.s" "$@" 2>/dev/null || { echo x; return; }
+  build/ccv-llc "$TMP/kernel-l.ll" -o "$TMP/k.s" "$@" 2>/dev/null || { echo x; return; }
   python3 - "$TMP/k.s" <<'PY'
 import re, sys
 pred, gpr = set(), set()
@@ -128,5 +139,28 @@ elif [ "$np" -gt 0 ] && [ "$no" = 0 ] && [ "$co" -gt 0 ]; then
   echo "  PASS  no predicate spill shares a GPR spill's cell ($np pred cells, $ng GPR cells); control -ccv-test-pred-slot-sharing shares $co"
 else
   echo "  FAIL  pred and GPR spill cells: $np, $ng, $no shared; under the control $cp, $cg, $co shared"; fail=1
+fi
+# The production form (AR 612): one warp and a CTA of two, bit for bit.
+K=kernel-prod
+for nt in 32 64; do
+  out=$(run $nt)
+  read -r tag g s d <<< "$out"
+  if [ "$tag" != ok ]; then
+    echo "  FAIL  production tracer on $nt threads: $out"; fail=1
+  elif [ "$d" -gt 0 ]; then
+    echo "  PASS  production tracer, ${W}x$H at $SPP spp on $nt threads ($((nt / 32)) warps): every pixel and visit count bit-exact with the host ($g issue groups, SIMT efficiency $s%, $d divergent controls)"
+  else
+    echo "  FAIL  production tracer on $nt threads does not diverge ($s% SIMT efficiency, $d divergent controls)"; fail=1
+  fi
+done
+# F-232: the slab test is fmin and fmax, and without them it does not compile.
+nmm=$(build/ccv-llc "$TMP/kernel-prod-l.ll" -o - 2>/dev/null | grep -cE '\bf(min|max)\b')
+out=$(run 32 -ccv-test-fminmax-libcall)
+if [ "${nmm:-0}" -lt 24 ]; then
+  echo "  FAIL  the production slab test compiled to ${nmm:-0} fmin/fmax, want at least 24"; fail=1
+elif [[ "$out" == "compile failed"* ]]; then
+  echo "  PASS  the production slab test is $nmm fmin/fmax; control -ccv-test-fminmax-libcall is caught: $out"
+else
+  echo "  FAIL  control -ccv-test-fminmax-libcall: $out"; fail=1
 fi
 exit $fail

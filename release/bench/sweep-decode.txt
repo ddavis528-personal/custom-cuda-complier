@@ -3,19 +3,19 @@
   ------------------------------------------------------------
   gemv              202     6240       2       6/7       2%
   gemv8             202     6240       2       6/7       2%
-  fused NT=1         24      640       0       3/5      25%
-  fused NT=4         36      976       0       3/8      25%
-  fused NT=8         52     1424       0      3/12      25%
-  fused NT=16        86     2384       0      3/20      27%
+  fused NT=1         23      624       0       3/5      26%
+  fused NT=4         35      960       0       3/8      26%
+  fused NT=8         51     1408       0      3/12      25%
+  fused NT=16        85     2368       0      3/20      27%
 
   ...and the same fused chain as a grid-stride LOOP, which is how one is
   actually written. The bases become loop-invariant, so they are hoisted
   and have to stay live across the loop instead of for two instructions:
   ------------------------------------------------------------
-  loop NT=1          30      800       0       4/7      20%
-  loop NT=4          42     1136       0      4/10      21%
-  loop NT=8          58     1584       0      4/14      22%
-  loop NT=16         92     2544       0      4/22      25%
+  loop NT=1          28      752       0       4/7      21%
+  loop NT=4          40     1088       0      4/10      22%
+  loop NT=8          56     1536       0      4/14      23%
+  loop NT=16         90     2496       0      4/22      26%
 
   For contrast, the same two columns on the GEMM this was compared against:
   ------------------------------------------------------------
@@ -44,7 +44,7 @@
   and loop NT=16 spilled 9 transfers on top of 114 instructions -- the one
   shape measured here where a warp-uniform register file would have removed
   essentially all of the traffic. At 8 bytes the form reaches all sixteen, and
-  that row is 92 instructions with NO spill traffic at all.
+  that row is 90 instructions with NO spill traffic at all.
 
   So the honest reading now: uniform pressure in this corpus costs INSTRUCTIONS
   and not spills. That is a real weakening of the measured case for a
