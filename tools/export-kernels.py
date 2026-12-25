@@ -26,10 +26,15 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py [--base] <out-dir>   (exit 1 if any kernel's results are wrong)
+Usage: export-kernels.py [--base] [--layout-log FILE] <out-dir>
+       (exit 1 if any kernel's results are wrong)
 
 --base compiles with every PF-73 optimization off (-ccv-opt-base), the code
 before AR 619 (c), for the base twins (tools/check-base-twins.py).
+
+--layout-log FILE appends each compile's reconvergence-layout report
+(-ccv-layout-report, AR 623) to FILE, one line a function, for
+tools/check-layout.py.
 """
 import collections, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
@@ -47,6 +52,7 @@ KINFO = [(0, 0)]                   # the last compile's kernel: .shared bytes, b
 # PF-73 (AR 619 (c)): --base compiles every kernel with -ccv-opt-base, the code
 # before PF-73's optimizations, for the -base twin set beside the optimized one.
 LLC_EXTRA = []
+LAYOUT_LOG = [None]                # AR 623: --layout-log's file
 
 
 def kinfo(o):
@@ -64,8 +70,14 @@ def kinfo(o):
 def llc(ll, o, *flags):
     """ccv-llc, as every export compiles, keeping the kernel's frame extent and
     its .ccv_kinfo entry (an export is one kernel)."""
+    report = ["-ccv-layout-report"] if LAYOUT_LOG[0] else []
     r = subprocess.run([f"{ROOT}/build/ccv-llc", ll, "-o", o, "-obj", "-ccv-frame-stats",
-                        *LLC_EXTRA, *flags], check=True, capture_output=True, text=True)
+                        *report, *LLC_EXTRA, *flags], check=True, capture_output=True, text=True)
+    if LAYOUT_LOG[0]:
+        stem = os.path.splitext(os.path.basename(o))[0]
+        with open(LAYOUT_LOG[0], "a") as f:
+            for line in re.findall(r"^ccv-layout: .*$", r.stderr, re.M):
+                f.write(f"{stem} {line}\n")
     sizes = [int(n) for n in re.findall(r"^  frame \S+: (\d+) bytes", r.stderr, re.M)]
     FRAME[0] = max(sizes, default=0)
     ks = kinfo(o)
@@ -2044,6 +2056,9 @@ def main():
     if args and args[0] == "--base":
         LLC_EXTRA.append("-ccv-opt-base")
         args = args[1:]
+    if args and args[0] == "--layout-log":
+        LAYOUT_LOG[0] = os.path.abspath(args[1])
+        args = args[2:]
     out = args[0]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:

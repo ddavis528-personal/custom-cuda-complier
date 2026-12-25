@@ -4,15 +4,15 @@
 # test/accept/three-addr.ll keeps every tied source live past its operation:
 # fadd, fmul and a shift by a uimm4 keep their first operand, and a select
 # keeps both arms. Compiled as it ships, the two-address pass converts each to
-# its three-address twin, with no `mov` but the select's pair; with
-# -ccv-three-addr-sel (off by default, CP-124) the select becomes `sel` and
-# no `mov` is left. The control, -ccv-opt-base, is the code before PF-73: a
+# its three-address twin and the select becomes `sel`, with no `mov` left;
+# with -ccv-three-addr-sel=false (the default before the reconvergence layout,
+# CP-124) only the select's pair is left. The control, -ccv-opt-base, is the code before PF-73: a
 # `mov` before each. All three run over every operand class, and must agree
 # bit for bit.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-for v in "ok:" "sel:-ccv-three-addr-sel" "ctl:-ccv-opt-base"; do
+for v in "ok:-ccv-three-addr-sel=false" "sel:" "ctl:-ccv-opt-base"; do
   n=${v%%:*}; f=${v#*:}
   build/ccv-llc test/accept/three-addr.ll -o "$TMP/$n.s" $f || exit 1
   build/ccv-llc test/accept/three-addr.ll -o "$TMP/$n.o" -obj $f || exit 1
@@ -31,7 +31,7 @@ if ok.count("mov") != 1 or len(ok) + 3 > len(ctl):
     fail.append(f"three-address forms not taken: {len(ok)} instructions, "
                 f"{ok.count('mov')} mov, against the control's {len(ctl)}")
 if sel.count("mov") or sels != 1 or len(sel) + 1 != len(ok):
-    fail.append(f"-ccv-three-addr-sel: {sels} sel and {sel.count('mov')} mov")
+    fail.append(f"as it ships: {sels} sel and {sel.count('mov')} mov")
 if ctl.count("mov") < 3:
     fail.append("the control has no copies, so the check cannot see one")
 LAUNCH, WIN = 0x20000, 0x30000
@@ -65,7 +65,7 @@ if bad:
 for f in fail:
     print("  FAIL  " + f)
 if not fail:
-    print(f"  ok    three-address: {len(ok)} instructions against {len(ctl)}, "
-          f"{len(pairs)} operand pairs agree with -ccv-opt-base and -ccv-three-addr-sel")
+    print(f"  ok    three-address: {len(sel)} instructions against {len(ctl)}, "
+          f"{len(ok)} without sel; {len(pairs)} operand pairs agree with -ccv-opt-base")
 sys.exit(1 if fail else 0)
 PY
