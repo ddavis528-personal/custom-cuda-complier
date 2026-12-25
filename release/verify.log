@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -187,10 +187,10 @@ checked 460 instructions
   PASS  control -ccv-test-bytes-at-32 is caught: did not run: FAULT F-ALIGN  pc=0x1086  lanes=eeeeeeee  addr=0x30001  cta=0 warp=0
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-no-narrow-kernels is caught: did not run: FAULT F-WIDTH  pc=0x11ba  lanes=77777777  addr=0  cta=0 warp=0
   exported kernels (TI-30)
-  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 67 opcodes, 661977 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations; without the image it fails
-  PASS  coremark-derived-pl: each lane its own seed, diverging, gives the host's CRCs at that seed; 67 opcodes, 2333082 issue groups; launch.txt alone reproduces it, data image included; without the image it fails
-  PASS  coremark-derived-priv: 32 lanes give e714 e714 1fd7 8e3a; 74 opcodes, 661967 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations; without the image it fails
-  PASS  coremark-derived-pl-priv: each lane its own seed, diverging, gives the host's CRCs at that seed; 74 opcodes, 2333072 issue groups; launch.txt alone reproduces it, data image included; without the image it fails
+  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 67 opcodes, 661977 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4568 (73777 control records); without the image it fails
+  PASS  coremark-derived-pl: each lane its own seed, diverging, gives the host's CRCs at that seed; 67 opcodes, 2333082 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4580 (498850 control records); without the image it fails
+  PASS  coremark-derived-priv: 32 lanes give e714 e714 1fd7 8e3a; 74 opcodes, 661967 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4550 (73777 control records); without the image it fails
+  PASS  coremark-derived-pl-priv: each lane its own seed, diverging, gives the host's CRCs at that seed; 74 opcodes, 2333072 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4566 (498850 control records); without the image it fails
   PASS  coremark-derived-pl-fault: FAULT F-WIDTH  pc=0x186e  lanes=000000f0  addr=0  cta=0 warp=0, at C_CHWIDTH (issue 7497, mask 0x000000f0); launch.txt alone raises the same; coremark-derived-pl, built as released, does not fault
   PASS  rope-diverged-128: 2 CTA(s) of 128 threads, four warps, match the reference; 32 opcodes, 928 issue groups; without its input data each fails
   PASS  layernorm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 37 opcodes, 2168 issue groups; without its input data each fails
@@ -221,8 +221,8 @@ checked 460 instructions
   PASS  syu_barcount1: one CTA of 4 warps, 128 words and 3 final epochs exact; 11 opcodes, 60 issue groups; the control (drops an arrive's lanes past the nth) ends with epochs [0, 4, 1]
   PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 13 opcodes, 33 issue groups; the control (lets a met bar.init carry arrivals past the nth) deadlocks
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
-  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 81 opcodes, 2998234 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 81 opcodes, 737294 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 83 opcodes, 3224655 issue groups, warm from 0x4ac6 (82632 control records); launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 80 opcodes, 689439 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0bar16: 5 CTAs of 64 threads, 512 B of .shared and 16 barriers by .ccv_kinfo; every word exact
@@ -276,11 +276,11 @@ checked 460 instructions
   PASS  control -ccv-test-no-sized is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x1744  lanes=000000f8  addr=0  cta=0 warp=0
   PASS  no narrow access shares its data register with its address (control -ccv-test-narrow-data-shared: 13 sites)
   BVH path tracer (AR 608, F-227, F-228)
-  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1514389 issue groups, SIMT efficiency 17.2%, 10090 divergent controls)
-  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (3058582 issue groups, SIMT efficiency 34.0%, 13817 divergent controls)
-  PASS  control -ccv-test-pred-slot-sharing is caught: 21 of 288 words wrong; first line 32: 80000610 20000000 00000000, want 00000000 00000000 00000000
+  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1501592 issue groups, SIMT efficiency 17.0%, 9138 divergent controls)
+  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (3068523 issue groups, SIMT efficiency 33.4%, 12910 divergent controls)
+  PASS  control -ccv-test-pred-slot-sharing is caught: 13 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
-  PASS  no predicate spill shares a GPR spill's cell (6 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 22
+  PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 23
   float compares, ordered and unordered (F-227)
   PASS  681 operand pairs, ten relations each, every operand class
   PASS  control -ccv-test-fp-unsigned-cc is caught: 550 pairs wrong

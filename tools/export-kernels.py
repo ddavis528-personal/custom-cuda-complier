@@ -220,6 +220,60 @@ def run(binpath, cta, L, oracle):
     return got, r.stdout
 
 
+def warm_scan(cold, warm, tmp):
+    """FA's warm boundary (F17 (8), AR 608 (2)) for a one-warp performance
+    kernel: cold and warm are ccv-sim command lines for the same image, the
+    warm one running past the cold region (more iterations, more samples).
+    Their oracle records match until the branch that ends the cold run; the
+    warm run's next pc is the boundary. It must never issue in the cold run,
+    so a warp's first issue there is where its warm region starts. Returns
+    (boundary record pc, the warm run's control records from the boundary on
+    (every kind but advance: branches, predicated branches, returns, the exit),
+    its issue groups from there, and a problem or None); the records stream
+    through FIFOs, as a run's trace is gigabytes."""
+    fifos = []
+    for n in ("cold", "warm"):
+        f = f"{tmp}/{n}.fifo"
+        if os.path.exists(f):
+            os.unlink(f)
+        os.mkfifo(f)
+        fifos.append(f)
+    procs = [subprocess.Popen(a + ["-oracle", f], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL) for a, f in zip((cold, warm), fifos)]
+
+    def pc(line):
+        i = line.find(b'"pc":')
+        return int(line[i + 5:line.index(b",", i)]) if i >= 0 else None
+
+    boundary, res, groups, cold_pcs = None, 0, 0, set()
+    with open(fifos[0], "rb", buffering=1 << 20) as c, open(fifos[1], "rb", buffering=1 << 20) as w:
+        c.readline(), w.readline()                      # the init records
+        for lc, lw in zip(c, w):
+            a, b = pc(lc), pc(lw)
+            cold_pcs.add(a)
+            if a != b:
+                boundary = b
+                break
+        if boundary is not None:
+            def count(line):
+                i = line.find(b'"kind":"')
+                return 0 if line.startswith(b'advance"', i + 8) else 1
+            res, groups = count(lw), 1
+            for line in w:
+                if b'"op":"' in line:
+                    res += count(line)
+                    groups += 1
+        for line in w:
+            pass
+        for line in c:
+            cold_pcs.add(pc(line))
+    rcs = [p.wait() for p in procs]
+    problem = (f"the runs exited {rcs}" if any(rcs) else
+               "the two runs never part" if boundary is None else
+               f"the boundary {boundary:#x} issues in the cold run" if boundary in cold_pcs else None)
+    return boundary, res, groups, problem
+
+
 def export_coremark(out, tmp, per_lane=False, priv=False):
     """The CoreMark-derived workload (AR-20): module data, calls, an entry past
     its device functions. Its pokes are the oracle init record's seeded memory
@@ -270,9 +324,9 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
               (LAUNCH + 36, 66000), (LAUNCH + 40, OUTW), (LAUNCH + 44, 0),
               (LAUNCH + 48, it)]
 
-    def go(with_data, oracle, replay=None):
+    def go(with_data, oracle, replay=None, argv=False):
         args = [SIM, f"{tmp}/cm.text", "-entry", hex(entry), "-threads", str(threads),
-                "-max-steps", "100000000", "-oracle", oracle]
+                "-max-steps", "100000000"] + (["-oracle", oracle] if oracle else [])
         if replay is not None:                  # launch.txt alone, as TI runs it
             mem, const = replay
             if const:
@@ -288,6 +342,8 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
                 args += ["-poke", f"{a:#x}={v}"]
         for t in range(threads):
             args += ["-peek", f"{(OUTW << 16) + 8 * t:#x}", "-peek", f"{(OUTW << 16) + 8 * t + 4:#x}"]
+        if argv:
+            return args
         r = subprocess.run(args, capture_output=True, text=True)
         if r.returncode:
             return None
@@ -313,10 +369,17 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
             issued += 1
     control = go(False, f"{tmp}/ctl.jsonl")
     replayed = go(False, f"{tmp}/rp.jsonl", (init["mem"], init.get("const")))
-    it2 = None
-    if not per_lane:
-        it2 = go(False, f"{tmp}/rp.jsonl",
-                 ([(a, 2 if a == LAUNCH + 48 else v) for a, v in init["mem"]], init.get("const")))
+    # FA's F17 (8): the warm region is the iterations after the first, from
+    # the loop the compiler peels them into; its first instruction, found by
+    # warm_scan from the runs at 1 and 2 iterations, goes to launch.txt.
+    rp1 = (init["mem"], init.get("const"))
+    rp2 = ([(a, 2 if a == LAUNCH + 48 else v) for a, v in init["mem"]], init.get("const"))
+    it2 = go(False, None, rp2)
+    want2 = ([subprocess.run([f"{tmp}/host", "2", str(t)], capture_output=True, text=True,
+                             check=True).stdout.strip() for t in range(threads)]
+             if per_lane else [multi[2]] * threads)
+    warm, warm_res, warm_groups, warm_bad = warm_scan(go(False, None, rp1, argv=True),
+                                                      go(False, None, rp2, argv=True), tmp)
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
     open(f"{d}/kernel.s", "w").write(
@@ -339,8 +402,14 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
                 "# fourth) changes with k, and with uniform seeds every thread's must be:\n" +
                 "".join(f"#   k={k}: {w}\n" for k, w in multi.items()) +
                 ("# With a seed per lane, thread t's is test/coremark-derived/host.c's '<k> <t>'.\n"
-                 if per_lane else ""))
-        f.write(f"threads {threads}\nctas 1\nentry {entry:#x}\n" + frame_line())
+                 if per_lane else "") +
+                "# warm (FA's F17 (8)): the record pc (code base included, as the oracle's\n"
+                "# records carry it; not an offset like entry) of the first instruction of the\n"
+                "# loop over iterations 2..k, which the compiler peels off the first. A warp's\n"
+                "# warm region runs from its first issue there to its exit; run with word\n"
+                f"# 0x20030 at 2 or more. At 2: {warm_res} control records (branches, returns,\n"
+                f"# the exit) and {warm_groups} issue groups from it, one warp.\n")
+        f.write(f"threads {threads}\nctas 1\nentry {entry:#x}\nwarm {warm:#x}\n" + frame_line())
         if "const" in init:
             f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
         f.write("cta 0\n")
@@ -357,8 +426,11 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
     if replayed != want:
         print(f"  FAIL  {name}: launch.txt alone does not reproduce every lane's CRCs")
         return 1
-    if it2 is not None and it2 != [multi[2]] * threads:
-        print(f"  FAIL  {name}: launch.txt with word 0x20030 = 2 does not give {multi[2]}")
+    if it2 != want2:
+        print(f"  FAIL  {name}: launch.txt with word 0x20030 = 2 does not give the host's CRCs")
+        return 1
+    if warm_bad or warm_res < 20000:
+        print(f"  FAIL  {name}: warm boundary: {warm_bad or f'{warm_res} control records, under 20000'}")
         return 1
     if control == want:
         print(f"  FAIL  {name}: control: without the data image it still matched")
@@ -367,7 +439,8 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
             if per_lane else f"{threads} lanes give {wants[0]}")
     print(f"  PASS  {name}: {what}; {len(ops)} opcodes, "
           f"{issued} issue groups; launch.txt alone reproduces it, data image included"
-          f"{', and at 2 iterations' if it2 is not None else ''}; without the image it fails")
+          f", and at 2 iterations, warm from {warm:#x} ({warm_res} control records); "
+          "without the image it fails")
     return 0
 
 
@@ -1477,9 +1550,10 @@ def export_pathtrace(out, tmp):
     workload whose per-pixel threads diverge on their own rays. Exported
     twice, one image: pathtrace at 4 samples a pixel and pathtrace-spp1 at 1.
     The render loop is sample-major and sample 0's rays are the same at any
-    sample count, so pathtrace-spp1 is exactly pathtrace's first pass, and
-    pathtrace's warm region (AR 608 (2): the passes after the first) costs the
-    difference of the two runs. Every pixel's float sums and every thread's
+    sample count, so pathtrace-spp1 is exactly pathtrace's first pass.
+    pathtrace's launch.txt names its warm boundary (FA's F17 (8)): the first
+    instruction of the loop over samples 2-4, which warm_scan finds and the
+    spp1 run never issues. Every pixel's float sums and every thread's
     BVH-node visit count are checked bit for bit against test/pathtrace/host.c;
     the pokes are the oracle init record's, the module data image included, and
     the control runs without the image."""
@@ -1506,7 +1580,7 @@ def export_pathtrace(out, tmp):
                          capture_output=True, text=True, check=True).stdout
     image = open(f"{tmp}/pt.text", "rb").read()
 
-    def go(spp, with_data, oracle=None, replay=None):
+    def go(spp, with_data, oracle=None, replay=None, argv=False):
         """Every pixel's three sums and every thread's visits, as host.c prints
         them; with oracle, also (init record, opcode counts, issue groups),
         streamed through a FIFO (spp 4's trace is some 2.5 GB)."""
@@ -1527,6 +1601,8 @@ def export_pathtrace(out, tmp):
             launch = [(0, NT), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
                       (48, W), (52, H), (56, spp)]
             args += [x for a, v in launch for x in ("-poke", f"{LAUNCH + a:#x}={v}")]
+        if argv:
+            return args
         rec = None
         if oracle:
             fifo = f"{tmp}/pt.fifo"
@@ -1554,7 +1630,15 @@ def export_pathtrace(out, tmp):
                for p in range(W * H)] + [f"v {v}" for v in struct.unpack(f"<{NT}i", vis)]
         return got, rec
 
+    # FA's F17 (8): pathtrace's warm region is samples 2-4, from the first
+    # instruction of render's loop over them (the first pass is inlined apart).
+    warm, warm_res, warm_groups, warm_bad = warm_scan(go(1, True, argv=True),
+                                                      go(4, True, argv=True), tmp)
     bad = 0
+    if warm_bad or warm_res < 20000:
+        print(f"  FAIL  pathtrace: warm boundary: "
+              f"{warm_bad or f'{warm_res} control records, under 20000'}")
+        bad = 1
     for name, spp in (("pathtrace", 4), ("pathtrace-spp1", 1)):
         want = subprocess.run([f"{tmp}/pt-host", str(W), str(H), str(spp), str(NT)],
                               capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
@@ -1576,9 +1660,16 @@ def export_pathtrace(out, tmp):
                     f"# a word a thread), 0x20030 w ({W}), 0x20034 h ({H}), 0x20038 samples a pixel\n"
                     f"# ({spp}). Thread t renders pixels t, t+T, ...; every word must equal what\n"
                     f"# test/pathtrace/host.c prints for '{W} {H} {spp} {NT}'. pathtrace-spp1 is\n"
-                    "# pathtrace's first pass exactly: the warm region (samples 2-4) costs the\n"
-                    "# difference of the two runs.\n")
-            f.write(f"threads {NT}\nctas 1\nentry {entry:#x}\n" + frame_line())
+                    "# pathtrace's first pass exactly, the cold region alone, so the two runs'\n"
+                    "# difference cross-checks pathtrace's warm region.\n" +
+                    ("# warm (FA's F17 (8)): the record pc (code base included, as the oracle's\n"
+                     "# records carry it; not an offset like entry) of the first instruction of\n"
+                     "# the loop over samples 2..spp. A warp's warm region runs from its first\n"
+                     f"# issue there to its exit: {warm_res} control records (branches, returns,\n"
+                     f"# the exit) and {warm_groups} issue groups.\n" if spp > 1 else
+                     "# No warm line: at 1 sample the warm loop never runs.\n"))
+            f.write(f"threads {NT}\nctas 1\nentry {entry:#x}\n" +
+                    (f"warm {warm:#x}\n" if spp > 1 else "") + frame_line())
             if "const" in init:
                 f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
             f.write("cta 0\n")
@@ -1599,7 +1690,9 @@ def export_pathtrace(out, tmp):
             bad = 1
         else:
             print(f"  PASS  {name}: {W}x{H} at {spp} spp on {NT} diverging lanes, bit-exact with "
-                  f"the host; {len(ops)} opcodes, {issued} issue groups; launch.txt alone "
+                  f"the host; {len(ops)} opcodes, {issued} issue groups"
+                  f"{f', warm from {warm:#x} ({warm_res} control records)' if spp > 1 else ''}"
+                  "; launch.txt alone "
                   "reproduces it, scene image included; without the image it fails")
     return bad
 

@@ -5,13 +5,14 @@
 # a word a thread), 0x20030 w (16), 0x20034 h (16), 0x20038 samples a pixel
 # (1). Thread t renders pixels t, t+T, ...; every word must equal what
 # test/pathtrace/host.c prints for '16 16 1 32'. pathtrace-spp1 is
-# pathtrace's first pass exactly: the warm region (samples 2-4) costs the
-# difference of the two runs.
+# pathtrace's first pass exactly, the cold region alone, so the two runs'
+# difference cross-checks pathtrace's warm region.
+# No warm line: at 1 sample the warm loop never runs.
 threads 32
 ctas 1
 entry 0x0
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
-frame 96
+frame 192
 # The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of
 # 128 (ccv-sim -shared-bytes bounds .shared to it, F-SHARED), and its barriers.
 shared 0

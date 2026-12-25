@@ -177,19 +177,35 @@ static CCV_HD inline V radiance(int px, int py, int w, int h, unsigned *s, int *
   return L;
 }
 
-// Thread t of nt renders pixels t, t + nt, ... of a w x h image, spp samples
-// each, sample-major: every pixel's sample k before any pixel's k + 1, so the
-// first pass is the cold one. acc holds each pixel's r, g, b sums.
+// One pass: thread t of nt renders sample k of pixels t, t + nt, ... of a
+// w x h image, and returns the BVH nodes it visited. render inlines it twice,
+// so the first pass and the rest are separate code (inlined: as a call it
+// cost 37% more issue groups, its visit count and frame through memory).
+static CCV_HD inline int pass(float *acc, int t, int nt, int w, int h,
+                              int k) {
+  int visits = 0;
+  for (int p = t; p < w * h; p += nt) {
+    unsigned s = wang((unsigned)p * 9781u + (unsigned)k * 6271u + 1u);
+    V c = radiance(p % w, p / w, w, h, &s, &visits);
+    acc[3 * p + 0] += c.x;
+    acc[3 * p + 1] += c.y;
+    acc[3 * p + 2] += c.z;
+  }
+  return visits;
+}
+
+// Thread t of nt renders its pixels at spp samples each, sample-major: every
+// pixel's sample k before any pixel's k + 1. acc holds each pixel's r, g, b
+// sums. The first pass is the cold one and has its own call; the loop over
+// samples 2..spp is the warm region (AR 608 (2), FA's F17 (8)), and its first
+// instruction, reached only once sample 1 is done, is the boundary the export
+// writes to launch.txt.
 static CCV_HD inline int render(float *acc, int t, int nt, int w, int h, int spp) {
   int visits = 0;
-  for (int k = 0; k < spp; ++k)
-    for (int p = t; p < w * h; p += nt) {
-      unsigned s = wang((unsigned)p * 9781u + (unsigned)k * 6271u + 1u);
-      V c = radiance(p % w, p / w, w, h, &s, &visits);
-      acc[3 * p + 0] += c.x;
-      acc[3 * p + 1] += c.y;
-      acc[3 * p + 2] += c.z;
-    }
+  if (spp > 0)
+    visits += pass(acc, t, nt, w, h, 0);
+  for (int k = 1; k < spp; ++k)
+    visits += pass(acc, t, nt, w, h, k);
   return visits;
 }
 #endif
