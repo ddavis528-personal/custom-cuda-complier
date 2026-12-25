@@ -1697,6 +1697,151 @@ def export_pathtrace(out, tmp):
     return bad
 
 
+def export_frontend(out, tmp):
+    """The cut-down compiler front end (AR 609, AR 610, test/frontend): a
+    small-C-subset compiler to stack bytecode, single-threaded over the fixed
+    source of test/frontend/src_data.h, its branches from parsing. One thread
+    compiles NFILES files; the first is the cold region, and the loop over the
+    rest is the warm one, from its first instruction (FA's F17 (8)), which
+    warm_scan finds against a one-file run. Every code byte and result word is
+    checked against test/frontend/host.c; the pokes are the oracle init
+    record's, the source image included, and the control runs without it."""
+    D, NT, NFILES = f"{ROOT}/test/frontend", 1, 4
+    CODE, RESW, WS, CM, RS = 0x10, 0x30, 0x40, 4096, 8
+    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D}")
+    subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel.cu", f"{tmp}/fe.ll"],
+                   env=env, check=True, capture_output=True)
+    subprocess.run(["opt", f"-load-pass-plugin={ROOT}/build/CCVLowerKernelArgs.so",
+                    "-passes=function(infer-address-spaces),ccv-lower-kernel-args,"
+                    "function(instcombine,gvn,simplifycfg)",
+                    "-S", f"{tmp}/fe.ll", "-o", f"{tmp}/fe-lowered.ll"], check=True, capture_output=True)
+    subprocess.run(["cc", "-O1", f"-I{D}", "-o", f"{tmp}/fe-host", f"{D}/host.c"], check=True)
+    o = f"{tmp}/fe.o"
+    llc(f"{tmp}/fe-lowered.ll", o)
+    for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
+        subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
+                        f"{tmp}/fe.{sec}"], check=True)
+    entry = next(int(l.split()[0], 16) for l in subprocess.run(
+        ["llvm-nm", o], capture_output=True, text=True, check=True).stdout.splitlines()
+        if " T _Z8frontend" in l)
+    src = subprocess.run([sys.executable, f"{ROOT}/tools/ccv-dis.py", JSON,
+                          f"{tmp}/fe.text", "--check"],
+                         capture_output=True, text=True, check=True).stdout
+    image = open(f"{tmp}/fe.text", "rb").read()
+
+    def go(nfiles, with_data, oracle=False, replay=None, argv=False):
+        """Every file's result words and code bytes, as host.c prints them;
+        with oracle, also (init record, opcode counts, issue groups)."""
+        args = [SIM, f"{tmp}/fe.text", "-entry", hex(entry), "-threads", str(NT),
+                "-max-steps", "400000000",
+                "-dump", f"{CODE << 16:#x},{CM * nfiles * NT},{tmp}/fe.code",
+                "-dump", f"{RESW << 16:#x},{4 * RS * nfiles * NT},{tmp}/fe.res"]
+        if replay is not None:
+            mem, const = replay
+            if const:
+                args += ["-const-range", f"{const[0]:#x}:{const[1]:#x}"]
+            args += [x for a, v in mem for x in ("-poke", f"{a:#x}={v}")]
+        else:
+            if with_data:
+                args += ["-data", f"{tmp}/fe.ccv_data", "-data-info", f"{tmp}/fe.ccv_info"]
+                if os.path.getsize(f"{tmp}/fe.ccv_reloc"):
+                    args += ["-data-reloc", f"{tmp}/fe.ccv_reloc"]
+            launch = [(0, NT), (24, 256), (32, CODE), (36, 0), (40, RESW), (44, 0),
+                      (48, WS), (52, 0), (56, nfiles)]
+            args += [x for a, v in launch for x in ("-poke", f"{LAUNCH + a:#x}={v}")]
+        if argv:
+            return args
+        rec = None
+        if oracle:
+            fifo = f"{tmp}/fe.fifo"
+            if os.path.exists(fifo):
+                os.unlink(fifo)
+            os.mkfifo(fifo)
+            p = subprocess.Popen(args + ["-oracle", fifo], stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+            ops, n = collections.Counter(), 0
+            with open(fifo, "rb", buffering=1 << 20) as f:
+                init = json.loads(f.readline())["init"]
+                for line in f:
+                    i = line.find(b'"op":"')
+                    if i >= 0:
+                        ops[line[i + 6:line.index(b'"', i + 6)].decode()] += 1
+                        n += 1
+            rc = p.wait()
+            rec = (init, ops, n)
+        else:
+            rc = subprocess.run(args, capture_output=True).returncode
+        if rc:
+            return None, rec
+        code = open(f"{tmp}/fe.code", "rb").read()
+        res = struct.unpack(f"<{RS * nfiles * NT}i", open(f"{tmp}/fe.res", "rb").read())
+        got = []
+        for i in range(nfiles * NT):
+            r = res[i * RS:(i + 1) * RS]
+            got.append("r " + " ".join(map(str, r)))
+            n = min(max(r[0], 0), CM)
+            got += [code[i * CM + b:i * CM + min(n, b + 32)].hex() for b in range(0, n, 32)]
+        return got, rec
+
+    name, bad = "frontend", 0
+    warm, warm_res, warm_groups, warm_bad = warm_scan(go(1, True, argv=True),
+                                                      go(NFILES, True, argv=True), tmp)
+    if warm_bad or warm_res < 20000:
+        print(f"  FAIL  {name}: warm boundary: "
+              f"{warm_bad or f'{warm_res} control records, under 20000'}")
+        bad = 1
+    want = subprocess.run([f"{tmp}/fe-host", str(NFILES), str(NT)],
+                          capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
+    got, (init, ops, issued) = go(NFILES, True, oracle=True)
+    replayed, _ = go(NFILES, False, replay=(init["mem"], init.get("const")))
+    control, _ = go(NFILES, False)
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    open(f"{d}/kernel.s", "w").write(
+        f"# {name}: test/frontend/kernel.cu, compiled; ccv-as source, reassembled\n"
+        f"# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
+        f"# the kernel's entry is {entry:#x}.\n" + src)
+    open(f"{d}/kernel.bin", "wb").write(image)
+    with open(f"{d}/launch.txt", "w") as f:
+        f.write(f"# {name}: ccv-sim kernel.bin -entry <entry> -threads <T> -const-range <const>\n"
+                "# followed by the pokes: the launch block and the module's relocated data\n"
+                "# image (the source files) at its window. Launch words: 0x20020 code's window\n"
+                f"# ({CODE:#x}: {CM} bytes a file), 0x20028 results' window ({RESW:#x}: {RS} words\n"
+                f"# a file), 0x20030 the workspace's window ({WS:#x}: 32 KiB a thread), 0x20038\n"
+                f"# files a thread ({NFILES}). Every result word and code byte must equal what\n"
+                f"# test/frontend/host.c prints for '{NFILES} {NT}'.\n"
+                "# warm (FA's F17 (8)): the record pc (code base included, as the oracle's\n"
+                "# records carry it; not an offset like entry) of the first instruction of\n"
+                "# the loop over files 2..n. A warp's warm region runs from its first issue\n"
+                f"# there to its exit: {warm_res} control records (branches, returns, the\n"
+                f"# exit) and {warm_groups} issue groups.\n")
+        f.write(f"threads {NT}\nctas 1\nentry {entry:#x}\nwarm {warm:#x}\n" + frame_line())
+        if "const" in init:
+            f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
+        f.write("cta 0\n")
+        f.writelines(f"-poke {a:#x}={v}\n" for a, v in init["mem"])
+    with open(f"{d}/ops.txt", "w") as f:
+        f.write(f"# {name}: opcodes issued by one warp of {NT} lane, "
+                f"by ccv-sim's names; {issued} issue groups\n")
+        f.writelines(f"{n:<18} {c}\n" for n, c in sorted(ops.items()))
+    if got != want:
+        i = next((i for i in range(len(want)) if not got or i >= len(got) or got[i] != want[i]), 0)
+        print(f"  FAIL  {name}: line {i}: {got[i] if got and i < len(got) else 'did not run'}, want {want[i]}")
+        bad = 1
+    elif replayed != want:
+        print(f"  FAIL  {name}: launch.txt alone does not reproduce every word")
+        bad = 1
+    elif control == want:
+        print(f"  FAIL  {name}: control: without the data image it still matched")
+        bad = 1
+    else:
+        print(f"  PASS  {name}: {NFILES} files on {NT} thread, bit-exact with the host; "
+              f"{len(ops)} opcodes, {issued} issue groups, warm from {warm:#x} ({warm_res} "
+              "control records); launch.txt alone reproduces it, source image included; "
+              "without the image it fails")
+    return bad
+
+
 def main():
     out = sys.argv[1]
     bad = 0
@@ -1714,6 +1859,7 @@ def main():
         bad |= export_barwait_unarrived(out, tmp)
         bad |= export_syu_sa23(out, tmp)
         bad |= export_pathtrace(out, tmp)
+        bad |= export_frontend(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():
             src, image = build(name, tmp)

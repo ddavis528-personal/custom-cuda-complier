@@ -132,6 +132,13 @@ if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   ./tools/check-ptrmem.sh || fail=1
 fi
 
+# F-230: a constant offset shared by two addresses, and a negated compare
+# (sext i1), the two selection gaps the front end found, executed with controls.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  shared constant offsets and negated compares (F-230)"
+  ./tools/check-cseoff.sh || fail=1
+fi
+
 # O-72: CUDA atomics on computed addresses, .global and .shared, integer and
 # float (a CAS loop), executed against Python, with two controls.
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
@@ -250,6 +257,13 @@ fi
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   echo "  BVH path tracer (AR 608, F-227, F-228)"
   ./tools/check-pathtrace.sh || fail=1
+fi
+
+# AR 609/610: the cut-down compiler front end, bit-exact with the host and an
+# independent reference, on one thread and on 32 diverging ones, with controls.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  compiler front end (AR 609, F-231)"
+  ./tools/check-frontend.sh || fail=1
 fi
 
 # F-227: every selected fcmp relation over every operand class, with a control.
