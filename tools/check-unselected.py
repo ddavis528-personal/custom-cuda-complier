@@ -155,8 +155,8 @@ UNREACHABLE = {
 
     # `sel` (§4 point 19) was design-unreachable (F-58: a select lowers to a
     # predicated move whose tied false arm gives the excluded lanes for free).
-    # PF-73 (1) converts one whose false arm stays live to it, behind
-    # -ccv-three-addr-sel (off by default, CP-124), so it is reachable.
+    # PF-73 (1) converts one whose false arm stays live to it, on by default
+    # since the reconvergence layout (AR 623), so it is reachable.
 
     # -- todo: no lowering in the backend yet -------------------------------
     # The intrinsic surface: the warp vote/ballot group, O-85's shuffle modes

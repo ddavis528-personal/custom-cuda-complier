@@ -1,7 +1,7 @@
-# gemv-k2048: opcodes issued over the launch's 8 CTAs, by ccv-sim's names; 89312 issue groups
+# gemv-k2048: opcodes issued over the launch's 8 CTAs, by ccv-sim's names; 89296 issue groups
 ADD                1024
 ADDI               16384
-BRA                520
+BRA                504
 BRA_PRED           1032
 C_ADD              1032
 C_BAR_ARRIVE       1024

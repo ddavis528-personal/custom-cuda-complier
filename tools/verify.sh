@@ -219,7 +219,8 @@ fi
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   echo "  exported kernels (TI-30)"
   EXP=$(mktemp -d)
-  python3 tools/export-kernels.py "$EXP" || fail=1
+  LAYLOG=$(mktemp -d)
+  python3 tools/export-kernels.py --layout-log "$LAYLOG/opt.log" "$EXP" || fail=1
   rm -rf "$EXP"
 fi
 
@@ -228,9 +229,19 @@ fi
 if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   echo "  base twins (PF-73)"
   EXP=$(mktemp -d)
-  python3 tools/export-kernels.py --base "$EXP" >/dev/null || fail=1
+  python3 tools/export-kernels.py --base --layout-log "$LAYLOG/base.log" "$EXP" >/dev/null || fail=1
   python3 tools/check-base-twins.py "$EXP" || fail=1
   rm -rf "$EXP"
+fi
+
+# PF-73, AR 623: layout for reconvergence. Every exported kernel's branches
+# have their post-dominators above their regions and its loops their exits
+# above their bodies, from the two exports above; the base export, without
+# the pass, is the control that must show violations.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  reconvergence layout (PF-73, AR 623)"
+  python3 tools/check-layout.py "$LAYLOG/opt.log" "$LAYLOG/base.log" || fail=1
+  rm -rf "$LAYLOG"
 fi
 
 # CP-6: narrow FP in ccv-sim against an independent reference on exact

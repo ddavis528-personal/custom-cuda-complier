@@ -1,12 +1,11 @@
-# layernorm: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 506 issue groups
+# layernorm: opcodes issued over the launch's 2 CTAs, by ccv-sim's names; 474 issue groups
 ADD                22
 ADDI               2
 BRA_PRED           42
 CVT_F32_S32_P      2
 C_ADD              46
-C_BAR_ARRIVE       22
-C_BAR_WAIT         22
-C_BRA              12
+C_BAR_ARRIVE       12
+C_BAR_WAIT         12
 C_EXIT             2
 C_FADD             28
 C_FMUL             8

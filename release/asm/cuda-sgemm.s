@@ -170,7 +170,78 @@ _Z5sgemmPfPKfS1_ii:
 	movi r15, 0
 	movi r3, 0
 	movi r11, 0
-	bra.short LBB0_3
+LBB0_3:
+	movi r1, 63
+	setp.lt.u p0, r1, r6
+	@p0 bra LBB0_5
+	ld.local r1, [140]
+	add r12, r1, r4
+	shl r12, 2
+	movi r1, 2
+	ld.global r2, [r1 + 44]
+	add r2, r12
+	ld.global r2, [#1, r2, 0, 0]
+	ld.local r1, [144]
+	st.shared r2, [r1 + 0]
+	setp.lt.u p0, r6, 32
+	@!p0 bra LBB0_5
+	ld.local r1, [152]
+	add r2, r1, r4
+	shl r2, 2
+	movi r1, 2
+	ld.global r12, [r1 + 44]
+	add r2, r12
+	ld.global r2, [#1, r2, 0, 0]
+	ld.local r1, [156]
+	st.shared r2, [r1 + 0]
+LBB0_5:
+	movi r1, 127
+	setp.lt.u p0, r1, r6
+	@p0 bra LBB0_7
+	ld.local r1, [136]
+	add r2, r1, r7
+	shl r2, 2
+	movi r1, 2
+	ld.global r12, [r1 + 52]
+	add r2, r12
+	ld.global r2, [#2, r2, 0, 0]
+	ld.local r1, [148]
+	st.shared r2, [r1 + 0]
+	setp.lt.u p0, r6, 96
+	@!p0 bra LBB0_7
+	ld.local r1, [136]
+	add r1, r8
+	shl r1, 2
+	movi r2, 2
+	ld.global r2, [r2 + 52]
+	add r1, r2
+	ld.global r1, [#2, r1, 0, 0]
+	ld.local r2, [160]
+	st.shared r1, [r2 + 0]
+	movi r1, 63
+	setp.lt.u p0, r1, r6
+	@p0 bra LBB0_7
+	ld.local r1, [136]
+	add r1, r9
+	shl r1, 2
+	movi r2, 2
+	ld.global r2, [r2 + 52]
+	add r1, r2
+	ld.global r1, [#2, r1, 0, 0]
+	ld.local r2, [164]
+	st.shared r1, [r2 + 0]
+	movi r1, 31
+	setp.lt.u p0, r1, r6
+	@p0 bra LBB0_7
+	ld.local r1, [136]
+	add r1, r10
+	shl r1, 2
+	movi r2, 2
+	ld.global r2, [r2 + 52]
+	add r1, r2
+	ld.global r1, [#2, r1, 0, 0]
+	ld.local r2, [184]
+	st.shared r1, [r2 + 0]
 LBB0_7:
 	bar.arrive 0
 	bar.wait 0
@@ -279,79 +350,7 @@ LBB0_7:
 	bar.arrive 0
 	bar.wait 0
 	@!p0 bra LBB0_8
-LBB0_3:
-	movi r1, 63
-	setp.lt.u p0, r1, r6
-	@p0 bra LBB0_5
-	ld.local r1, [140]
-	add r12, r1, r4
-	shl r12, 2
-	movi r1, 2
-	ld.global r2, [r1 + 44]
-	add r2, r12
-	ld.global r2, [#1, r2, 0, 0]
-	ld.local r1, [144]
-	st.shared r2, [r1 + 0]
-	setp.lt.u p0, r6, 32
-	@!p0 bra LBB0_5
-	ld.local r1, [152]
-	add r2, r1, r4
-	shl r2, 2
-	movi r1, 2
-	ld.global r12, [r1 + 44]
-	add r2, r12
-	ld.global r2, [#1, r2, 0, 0]
-	ld.local r1, [156]
-	st.shared r2, [r1 + 0]
-LBB0_5:
-	movi r1, 127
-	setp.lt.u p0, r1, r6
-	@p0 bra LBB0_7
-	ld.local r1, [136]
-	add r2, r1, r7
-	shl r2, 2
-	movi r1, 2
-	ld.global r12, [r1 + 52]
-	add r2, r12
-	ld.global r2, [#2, r2, 0, 0]
-	ld.local r1, [148]
-	st.shared r2, [r1 + 0]
-	setp.lt.u p0, r6, 96
-	@!p0 bra LBB0_7
-	ld.local r1, [136]
-	add r1, r8
-	shl r1, 2
-	movi r2, 2
-	ld.global r2, [r2 + 52]
-	add r1, r2
-	ld.global r1, [#2, r1, 0, 0]
-	ld.local r2, [160]
-	st.shared r1, [r2 + 0]
-	movi r1, 63
-	setp.lt.u p0, r1, r6
-	@p0 bra LBB0_7
-	ld.local r1, [136]
-	add r1, r9
-	shl r1, 2
-	movi r2, 2
-	ld.global r2, [r2 + 52]
-	add r1, r2
-	ld.global r1, [#2, r1, 0, 0]
-	ld.local r2, [164]
-	st.shared r1, [r2 + 0]
-	movi r1, 31
-	setp.lt.u p0, r1, r6
-	@p0 bra LBB0_7
-	ld.local r1, [136]
-	add r1, r10
-	shl r1, 2
-	movi r2, 2
-	ld.global r2, [r2 + 52]
-	add r1, r2
-	ld.global r1, [#2, r1, 0, 0]
-	ld.local r2, [184]
-	st.shared r1, [r2 + 0]
-	bra.short LBB0_7
+	bra.short LBB0_3
 LBB0_1:
 	movi r0, 0
 	movi r15, 0

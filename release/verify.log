@@ -167,7 +167,7 @@ checked 460 instructions
   PASS  control -ccv-test-trunc-no-narrow (narrow kernel) is caught
   PASS  control -ccv-test-narrow-no-partition (narrow kernel) is caught
   64-bit integers (IS-13)
-  PASS  int64.cu: 17 64-bit operations on 32 lanes, edge words included, as C computes them (5887 issue groups)
+  PASS  int64.cu: 17 64-bit operations on 32 lanes, edge words included, as C computes them (5893 issue groups)
   PASS  control -ccv-test-wide-load-sext is caught: 215 of 1088 words wrong; first: lane 1 x+y hi got 1, want 2147483649
   PASS  hash64.cu: splitmix64 and FNV-1a on 32 lanes as Python computes them (590 issue groups)
   INFO  hash64.cu, 590 instructions: 15 64-bit carries or borrows, which add.cc/addc would take 30 instructions out of (5.1%); 139 spill transfers (23.6%)
@@ -191,24 +191,24 @@ checked 460 instructions
   PASS  control -ccv-test-bytes-at-32 is caught: did not run: FAULT F-ALIGN  pc=0x107e  lanes=eeeeeeee  addr=0x30001  cta=0 warp=0
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-no-narrow-kernels is caught: did not run: FAULT F-WIDTH  pc=0x11b2  lanes=77777777  addr=0  cta=0 warp=0
   exported kernels (TI-30)
-  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 67 opcodes, 652758 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x43aa (73777 control records); without the image it fails
-  PASS  coremark-derived-pl: each lane its own seed, diverging, gives the host's CRCs at that seed; 67 opcodes, 2063504 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x43c4 (533456 control records); without the image it fails
-  PASS  coremark-derived-priv: 32 lanes give e714 e714 1fd7 8e3a; 74 opcodes, 652748 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x439e (73777 control records); without the image it fails
-  PASS  coremark-derived-pl-priv: each lane its own seed, diverging, gives the host's CRCs at that seed; 74 opcodes, 2063494 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x43b4 (533456 control records); without the image it fails
-  PASS  coremark-derived-pl-fault: FAULT F-WIDTH  pc=0x1804  lanes=000000f0  addr=0  cta=0 warp=0, at C_CHWIDTH (issue 7495, mask 0x000000f0); launch.txt alone raises the same; coremark-derived-pl, built as released, does not fault
-  PASS  rope-diverged-128: 2 CTA(s) of 128 threads, four warps, match the reference; 34 opcodes, 922 issue groups; without its input data each fails
-  PASS  layernorm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 39 opcodes, 2056 issue groups; without its input data each fails
-  PASS  gemv-128: 2 CTA(s) of 128 threads, four warps, match the reference; 26 opcodes, 2924 issue groups; without its input data each fails
-  PASS  sgemm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 52 opcodes, 5864 issue groups; without its input data each fails
+  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 68 opcodes, 656875 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4352 (77984 control records); without the image it fails
+  PASS  coremark-derived-pl: each lane its own seed, diverging, gives the host's CRCs at that seed; 68 opcodes, 1825515 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x436c (463545 control records); without the image it fails
+  PASS  coremark-derived-priv: 32 lanes give e714 e714 1fd7 8e3a; 75 opcodes, 656865 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4346 (77984 control records); without the image it fails
+  PASS  coremark-derived-pl-priv: each lane its own seed, diverging, gives the host's CRCs at that seed; 75 opcodes, 1825505 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x435c (463545 control records); without the image it fails
+  PASS  coremark-derived-pl-fault: FAULT F-WIDTH  pc=0x17be  lanes=000000f0  addr=0  cta=0 warp=0, at C_CHWIDTH (issue 7440, mask 0x000000f0); launch.txt alone raises the same; coremark-derived-pl, built as released, does not fault
+  PASS  rope-diverged-128: 2 CTA(s) of 128 threads, four warps, match the reference; 33 opcodes, 848 issue groups; without its input data each fails
+  PASS  layernorm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 38 opcodes, 2012 issue groups; without its input data each fails
+  PASS  gemv-128: 2 CTA(s) of 128 threads, four warps, match the reference; 26 opcodes, 2920 issue groups; without its input data each fails
+  PASS  sgemm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 52 opcodes, 5848 issue groups; without its input data each fails
   PASS  cta-reduce-128: 1 CTA(s) of 128 threads, four warps, match the reference; 24 opcodes, 5416 issue groups; without its input data each fails
   PASS  transpose-128: 4 CTA(s) of 128 threads, four warps, match the reference; 37 opcodes, 3584 issue groups; without its input data each fails
   PASS  vadd16-128: 1 CTA(s) of 128 threads, four warps, match the reference; 14 opcodes, 96 issue groups; without its input data each fails
   PASS  vadd16_loop-128: 1 CTA(s) of 128 threads, four warps, match the reference; 15 opcodes, 4288 issue groups; without its input data each fails
-  PASS  gemv-k128: 8 one-warp CTAs exact; 5792 issue groups; without the loaded inputs each fails
-  PASS  gemv-k512: 8 one-warp CTAs exact; 22496 issue groups; without the loaded inputs each fails
-  PASS  gemv-k2048: 8 one-warp CTAs exact; 89312 issue groups; without the loaded inputs each fails
-  PASS  sgemm-n256: 16 one-warp CTAs exact; 94192 issue groups; without the loaded inputs each fails
-  PASS  sgemm-n512: 16 one-warp CTAs exact; 185328 issue groups; without the loaded inputs each fails
+  PASS  gemv-k128: 8 one-warp CTAs exact; 5776 issue groups; without the loaded inputs each fails
+  PASS  gemv-k512: 8 one-warp CTAs exact; 22480 issue groups; without the loaded inputs each fails
+  PASS  gemv-k2048: 8 one-warp CTAs exact; 89296 issue groups; without the loaded inputs each fails
+  PASS  sgemm-n256: 16 one-warp CTAs exact; 94160 issue groups; without the loaded inputs each fails
+  PASS  sgemm-n512: 16 one-warp CTAs exact; 185296 issue groups; without the loaded inputs each fails
   PASS  transpose-n128: 16 one-warp CTAs exact; 10368 issue groups; without the loaded inputs each fails
   PASS  transpose-n256: 64 one-warp CTAs exact; 41472 issue groups; without the loaded inputs each fails
   PASS  transpose-n512: 256 one-warp CTAs exact; 165888 issue groups; without the loaded inputs each fails
@@ -225,11 +225,11 @@ checked 460 instructions
   PASS  syu_barcount1: one CTA of 4 warps, 128 words and 3 final epochs exact; 11 opcodes, 60 issue groups; the control (drops an arrive's lanes past the nth) ends with epochs [0, 4, 1]
   PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 13 opcodes, 33 issue groups; the control (lets a met bar.init carry arrivals past the nth) deadlocks
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
-  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 85 opcodes, 2586406 issue groups, warm from 0x4a3a (67625 control records); launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 83 opcodes, 732665 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 93 opcodes, 4185603 issue groups, warm from 0x4c1e (121913 control records); launch.txt alone reproduces it; without the image it fails
-  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 93 opcodes, 17634898 issue groups, warm from 0x4c1e (509459 control records, fewest in a warp 107413); launch.txt alone reproduces it; without the image it fails
-  PASS  frontend: 4 files on 1 thread, bit-exact with the host; 69 opcodes, 580992 issue groups, warm from 0x4abe (88389 control records); launch.txt alone reproduces it, source image included; without the image it fails
+  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 86 opcodes, 2348587 issue groups, warm from 0x493c (63753 control records); launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 568480 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1741156 issue groups, warm from 0x4b4a (48305 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6692188 issue groups, warm from 0x4b4a (187742 control records, fewest in a warp 42893); launch.txt alone reproduces it; without the image it fails
+  PASS  frontend: 4 files on 1 thread, bit-exact with the host; 70 opcodes, 577578 issue groups, warm from 0x4a9c (86171 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0bar16: 5 CTAs of 64 threads, 512 B of .shared and 16 barriers by .ccv_kinfo; every word exact
@@ -237,11 +237,14 @@ checked 460 instructions
   PASS  m0fault: 2 CTAs of 128 threads, 128 B of .shared and 0 barriers by .ccv_kinfo; every word exact, warp 1 of each CTA faults
   PASS  m0dirty: 9 CTAs of 128 threads, 16384 B of .shared and 0 barriers by .ccv_kinfo; every word exact
   PASS  m0last: 2 CTAs of 128 threads, 512 B of .shared and 0 barriers by .ccv_kinfo; every word exact
-  PASS  rope: 2 CTAs of 32 threads match the reference; 34 opcodes, 348 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
-  PASS  rope-diverged: 2 CTAs of 32 threads match the reference; 34 opcodes, 400 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
-  PASS  layernorm: 2 CTAs of 32 threads match the reference; 39 opcodes, 506 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
+  PASS  rope: 2 CTAs of 32 threads match the reference; 33 opcodes, 338 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
+  PASS  rope-diverged: 2 CTAs of 32 threads match the reference; 33 opcodes, 338 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
+  PASS  layernorm: 2 CTAs of 32 threads match the reference; 38 opcodes, 474 issue groups; ccv-as source reassembles to the image; the wrong CTA is caught
   base twins (PF-73)
   ok    49 base twins, each the image before PF-73 byte for byte
+  reconvergence layout (PF-73, AR 623)
+  PASS  95 functions in 40 compiles: every one of 1740 branches' post-dominators and 405 loops' exits sits above its region
+  PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits), pathtrace-prod's among them
   narrow FP (CP-6)
   PASS  narrow FP: 495590 cases agree with the reference bit for bit (every 8- and 4-bit pair, every conversion point, every compare, F-FORMAT)
   PASS  control -ccv-test-fp-ftz is caught: 10070 cases differ
@@ -269,42 +272,42 @@ checked 460 instructions
   PASS  from_e2m1 with -ccv-no-fold-fp4: 16 inputs as NVIDIA's header computes them
   PASS  control -ccv-test-fp64bits-rebias is caught in 3 of 4 kernels
   CoreMark-derived workload (AR-20)
-  PASS  CoreMark-derived: list, matrix and state on 32 lanes give CoreMark's CRCs, and the host's after 2 iterations (72be e714 1fd7 8e3a; 1280858 issue groups, 0 no-op widths)
-  PASS  the same at width 16 and with chwidth accesses (-ccv-test-i16-legal -ccv-test-no-sized): 1480981 issue groups, 8212 no-op widths
-  PASS  control -ccv-test-chwidth-reach-back-edge: 15251 no-op widths, against 8212
-  PASS  control -ccv-test-no-byte-assertzext: 1501655 issue groups, against 1480981
-  PASS  control -ccv-test-trunc-ignore-known: 1490173 issue groups, against 1480981
-  PASS  control -ccv-test-trunc-always-narrow: 1481472 issue groups, against 1480981
+  PASS  CoreMark-derived: list, matrix and state on 32 lanes give CoreMark's CRCs, and the host's after 2 iterations (72be e714 1fd7 8e3a; 1289178 issue groups, 0 no-op widths)
+  PASS  the same at width 16 and with chwidth accesses (-ccv-test-i16-legal -ccv-test-no-sized): 1487421 issue groups, 8238 no-op widths
+  PASS  control -ccv-test-chwidth-reach-back-edge: 15251 no-op widths, against 8238
+  PASS  control -ccv-test-no-byte-assertzext: 1508095 issue groups, against 1487421
+  PASS  control -ccv-test-trunc-ignore-known: 1496613 issue groups, against 1487421
+  PASS  control -ccv-test-trunc-always-narrow: 1487945 issue groups, against 1487421
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-test-hoist-past-calls is caught: did not run: error: SRD has no semantics in the simulator yet
   PASS  control -ccv-test-no-data-reloc is caught: 32 of 32 lanes wrong; lane 0: 0026 bd52 1fd7 6f31, want 72be e714 1fd7 8e3a
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-test-narrow-data-shared is caught: 32 of 32 lanes wrong; lane 0: ac96 d793 1fd7 ad85, want 72be e714 1fd7 8e3a
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-test-narrow-in-place -ccv-test-trunc-as-copy is caught: 32 of 32 lanes wrong; lane 0: 7795 88c3 4192 9e9e, want 72be e714 1fd7 8e3a
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-test-chwidth-defs-only is caught: did not run: error: C_ANDN has no semantics in the simulator yet
-  PASS  CoreMark-derived with a seed per lane: every lane diverges on its own data and matches the host at its seed (4840120 issue groups)
-  PASS  control -ccv-test-i16-legal is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x1804  lanes=000000f0  addr=0  cta=0 warp=0
-  PASS  control -ccv-test-no-sized is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x16d0  lanes=000000f8  addr=0  cta=0 warp=0
+  PASS  CoreMark-derived with a seed per lane: every lane diverges on its own data and matches the host at its seed (4297367 issue groups)
+  PASS  control -ccv-test-i16-legal is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x17be  lanes=000000f0  addr=0  cta=0 warp=0
+  PASS  control -ccv-test-no-sized is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x167c  lanes=000000f8  addr=0  cta=0 warp=0
   PASS  no narrow access shares its data register with its address (control -ccv-test-narrow-data-shared: 14 sites)
   BVH path tracer (AR 608, F-227, F-228)
-  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1367784 issue groups, SIMT efficiency 18.0%, 9654 divergent controls)
-  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (2826250 issue groups, SIMT efficiency 34.9%, 13829 divergent controls)
-  PASS  control -ccv-test-pred-slot-sharing is caught: 9 of 288 words wrong; first line 32: 02000000 00000000 00000000, want 00000000 00000000 00000000
+  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (1155293 issue groups, SIMT efficiency 20.5%, 8772 divergent controls)
+  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (2770734 issue groups, SIMT efficiency 34.1%, 13386 divergent controls)
+  PASS  control -ccv-test-pred-slot-sharing is caught: 17 of 288 words wrong; first line 62: 40100000 40d80000 40100000, want 00000000 00000000 00000000
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
   PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 21
-  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (2122729 issue groups, SIMT efficiency 10.3%, 10686 divergent controls)
-  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (2002974 issue groups, SIMT efficiency 10.9%, 9976 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (853142 issue groups, SIMT efficiency 24.9%, 9914 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (862484 issue groups, SIMT efficiency 24.7%, 9632 divergent controls)
   PASS  the production slab test is 48 fmin/fmax; control -ccv-test-fminmax-libcall is caught: compile failed: LLVM ERROR: CCV: a call to the library function fmaxf, which this module does not define (F-21)
   compiler front end (AR 609, F-231)
   PASS  front end: host and independent reference agree on all 8 files' code and results (256 compiles, none rejected)
   PASS  control: the reference without constant folding is caught
-  PASS  front end, 32 threads x 2 files: every code byte and result word bit-exact with the host (2398628 issue groups, SIMT efficiency 14.3%, 4182 divergent controls)
-  PASS  front end, 1 thread x 4 files: every code byte and result word bit-exact with the host (580992 issue groups, SIMT efficiency 100.0%, 0 divergent controls)
+  PASS  front end, 32 threads x 2 files: every code byte and result word bit-exact with the host (2382571 issue groups, SIMT efficiency 14.3%, 4516 divergent controls)
+  PASS  front end, 1 thread x 4 files: every code byte and result word bit-exact with the host (577578 issue groups, SIMT efficiency 100.0%, 0 divergent controls)
   PASS  control -ccv-test-drop-inner-disp is caught: 1632 of 1632 lines wrong; first line 0: r 3 3 9 4 1179370723 1 2 42, want r 524 473 24 0 303366001 5 47 119
   PASS  control -ccv-test-sext-i1-as-zext is caught: 1614 of 1632 lines wrong; first line 18: r 40 40 11 3 -1299378870 2 4 56, want r 482 447 25 0 164844909 5 41 127
   float compares, ordered and unordered (F-227)
   PASS  681 operand pairs, ten relations each, every operand class
   PASS  control -ccv-test-fp-unsigned-cc is caught: 550 pairs wrong
   two-address copies (PF-73 (1))
-  ok    three-address: 19 instructions against 22, 361 operand pairs agree with -ccv-opt-base and -ccv-three-addr-sel
+  ok    three-address: 18 instructions against 22, 19 without sel; 361 operand pairs agree with -ccv-opt-base
   forward progress between diverged lanes (O-60)
   PASS  spinwait hangs under strict lowest-PC-first (the control)
   PASS  test/spinwait.s assembles to the compiled kernel's bytes
@@ -457,6 +460,7 @@ checked 460 instructions
   PASS  accepts base-offset.ll
   PASS  accepts branch-compare.ll
   PASS  accepts branch-relax.ll
+  PASS  accepts branch-short.ll
   PASS  accepts chwidth-i16.ll
   PASS  accepts chwidth-multi.ll
   PASS  accepts chwidth-sext.ll
@@ -502,10 +506,10 @@ checked 460 instructions
   PASS  n= 0: 32 lanes correct (9 issue groups)
 
   --- block reduction: shared memory, barriers, backward branch ---
-  PASS  n=32: sum = 496 (108 issue groups)
-  PASS  n=20: sum = 190 (108 issue groups)
-  PASS  n= 8: sum = 28 (108 issue groups)
-  PASS  n= 1: sum = 0 (108 issue groups)
+  PASS  n=32: sum = 496 (93 issue groups)
+  PASS  n=20: sum = 190 (93 issue groups)
+  PASS  n= 8: sum = 28 (93 issue groups)
+  PASS  n= 1: sum = 0 (93 issue groups)
 
   --- integer division (expanded in IR) ---
   PASS  udiv by a runtime value, 16 lanes

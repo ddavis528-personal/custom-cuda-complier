@@ -1,11 +1,11 @@
-# coremark-derived: opcodes issued by one warp of 32 lanes, by ccv-sim's names; 652758 issue groups
+# coremark-derived: opcodes issued by one warp of 32 lanes, by ccv-sim's names; 656875 issue groups
 ADD                17545
 ADDI               12764
 ADDI_P             1299
 AND                25604
 ANDI               18223
 ANDN               597
-BRA                1440
+BRA                6300
 BRA_PRED           69285
 CALL               241
 C_ADD              27189
@@ -13,7 +13,7 @@ C_ADDI             11891
 C_AND              24012
 C_ANDI             7112
 C_ANDN             8278
-C_BRA              4989
+C_BRA              4250
 C_EXIT             1
 C_LD_GLOBAL        4
 C_MOV              45194
@@ -32,9 +32,9 @@ LD_GLOBAL_IDX      42484
 LD_LOCAL           9690
 MADLO              3277
 MAD_ACC            3609
-MOVI               19937
+MOVI               19933
 MOVI48             439
-MOV_P              7533
+MOV_P              7265
 MULI               56
 MUL_HI_U           2
 MUL_LO             271
@@ -42,6 +42,7 @@ OR                 2113
 ORI                46
 PAND               159
 POR                1
+SEL                268
 SETP_EQ_NP         4023
 SETP_EQ_NPI        28170
 SETP_LE_U_NP       3

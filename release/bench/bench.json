@@ -337,12 +337,12 @@
   {
     "kernel": "dot",
     "ccv": {
-      "instrs": 49,
-      "bytes": 158
+      "instrs": 48,
+      "bytes": 156
     },
     "ccv_aligned": {
-      "instrs": 40,
-      "bytes": 132
+      "instrs": 39,
+      "bytes": 130
     },
     "amdgcn": {
       "instrs": 60,
@@ -353,13 +353,13 @@
       "instrs": 46
     },
     "dyn": {
-      "per_thread": 71.9,
-      "simt": 65.4,
-      "lane_act": 2301,
-      "lane_instr": 2301,
-      "issues": 110,
+      "per_thread": 66.9,
+      "simt": 70.4,
+      "lane_act": 2141,
+      "lane_instr": 2141,
+      "issues": 95,
       "narrow": 0,
-      "element_work": 90
+      "element_work": 80
     },
     "arches": {
       "gfx900": {
@@ -389,13 +389,13 @@
       }
     },
     "mask_off": {
-      "per_thread": 71.9,
-      "simt": 65.4,
-      "lane_act": 2301,
-      "lane_instr": 2301,
-      "issues": 110,
+      "per_thread": 66.9,
+      "simt": 70.4,
+      "lane_act": 2141,
+      "lane_instr": 2141,
+      "issues": 95,
       "narrow": 0,
-      "element_work": 90
+      "element_work": 80
     },
     "sass": {
       "error": "ptxas not installed -- run tools/fetch-ptxas.sh"
@@ -404,12 +404,12 @@
   {
     "kernel": "reduce",
     "ccv": {
-      "instrs": 45,
-      "bytes": 146
+      "instrs": 44,
+      "bytes": 144
     },
     "ccv_aligned": {
-      "instrs": 38,
-      "bytes": 126
+      "instrs": 37,
+      "bytes": 124
     },
     "amdgcn": {
       "instrs": 54,
@@ -420,13 +420,13 @@
       "instrs": 41
     },
     "dyn": {
-      "per_thread": 69.9,
-      "simt": 64.7,
-      "lane_act": 2237,
-      "lane_instr": 2237,
-      "issues": 108,
+      "per_thread": 64.9,
+      "simt": 69.8,
+      "lane_act": 2077,
+      "lane_instr": 2077,
+      "issues": 93,
       "narrow": 0,
-      "element_work": 88
+      "element_work": 78
     },
     "arches": {
       "gfx900": {
@@ -456,13 +456,13 @@
       }
     },
     "mask_off": {
-      "per_thread": 69.9,
-      "simt": 64.7,
-      "lane_act": 2237,
-      "lane_instr": 2237,
-      "issues": 108,
+      "per_thread": 64.9,
+      "simt": 69.8,
+      "lane_act": 2077,
+      "lane_instr": 2077,
+      "issues": 93,
       "narrow": 0,
-      "element_work": 88
+      "element_work": 78
     },
     "sass": {
       "error": "ptxas not installed -- run tools/fetch-ptxas.sh"
@@ -538,12 +538,12 @@
   {
     "kernel": "gemv",
     "ccv": {
-      "instrs": 203,
-      "bytes": 718
+      "instrs": 202,
+      "bytes": 714
     },
     "ccv_aligned": {
-      "instrs": 194,
-      "bytes": 694
+      "instrs": 193,
+      "bytes": 690
     },
     "amdgcn": {
       "instrs": 306,
@@ -554,11 +554,11 @@
       "instrs": 228
     },
     "dyn": {
-      "per_thread": 193.0,
+      "per_thread": 191.0,
       "simt": 100.0,
-      "lane_act": 6176,
-      "lane_instr": 6176,
-      "issues": 193,
+      "lane_act": 6112,
+      "lane_instr": 6112,
+      "issues": 191,
       "narrow": 0,
       "element_work": 187
     },
@@ -590,11 +590,11 @@
       }
     },
     "mask_off": {
-      "per_thread": 193.0,
+      "per_thread": 191.0,
       "simt": 100.0,
-      "lane_act": 6176,
-      "lane_instr": 6176,
-      "issues": 193,
+      "lane_act": 6112,
+      "lane_instr": 6112,
+      "issues": 191,
       "narrow": 0,
       "element_work": 187
     },
@@ -605,12 +605,12 @@
   {
     "kernel": "sgemm",
     "ccv": {
-      "instrs": 373,
-      "bytes": 1332
+      "instrs": 372,
+      "bytes": 1328
     },
     "ccv_aligned": {
-      "instrs": 348,
-      "bytes": 1260
+      "instrs": 347,
+      "bytes": 1256
     },
     "amdgcn": {
       "instrs": 238,
@@ -621,11 +621,11 @@
       "instrs": 201
     },
     "dyn": {
-      "per_thread": 498.0,
+      "per_thread": 496.0,
       "simt": 100.0,
-      "lane_act": 15363,
-      "lane_instr": 15936,
-      "issues": 498,
+      "lane_act": 15299,
+      "lane_instr": 15872,
+      "issues": 496,
       "narrow": 0,
       "element_work": 476
     },
@@ -657,11 +657,11 @@
       }
     },
     "mask_off": {
-      "per_thread": 489.0,
+      "per_thread": 487.0,
       "simt": 100.0,
-      "lane_act": 15552,
-      "lane_instr": 15648,
-      "issues": 489,
+      "lane_act": 15488,
+      "lane_instr": 15584,
+      "issues": 487,
       "narrow": 0,
       "element_work": 470
     },

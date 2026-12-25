@@ -1,8 +1,8 @@
   decode and fused shapes -- what binds when there is no tile to fill
   kernel         instrs     bits  spills  div/unif   uni-ld
   ------------------------------------------------------------
-  gemv              203     6288       4       6/7       2%
-  gemv8             203     6288       4       6/7       2%
+  gemv              202     6272       4       6/7       2%
+  gemv8             202     6272       4       6/7       2%
   fused NT=1         23      624       0       3/5      26%
   fused NT=4         35      960       0       3/8      26%
   fused NT=8         51     1408       0      3/12      25%
@@ -19,9 +19,9 @@
 
   For contrast, the same two columns on the GEMM this was compared against:
   ------------------------------------------------------------
-  sgemm 2x2         348    10464      98     60/10       0%
-  sgemm 2x4         572    17280     190     95/10       0%
-  sgemm 4x4         882    27136     373    131/10       0%
+  sgemm 2x2         347    10448      98     60/10       0%
+  sgemm 2x4         571    17264     190     95/10       0%
+  sgemm 4x4         881    27120     373    131/10       0%
 
   Read the div/unif column first. In `sgemm` the divergent peak alone is several
   times the 16-entry register file -- its addressing is indexed by `threadIdx`,

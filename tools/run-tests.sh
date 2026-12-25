@@ -1253,13 +1253,14 @@ echo "  --- uniformity report buckets ---"
 
 # --- branch relaxation (F-28) ---------------------------------------------
 # Neither direction is visible in the .s: it prints `bra.short` whether or not
-# the assembler grew it. So check the objects.
+# the assembler grew it. So check the objects. The short half is a diamond,
+# which needs an unconditional branch in any block order (test/accept/
+# branch-short.ll); reduce.cu was it until the reconvergence layout.
 echo
 echo "  --- branch relaxation ---"
 if [ -x build/ccv-llc ]; then
   relax_ok=1
-  ./tools/cuda-to-asm.sh test/cuda/reduce.cu "$TMP/rd.s" "$TMP/rd" >/dev/null 2>&1 &&
-    build/ccv-llc "$TMP/rd-lowered.ll" -o "$TMP/rd.o" -obj &&
+  build/ccv-llc test/accept/branch-short.ll -o "$TMP/rd.o" -obj &&
     llvm-objcopy -O binary --only-section=.text "$TMP/rd.o" "$TMP/short.bin" || relax_ok=0
   build/ccv-llc test/accept/branch-relax.ll -o "$TMP/rx.o" -obj &&
     llvm-objcopy -O binary --only-section=.text "$TMP/rx.o" "$TMP/relaxed.bin" || relax_ok=0

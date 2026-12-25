@@ -27,16 +27,6 @@ LBB0_2:
 	bar.arrive 0
 	bar.wait 0
 	setp.lt.u p0, r2, 2
-	@!p0 bra LBB0_6
-LBB0_3:
-	setp.eq p0, r1, 0
-	@p0 bra LBB0_4
-	exit
-LBB0_8:
-	bar.arrive 0
-	bar.wait 0
-	setp.lt.u p0, r2, 4
-	mov r2, r4
 	@p0 bra LBB0_3
 LBB0_6:
 	shr r4, r2, 1
@@ -48,7 +38,16 @@ LBB0_6:
 	ld.shared r6, [r3 + 0]
 	fadd r6, r5
 	st.shared r6, [r3 + 0]
-	bra.short LBB0_8
+LBB0_8:
+	bar.arrive 0
+	bar.wait 0
+	setp.lt.u p0, r2, 4
+	mov r2, r4
+	@!p0 bra LBB0_6
+LBB0_3:
+	setp.eq p0, r1, 0
+	@p0 bra LBB0_4
+	exit
 LBB0_4:
 	shl r0, 2
 	movi r1, 2

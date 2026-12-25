@@ -179,7 +179,54 @@ _Z5igemmPiPKiS1_ii:
 	movi r11, 0
 	movi r2, 0
 	ld.local r14, [192]
-	bra.short LBB0_3
+LBB0_3:
+	movi r0, 63
+	setp.lt.u p0, r0, r5
+	@p0 bra LBB0_5
+	ld.local r0, [148]
+	add r3, r0, r2
+	ld.global r3, [#1, r3, 1, 0]
+	ld.local r0, [152]
+	st.shared r3, [r0 + 0]
+	setp.lt.u p0, r5, 32
+	@!p0 bra LBB0_5
+	ld.local r0, [160]
+	add r3, r0, r2
+	ld.global r3, [#1, r3, 1, 0]
+	ld.local r0, [164]
+	st.shared r3, [r0 + 0]
+LBB0_5:
+	movi r0, 127
+	setp.lt.u p0, r0, r5
+	@p0 bra LBB0_7
+	ld.local r0, [144]
+	add r3, r0, r6
+	ld.global r3, [#2, r3, 1, 0]
+	ld.local r0, [156]
+	st.shared r3, [r0 + 0]
+	setp.lt.u p0, r5, 96
+	@!p0 bra LBB0_7
+	ld.local r0, [144]
+	add r0, r7
+	ld.global r0, [#2, r0, 1, 0]
+	ld.local r1, [168]
+	st.shared r0, [r1 + 0]
+	movi r0, 63
+	setp.lt.u p0, r0, r5
+	@p0 bra LBB0_7
+	ld.local r0, [144]
+	add r0, r8
+	ld.global r0, [#2, r0, 1, 0]
+	ld.local r1, [172]
+	st.shared r0, [r1 + 0]
+	movi r0, 31
+	setp.lt.u p0, r0, r5
+	@p0 bra LBB0_7
+	ld.local r0, [144]
+	add r0, r9
+	ld.global r0, [#2, r0, 1, 0]
+	ld.local r1, [188]
+	st.shared r0, [r1 + 0]
 LBB0_7:
 	bar.arrive 0
 	bar.wait 0
@@ -290,55 +337,7 @@ LBB0_7:
 	bar.arrive 0
 	bar.wait 0
 	@!p0 bra LBB0_8
-LBB0_3:
-	movi r0, 63
-	setp.lt.u p0, r0, r5
-	@p0 bra LBB0_5
-	ld.local r0, [148]
-	add r3, r0, r2
-	ld.global r3, [#1, r3, 1, 0]
-	ld.local r0, [152]
-	st.shared r3, [r0 + 0]
-	setp.lt.u p0, r5, 32
-	@!p0 bra LBB0_5
-	ld.local r0, [160]
-	add r3, r0, r2
-	ld.global r3, [#1, r3, 1, 0]
-	ld.local r0, [164]
-	st.shared r3, [r0 + 0]
-LBB0_5:
-	movi r0, 127
-	setp.lt.u p0, r0, r5
-	@p0 bra LBB0_7
-	ld.local r0, [144]
-	add r3, r0, r6
-	ld.global r3, [#2, r3, 1, 0]
-	ld.local r0, [156]
-	st.shared r3, [r0 + 0]
-	setp.lt.u p0, r5, 96
-	@!p0 bra LBB0_7
-	ld.local r0, [144]
-	add r0, r7
-	ld.global r0, [#2, r0, 1, 0]
-	ld.local r1, [168]
-	st.shared r0, [r1 + 0]
-	movi r0, 63
-	setp.lt.u p0, r0, r5
-	@p0 bra LBB0_7
-	ld.local r0, [144]
-	add r0, r8
-	ld.global r0, [#2, r0, 1, 0]
-	ld.local r1, [172]
-	st.shared r0, [r1 + 0]
-	movi r0, 31
-	setp.lt.u p0, r0, r5
-	@p0 bra LBB0_7
-	ld.local r0, [144]
-	add r0, r9
-	ld.global r0, [#2, r0, 1, 0]
-	ld.local r1, [188]
-	st.shared r0, [r1 + 0]
-	bra.short LBB0_7
+	bra.short LBB0_3
 LBB0_1:
 	movi r10, 0
 	movi r4, 0

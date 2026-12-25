@@ -25,7 +25,17 @@ _Z5gemv8PiPKiS1_i:
 	movi r14, 124
 	movi r15, 0
 	movi r5, 0
-	bra.short LBB0_4
+LBB0_4:
+	movi r1, 31
+	setp.lt.u p0, r1, r2
+	@p0 bra LBB0_6
+	add r1, r2, r15
+	shl r1, 2
+	ld.global r7, [r0 + 52]
+	add r1, r7
+	ld.global r1, [#2, r1, 0, 0]
+	ld.local r7, [12]
+	st.shared r1, [r7 + 0]
 LBB0_6:
 	add r1, r4, r15
 	shl r1, 2
@@ -190,18 +200,7 @@ LBB0_6:
 	bar.arrive 0
 	bar.wait 0
 	@!p0 bra LBB0_2
-LBB0_4:
-	movi r1, 31
-	setp.lt.u p0, r1, r2
-	@p0 bra LBB0_6
-	add r1, r2, r15
-	shl r1, 2
-	ld.global r7, [r0 + 52]
-	add r1, r7
-	ld.global r1, [#2, r1, 0, 0]
-	ld.local r7, [12]
-	st.shared r1, [r7 + 0]
-	bra.short LBB0_6
+	bra.short LBB0_4
 LBB0_1:
 	movi r5, 0
 LBB0_2:

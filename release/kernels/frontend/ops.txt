@@ -1,4 +1,4 @@
-# frontend: opcodes issued by one warp of 1 lane, by ccv-sim's names; 580992 issue groups
+# frontend: opcodes issued by one warp of 1 lane, by ccv-sim's names; 577578 issue groups
 ADD                22736
 ADDI               23679
 ADDI48             34253
@@ -6,7 +6,7 @@ ADDI_P             132
 AND                2300
 ANDI               5885
 ANDN               4
-BRA                3043
+BRA                3106
 BRA_PRED           85294
 CALL               3811
 C_ADD              9706
@@ -14,7 +14,7 @@ C_ADDI             19502
 C_AND              3035
 C_ANDI             43
 C_ANDN             4
-C_BRA              15101
+C_BRA              12241
 C_EXIT             1
 C_LD_GLOBAL        15
 C_MOV              12150
@@ -32,9 +32,9 @@ LD_GLOBAL_IDX      40234
 LD_LOCAL           29615
 LD_PRED_LOCAL      387
 MADLO              4352
-MOVI               44937
+MOVI               44320
 MOVI48             3513
-MOV_P              2699
+MOV_P              1292
 MUL_HI_U           2
 MUL_LO             138
 OR                 10
@@ -42,6 +42,7 @@ ORI                5882
 PMOV_IMM           4879
 POR                4152
 RCP_U32            1
+SEL                1407
 SETP_EQ_NP         1875
 SETP_EQ_NPI        32885
 SETP_LE_NP         329

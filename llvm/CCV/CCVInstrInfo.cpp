@@ -262,13 +262,14 @@ static cl::opt<bool> ThreeAddr(
     cl::desc("PF-73 (1): commute or convert a two-address form, and a select, "
              "whose tied source stays live, rather than copy it"));
 
-// Off by default: on the per-lane divergent kernels the select's form moves
-// the issue count by tens of percent either way, through block layout and
-// lowest-PC-first reconvergence rather than through the select itself
-// (pathtrace-spp1 +58% with it, pathtrace -15% without), so it waits for
-// layout that reconverges by construction (CP-124).
+// On since the reconvergence layout (AR 623): before it, the select's form
+// moved the issue count of the per-lane divergent kernels by tens of percent
+// either way, through block layout and lowest-PC-first reconvergence rather
+// than through the select itself (pathtrace-spp1 +58% with it, CP-124). With
+// post-dominators above their regions it gains on every kernel it changes
+// (pathtrace -3.5%, pathtrace-spp1 -3.1% against the layout alone).
 static cl::opt<bool> ThreeAddrSel(
-    "ccv-three-addr-sel", cl::init(false), cl::Hidden,
+    "ccv-three-addr-sel", cl::init(true), cl::Hidden,
     cl::desc("PF-73 (1): a select whose false arm stays live becomes sel"));
 
 static unsigned threeAddrTwin(unsigned Opc) {

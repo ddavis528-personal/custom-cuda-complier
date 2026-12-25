@@ -1,7 +1,7 @@
-# gemv-k512: opcodes issued over the launch's 8 CTAs, by ccv-sim's names; 22496 issue groups
+# gemv-k512: opcodes issued over the launch's 8 CTAs, by ccv-sim's names; 22480 issue groups
 ADD                256
 ADDI               4096
-BRA                136
+BRA                120
 BRA_PRED           264
 C_ADD              264
 C_BAR_ARRIVE       256

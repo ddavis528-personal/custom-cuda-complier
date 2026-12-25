@@ -1,11 +1,11 @@
-# sgemm-n512: opcodes issued over the launch's 16 CTAs, by ccv-sim's names; 185328 issue groups
+# sgemm-n512: opcodes issued over the launch's 16 CTAs, by ccv-sim's names; 185296 issue groups
 ADD                3088
 ADDI               336
 ADDI_P             1056
 ADD_P              16
 AND                16
 ANDI               48
-BRA                1040
+BRA                1008
 BRA_PRED           7184
 C_ADD              13360
 C_ADDI             32

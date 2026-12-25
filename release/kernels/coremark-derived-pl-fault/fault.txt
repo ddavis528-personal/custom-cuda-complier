@@ -1,5 +1,5 @@
 # coremark-derived-pl-fault: what ccv-sim raises, and its oracle's record of the faulting
-# instruction (kind "fault"), issue 7495.
+# instruction (kind "fault"), issue 7440.
 FAULT=F-WIDTH
-FAULT F-WIDTH  pc=0x1804  lanes=000000f0  addr=0  cta=0 warp=0
-{"seq": 7495, "pc": 6148, "size": 2, "bytes": "c20d", "mask": 240, "op": "C_CHWIDTH", "kind": "fault", "target": 0, "taken": 240, "load": 0, "store": 0, "imms": [0], "quals": [], "uses": [{"reg": "R13", "vals": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}], "defs": [], "mem": []}
+FAULT F-WIDTH  pc=0x17be  lanes=000000f0  addr=0  cta=0 warp=0
+{"seq": 7440, "pc": 6078, "size": 2, "bytes": "c20d", "mask": 240, "op": "C_CHWIDTH", "kind": "fault", "target": 0, "taken": 240, "load": 0, "store": 0, "imms": [0], "quals": [], "uses": [{"reg": "R13", "vals": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}], "defs": [], "mem": []}

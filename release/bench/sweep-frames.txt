@@ -67,18 +67,18 @@
   kernel                 issue   memops   frame  +lane reg  st idx  idx/mem
   vadd                      13        5       0          0       0     0.0%
   saxpy                     14        6       0          0       0     0.0%
-  dot                      110       44       0          0       0     0.0%
-  reduce                   108       43       0          0       0     0.0%
+  dot                       95       34       0          0       0     0.0%
+  reduce                    93       33       0          0       0     0.0%
   transpose                 55        7       0          0       1    14.3%
   vadd16                    17        8       0          0       0     0.0%
   vadd_loop                 65       26       0          0       0     0.0%
   vadd16_loop               69       29       0          0       0     0.0%
-  gemv                     193       77       3          1       0     0.0%
-  sgemm                    498      243       0          0       0     0.0%
-  rope                     174       53       5          2       0     0.0%
-  layernorm                253       93       0          0       1     1.1%
-  coremark-derived      652758   102215    5414       3628   15815    15.5%
-  total                 654327   102849    5422       3631   15817    15.4%
+  gemv                     191       77       3          1       0     0.0%
+  sgemm                    496      243       0          0       0     0.0%
+  rope                     169       53       5          2       0     0.0%
+  layernorm                237       83       0          0       1     1.2%
+  coremark-derived      656875   102215    5414       3628   15815    15.5%
+  total                 658389   102819    5422       3631   15817    15.4%
 
   frame traffic by kind, issued (IS-19)
   kernel               spill   args  object  via ptr

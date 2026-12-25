@@ -46,7 +46,7 @@
         ST_LOCAL         R5, 152   # 0x009e
         ST_LOCAL         R9, 160   # 0x00a2
         ST_LOCAL         R11, 164   # 0x00a6
-        BRA_PRED         0, L0410   # 0x00aa
+        BRA_PRED         0, L040c   # 0x00aa
         C_SHLI           R1, 5   # 0x00ae
         ANDI             R3, R6, 31   # 0x00b0
         C_OR             R1, R3   # 0x00b4
@@ -146,172 +146,171 @@
         MOVI             R1, 0   # 0x0218
         MOVI             R13, 0   # 0x021c
         MOVI             R14, 0   # 0x0220
-        BRA              L0388   # 0x0224
-L0228:  C_BAR_ARRIVE     0   # 0x0228
-        C_BAR_WAIT       0   # 0x022a
-        LD_LOCAL         R0, 100   # 0x022c
-        LD_SHARED        R3, R0, 0   # 0x0230
-        LD_LOCAL         R0, 104   # 0x0234
-        LD_SHARED        R5, R0, 0   # 0x0238
-        LD_SHARED        R12, R4, 0   # 0x023c
-        FFMA_ACC_F0      R14, R12, R5   # 0x0240
-        FFMA_F0          R12, R12, R3, R13   # 0x0242
-        LD_SHARED        R13, R15, 0   # 0x0246
-        FFMA_ACC_F0      R1, R13, R5   # 0x024a
-        FFMA_F0          R3, R13, R3, R8   # 0x024c
-        LD_LOCAL         R0, 92   # 0x0250
-        LD_SHARED        R5, R0, 0   # 0x0254
-        LD_LOCAL         R0, 88   # 0x0258
-        LD_SHARED        R8, R0, 0   # 0x025c
-        LD_SHARED        R13, R11, 0   # 0x0260
-        FFMA_ACC_F0      R3, R13, R8   # 0x0264
-        FFMA_ACC_F0      R1, R13, R5   # 0x0266
-        LD_LOCAL         R0, 96   # 0x0268
-        LD_SHARED        R13, R0, 0   # 0x026c
-        FFMA_F0          R8, R13, R8, R12   # 0x0270
-        FFMA_F0          R5, R13, R5, R14   # 0x0274
-        LD_LOCAL         R0, 76   # 0x0278
-        LD_SHARED        R12, R0, 0   # 0x027c
-        LD_LOCAL         R0, 80   # 0x0280
-        LD_SHARED        R13, R0, 0   # 0x0284
-        LD_LOCAL         R0, 84   # 0x0288
-        LD_SHARED        R14, R0, 0   # 0x028c
-        FFMA_ACC_F0      R5, R14, R13   # 0x0290
-        FFMA_ACC_F0      R8, R14, R12   # 0x0292
-        LD_SHARED        R14, R2, 0   # 0x0294
-        FFMA_ACC_F0      R1, R14, R13   # 0x0298
-        FFMA_ACC_F0      R3, R14, R12   # 0x029a
-        LD_LOCAL         R0, 68   # 0x029c
-        LD_SHARED        R12, R0, 0   # 0x02a0
-        LD_LOCAL         R0, 64   # 0x02a4
-        LD_SHARED        R13, R0, 0   # 0x02a8
-        LD_LOCAL         R0, 124   # 0x02ac
-        LD_SHARED        R14, R0, 0   # 0x02b0
-        FFMA_ACC_F0      R3, R14, R13   # 0x02b4
-        FFMA_ACC_F0      R1, R14, R12   # 0x02b6
-        LD_LOCAL         R0, 72   # 0x02b8
-        LD_SHARED        R14, R0, 0   # 0x02bc
-        FFMA_ACC_F0      R8, R14, R13   # 0x02c0
-        FFMA_ACC_F0      R5, R14, R12   # 0x02c2
-        LD_LOCAL         R0, 52   # 0x02c4
-        LD_SHARED        R12, R0, 0   # 0x02c8
-        LD_LOCAL         R0, 56   # 0x02cc
-        LD_SHARED        R13, R0, 0   # 0x02d0
-        LD_LOCAL         R0, 60   # 0x02d4
-        LD_SHARED        R14, R0, 0   # 0x02d8
-        FFMA_ACC_F0      R5, R14, R13   # 0x02dc
-        FFMA_ACC_F0      R8, R14, R12   # 0x02de
-        LD_LOCAL         R0, 120   # 0x02e0
-        LD_SHARED        R14, R0, 0   # 0x02e4
-        FFMA_ACC_F0      R1, R14, R13   # 0x02e8
-        FFMA_ACC_F0      R3, R14, R12   # 0x02ea
-        LD_LOCAL         R0, 44   # 0x02ec
-        LD_SHARED        R12, R0, 0   # 0x02f0
-        LD_LOCAL         R0, 40   # 0x02f4
-        LD_SHARED        R13, R0, 0   # 0x02f8
-        LD_LOCAL         R0, 116   # 0x02fc
-        LD_SHARED        R14, R0, 0   # 0x0300
-        FFMA_ACC_F0      R3, R14, R13   # 0x0304
-        FFMA_ACC_F0      R1, R14, R12   # 0x0306
-        LD_LOCAL         R0, 48   # 0x0308
+L0224:  MOVI             R0, 128   # 0x0224
+        SETP_LT_U_NP     P0, R0, R6, R0   # 0x0228
+        BRA_PRED         4, L0250   # 0x022c
+        LD_LOCAL         R0, 128   # 0x0230
+        ADD              R3, R0, R10, R0   # 0x0234
+        C_SHLI           R3, 2   # 0x0238
+        MOVI             R0, 2   # 0x023a
+        LD_GLOBAL        R5, R0, 44   # 0x023e
+        C_ADD            R3, R5   # 0x0242
+        LD_GLOBAL_SLOT   R3, 1, R3, 0, 0   # 0x0244
+        LD_LOCAL         R0, 132   # 0x0248
+        ST_SHARED        R3, R0, 0   # 0x024c
+L0250:  C_MOV            R9, R12   # 0x0250
+        MOVI             R0, 255   # 0x0252
+        SETP_LT_U_NP     P0, R0, R0, R6   # 0x0256
+        BRA_PRED         0, L02a8   # 0x025a
+        LD_LOCAL         R0, 136   # 0x025e
+        ADD              R5, R0, R7, R0   # 0x0262
+        C_SHLI           R5, 2   # 0x0266
+        MOVI             R0, 2   # 0x0268
+        LD_GLOBAL        R3, R0, 52   # 0x026c
+        C_ADD            R3, R5   # 0x0270
+        LD_GLOBAL_SLOT   R3, 2, R3, 0, 0   # 0x0272
+        LD_LOCAL         R0, 140   # 0x0276
+        ST_SHARED        R3, R0, 0   # 0x027a
+        MOVI             R0, 128   # 0x027e
+        SETP_LT_U_NP     P0, R0, R6, R0   # 0x0282
+        BRA_PRED         4, L02a8   # 0x0286
+        LD_LOCAL         R0, 144   # 0x028a
+        C_ADD            R0, R7   # 0x028e
+        C_SHLI           R0, 2   # 0x0290
+        MOVI             R3, 2   # 0x0292
+        LD_GLOBAL        R3, R3, 52   # 0x0296
+        C_ADD            R0, R3   # 0x029a
+        LD_GLOBAL_SLOT   R0, 2, R0, 0, 0   # 0x029c
+        LD_LOCAL         R3, 148   # 0x02a0
+        ST_SHARED        R0, R3, 0   # 0x02a4
+L02a8:  C_BAR_ARRIVE     0   # 0x02a8
+        C_BAR_WAIT       0   # 0x02aa
+        LD_LOCAL         R0, 100   # 0x02ac
+        LD_SHARED        R3, R0, 0   # 0x02b0
+        LD_LOCAL         R0, 104   # 0x02b4
+        LD_SHARED        R5, R0, 0   # 0x02b8
+        LD_SHARED        R12, R4, 0   # 0x02bc
+        FFMA_ACC_F0      R14, R12, R5   # 0x02c0
+        FFMA_F0          R12, R12, R3, R13   # 0x02c2
+        LD_SHARED        R13, R15, 0   # 0x02c6
+        FFMA_ACC_F0      R1, R13, R5   # 0x02ca
+        FFMA_F0          R3, R13, R3, R8   # 0x02cc
+        LD_LOCAL         R0, 92   # 0x02d0
+        LD_SHARED        R5, R0, 0   # 0x02d4
+        LD_LOCAL         R0, 88   # 0x02d8
+        LD_SHARED        R8, R0, 0   # 0x02dc
+        LD_SHARED        R13, R11, 0   # 0x02e0
+        FFMA_ACC_F0      R3, R13, R8   # 0x02e4
+        FFMA_ACC_F0      R1, R13, R5   # 0x02e6
+        LD_LOCAL         R0, 96   # 0x02e8
+        LD_SHARED        R13, R0, 0   # 0x02ec
+        FFMA_F0          R8, R13, R8, R12   # 0x02f0
+        FFMA_F0          R5, R13, R5, R14   # 0x02f4
+        LD_LOCAL         R0, 76   # 0x02f8
+        LD_SHARED        R12, R0, 0   # 0x02fc
+        LD_LOCAL         R0, 80   # 0x0300
+        LD_SHARED        R13, R0, 0   # 0x0304
+        LD_LOCAL         R0, 84   # 0x0308
         LD_SHARED        R14, R0, 0   # 0x030c
-        FFMA_ACC_F0      R8, R14, R13   # 0x0310
-        FFMA_ACC_F0      R5, R14, R12   # 0x0312
-        LD_LOCAL         R0, 28   # 0x0314
-        LD_SHARED        R12, R0, 0   # 0x0318
-        LD_LOCAL         R0, 32   # 0x031c
-        LD_SHARED        R13, R0, 0   # 0x0320
-        LD_LOCAL         R0, 36   # 0x0324
-        LD_SHARED        R14, R0, 0   # 0x0328
-        FFMA_ACC_F0      R5, R14, R13   # 0x032c
-        FFMA_F0          R14, R14, R12, R8   # 0x032e
-        LD_LOCAL         R0, 112   # 0x0332
-        LD_SHARED        R8, R0, 0   # 0x0336
-        FFMA_ACC_F0      R1, R8, R13   # 0x033a
-        FFMA_ACC_F0      R3, R8, R12   # 0x033c
-        LD_LOCAL         R0, 20   # 0x033e
-        LD_SHARED        R12, R0, 0   # 0x0342
-        LD_LOCAL         R0, 16   # 0x0346
-        LD_SHARED        R13, R0, 0   # 0x034a
-        LD_LOCAL         R0, 108   # 0x034e
-        LD_SHARED        R0, R0, 0   # 0x0352
-        FFMA_F0          R8, R0, R13, R3   # 0x0356
-        FFMA_ACC_F0      R1, R0, R12   # 0x035a
-        LD_LOCAL         R0, 24   # 0x035c
-        LD_SHARED        R0, R0, 0   # 0x0360
-        FFMA_F0          R13, R0, R13, R14   # 0x0364
-        FFMA_F0          R14, R0, R12, R5   # 0x0368
-        LD_LOCAL         R0, 12   # 0x036c
-        C_ADD            R7, R0   # 0x0370
-        ADDI_P           R10, 3, R10, 8   # 0x0372
-        SHFL_IDX         R10, 7, R10, 0   # 0x0376
-        C_MOV            R12, R9   # 0x037a
-        SETP_LT_NP       P0, R0, R10, R12   # 0x037c
-        C_BAR_ARRIVE     0   # 0x0380
-        C_BAR_WAIT       0   # 0x0382
-        BRA_PRED         4, L0420   # 0x0384
-L0388:  MOVI             R0, 128   # 0x0388
-        SETP_LT_U_NP     P0, R0, R6, R0   # 0x038c
-        BRA_PRED         4, L03b4   # 0x0390
-        LD_LOCAL         R0, 128   # 0x0394
-        ADD              R3, R0, R10, R0   # 0x0398
-        C_SHLI           R3, 2   # 0x039c
-        MOVI             R0, 2   # 0x039e
-        LD_GLOBAL        R5, R0, 44   # 0x03a2
-        C_ADD            R3, R5   # 0x03a6
-        LD_GLOBAL_SLOT   R3, 1, R3, 0, 0   # 0x03a8
-        LD_LOCAL         R0, 132   # 0x03ac
-        ST_SHARED        R3, R0, 0   # 0x03b0
-L03b4:  C_MOV            R9, R12   # 0x03b4
-        MOVI             R0, 255   # 0x03b6
-        SETP_LT_U_NP     P0, R0, R0, R6   # 0x03ba
-        BRA_PRED         0, L0228   # 0x03be
-        LD_LOCAL         R0, 136   # 0x03c2
-        ADD              R5, R0, R7, R0   # 0x03c6
-        C_SHLI           R5, 2   # 0x03ca
-        MOVI             R0, 2   # 0x03cc
-        LD_GLOBAL        R3, R0, 52   # 0x03d0
-        C_ADD            R3, R5   # 0x03d4
-        LD_GLOBAL_SLOT   R3, 2, R3, 0, 0   # 0x03d6
-        LD_LOCAL         R0, 140   # 0x03da
-        ST_SHARED        R3, R0, 0   # 0x03de
-        MOVI             R0, 128   # 0x03e2
-        SETP_LT_U_NP     P0, R0, R6, R0   # 0x03e6
-        BRA_PRED         4, L0228   # 0x03ea
-        LD_LOCAL         R0, 144   # 0x03ee
-        C_ADD            R0, R7   # 0x03f2
-        C_SHLI           R0, 2   # 0x03f4
-        MOVI             R3, 2   # 0x03f6
-        LD_GLOBAL        R3, R3, 52   # 0x03fa
-        C_ADD            R0, R3   # 0x03fe
-        LD_GLOBAL_SLOT   R0, 2, R0, 0, 0   # 0x0400
-        LD_LOCAL         R3, 148   # 0x0404
-        ST_SHARED        R0, R3, 0   # 0x0408
-        BRA              L0228   # 0x040c
-L0410:  MOVI             R8, 0   # 0x0410
-        MOVI             R1, 0   # 0x0414
-        MOVI             R13, 0   # 0x0418
-        MOVI             R14, 0   # 0x041c
-L0420:  LD_LOCAL         R0, 156   # 0x0420
-        LD_LOCAL         R2, 164   # 0x0424
-        C_OR             R0, R2   # 0x0428
-        LD_LOCAL         R2, 152   # 0x042a
-        LD_LOCAL         R3, 160   # 0x042e
-        C_ADD            R2, R3   # 0x0432
-        MADLO            R3, R2, R12, R0   # 0x0434
-        C_SHLI           R3, 2   # 0x0438
-        MOVI             R4, 2   # 0x043a
-        LD_GLOBAL_P      R4, 3, R4, 36   # 0x043e
-        SHFL_IDX         R4, 7, R4, 0   # 0x0442
-        C_ADD            R3, R4   # 0x0446
-        ST_GLOBAL_SLOT   R14, 0, R3, 0, 0   # 0x0448
-        C_ADDI           R3, 4   # 0x044c
-        ST_GLOBAL_SLOT   R13, 0, R3, 0, 0   # 0x044e
-        C_ORI            R2, 1   # 0x0452
-        MAD_ACC          R0, R2, R12   # 0x0454
-        C_SHLI           R0, 2   # 0x0456
-        C_ADD            R0, R4   # 0x0458
-        ST_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x045a
-        C_ADDI           R0, 4   # 0x045e
-        ST_GLOBAL_SLOT   R8, 0, R0, 0, 0   # 0x0460
-        C_EXIT           0   # 0x0464
+        FFMA_ACC_F0      R5, R14, R13   # 0x0310
+        FFMA_ACC_F0      R8, R14, R12   # 0x0312
+        LD_SHARED        R14, R2, 0   # 0x0314
+        FFMA_ACC_F0      R1, R14, R13   # 0x0318
+        FFMA_ACC_F0      R3, R14, R12   # 0x031a
+        LD_LOCAL         R0, 68   # 0x031c
+        LD_SHARED        R12, R0, 0   # 0x0320
+        LD_LOCAL         R0, 64   # 0x0324
+        LD_SHARED        R13, R0, 0   # 0x0328
+        LD_LOCAL         R0, 124   # 0x032c
+        LD_SHARED        R14, R0, 0   # 0x0330
+        FFMA_ACC_F0      R3, R14, R13   # 0x0334
+        FFMA_ACC_F0      R1, R14, R12   # 0x0336
+        LD_LOCAL         R0, 72   # 0x0338
+        LD_SHARED        R14, R0, 0   # 0x033c
+        FFMA_ACC_F0      R8, R14, R13   # 0x0340
+        FFMA_ACC_F0      R5, R14, R12   # 0x0342
+        LD_LOCAL         R0, 52   # 0x0344
+        LD_SHARED        R12, R0, 0   # 0x0348
+        LD_LOCAL         R0, 56   # 0x034c
+        LD_SHARED        R13, R0, 0   # 0x0350
+        LD_LOCAL         R0, 60   # 0x0354
+        LD_SHARED        R14, R0, 0   # 0x0358
+        FFMA_ACC_F0      R5, R14, R13   # 0x035c
+        FFMA_ACC_F0      R8, R14, R12   # 0x035e
+        LD_LOCAL         R0, 120   # 0x0360
+        LD_SHARED        R14, R0, 0   # 0x0364
+        FFMA_ACC_F0      R1, R14, R13   # 0x0368
+        FFMA_ACC_F0      R3, R14, R12   # 0x036a
+        LD_LOCAL         R0, 44   # 0x036c
+        LD_SHARED        R12, R0, 0   # 0x0370
+        LD_LOCAL         R0, 40   # 0x0374
+        LD_SHARED        R13, R0, 0   # 0x0378
+        LD_LOCAL         R0, 116   # 0x037c
+        LD_SHARED        R14, R0, 0   # 0x0380
+        FFMA_ACC_F0      R3, R14, R13   # 0x0384
+        FFMA_ACC_F0      R1, R14, R12   # 0x0386
+        LD_LOCAL         R0, 48   # 0x0388
+        LD_SHARED        R14, R0, 0   # 0x038c
+        FFMA_ACC_F0      R8, R14, R13   # 0x0390
+        FFMA_ACC_F0      R5, R14, R12   # 0x0392
+        LD_LOCAL         R0, 28   # 0x0394
+        LD_SHARED        R12, R0, 0   # 0x0398
+        LD_LOCAL         R0, 32   # 0x039c
+        LD_SHARED        R13, R0, 0   # 0x03a0
+        LD_LOCAL         R0, 36   # 0x03a4
+        LD_SHARED        R14, R0, 0   # 0x03a8
+        FFMA_ACC_F0      R5, R14, R13   # 0x03ac
+        FFMA_F0          R14, R14, R12, R8   # 0x03ae
+        LD_LOCAL         R0, 112   # 0x03b2
+        LD_SHARED        R8, R0, 0   # 0x03b6
+        FFMA_ACC_F0      R1, R8, R13   # 0x03ba
+        FFMA_ACC_F0      R3, R8, R12   # 0x03bc
+        LD_LOCAL         R0, 20   # 0x03be
+        LD_SHARED        R12, R0, 0   # 0x03c2
+        LD_LOCAL         R0, 16   # 0x03c6
+        LD_SHARED        R13, R0, 0   # 0x03ca
+        LD_LOCAL         R0, 108   # 0x03ce
+        LD_SHARED        R0, R0, 0   # 0x03d2
+        FFMA_F0          R8, R0, R13, R3   # 0x03d6
+        FFMA_ACC_F0      R1, R0, R12   # 0x03da
+        LD_LOCAL         R0, 24   # 0x03dc
+        LD_SHARED        R0, R0, 0   # 0x03e0
+        FFMA_F0          R13, R0, R13, R14   # 0x03e4
+        FFMA_F0          R14, R0, R12, R5   # 0x03e8
+        LD_LOCAL         R0, 12   # 0x03ec
+        C_ADD            R7, R0   # 0x03f0
+        ADDI_P           R10, 3, R10, 8   # 0x03f2
+        SHFL_IDX         R10, 7, R10, 0   # 0x03f6
+        C_MOV            R12, R9   # 0x03fa
+        SETP_LT_NP       P0, R0, R10, R12   # 0x03fc
+        C_BAR_ARRIVE     0   # 0x0400
+        C_BAR_WAIT       0   # 0x0402
+        BRA_PRED         4, L041c   # 0x0404
+        BRA              L0224   # 0x0408
+L040c:  MOVI             R8, 0   # 0x040c
+        MOVI             R1, 0   # 0x0410
+        MOVI             R13, 0   # 0x0414
+        MOVI             R14, 0   # 0x0418
+L041c:  LD_LOCAL         R0, 156   # 0x041c
+        LD_LOCAL         R2, 164   # 0x0420
+        C_OR             R0, R2   # 0x0424
+        LD_LOCAL         R2, 152   # 0x0426
+        LD_LOCAL         R3, 160   # 0x042a
+        C_ADD            R2, R3   # 0x042e
+        MADLO            R3, R2, R12, R0   # 0x0430
+        C_SHLI           R3, 2   # 0x0434
+        MOVI             R4, 2   # 0x0436
+        LD_GLOBAL_P      R4, 3, R4, 36   # 0x043a
+        SHFL_IDX         R4, 7, R4, 0   # 0x043e
+        C_ADD            R3, R4   # 0x0442
+        ST_GLOBAL_SLOT   R14, 0, R3, 0, 0   # 0x0444
+        C_ADDI           R3, 4   # 0x0448
+        ST_GLOBAL_SLOT   R13, 0, R3, 0, 0   # 0x044a
+        C_ORI            R2, 1   # 0x044e
+        MAD_ACC          R0, R2, R12   # 0x0450
+        C_SHLI           R0, 2   # 0x0452
+        C_ADD            R0, R4   # 0x0454
+        ST_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x0456
+        C_ADDI           R0, 4   # 0x045a
+        ST_GLOBAL_SLOT   R8, 0, R0, 0, 0   # 0x045c
+        C_EXIT           0   # 0x0460

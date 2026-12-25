@@ -1,7 +1,7 @@
-# gemv-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 2924 issue groups
+# gemv-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 2920 issue groups
 ADD                20
 ADDI               512
-BRA                12
+BRA                8
 BRA_PRED           40
 C_ADD              28
 C_BAR_ARRIVE       32

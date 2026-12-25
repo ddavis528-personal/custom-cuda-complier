@@ -1,11 +1,11 @@
-# sgemm-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 5864 issue groups
+# sgemm-128: opcodes issued over the launch's 2 CTAs of four warps, by ccv-sim's names; 5848 issue groups
 ADD                72
 ADDI               136
 ADDI_P             48
 ADD_P              8
 AND                8
 ANDI               24
-BRA                40
+BRA                24
 BRA_PRED           136
 C_ADD              184
 C_ADDI             16

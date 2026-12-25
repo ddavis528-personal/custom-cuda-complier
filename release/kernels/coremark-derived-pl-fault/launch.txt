@@ -3,7 +3,7 @@
 # F-WIDTH at the chwidth fault.txt names, with that issue mask (O-81).
 threads 32
 ctas 1
-entry 0x386a
+entry 0x3820
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 148
 # The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of

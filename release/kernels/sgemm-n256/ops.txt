@@ -1,11 +1,11 @@
-# sgemm-n256: opcodes issued over the launch's 16 CTAs, by ccv-sim's names; 94192 issue groups
+# sgemm-n256: opcodes issued over the launch's 16 CTAs, by ccv-sim's names; 94160 issue groups
 ADD                1552
 ADDI               336
 ADDI_P             544
 ADD_P              16
 AND                16
 ANDI               48
-BRA                528
+BRA                496
 BRA_PRED           3600
 C_ADD              6704
 C_ADDI             32
