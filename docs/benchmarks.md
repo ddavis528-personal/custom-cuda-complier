@@ -78,7 +78,7 @@ questions and only one of them can be measured on both machines.
   dot        |     48    156   26.0 |     39    130 |     60    300   40.0 |     46
   reduce     |     44    144   26.2 |     37    124 |     54    268   39.7 |     41
   transpose  |     63    216   27.4 |     55    192 |     64    308   38.5 |     43
-  gemv       |    202    714   28.3 |    193    690 |    306   1688   44.1 |    228
+  gemv       |    167    576   27.6 |    158    552 |    306   1688   44.1 |    228
   sgemm      |    372   1328   28.6 |    347   1256 |    238   1376   46.3 |    201
 ```
 
@@ -95,7 +95,7 @@ questions and only one of them can be measured on both machines.
   dot            66.9    70%         -- |      2141       100%   has 3 loops; not modelled
   reduce         64.9    70%         -- |      2077       100%   has 3 loops; not modelled
   transpose      55.0   100%         64 |      1189        68%   exact: no backward branch
-  gemv          191.0   100%         -- |      6112       100%   has 2 loops; not modelled
+  gemv          156.0   100%         -- |      4992       100%   has 2 loops; not modelled
   sgemm         496.0   100%         -- |     15299        96%   has 5 loops; not modelled
 ```
 
@@ -327,7 +327,7 @@ GCN5 the counts are within 30% and CCV is *lower* on nine of ten:
 
 | | vadd | saxpy | vadd16 | vadd_loop | vadd16_loop | dot | reduce | transpose | gemv | sgemm |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CCV | 20 | 19 | 24 | 23 | 27 | 48 | 44 | 63 | 202 | 372 |
+| CCV | 20 | 19 | 24 | 23 | 27 | 48 | 44 | 63 | 167 | 372 |
 | GCN | 29 | 25 | 29 | 35 | 35 | 60 | 54 | 64 | 306 | 238 |
 
 `sgemm` is the exception and it is not a small one: 372 against 238. Read it
@@ -611,7 +611,7 @@ had measured that. The simulator now counts it:
   dot               95         80       0   0.000        95.0       --
   reduce            93         78       0   0.000        93.0       --
   transpose         55         51       0   0.000        55.0       --
-  gemv             191        187       0   0.000       191.0       --
+  gemv             156        152       0   0.000       156.0       --
   sgemm            496        476       0   0.000       496.0       --
 ```
 
@@ -1098,8 +1098,8 @@ block:
   decode and fused shapes -- what binds when there is no tile to fill
   kernel         instrs     bits  spills  div/unif   uni-ld
   ------------------------------------------------------------
-  gemv              202     6272       4       6/7       2%
-  gemv8             202     6272       4       6/7       2%
+  gemv              167     5152       0       6/7       3%
+  gemv8             167     5152       0       6/7       3%
   fused NT=1         23      624       0       3/5      26%
   fused NT=4         35      960       0       3/8      26%
   fused NT=8         51     1408       0      3/12      25%
