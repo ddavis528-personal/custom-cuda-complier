@@ -714,10 +714,23 @@ void CCVDAGToDAGISel::Select(SDNode *N) {
     return;
   }
   case ISD::BRCOND: {
+    // PF-73 (2): `br (xor c, true)` is a branch on c with the qualifier's
+    // negate bit set, not a pxor ahead of the branch. A float compare whose
+    // inverse is unordered reaches here so: the combiner cannot fold the
+    // xor into the setcc.
+    SDValue Guard = N->getOperand(1);
+    bool Neg = false;
+    if (ccvOptOn(CCVBranchNegate))
+      while (Guard.getOpcode() == ISD::XOR) {
+        auto *C = dyn_cast<ConstantSDNode>(Guard.getOperand(1));
+        if (!C || !C->isAllOnes())
+          break;
+        Guard = Guard.getOperand(0);
+        Neg = !Neg;
+      }
     ReplaceNode(N, CurDAG->getMachineNode(
                        CCV::PSEUDO_BRA_PRED, DL, MVT::Other,
-                       {N->getOperand(1),
-                        CurDAG->getTargetConstant(0, DL, MVT::i32),
+                       {Guard, CurDAG->getTargetConstant(Neg, DL, MVT::i32),
                         N->getOperand(2), N->getOperand(0)}));
     return;
   }

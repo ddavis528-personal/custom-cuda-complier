@@ -47,7 +47,21 @@ static cl::opt<bool>
     ReportCompression("ccv-compress-stats",
                       cl::desc("report Format K compression hit rate"));
 
+static cl::opt<bool> CompressCommuted(
+    "ccv-compress-commuted", cl::init(true), cl::Hidden,
+    cl::desc("PF-73 (1): compress a commutative op whose rd is its second source"));
+
 namespace {
+
+bool commutes(unsigned Op) {
+  switch (Op) {
+  case CCV::ADD: case CCV::AND: case CCV::OR: case CCV::XOR: case CCV::MUL_LO:
+  case CCV::MIN_S: case CCV::MIN_U: case CCV::MAX_S: case CCV::MAX_U:
+    return true;
+  default:
+    return false;
+  }
+}
 
 /// Three-operand Format A -> two-operand destructive Format K. The compressed
 /// form reads and writes rd, so it is only legal when rd is already rs0.
@@ -151,6 +165,11 @@ bool CCVCompress::runOnMachineFunction(MachineFunction &MF) {
         Register Rd = MI.getOperand(0).getReg();
         Register Rs0 = MI.getOperand(1).getReg();
         Register Rs1 = MI.getOperand(2).getReg();
+        // PF-73 (1): a commutative operation whose destination landed on its
+        // second source compresses with the sources swapped.
+        if (Rd != Rs0 && Rd == Rs1 && commutes(MI.getOpcode()) &&
+            ccvOptOn(CompressCommuted))
+          std::swap(Rs0, Rs1);
         if (Rd != Rs0) {
           ++NumMissed;
           ++Missed;                // O-8: the allocator did not land the tie

@@ -5,11 +5,25 @@
 #include "CCVRegisterInfo.h"
 #include "MCTargetDesc/CCVMCTargetDesc.h"
 #include "llvm/CodeGen/TargetInstrInfo.h"
+#include "llvm/Support/CommandLine.h"
 
 #define GET_INSTRINFO_HEADER
 #include "CCVGenInstrInfo.inc"
 
 namespace llvm {
+
+/// PF-73: -ccv-opt-base turns every PF-73 optimization off, giving the code
+/// as it was before PF-73. export-kernels.py builds each bench's -base twin
+/// with it, and the gate holds those twins to the pre-PF-73 release's images.
+extern cl::opt<bool> CCVOptBase;
+/// True when the PF-73 optimization behind \p Flag is on.
+inline bool ccvOptOn(const cl::opt<bool> &Flag) { return Flag && !CCVOptBase; }
+/// PF-73 (2): a constant .shared address is a displacement from one zero
+/// register (CCVInstrPatterns.td), rather than a movi of its own.
+extern cl::opt<bool> CCVSharedZeroBase;
+/// PF-73 (2): a branch on an inverted predicate sets the qualifier's negate
+/// bit rather than inverting the predicate first (CCVISelDAGToDAG.cpp).
+extern cl::opt<bool> CCVBranchNegate;
 
 
 class CCVInstrInfo : public CCVGenInstrInfo {
@@ -57,6 +71,13 @@ public:
                         int *BytesAdded = nullptr) const override;
   bool reverseBranchCondition(
       SmallVectorImpl<MachineOperand> &Cond) const override;
+
+  // PF-73 (1): commuting and three-address conversion for the two-address
+  // pass, so that a tied source that stays live costs no copy.
+  bool findCommutedOpIndices(const MachineInstr &MI, unsigned &SrcOpIdx1,
+                             unsigned &SrcOpIdx2) const override;
+  MachineInstr *convertToThreeAddress(MachineInstr &MI, LiveVariables *LV,
+                                      LiveIntervals *LIS) const override;
 };
 } // namespace llvm
 #endif

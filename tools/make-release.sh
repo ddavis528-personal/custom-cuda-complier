@@ -98,6 +98,10 @@ for cu in test/bench/*.cu test/cuda/*.cu; do
 done
 
 python3 tools/export-kernels.py "$A/kernels" >/dev/null || die "export-kernels failed"
+# PF-73 (AR 619 (c)): the code before PF-73 beside the optimized set, checked
+# byte for byte against the images it shipped, each shared input kept once.
+python3 tools/export-kernels.py --base "$A/kernels-base" >/dev/null || die "export-kernels --base failed"
+python3 tools/check-base-twins.py "$A/kernels-base" --strip "$A/kernels" || die "base twins moved"
 
 big=$(find "$A" -type f -size +"$MAXFILE"c)
 [ -z "$big" ] || die "artifact over the $((MAXFILE / 1024 / 1024)) MB cap: $big"
@@ -128,6 +132,9 @@ ver() { "$@" 2>&1 | head -1; }
   echo "- **\`release/kernels/\`:** kernels for a consumer without \`ccv-llc\`"
   echo "  (TI-30): ccv-as source, the image, the launch as \`-poke\` lines, and"
   echo "  the opcodes issued, each launch checked against a reference."
+  echo "- **\`release/kernels-base/\`:** the same kernels compiled with every"
+  echo "  PF-73 optimization off (\`-ccv-opt-base\`), byte for byte the images"
+  echo "  before PF-73, to compare against \`kernels/\` (AR 619 (c))."
   echo "- **\`release/verify.log\`:** the gate."
   echo
   echo "| | |"

@@ -270,6 +270,20 @@ foreach ty = [i32, f32] in {
   def : Pat<(st_shared ty:$v, GPR:$rbase), (ST_SHARED GPR:$v, GPR:$rbase, 0)>;
 }
 
+// PF-73 (2): a constant address, within the displacement's reach, is a
+// displacement from a zero register, so every such access shares one movi
+// (MachineCSE, LICM) instead of each materialising its own address.
+def shared_const_addr : ImmLeaf<i32, [{
+  return ccvOptOn(CCVSharedZeroBase) && isInt<13>(Imm);
+}]>;
+let AddedComplexity = 20 in
+foreach ty = [i32, f32] in {
+  def : Pat<(ty (ld_shared (i32 shared_const_addr:$a))),
+            (LD_SHARED (MOVI 0), imm:$a)>;
+  def : Pat<(st_shared ty:$v, (i32 shared_const_addr:$a)),
+            (ST_SHARED GPR:$v, (MOVI 0), imm:$a)>;
+}
+
 // Bytes in .shared (F-161). i8 is not legal, so a byte load arrives as an
 // extending load to i32 and a byte store as a truncating one. The W8 forms put
 // the data register at chwidth 8, and §3 takes the transfer size from that.

@@ -77,6 +77,22 @@ CP-118's strided pixels (measured, not exported) is 13.6%, so most of the drop
 is the while-while loops, whose trip counts differ lane to lane, and not the
 tiles. It issues more groups (4.04M against 3.05M) for fewer node visits.
 
+**The predicated twin (AR 621, FA rev 227).** With `-DPT_PRED` as well, the
+inner-node step pushes, descends and pops with no branch of its own: the
+farther child is stored at `sp`, the first free slot, every time and kept
+(`sp += 1`) only when both children are hit; a miss of both pops (`sp -= 1`),
+and the slot at the new `sp` is read every time (the stack has one slot spare
+for the read when nothing pops). The descent is one flag, right when only it
+is hit or both are and it is nearer, so each pick is a single select: a nested
+`?:` comes out of clang -O2 as branches, with the pop's load sunk into one of
+them. Exported as `pathtrace-prod-pred` and `pathtrace-prod-pred-mw`, the same
+shapes and warm boundary; `host.c -DPT_PROD -DPT_PRED` must print exactly what
+`-DPT_PROD` does, so the twin renders the same image from the same visits. It
+has no `--base` form. At 548a464's layout and 33c866c's nest separation: warm
+control records 48,305 to 28,118 on one warp (-42%) and 187,742 to 109,695 on
+four (-42%); issue groups 1.741M to 1.724M (-1.0%) and 6.692M to 6.661M
+(-0.5%).
+
 ## Checks
 
 `tools/check-pathtrace.sh`, in `tools/verify.sh`. Controls: `-ccv-test-pred-

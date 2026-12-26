@@ -26,7 +26,15 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py <out-dir>   (exit 1 if any kernel's results are wrong)
+Usage: export-kernels.py [--base] [--layout-log FILE] <out-dir>
+       (exit 1 if any kernel's results are wrong)
+
+--base compiles with every PF-73 optimization off (-ccv-opt-base), the code
+before AR 619 (c), for the base twins (tools/check-base-twins.py).
+
+--layout-log FILE appends each compile's reconvergence-layout report
+(-ccv-layout-report, AR 623) to FILE, one line a function, for
+tools/check-layout.py.
 """
 import collections, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
@@ -41,6 +49,10 @@ LAUNCH = 0x20000
 # carries it as 'frame <F>', and the launch sets the region up from it.
 FRAME = [0]
 KINFO = [(0, 0)]                   # the last compile's kernel: .shared bytes, barriers
+# PF-73 (AR 619 (c)): --base compiles every kernel with -ccv-opt-base, the code
+# before PF-73's optimizations, for the -base twin set beside the optimized one.
+LLC_EXTRA = []
+LAYOUT_LOG = [None]                # AR 623: --layout-log's file
 
 
 def kinfo(o):
@@ -58,8 +70,14 @@ def kinfo(o):
 def llc(ll, o, *flags):
     """ccv-llc, as every export compiles, keeping the kernel's frame extent and
     its .ccv_kinfo entry (an export is one kernel)."""
+    report = ["-ccv-layout-report"] if LAYOUT_LOG[0] else []
     r = subprocess.run([f"{ROOT}/build/ccv-llc", ll, "-o", o, "-obj", "-ccv-frame-stats",
-                        *flags], check=True, capture_output=True, text=True)
+                        *report, *LLC_EXTRA, *flags], check=True, capture_output=True, text=True)
+    if LAYOUT_LOG[0]:
+        stem = os.path.splitext(os.path.basename(o))[0]
+        with open(LAYOUT_LOG[0], "a") as f:
+            for line in re.findall(r"^ccv-layout: .*$", r.stderr, re.M):
+                f.write(f"{stem} {line}\n")
     sizes = [int(n) for n in re.findall(r"^  frame \S+: (\d+) bytes", r.stderr, re.M)]
     FRAME[0] = max(sizes, default=0)
     ks = kinfo(o)
@@ -1697,7 +1715,7 @@ def export_pathtrace(out, tmp):
     return bad
 
 
-def export_pathtrace_prod(out, tmp):
+def export_pathtrace_prod(out, tmp, pred=False):
     """The path tracer in production form (AR 612, test/pathtrace/kernel-prod.cu:
     pathtrace.h with PT_PROD): a branch-free min/max slab test, an Aila-Laine
     while-while traversal that visits the nearer child first, and each warp on
@@ -1710,10 +1728,18 @@ def export_pathtrace_prod(out, tmp):
     first issue there, and the boundary must never issue in any warp of the
     1-spp run. Every pixel and every thread's visit count is checked bit for
     bit against test/pathtrace/host.c built with PT_PROD; launch.txt alone must
-    reproduce it, and without the module data image it must fail."""
+    reproduce it, and without the module data image it must fail.
+
+    With pred, the predicated twin (AR 621, FA rev 227): PT_PRED's traversal
+    pushes, descends and pops by selects and an unconditional store, with no
+    branch but the loops'. Exported in both shapes, as pathtrace-prod-pred
+    and pathtrace-prod-pred-mw; its host must print exactly what PT_PROD's does, so
+    the twin renders the same image with the same visits."""
     import threading
     D, ACC, VIS, SPP = f"{ROOT}/test/pathtrace", 16, 64, 4
-    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off")
+    P = ["-DPT_PRED"] if pred else []
+    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off" +
+               (" -DPT_PRED" if pred else ""))
     subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel-prod.cu", f"{tmp}/pp.ll"],
                    env=env, check=True, capture_output=True)
     subprocess.run(["opt", f"-load-pass-plugin={ROOT}/build/CCVLowerKernelArgs.so",
@@ -1722,6 +1748,9 @@ def export_pathtrace_prod(out, tmp):
                     "-S", f"{tmp}/pp.ll", "-o", f"{tmp}/pp-lowered.ll"], check=True, capture_output=True)
     subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", "-DPT_PROD", f"-I{D}",
                     "-o", f"{tmp}/pp-host", f"{D}/host.c", "-lm"], check=True)
+    if pred:
+        subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", "-DPT_PROD", *P,
+                        f"-I{D}", "-o", f"{tmp}/pp-host-pred", f"{D}/host.c", "-lm"], check=True)
     o = f"{tmp}/pp.o"
     llc(f"{tmp}/pp-lowered.ll", o)
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
@@ -1810,12 +1839,20 @@ def export_pathtrace_prod(out, tmp):
     warm, _, _, warm_bad = warm_scan(argv(16, 16, 32, 1), argv(16, 16, 32, SPP), tmp)
     bad = 0
     if warm_bad:
-        print(f"  FAIL  pathtrace-prod: warm boundary: {warm_bad}")
+        print(f"  FAIL  pathtrace-prod{'-pred' if pred else ''}: warm boundary: {warm_bad}")
         return 1
-    for name, W, H, NT in (("pathtrace-prod", 16, 16, 32), ("pathtrace-prod-mw", 32, 32, 128)):
+    sfx = "-pred" if pred else ""
+    shapes = ((f"pathtrace-prod{sfx}", 16, 16, 32), (f"pathtrace-prod{sfx}-mw", 32, 32, 128))
+    for name, W, H, NT in shapes:
         nw = NT // 32
         want = subprocess.run([f"{tmp}/pp-host", str(W), str(H), str(SPP), str(NT)],
                               capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
+        if pred and subprocess.run([f"{tmp}/pp-host-pred", str(W), str(H), str(SPP), str(NT)],
+                                   capture_output=True, text=True,
+                                   check=True).stdout.split("\n")[:-1] != want:
+            print(f"  FAIL  {name}: the host built with PT_PRED differs from PT_PROD's")
+            bad = 1
+            continue
         rc, init, ops, issued, per = traced(argv(W, H, NT, SPP), NT, warm)
         got = result(W, H, NT, rc)
         crc, _, _, _, cper = traced(argv(W, H, NT, 1), NT, warm)
@@ -1829,14 +1866,16 @@ def export_pathtrace_prod(out, tmp):
         d = os.path.join(out, name)
         os.makedirs(d, exist_ok=True)
         open(f"{d}/kernel.s", "w").write(
-            f"# {name}: test/pathtrace/kernel-prod.cu, compiled; ccv-as source, reassembled\n"
+            f"# {name}: test/pathtrace/kernel-prod.cu{' with -DPT_PRED' if pred else ''}, compiled; "
+            f"ccv-as source, reassembled\n"
             f"# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
             f"# the kernel's entry is {entry:#x}.\n" + src)
         open(f"{d}/kernel.bin", "wb").write(image)
         shape = ("one warp" if nw == 1 else
                  f"one CTA of {nw} warps (-cta -ctaid 0; warp w's records are oracle.<w>.jsonl)")
         with open(f"{d}/launch.txt", "w") as f:
-            f.write(f"# {name}: the path tracer in production form (AR 612), {shape}.\n"
+            f.write(f"# {name}: the path tracer in production form (AR 612), {shape}"
+                    f"{', its traversal predicated (AR 621)' if pred else ''}.\n"
                     "# ccv-sim kernel.bin -entry <entry> -threads <T> -const-range <const>,\n"
                     "# then the pokes: the launch block and the module's relocated data image\n"
                     "# (the scene). Launch words: 0x20020 acc's window "
@@ -1844,7 +1883,7 @@ def export_pathtrace_prod(out, tmp):
                     f"({VIS:#x}: a word a thread), 0x20030 w ({W}),\n# 0x20034 h ({H}), "
                     f"0x20038 samples a pixel ({SPP}). Warp k renders 8 x 4 tiles k,\n"
                     f"# k+{nw}, ...; every word must equal what test/pathtrace/host.c "
-                    f"(built -DPT_PROD)\n# prints for '{W} {H} {SPP} {NT}'.\n"
+                    f"(built -DPT_PROD{'; and with -DPT_PRED, the same' if pred else ''})\n# prints for '{W} {H} {SPP} {NT}'.\n"
                     "# warm (FA's F17 (8)): the record pc (code base included) of the first\n"
                     "# instruction of the loop over samples 2..spp; it never issues in the 1-spp\n"
                     "# run. A warp's warm region runs from its first issue there to its exit:\n"
@@ -2034,7 +2073,14 @@ def export_frontend(out, tmp):
 
 
 def main():
-    out = sys.argv[1]
+    args = sys.argv[1:]
+    if args and args[0] == "--base":
+        LLC_EXTRA.append("-ccv-opt-base")
+        args = args[1:]
+    if args and args[0] == "--layout-log":
+        LAYOUT_LOG[0] = os.path.abspath(args[1])
+        args = args[2:]
+    out = args[0]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         bad |= export_coremark(out, tmp)
@@ -2051,6 +2097,10 @@ def main():
         bad |= export_syu_sa23(out, tmp)
         bad |= export_pathtrace(out, tmp)
         bad |= export_pathtrace_prod(out, tmp)
+        if "-ccv-opt-base" not in LLC_EXTRA:
+            # A source twin, not a PF-73 flag's: the base set (the images
+            # before PF-73, tools/check-base-twins.py) has no form of it.
+            bad |= export_pathtrace_prod(out, tmp, pred=True)
         bad |= export_frontend(out, tmp)
         bad |= export_m0(out, tmp)
         for name, fn in KERNELS.items():

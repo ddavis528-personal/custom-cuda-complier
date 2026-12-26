@@ -23,6 +23,7 @@ FunctionPass *createCCVFormFP8();
 FunctionPass *createCCVMaskUniform();
 FunctionPass *createCCVFuseRcpSeed();
 FunctionPass *createCCVInsertChwidth();
+FunctionPass *createCCVReconvLayout();
 FunctionPass *createCCVExpandDivision();
 FunctionPass *createCCVUniformity();
 FunctionPass *createCCVNarrowKernels();
@@ -137,6 +138,9 @@ public:
   }
 
   void addPreEmitPass() override {
+    // First: block placement has run and nothing after this moves a block
+    // (AR 623; CCVReconvLayout.cpp says why order is a reconvergence matter).
+    addPass(createCCVReconvLayout());
     // Before pseudo expansion and compression, and after register allocation --
     // `chwidth` names a physical register, so it cannot be placed any earlier
     // (F-3).

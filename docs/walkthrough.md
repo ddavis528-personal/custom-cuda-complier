@@ -469,8 +469,7 @@ outcome:
 
 ```
 LBB0_1:
-	mov r4, r2
-	shl r4, 1
+	shl r4, r2, 1
 	ld.global r5, [r0 + 44]
 	add r5, r4
 	ld.global r14, [#1, r5, 0, 0]
@@ -479,7 +478,7 @@ LBB0_1:
 	ld.global r13, [#2, r5, 0, 0]
 	add r14, r13, r14
 	ld.global r5, [r0 + 36]
-	add r4, r5, r4
+	add r4, r5
 	st.global r14, [#0, r4, 0, 0]
 	add r2, r1
 	setp.lt.u p0, r2, r3

@@ -86,6 +86,15 @@ bool CCVExpandPseudos::runOnMachineFunction(MachineFunction &MF) {
         break;
       }
 
+      case CCV::PSEUDO_SEL:
+        // operands: rd, cond, a, false  ->  @cond sel rd, a, false (PF-73 (1))
+        BuildMI(MBB, MI, DL, TII->get(CCV::SEL), MI.getOperand(0).getReg())
+            .addImm(qualFor(MI.getOperand(1).getReg(), /*Negate=*/false))
+            .add(MI.getOperand(2))                                   // rs0 = a
+            .add(MI.getOperand(3))                                   // rs1 = false
+            .add(MI.getOperand(3));                                  // rs2, unread
+        break;
+
       case CCV::PSEUDO_CAS_G:
       case CCV::PSEUDO_CAS_S:
         // rd, pd, guard, rbase, rindex, scale, disp, cmp, swap
