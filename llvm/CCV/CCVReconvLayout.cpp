@@ -32,6 +32,8 @@
 //      the warp starts the next iteration whole. With two latches, the lanes
 //      at the lower one go round first and run the next iteration while the
 //      others are still in this one (FA rev 235).
+//  (N) no loop closes more than one loop of the IR's nest: each of the
+//      source's loops keeps a header of its own (THE NEST, below).
 // A branch whose paths end in different exits has no P and is not counted;
 // an exit edge to an enclosing loop's header is a back edge of that loop, so
 // it cannot sit above, and is counted apart.
@@ -51,6 +53,16 @@
 // The latch the order puts just below it falls through; each other one pays
 // one branch, taken by the lanes on that arm only.
 //
+// THE NEST. Codegen can fold an outer loop's header into the inner loop's when
+// the outer header holds nothing but PHIs: `while (a) { while (b) ..; ..; }`
+// then reaches the machine as one loop with two latches, and merging those
+// would turn the source's while-while into an if-if (CP-126: pathtrace-prod's
+// leaf loop fell from 3.41 to 2.19 lanes a group). Before it merges latches
+// the pass asks the IR's loop nest, which codegen keeps, which loop each latch
+// closes, and gives each enclosing loop a header of its own again
+// (-ccv-separate-nests): a new block above the shared one, entered from
+// outside and from that loop's latches.
+//
 // Placed first in addPreEmitPass: after block placement, whose order it
 // starts from, and before chwidth, pseudo expansion and compression, none of
 // which moves a block.
@@ -60,6 +72,7 @@
 #include "CCVInstrInfo.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Analysis/LoopInfo.h"
 #include "llvm/CodeGen/MachineDominators.h"
 #include "llvm/CodeGen/MachineFunctionPass.h"
 #include "llvm/CodeGen/MachineJumpTableInfo.h"
@@ -67,8 +80,10 @@
 #include "llvm/CodeGen/MachinePostDominators.h"
 #include "llvm/CodeGen/TargetInstrInfo.h"
 #include "llvm/CodeGen/TargetSubtargetInfo.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/raw_ostream.h"
+#include <map>
 #include <queue>
 
 using namespace llvm;
@@ -85,6 +100,11 @@ static cl::opt<bool> MergeLatches(
     "ccv-merge-latches", cl::init(true), cl::Hidden,
     cl::desc("with -ccv-reconv-layout, give every loop one latch, at its "
              "highest PC (FA rev 235)"));
+
+static cl::opt<bool> SeparateNests(
+    "ccv-separate-nests", cl::init(true), cl::Hidden,
+    cl::desc("with -ccv-merge-latches, first give each IR loop that shares a "
+             "machine header with a nested one a header of its own"));
 
 static cl::opt<bool> LayoutDetail(
     "ccv-layout-detail", cl::init(false), cl::Hidden,
@@ -104,6 +124,7 @@ struct Counts {
   unsigned ExitBad = 0;   // (X) violated
   unsigned ExitBack = 0;  // exits to an enclosing header: unavoidable
   unsigned LatchBad = 0;  // (L) violated
+  unsigned NestBad = 0;   // (N) violated
 };
 
 class CCVReconvLayout : public MachineFunctionPass {
@@ -130,6 +151,12 @@ private:
              std::vector<MachineBasicBlock *> &Out);
   bool relayout(MachineFunction &MF, MachinePostDominatorTree &PDT);
   bool mergeLatches(MachineFunction &MF);
+  bool separateNests(MachineFunction &MF);
+  bool latchNest(MachineLoop *L, const LoopInfo &LI,
+                 std::map<unsigned, SmallVector<MachineBasicBlock *, 4>> &ByDepth);
+  MachineBasicBlock *newJumpTo(MachineFunction &MF, MachineBasicBlock *H);
+  void redirect(MachineFunction &MF, MachineBasicBlock *X,
+                MachineBasicBlock *From, MachineBasicBlock *To);
 };
 
 } // namespace
@@ -204,6 +231,8 @@ Counts CCVReconvLayout::measure(MachineFunction &MF,
     }
   }
 
+  DominatorTree DT(MF.getFunction());
+  LoopInfo LI(DT);
   for (MachineLoop *Top : *MLI) {
     SmallVector<MachineLoop *, 8> Work{Top};
     while (!Work.empty()) {
@@ -213,6 +242,13 @@ Counts CCVReconvLayout::measure(MachineFunction &MF,
       unsigned Max = 0;
       for (MachineBasicBlock *B : L->blocks())
         Max = std::max(Max, Pos[B]);
+      std::map<unsigned, SmallVector<MachineBasicBlock *, 4>> ByDepth;
+      bool NestBad = latchNest(L, LI, ByDepth) && ByDepth.size() > 1;
+      C.NestBad += NestBad;
+      if (NestBad && LayoutDetail)
+        errs() << "ccv-layout-detail: " << MF.getName() << " loop bb."
+               << L->getHeader()->getNumber() << ": closes " << ByDepth.size()
+               << " IR loops\n";
       MachineBasicBlock *Latch = L->getLoopLatch(); // null unless just one
       bool LatchBad = !Latch || Pos[Latch] != Max;
       C.LatchBad += LatchBad;
@@ -363,18 +399,112 @@ bool CCVReconvLayout::mergeLatches(MachineFunction &MF) {
   // Each loop's latches branch to its own header, so the merges are
   // independent: a new block belongs to its loop alone.
   for (Merge &M : Todo) {
-    MachineBasicBlock *NB = MF.CreateMachineBasicBlock();
-    MF.insert(MF.end(), NB);
-    for (MachineBasicBlock *X : M.Latches) {
-      auto Next = std::next(X->getIterator());
-      MachineBasicBlock *Prev = Next == MF.end() ? nullptr : &*Next;
-      X->ReplaceUsesOfBlockWith(M.Header, NB);
-      // A latch that fell through to the header now needs a branch to NB:
-      // telling updateTerminator NB was its fall-through puts one there.
-      X->updateTerminator(Prev == M.Header ? NB : Prev);
+    MachineBasicBlock *NB = newJumpTo(MF, M.Header);
+    for (MachineBasicBlock *X : M.Latches)
+      redirect(MF, X, M.Header, NB);
+  }
+  return !Todo.empty();
+}
+
+/// A new block at the end of MF that branches to H, live into as H is.
+MachineBasicBlock *CCVReconvLayout::newJumpTo(MachineFunction &MF,
+                                              MachineBasicBlock *H) {
+  MachineBasicBlock *NB = MF.CreateMachineBasicBlock(H->getBasicBlock());
+  MF.insert(MF.end(), NB);
+  TII->insertBranch(*NB, H, nullptr, {}, DebugLoc());
+  NB->addSuccessor(H);
+  for (const MachineBasicBlock::RegisterMaskPair &LI : H->liveins())
+    NB->addLiveIn(LI);
+  return NB;
+}
+
+/// Send X's edges to From to To instead. X's terminators must be analysable.
+void CCVReconvLayout::redirect(MachineFunction &MF, MachineBasicBlock *X,
+                               MachineBasicBlock *From, MachineBasicBlock *To) {
+  auto Next = std::next(X->getIterator());
+  MachineBasicBlock *Prev = Next == MF.end() ? nullptr : &*Next;
+  X->ReplaceUsesOfBlockWith(From, To);
+  // A block that fell through to From now needs a branch to To: telling
+  // updateTerminator To was its fall-through puts one there.
+  X->updateTerminator(Prev == From ? To : Prev);
+}
+
+/// Sort L's latches by the depth of the IR loop each one closes: the
+/// innermost loop of the IR nest around L's header's IR block that holds the
+/// latch's. False when the IR cannot say (a block with no IR block, a header
+/// in no IR loop, a latch outside the header's nest).
+bool CCVReconvLayout::latchNest(
+    MachineLoop *L, const LoopInfo &LI,
+    std::map<unsigned, SmallVector<MachineBasicBlock *, 4>> &ByDepth) {
+  MachineBasicBlock *H = L->getHeader();
+  const BasicBlock *HB = H->getBasicBlock();
+  Loop *IL = HB ? LI.getLoopFor(HB) : nullptr;
+  if (!IL)
+    return false;
+  for (MachineBasicBlock *P : H->predecessors()) {
+    if (!L->contains(P))
+      continue;
+    const BasicBlock *PB = P->getBasicBlock();
+    Loop *C = IL;
+    while (C && !(PB && C->contains(PB)))
+      C = C->getParentLoop();
+    if (!C)
+      return false;
+    ByDepth[C->getLoopDepth()].push_back(P);
+  }
+  return true;
+}
+
+/// For each machine loop whose latches close different loops of the IR's
+/// nest (an outer loop's empty header folded into the inner one's), give
+/// each enclosing IR loop its own header again, outermost first: a new block
+/// that branches to the shared header, which the loop's entries and that IR
+/// loop's latches now branch to. A loop the IR cannot account for (a block
+/// with no IR block, a latch outside every loop of the header's nest, a
+/// terminator that cannot be analysed) is left as it is.
+bool CCVReconvLayout::separateNests(MachineFunction &MF) {
+  DominatorTree DT(MF.getFunction());
+  LoopInfo LI(DT);
+  struct Split {
+    MachineBasicBlock *Header;
+    SmallVector<MachineBasicBlock *, 4> Entries;
+    // latches by the depth of the IR loop they close, outermost first
+    std::map<unsigned, SmallVector<MachineBasicBlock *, 4>> ByDepth;
+  };
+  auto Analysable = [&](MachineBasicBlock *X) {
+    MachineBasicBlock *T = nullptr, *F = nullptr;
+    SmallVector<MachineOperand, 2> Cond;
+    return !TII->analyzeBranch(*X, T, F, Cond);
+  };
+  SmallVector<Split, 8> Todo;
+  SmallVector<MachineLoop *, 8> Work(MLI->begin(), MLI->end());
+  while (!Work.empty()) {
+    MachineLoop *L = Work.pop_back_val();
+    Work.append(L->begin(), L->end());
+    MachineBasicBlock *H = L->getHeader();
+    Split S{H, {}, {}};
+    bool Ok = H != &MF.front() && latchNest(L, LI, S.ByDepth);
+    for (MachineBasicBlock *P : H->predecessors()) {
+      Ok &= Analysable(P);
+      if (!L->contains(P))
+        S.Entries.push_back(P);
     }
-    TII->insertBranch(*NB, M.Header, nullptr, {}, DebugLoc());
-    NB->addSuccessor(M.Header);
+    if (Ok && !S.Entries.empty() && S.ByDepth.size() > 1)
+      Todo.push_back(std::move(S));
+  }
+  // Each split touches only its own header's predecessors, and a block that
+  // is a predecessor of two headers is redirected only at its edge to each.
+  for (Split &S : Todo) {
+    SmallVector<MachineBasicBlock *, 4> In = S.Entries;
+    auto Innermost = std::prev(S.ByDepth.end());
+    for (auto It = S.ByDepth.begin(); It != Innermost; ++It) {
+      MachineBasicBlock *NB = newJumpTo(MF, S.Header);
+      for (MachineBasicBlock *X : In)
+        redirect(MF, X, S.Header, NB);
+      for (MachineBasicBlock *X : It->second)
+        redirect(MF, X, S.Header, NB);
+      In.assign(1, NB);
+    }
   }
   return !Todo.empty();
 }
@@ -408,14 +538,21 @@ bool CCVReconvLayout::relayout(MachineFunction &MF,
   std::vector<MachineBasicBlock *> Out;
   if (!order(nullptr, &MF.front(), Idx, Out) || Out.size() != MF.size())
     return false;
-  // The order exists (the CFG is reducible); merging latches keeps it so.
+  // The order exists (the CFG is reducible).
+  // Separating nests and merging latches keep it so.
   bool Merged = false;
-  if (MergeLatches && mergeLatches(MF)) {
+  auto Recompute = [&]() {
     Merged = true;
     MachineDominatorTree MDT(MF);
     MLI->releaseMemory();
     MLI->calculate(MDT);
     PDT.getBase().recalculate(MF);
+  };
+  if (MergeLatches && ccvOptOn(SeparateNests) && separateNests(MF))
+    Recompute();
+  if (MergeLatches && mergeLatches(MF))
+    Recompute();
+  if (Merged) {
     Out.clear();
     if (!Snapshot() || !order(nullptr, &MF.front(), Idx, Out) ||
         Out.size() != MF.size())
@@ -456,7 +593,7 @@ bool CCVReconvLayout::runOnMachineFunction(MachineFunction &MF) {
     errs() << "ccv-layout: " << MF.getName() << " branches=" << C.Branches
            << " region-bad=" << C.RegionBad << " loops=" << C.Loops
            << " exit-bad=" << C.ExitBad << " exit-back=" << C.ExitBack
-           << " latch-bad=" << C.LatchBad
+           << " latch-bad=" << C.LatchBad << " nest-bad=" << C.NestBad
            << (ccvOptOn(ReconvLayout) ? (Kept ? " kept" : " moved") : " off")
            << "\n";
   }
