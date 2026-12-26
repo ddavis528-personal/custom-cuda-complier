@@ -1190,12 +1190,12 @@ L10fa:  LD_GLOBAL        R6, R7, 28   # 0x10fa
 L11b4:  MOVI             R5, 0   # 0x11b4
         MOVI             R7, 2   # 0x11b8
 L11bc:  SETP_NE_NPI      P0, R0, R4, 0   # 0x11bc
-        BRA_PRED         0, L0e0c   # 0x11c0
+        BRA_PRED         0, L11d4   # 0x11c0
 L11c4:  SETP_EQ_NPI      P0, R0, R11, 0   # 0x11c4
         BRA_PRED         0, L11d8   # 0x11c8
         ADDI             R11, R11, -1   # 0x11cc
         LD_GLOBAL_IDX    R12, R15, R11, 1, 0   # 0x11d0
-        BRA              L0e0c   # 0x11d4
+L11d4:  BRA              L0e0c   # 0x11d4
 L11d8:  LD_LOCAL         R0, 24   # 0x11d8
         SETP_LT_F_NPI    P0, R0, R0, 0   # 0x11dc
         LD_PRED_LOCAL    2, 192   # 0x11e0
@@ -4963,16 +4963,16 @@ L49e8:  LD_GLOBAL        R12, R6, 28   # 0x49e8
 L4aa2:  MOVI             R3, 0   # 0x4aa2
         MOVI             R6, 2   # 0x4aa6
 L4aaa:  SETP_NE_NPI      P0, R0, R2, 0   # 0x4aaa
-        BRA_PRED         0, L46fc   # 0x4aae
+        BRA_PRED         0, L4ad0   # 0x4aae
         C_BRA            L4ac0   # 0x4ab2
 L4ab4:  LD_LOCAL         R10, 36   # 0x4ab4
         SETP_NE_NPI      P0, R0, R2, 0   # 0x4ab8
-        BRA_PRED         0, L46fc   # 0x4abc
+        BRA_PRED         0, L4ad0   # 0x4abc
 L4ac0:  SETP_EQ_NPI      P0, R0, R11, 0   # 0x4ac0
         BRA_PRED         0, L4ad4   # 0x4ac4
         ADDI             R11, R11, -1   # 0x4ac8
         LD_GLOBAL_IDX    R4, R15, R11, 1, 96   # 0x4acc
-        BRA              L46fc   # 0x4ad0
+L4ad0:  BRA              L46fc   # 0x4ad0
 L4ad4:  LD_LOCAL         R0, 24   # 0x4ad4
         SETP_LT_F_NPI    P0, R0, R0, 0   # 0x4ad8
         LD_PRED_LOCAL    2, 192   # 0x4adc

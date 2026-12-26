@@ -1,6 +1,6 @@
 # coremark-derived-pl-priv: test/coremark-derived -DCCV_SEED_PER_LANE -DCCV_PRIV_BASE, compiled; ccv-as source, reassembled
 # byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base
-# (0x1000: function pointers are absolute); the kernel's entry is 0x3124.
+# (0x1000: function pointers are absolute); the kernel's entry is 0x3128.
         ST_LOCAL         R14, 36   # 0x0000
         ST_LOCAL         R4, 32   # 0x0004
         C_MOV            R7, R3   # 0x0008
@@ -1338,7 +1338,7 @@ L11a4:  LD_LOCAL         R1, 36   # 0x11a4
         ST_LOCAL         R6, 40   # 0x11b8
         ADD              R6, R3, R1, R0   # 0x11bc
         SHRI             R12, R2, 16   # 0x11c0
-        BRA_PRED         0, L123e   # 0x11c4
+        BRA_PRED         0, L1240   # 0x11c4
         ADD              R8, R3, R0, R0   # 0x11c8
         LD_LOCAL         R1, 40   # 0x11cc
         SRAI             R1, R1, 16   # 0x11d0
@@ -1371,2552 +1371,2554 @@ L11f0:  ADD              R9, R1, R11, R0   # 0x11f0
         SETP_LT_U_NP     P2, R0, R10, R11   # 0x1226
         C_SUB            R8, R1   # 0x122a
         C_MOV            R11, R9   # 0x122c
-        BRA_PRED         2, L11de   # 0x122e
+        BRA_PRED         2, L123a   # 0x122e
         PAND             P0, 1, 0   # 0x1232
         C_MOV            R11, R9   # 0x1234
-        BRA_PRED         0, L11de   # 0x1236
-        SZ_GLOBAL_LD_U8  R11, R2, R3, 0, 0   # 0x123a
-L123e:  SETP_EQ_NPI      P0, R0, R11, 0   # 0x123e
-        BRA_PRED         0, L1448   # 0x1242
-        MOVI             R9, 0   # 0x1246
-        MOVI             R4, 3   # 0x124a
-        MOVI             R1, 5   # 0x124e
-        C_MOV            R13, R3   # 0x1252
-L1254:  ANDI             R14, R11, 255   # 0x1254
-        SETP_NE_NPI      P0, R0, R14, 44   # 0x1258
-        ADDI             R8, R13, 1   # 0x125c
-        BRA_PRED         4, L1428   # 0x1260
-        SETP_LT_NP       P0, R0, R4, R9   # 0x1264
-        BRA_PRED         4, L1298   # 0x1268
-        SETP_LT_NP       P0, R0, R1, R9   # 0x126c
-        BRA_PRED         0, L12c8   # 0x1270
-        SETP_EQ_NPI      P0, R0, R9, 4   # 0x1274
-        BRA_PRED         0, L133c   # 0x1278
-        SETP_EQ_NPI      P0, R0, R9, 5   # 0x127c
-        BRA_PRED         4, L1414   # 0x1280
-        ANDI             R14, R11, 223   # 0x1284
-        SETP_NE_NPI      P0, R0, R14, 69   # 0x1288
-        BRA_PRED         0, L13b4   # 0x128c
-        MOVI             R9, 3   # 0x1290
-        BRA              L13d0   # 0x1294
-L1298:  SETP_EQ_NPI      P0, R0, R9, 0   # 0x1298
-        BRA_PRED         0, L1302   # 0x129c
-        SETP_EQ_NPI      P0, R0, R9, 2   # 0x12a0
-        BRA_PRED         0, L136a   # 0x12a4
-        SETP_EQ_NPI      P0, R0, R9, 3   # 0x12a8
-        BRA_PRED         4, L1414   # 0x12ac
-        SETP_EQ_NPI      P0, R0, R14, 45   # 0x12b0
-        BRA_PRED         0, L12c0   # 0x12b4
-        SETP_NE_NPI      P0, R0, R14, 43   # 0x12b8
-        BRA_PRED         0, L13ec   # 0x12bc
-L12c0:  MOVI             R9, 6   # 0x12c0
-        BRA              L13f0   # 0x12c4
-L12c8:  SETP_EQ_NPI      P0, R0, R9, 6   # 0x12c8
-        BRA_PRED         0, L134a   # 0x12cc
-        SETP_EQ_NPI      P0, R0, R9, 7   # 0x12d0
-        BRA_PRED         4, L1414   # 0x12d4
-        ADDI             R14, R11, -58   # 0x12d8
-        ANDI             R14, R14, 255   # 0x12dc
-        MOVI             R9, 245   # 0x12e0
-        SETP_LT_U_NP     P0, R0, R9, R14   # 0x12e4
-        MOVI             R9, 7   # 0x12e8
-        BRA_PRED         0, L1414   # 0x12ec
-        MOVI             R9, 1   # 0x12f0
-        LD_LOCAL         R14, 32   # 0x12f4
-        C_ADDI           R14, 1   # 0x12f8
-        ST_LOCAL         R14, 32   # 0x12fa
-        BRA              L1414   # 0x12fe
-L1302:  ADDI             R9, R11, -58   # 0x1302
-        ANDI             R9, R9, 255   # 0x1306
-        MOVI             R10, 245   # 0x130a
-        SETP_LT_U_NP     P0, R0, R10, R9   # 0x130e
-        MOVI             R9, 4   # 0x1312
-        BRA_PRED         0, L140a   # 0x1316
-        MOVI             R9, 2   # 0x131a
-        SETP_EQ_NPI      P0, R0, R14, 43   # 0x131e
-        BRA_PRED         0, L140a   # 0x1322
-        SETP_EQ_NPI      P0, R0, R14, 45   # 0x1326
-        BRA_PRED         0, L140a   # 0x132a
-        SETP_NE_NPI      P0, R0, R14, 46   # 0x132e
-        BRA_PRED         0, L13fc   # 0x1332
-        MOVI             R9, 5   # 0x1336
-        C_BRA            L140a   # 0x133a
-L133c:  SETP_NE_NPI      P0, R0, R14, 46   # 0x133c
-        BRA_PRED         0, L138c   # 0x1340
-        MOVI             R9, 5   # 0x1344
-        C_BRA            L13a8   # 0x1348
-L134a:  ADDI             R14, R11, -58   # 0x134a
-        ANDI             R14, R14, 255   # 0x134e
-        MOVI             R9, 246   # 0x1352
-        SETP_LT_U_NP     P0, R0, R14, R9   # 0x1356
-        MOVI             R14, 1   # 0x135a
-        MOVI             R9, 7   # 0x135e
-        SEL              R9, 0, R14, R9, R0   # 0x1362
-        C_ADDI           R7, 1   # 0x1366
-        C_BRA            L1414   # 0x1368
-L136a:  ADDI             R9, R11, -58   # 0x136a
-        ANDI             R9, R9, 255   # 0x136e
-        MOVI             R10, 246   # 0x1372
-        SETP_LT_U_NP     P0, R0, R9, R10   # 0x1376
-        BRA_PRED         4, L13dc   # 0x137a
-        SETP_EQ_NPI      P0, R0, R14, 46   # 0x137e
-        MOVI             R14, 1   # 0x1382
-        SEL              R9, 0, R1, R14, R0   # 0x1386
-        C_BRA            L13e0   # 0x138a
-L138c:  ADDI             R14, R11, -58   # 0x138c
-        ANDI             R14, R14, 255   # 0x1390
-        MOVI             R9, 245   # 0x1394
-        SETP_LT_U_NP     P0, R0, R9, R14   # 0x1398
-        MOVI             R9, 4   # 0x139c
-        BRA_PRED         0, L1414   # 0x13a0
-        MOVI             R9, 1   # 0x13a4
-L13a8:  LD_LOCAL         R14, 24   # 0x13a8
-        C_ADDI           R14, 1   # 0x13ac
-        ST_LOCAL         R14, 24   # 0x13ae
-        C_BRA            L1414   # 0x13b2
-L13b4:  ADDI             R14, R11, -58   # 0x13b4
-        ANDI             R14, R14, 255   # 0x13b8
-        MOVI             R9, 245   # 0x13bc
-        SETP_LT_U_NP     P0, R0, R9, R14   # 0x13c0
-        MOVI             R9, 5   # 0x13c4
-        BRA_PRED         0, L1414   # 0x13c8
-        MOVI             R9, 1   # 0x13cc
-L13d0:  LD_LOCAL         R14, 20   # 0x13d0
-        C_ADDI           R14, 1   # 0x13d4
-        ST_LOCAL         R14, 20   # 0x13d6
-        C_BRA            L1414   # 0x13da
-L13dc:  MOVI             R9, 4   # 0x13dc
-L13e0:  LD_LOCAL         R14, 12   # 0x13e0
-        C_ADDI           R14, 1   # 0x13e4
-        ST_LOCAL         R14, 12   # 0x13e6
-        C_BRA            L1414   # 0x13ea
-L13ec:  MOVI             R9, 1   # 0x13ec
-L13f0:  LD_LOCAL         R14, 16   # 0x13f0
-        C_ADDI           R14, 1   # 0x13f4
-        ST_LOCAL         R14, 16   # 0x13f6
-        C_BRA            L1414   # 0x13fa
-L13fc:  MOVI             R9, 1   # 0x13fc
-        LD_LOCAL         R14, 32   # 0x1400
-        C_ADDI           R14, 1   # 0x1404
-        ST_LOCAL         R14, 32   # 0x1406
-L140a:  LD_LOCAL         R14, 28   # 0x140a
-        C_ADDI           R14, 1   # 0x140e
-        ST_LOCAL         R14, 28   # 0x1410
-L1414:  SZ_GLOBAL_LD_U8  R11, R2, R13, 0, 1   # 0x1414
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x1418
-        BRA_PRED         0, L1428   # 0x141c
-        SETP_EQ_NPI      P0, R0, R9, 1   # 0x1420
-        BRA_PRED         4, L1442   # 0x1424
-L1428:  LD_GLOBAL_IDX    R14, R15, R9, 1, 0   # 0x1428
-        C_ADDI           R14, 1   # 0x142c
-        ST_GLOBAL_IDX    R14, R15, R9, 1, 0   # 0x142e
-        SZ_GLOBAL_LD_U8  R11, R2, R8, 0, 0   # 0x1432
-        MOVI             R9, 0   # 0x1436
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x143a
-        BRA_PRED         0, L1448   # 0x143e
-L1442:  C_MOV            R13, R8   # 0x1442
-        BRA              L1254   # 0x1444
-L1448:  LD_LOCAL         R1, 36   # 0x1448
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x144c
-        BRA_PRED         0, L14c4   # 0x1450
-        ADD              R14, R3, R0, R0   # 0x1454
-        LD_LOCAL         R1, 40   # 0x1458
-        SRAI             R1, R1, 16   # 0x145c
-        ADD              R4, R1, R0, R0   # 0x1460
-        C_ADD            R14, R1   # 0x1464
-        C_NOT            R14, R14   # 0x1466
-L1468:  SZ_GLOBAL_LD_U8  R8, R2, R3, 0, 0   # 0x1468
-        SETP_EQ_NPI      P0, R0, R8, 44   # 0x146c
-        BRA_PRED         0, L147a   # 0x1470
-        C_XOR            R8, R5   # 0x1474
-        SZ_GLOBAL_ST_8   R8, R2, R3, 0, 0   # 0x1476
-L147a:  ADD              R8, R1, R3, R0   # 0x147a
-        OR               R9, R0, R8, R0   # 0x147e
-        C_AND            R9, R14   # 0x1482
-        AND              R10, R0, R8, R0   # 0x1484
-        C_OR             R9, R10   # 0x1488
-        C_ADD            R3, R4   # 0x148a
-        ADD              R10, R0, R6, R0   # 0x148c
-        SETP_LT_U_NP     P0, R0, R3, R10   # 0x1490
-        OR               R3, R0, R6, R0   # 0x1494
-        C_ANDN           R3, R10   # 0x1498
-        AND              R10, R0, R6, R0   # 0x149a
-        C_OR             R3, R10   # 0x149e
-        SHRI             R3, R3, 31   # 0x14a0
-        SHRI             R9, R9, 31   # 0x14a4
-        SETP_EQ_NP       P1, R0, R9, R3   # 0x14a8
-        C_ADD            R3, R12   # 0x14ac
-        C_ADD            R9, R12   # 0x14ae
-        SETP_LT_U_NP     P2, R0, R9, R3   # 0x14b0
-        C_SUB            R14, R1   # 0x14b4
-        C_MOV            R3, R8   # 0x14b6
-        BRA_PRED         2, L1468   # 0x14b8
-        PAND             P0, 1, 0   # 0x14bc
-        C_MOV            R3, R8   # 0x14be
-        BRA_PRED         0, L1468   # 0x14c0
-L14c4:  MOVI             R0, 65535   # 0x14c4
-        LD_LOCAL         R1, 48   # 0x14c8
-        AND              R2, R1, R0, R0   # 0x14cc
-        C_LD_GLOBAL      R1, R15   # 0x14d0
-        CALL             R14, 129924   # 0x14d2
-        MOVI             R15, 2   # 0x14d6
-        LD_GLOBAL        R15, R15, 24   # 0x14da
-        SRD              R3, 3   # 0x14de
-        C_ADD            R15, R3   # 0x14e0
-        C_MOV            R2, R1   # 0x14e2
-        LD_LOCAL         R1, 28   # 0x14e4
-        CALL             R14, 129913   # 0x14e8
-        MOVI             R15, 2   # 0x14ec
-        LD_GLOBAL        R15, R15, 24   # 0x14f0
-        SRD              R3, 3   # 0x14f4
-        C_ADD            R15, R3   # 0x14f6
-        C_MOV            R2, R1   # 0x14f8
-        LD_GLOBAL        R1, R15, 4   # 0x14fa
-        CALL             R14, 129902   # 0x14fe
-        MOVI             R15, 2   # 0x1502
-        LD_GLOBAL        R15, R15, 24   # 0x1506
-        SRD              R3, 3   # 0x150a
-        C_ADD            R15, R3   # 0x150c
-        C_MOV            R2, R1   # 0x150e
-        LD_LOCAL         R1, 32   # 0x1510
-        CALL             R14, 129891   # 0x1514
-        MOVI             R15, 2   # 0x1518
-        LD_GLOBAL        R15, R15, 24   # 0x151c
-        SRD              R3, 3   # 0x1520
-        C_ADD            R15, R3   # 0x1522
-        C_MOV            R2, R1   # 0x1524
-        LD_GLOBAL        R1, R15, 8   # 0x1526
-        CALL             R14, 129880   # 0x152a
-        MOVI             R15, 2   # 0x152e
-        LD_GLOBAL        R15, R15, 24   # 0x1532
-        SRD              R3, 3   # 0x1536
-        C_ADD            R15, R3   # 0x1538
-        C_MOV            R2, R1   # 0x153a
-        LD_LOCAL         R1, 12   # 0x153c
-        CALL             R14, 129869   # 0x1540
-        MOVI             R15, 2   # 0x1544
-        LD_GLOBAL        R15, R15, 24   # 0x1548
-        SRD              R3, 3   # 0x154c
-        C_ADD            R15, R3   # 0x154e
-        C_MOV            R2, R1   # 0x1550
-        LD_GLOBAL        R1, R15, 12   # 0x1552
-        CALL             R14, 129858   # 0x1556
-        MOVI             R15, 2   # 0x155a
-        LD_GLOBAL        R15, R15, 24   # 0x155e
-        SRD              R3, 3   # 0x1562
-        C_ADD            R15, R3   # 0x1564
-        C_MOV            R2, R1   # 0x1566
-        LD_LOCAL         R1, 16   # 0x1568
-        CALL             R14, 129847   # 0x156c
-        MOVI             R15, 2   # 0x1570
-        LD_GLOBAL        R15, R15, 24   # 0x1574
-        SRD              R3, 3   # 0x1578
-        C_ADD            R15, R3   # 0x157a
-        C_MOV            R2, R1   # 0x157c
-        LD_GLOBAL        R1, R15, 16   # 0x157e
-        CALL             R14, 129836   # 0x1582
-        MOVI             R15, 2   # 0x1586
-        LD_GLOBAL        R15, R15, 24   # 0x158a
-        SRD              R3, 3   # 0x158e
-        C_ADD            R15, R3   # 0x1590
-        C_MOV            R2, R1   # 0x1592
-        LD_LOCAL         R1, 24   # 0x1594
-        CALL             R14, 129825   # 0x1598
-        MOVI             R15, 2   # 0x159c
-        LD_GLOBAL        R15, R15, 24   # 0x15a0
-        SRD              R3, 3   # 0x15a4
-        C_ADD            R15, R3   # 0x15a6
-        C_MOV            R2, R1   # 0x15a8
-        LD_GLOBAL        R1, R15, 20   # 0x15aa
-        CALL             R14, 129814   # 0x15ae
-        MOVI             R15, 2   # 0x15b2
-        LD_GLOBAL        R15, R15, 24   # 0x15b6
-        SRD              R3, 3   # 0x15ba
-        C_ADD            R15, R3   # 0x15bc
-        C_MOV            R2, R1   # 0x15be
-        LD_LOCAL         R1, 20   # 0x15c0
-        CALL             R14, 129803   # 0x15c4
-        MOVI             R15, 2   # 0x15c8
-        LD_GLOBAL        R15, R15, 24   # 0x15cc
-        SRD              R3, 3   # 0x15d0
-        C_ADD            R15, R3   # 0x15d2
-        C_MOV            R2, R1   # 0x15d4
-        LD_GLOBAL        R1, R15, 24   # 0x15d6
-        CALL             R14, 129792   # 0x15da
-        MOVI             R15, 2   # 0x15de
-        LD_GLOBAL        R15, R15, 24   # 0x15e2
-        SRD              R3, 3   # 0x15e6
-        C_ADD            R15, R3   # 0x15e8
-        C_MOV            R2, R1   # 0x15ea
-        C_MOV            R1, R7   # 0x15ec
-        CALL             R14, 129782   # 0x15ee
-        MOVI             R15, 2   # 0x15f2
-        LD_GLOBAL        R15, R15, 24   # 0x15f6
-        SRD              R3, 3   # 0x15fa
-        C_ADD            R15, R3   # 0x15fc
-        C_MOV            R2, R1   # 0x15fe
-        LD_GLOBAL        R1, R15, 28   # 0x1600
-        CALL             R14, 129771   # 0x1604
-        MOVI             R15, 2   # 0x1608
-        LD_GLOBAL        R15, R15, 24   # 0x160c
-        SRD              R3, 3   # 0x1610
-        C_ADD            R15, R3   # 0x1612
-        C_MOV            R2, R1   # 0x1614
-        MOVI             R1, 0   # 0x1616
-        CALL             R14, 129760   # 0x161a
-        MOVI             R15, 2   # 0x161e
-        LD_GLOBAL        R15, R15, 24   # 0x1622
-        SRD              R3, 3   # 0x1626
-        C_ADD            R15, R3   # 0x1628
-        LD_LOCAL         R14, 44   # 0x162a
-        LD_LOCAL         R13, 72   # 0x162e
-        LD_LOCAL         R12, 68   # 0x1632
-        LD_LOCAL         R11, 64   # 0x1636
-        LD_LOCAL         R10, 60   # 0x163a
-        LD_LOCAL         R9, 56   # 0x163e
-        LD_LOCAL         R8, 52   # 0x1642
-        C_RET            224   # 0x1646
-        XOR              R0, R2, R1, R0   # 0x1648
-        C_ANDI           R0, 1   # 0x164c
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x164e
-        C_SHRI           R2, 1   # 0x1652
-        MOVI48           R3, 4294942721   # 0x1654
-        XOR              R0, R2, R3, R0   # 0x165a
-        MOV_P            R2, 0, R0, R0, R0   # 0x165e
-        SHRI             R0, R1, 1   # 0x1662
-        C_XOR            R0, R2   # 0x1666
-        C_ANDI           R0, 1   # 0x1668
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x166a
-        C_SHRI           R2, 1   # 0x166e
-        MOVI             R0, 32767   # 0x1670
-        C_AND            R2, R0   # 0x1674
-        XOR              R4, R2, R3, R0   # 0x1676
-        MOV_P            R2, 0, R4, R0, R0   # 0x167a
-        SHRI             R4, R1, 2   # 0x167e
-        C_XOR            R4, R2   # 0x1682
-        C_ANDI           R4, 1   # 0x1684
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x1686
-        C_SHRI           R2, 1   # 0x168a
-        C_AND            R2, R0   # 0x168c
-        XOR              R4, R2, R3, R0   # 0x168e
-        MOV_P            R2, 0, R4, R0, R0   # 0x1692
-        SHRI             R4, R1, 3   # 0x1696
-        C_XOR            R4, R2   # 0x169a
-        C_ANDI           R4, 1   # 0x169c
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x169e
-        C_SHRI           R2, 1   # 0x16a2
-        C_AND            R2, R0   # 0x16a4
-        XOR              R4, R2, R3, R0   # 0x16a6
-        MOV_P            R2, 0, R4, R0, R0   # 0x16aa
-        SHRI             R4, R1, 4   # 0x16ae
-        C_XOR            R4, R2   # 0x16b2
-        C_ANDI           R4, 1   # 0x16b4
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x16b6
-        C_SHRI           R2, 1   # 0x16ba
-        C_AND            R2, R0   # 0x16bc
-        XOR              R4, R2, R3, R0   # 0x16be
-        MOV_P            R2, 0, R4, R0, R0   # 0x16c2
-        SHRI             R4, R1, 5   # 0x16c6
-        C_XOR            R4, R2   # 0x16ca
-        C_ANDI           R4, 1   # 0x16cc
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x16ce
-        C_SHRI           R2, 1   # 0x16d2
-        C_AND            R2, R0   # 0x16d4
-        XOR              R4, R2, R3, R0   # 0x16d6
-        MOV_P            R2, 0, R4, R0, R0   # 0x16da
-        SHRI             R4, R1, 6   # 0x16de
-        C_XOR            R4, R2   # 0x16e2
-        C_ANDI           R4, 1   # 0x16e4
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x16e6
-        C_SHRI           R2, 1   # 0x16ea
-        C_AND            R2, R0   # 0x16ec
-        XOR              R4, R2, R3, R0   # 0x16ee
-        MOV_P            R2, 0, R4, R0, R0   # 0x16f2
-        ANDI             R4, R1, 128   # 0x16f6
-        C_SHRI           R4, 7   # 0x16fa
-        ANDI             R5, R2, 1   # 0x16fc
-        SETP_EQ_NP       P0, R0, R4, R5   # 0x1700
-        C_SHRI           R2, 1   # 0x1704
-        C_AND            R2, R0   # 0x1706
-        XOR              R4, R2, R3, R0   # 0x1708
-        MOV_P            R4, 0, R2, R0, R0   # 0x170c
-        SHRI             R2, R1, 8   # 0x1710
-        C_XOR            R2, R4   # 0x1714
-        C_ANDI           R2, 1   # 0x1716
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x1718
-        C_SHRI           R4, 1   # 0x171c
-        AND              R2, R4, R0, R0   # 0x171e
-        XOR              R4, R2, R3, R0   # 0x1722
-        MOV_P            R2, 0, R4, R0, R0   # 0x1726
-        SHRI             R4, R1, 9   # 0x172a
-        C_XOR            R4, R2   # 0x172e
-        C_ANDI           R4, 1   # 0x1730
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x1732
-        C_SHRI           R2, 1   # 0x1736
-        C_AND            R2, R0   # 0x1738
-        XOR              R4, R2, R3, R0   # 0x173a
-        MOV_P            R2, 0, R4, R0, R0   # 0x173e
-        SHRI             R4, R1, 10   # 0x1742
-        C_XOR            R4, R2   # 0x1746
-        C_ANDI           R4, 1   # 0x1748
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x174a
-        C_SHRI           R2, 1   # 0x174e
-        C_AND            R2, R0   # 0x1750
-        XOR              R4, R2, R3, R0   # 0x1752
-        MOV_P            R2, 0, R4, R0, R0   # 0x1756
-        SHRI             R4, R1, 11   # 0x175a
-        C_XOR            R4, R2   # 0x175e
-        C_ANDI           R4, 1   # 0x1760
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x1762
-        C_SHRI           R2, 1   # 0x1766
-        C_AND            R2, R0   # 0x1768
-        XOR              R4, R2, R3, R0   # 0x176a
-        MOV_P            R2, 0, R4, R0, R0   # 0x176e
-        SHRI             R4, R1, 12   # 0x1772
-        C_XOR            R4, R2   # 0x1776
-        C_ANDI           R4, 1   # 0x1778
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x177a
-        C_SHRI           R2, 1   # 0x177e
-        C_AND            R2, R0   # 0x1780
-        XOR              R4, R2, R3, R0   # 0x1782
-        MOV_P            R2, 0, R4, R0, R0   # 0x1786
-        SHRI             R4, R1, 13   # 0x178a
-        C_XOR            R4, R2   # 0x178e
-        C_ANDI           R4, 1   # 0x1790
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x1792
-        C_SHRI           R2, 1   # 0x1796
-        C_AND            R2, R0   # 0x1798
-        XOR              R4, R2, R3, R0   # 0x179a
-        MOV_P            R2, 0, R4, R0, R0   # 0x179e
-        SHRI             R4, R1, 14   # 0x17a2
-        C_XOR            R4, R2   # 0x17a6
-        C_SHRI           R2, 1   # 0x17a8
-        C_AND            R2, R0   # 0x17aa
-        C_XOR            R3, R2   # 0x17ac
-        C_ANDI           R4, 1   # 0x17ae
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x17b0
-        MOV_P            R2, 0, R3, R0, R0   # 0x17b4
-        MOVI             R3, 32768   # 0x17b8
-        C_AND            R1, R3   # 0x17bc
-        C_SHRI           R1, 15   # 0x17be
-        ANDI             R3, R2, 1   # 0x17c0
-        SETP_EQ_NP       P0, R0, R1, R3   # 0x17c4
-        C_SHRI           R2, 1   # 0x17c8
-        C_AND            R0, R2   # 0x17ca
-        MOVI             R1, 40961   # 0x17cc
-        C_XOR            R1, R0   # 0x17d0
-        MOV_P            R1, 0, R0, R0, R0   # 0x17d2
-        C_RET            224   # 0x17d6
-        ST_LOCAL         R8, 72   # 0x17d8
-        ST_LOCAL         R9, 76   # 0x17dc
-        ST_LOCAL         R10, 80   # 0x17e0
-        ST_LOCAL         R11, 84   # 0x17e4
-        ST_LOCAL         R12, 88   # 0x17e8
-        ST_LOCAL         R13, 92   # 0x17ec
-        ST_LOCAL         R14, 56   # 0x17f0
-        ST_LOCAL         R4, 60   # 0x17f4
-        LD_GLOBAL_IDX    R0, R1, R2, 0, 20   # 0x17f8
-        SHLI             R0, R0, 16   # 0x17fc
-        ST_LOCAL         R0, 40   # 0x1800
-        LD_GLOBAL_IDX    R0, R1, R2, 0, 16   # 0x1804
-        ST_LOCAL         R0, 44   # 0x1808
-        SHRI             R0, R0, 16   # 0x180c
-        ST_LOCAL         R0, 68   # 0x1810
-        LD_GLOBAL_IDX    R0, R1, R2, 0, 12   # 0x1814
-        SHLI             R0, R0, 16   # 0x1818
-        LD_GLOBAL_IDX    R7, R1, R2, 0, 8   # 0x181c
-        SHRI             R4, R7, 16   # 0x1820
-        C_OR             R0, R4   # 0x1824
-        LD_GLOBAL_IDX    R4, R1, R2, 0, 28   # 0x1826
-        SHLI             R4, R4, 16   # 0x182a
-        LD_GLOBAL_IDX    R5, R1, R2, 0, 24   # 0x182e
-        SHRI             R6, R5, 16   # 0x1832
-        OR               R8, R4, R6, R0   # 0x1836
-        MOVI             R6, 65535   # 0x183a
-        AND              R4, R7, R6, R0   # 0x183e
-        C_AND            R5, R6   # 0x1842
-        ST_LOCAL         R5, 16   # 0x1844
-        LD_GLOBAL_IDX    R1, R1, R2, 0, 0   # 0x1848
-        ST_LOCAL         R3, 48   # 0x184c
-        ORI              R2, R3, -4096   # 0x1850
-        ST_LOCAL         R2, 28   # 0x1854
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1858
-        ANDI             R10, R1, -2   # 0x185c
-        ANDI             R2, R1, 1   # 0x1860
-        ST_LOCAL         R2, 24   # 0x1864
-        ADDI             R2, R1, -1   # 0x1868
-        ST_LOCAL         R2, 20   # 0x186c
-        ANDI             R2, R1, -4   # 0x1870
-        ST_LOCAL         R2, 52   # 0x1874
-        MOVI             R9, 0   # 0x1878
-        BRA_PRED         0, L1ae2   # 0x187c
-        ANDI             R2, R1, 3   # 0x1880
-        MOVI             R5, 0   # 0x1884
-        MOVI             R6, 0   # 0x1888
-        LD_LOCAL         R7, 48   # 0x188c
-        LD_LOCAL         R14, 52   # 0x1890
-L1894:  LD_LOCAL         R3, 20   # 0x1894
-        SETP_LT_U_NPI    P0, R0, R3, 3   # 0x1898
-        MOVI             R3, 0   # 0x189c
-        BRA_PRED         0, L18e8   # 0x18a0
-L18a4:  ADD              R15, R5, R3, R0   # 0x18a4
-        C_SHLI           R15, 1   # 0x18a8
-        C_ADD            R15, R4   # 0x18aa
-        SZ_GLOBAL_LD_U16 R9, R0, R15, 0, 0   # 0x18ac
-        C_ADD            R9, R7   # 0x18b0
-        SZ_GLOBAL_ST_16  R9, R0, R15, 0, 0   # 0x18b2
-        ADDI             R9, R15, 2   # 0x18b6
-        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18ba
-        C_ADD            R11, R7   # 0x18be
-        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x18c0
-        ADDI             R9, R15, 4   # 0x18c4
-        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18c8
-        C_ADD            R11, R7   # 0x18cc
-        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x18ce
-        C_ADDI           R15, 6   # 0x18d2
-        SZ_GLOBAL_LD_U16 R9, R0, R15, 0, 0   # 0x18d4
-        C_ADD            R9, R7   # 0x18d8
-        SZ_GLOBAL_ST_16  R9, R0, R15, 0, 0   # 0x18da
-        C_ADDI           R3, 4   # 0x18de
-        SETP_NE_NP       P0, R0, R14, R3   # 0x18e0
-        BRA_PRED         0, L18a4   # 0x18e4
-L18e8:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x18e8
-        BRA_PRED         0, L1912   # 0x18ec
-        C_ADD            R3, R5   # 0x18f0
-        C_MOV            R15, R2   # 0x18f2
-L18f4:  SHLI             R9, R3, 1   # 0x18f4
-        C_ADD            R9, R4   # 0x18f8
-        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18fa
-        C_ADD            R11, R7   # 0x18fe
-        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x1900
-        C_ADDI           R3, 1   # 0x1904
-        ADDI             R15, R15, -1   # 0x1906
-        SETP_NE_NPI      P0, R0, R15, 0   # 0x190a
-        BRA_PRED         0, L18f4   # 0x190e
-L1912:  C_ADD            R5, R1   # 0x1912
-        C_ADDI           R6, 1   # 0x1914
-        SETP_NE_NP       P0, R0, R6, R1   # 0x1916
-        BRA_PRED         0, L1894   # 0x191a
-        MOVI             R5, 0   # 0x191e
-        SHLI             R3, R7, 16   # 0x1922
-        SRAI             R15, R3, 16   # 0x1926
-        MOVI             R11, 0   # 0x192a
-        LD_LOCAL         R7, 16   # 0x192e
-L1932:  LD_LOCAL         R3, 20   # 0x1932
-        SETP_LT_U_NPI    P0, R0, R3, 3   # 0x1936
-        MOVI             R6, 0   # 0x193a
-        BRA_PRED         0, L19ac   # 0x193e
-L1942:  ADD              R3, R5, R6, R0   # 0x1942
-        SHLI             R9, R3, 2   # 0x1946
-        C_ADD            R9, R7   # 0x194a
-        SHLI             R12, R3, 1   # 0x194c
-        C_ADD            R12, R4   # 0x1950
-        SZ_GLOBAL_LD_S16 R12, R0, R12, 0, 0   # 0x1952
-        C_MUL_LO         R12, R15   # 0x1956
-        ST_GLOBAL_IDX    R12, R8, R9, 0, 0   # 0x1958
-        ADDI             R9, R3, 1   # 0x195c
-        SHLI             R12, R9, 2   # 0x1960
-        C_ADD            R12, R7   # 0x1964
-        C_SHLI           R9, 1   # 0x1966
-        C_ADD            R9, R4   # 0x1968
-        SZ_GLOBAL_LD_S16 R9, R0, R9, 0, 0   # 0x196a
-        C_MUL_LO         R9, R15   # 0x196e
-        ST_GLOBAL_IDX    R9, R8, R12, 0, 0   # 0x1970
-        ADDI             R9, R3, 2   # 0x1974
-        SHLI             R12, R9, 2   # 0x1978
-        C_ADD            R12, R7   # 0x197c
-        C_SHLI           R9, 1   # 0x197e
-        C_ADD            R9, R4   # 0x1980
-        SZ_GLOBAL_LD_S16 R9, R0, R9, 0, 0   # 0x1982
-        C_MUL_LO         R9, R15   # 0x1986
-        ST_GLOBAL_IDX    R9, R8, R12, 0, 0   # 0x1988
-        C_ADDI           R3, 3   # 0x198c
-        SHLI             R9, R3, 2   # 0x198e
-        C_ADD            R9, R7   # 0x1992
-        C_SHLI           R3, 1   # 0x1994
-        C_ADD            R3, R4   # 0x1996
-        SZ_GLOBAL_LD_S16 R3, R0, R3, 0, 0   # 0x1998
-        C_MUL_LO         R3, R15   # 0x199c
-        ST_GLOBAL_IDX    R3, R8, R9, 0, 0   # 0x199e
-        C_ADDI           R6, 4   # 0x19a2
-        SETP_NE_NP       P0, R0, R14, R6   # 0x19a4
-        BRA_PRED         0, L1942   # 0x19a8
-L19ac:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x19ac
-        BRA_PRED         0, L19de   # 0x19b0
-        ADD              R3, R6, R5, R0   # 0x19b4
-        C_MOV            R6, R2   # 0x19b8
-L19ba:  SHLI             R9, R3, 2   # 0x19ba
-        C_ADD            R9, R7   # 0x19be
-        SHLI             R12, R3, 1   # 0x19c0
-        C_ADD            R12, R4   # 0x19c4
-        SZ_GLOBAL_LD_S16 R12, R0, R12, 0, 0   # 0x19c6
-        C_MUL_LO         R12, R15   # 0x19ca
-        ST_GLOBAL_IDX    R12, R8, R9, 0, 0   # 0x19cc
-        C_ADDI           R3, 1   # 0x19d0
-        ADDI             R6, R6, -1   # 0x19d2
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x19d6
-        BRA_PRED         0, L19ba   # 0x19da
-L19de:  C_ADD            R5, R1   # 0x19de
-        C_ADDI           R11, 1   # 0x19e0
-        SETP_NE_NP       P0, R0, R11, R1   # 0x19e2
-        BRA_PRED         0, L1932   # 0x19e6
-        MOVI             R12, 10   # 0x19ea
-        MOVI             R2, 0   # 0x19ee
-        MOVI             R14, 0   # 0x19f2
-        MOVI             R9, 0   # 0x19f6
-        MOVI             R11, 0   # 0x19fa
-        MOVI             R13, 0   # 0x19fe
-        MOVI             R15, 0   # 0x1a02
-L1a06:  ST_LOCAL         R14, 36   # 0x1a06
-        ST_LOCAL         R2, 32   # 0x1a0a
-        LD_LOCAL         R3, 20   # 0x1a0e
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1a12
-        BRA_PRED         0, L1a8a   # 0x1a16
-        MOVI             R6, 0   # 0x1a1a
-        C_MOV            R3, R11   # 0x1a1e
-        LD_LOCAL         R2, 28   # 0x1a20
-        LD_LOCAL         R14, 32   # 0x1a24
-L1a28:  C_MOV            R5, R9   # 0x1a28
-        ADD              R9, R14, R6, R0   # 0x1a2a
-        C_SHLI           R9, 2   # 0x1a2e
-        C_ADD            R9, R7   # 0x1a30
-        LD_GLOBAL_IDX    R7, R8, R9, 0, 0   # 0x1a32
-        C_ADDI           R9, 4   # 0x1a36
-        LD_GLOBAL_IDX    R11, R8, R9, 0, 0   # 0x1a38
-        SETP_LT_NP       P0, R0, R7, R11   # 0x1a3c
-        MOVI             R9, 0   # 0x1a40
-        ADDI_P           R9, 0, R9, 1   # 0x1a44
-        C_ADD            R13, R7   # 0x1a48
-        SETP_LT_NP       P0, R0, R2, R13   # 0x1a4a
-        MOV_P            R13, 0, R15, R0, R0   # 0x1a4e
-        C_ADD            R13, R11   # 0x1a52
-        SETP_LT_NP       P1, R0, R2, R13   # 0x1a54
-        MOVI             R12, 10   # 0x1a58
-        MOV_P            R13, 1, R15, R0, R0   # 0x1a5c
-        MOV_P            R9, 1, R12, R0, R0   # 0x1a60
-        SETP_LT_NP       P1, R0, R3, R7   # 0x1a64
-        LD_LOCAL         R7, 16   # 0x1a68
-        MOVI             R3, 0   # 0x1a6c
-        ADDI_P           R3, 1, R3, 1   # 0x1a70
-        MOV_P            R3, 0, R12, R0, R0   # 0x1a74
-        C_ADD            R3, R5   # 0x1a78
-        C_ADD            R9, R3   # 0x1a7a
-        C_ADDI           R6, 2   # 0x1a7c
-        SETP_NE_NP       P0, R0, R10, R6   # 0x1a7e
-        C_MOV            R3, R11   # 0x1a82
-        BRA_PRED         0, L1a28   # 0x1a84
-        C_BRA            L1a8e   # 0x1a88
-L1a8a:  MOVI             R6, 0   # 0x1a8a
-L1a8e:  LD_LOCAL         R2, 24   # 0x1a8e
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1a92
-        MOVI             R5, 0   # 0x1a96
-        LD_LOCAL         R14, 36   # 0x1a9a
-        BRA_PRED         0, L1ad2   # 0x1a9e
-        MUL_LO           R3, R14, R1, R0   # 0x1aa2
-        C_ADD            R3, R6   # 0x1aa6
-        C_SHLI           R3, 2   # 0x1aa8
-        C_ADD            R3, R7   # 0x1aaa
-        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x1aac
-        C_ADD            R13, R3   # 0x1ab0
-        LD_LOCAL         R2, 28   # 0x1ab2
-        SETP_LT_NP       P0, R0, R2, R13   # 0x1ab6
-        MOV_P            R13, 0, R5, R0, R0   # 0x1aba
-        SETP_LT_NP       P1, R0, R11, R3   # 0x1abe
-        MOVI             R6, 0   # 0x1ac2
-        ADDI_P           R6, 1, R6, 1   # 0x1ac6
-        MOV_P            R6, 0, R12, R0, R0   # 0x1aca
-        C_ADD            R9, R6   # 0x1ace
-        C_MOV            R11, R3   # 0x1ad0
-L1ad2:  LD_LOCAL         R2, 32   # 0x1ad2
-        C_ADD            R2, R1   # 0x1ad6
-        C_ADDI           R14, 1   # 0x1ad8
-        SETP_NE_NP       P0, R0, R14, R1   # 0x1ada
-        BRA_PRED         0, L1a06   # 0x1ade
-L1ae2:  ST_LOCAL         R9, 64   # 0x1ae2
-        LD_LOCAL         R2, 40   # 0x1ae6
-        LD_LOCAL         R3, 68   # 0x1aea
-        OR               R13, R2, R3, R0   # 0x1aee
-        LD_LOCAL         R2, 44   # 0x1af2
-        MOVI             R3, 65535   # 0x1af6
-        AND              R6, R2, R3, R0   # 0x1afa
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1afe
-        MOVI             R14, 0   # 0x1b02
-        ST_LOCAL         R8, 12   # 0x1b06
-        BRA_PRED         0, L1cb2   # 0x1b0a
-        MOVI             R2, 0   # 0x1b0e
-        MOVI             R5, 0   # 0x1b12
-L1b16:  LD_LOCAL         R3, 20   # 0x1b16
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1b1a
-        MOVI             R3, 0   # 0x1b1e
-        MOVI             R7, 0   # 0x1b22
-        BRA_PRED         0, L1b5a   # 0x1b26
-L1b2a:  ADD              R15, R2, R3, R0   # 0x1b2a
-        C_SHLI           R15, 1   # 0x1b2e
-        C_ADD            R15, R4   # 0x1b30
-        SHLI             R9, R3, 1   # 0x1b32
-        C_ADD            R9, R6   # 0x1b36
-        SZ_GLOBAL_LD_S16 R11, R13, R9, 0, 0   # 0x1b38
-        SZ_GLOBAL_LD_S16 R12, R0, R15, 0, 0   # 0x1b3c
-        MAD_ACC          R7, R11, R12   # 0x1b40
-        C_ADDI           R9, 2   # 0x1b42
-        SZ_GLOBAL_LD_S16 R9, R13, R9, 0, 0   # 0x1b44
-        C_ADDI           R15, 2   # 0x1b48
-        SZ_GLOBAL_LD_S16 R15, R0, R15, 0, 0   # 0x1b4a
-        MAD_ACC          R7, R9, R15   # 0x1b4e
-        C_ADDI           R3, 2   # 0x1b50
-        SETP_NE_NP       P0, R0, R10, R3   # 0x1b52
-        BRA_PRED         0, L1b2a   # 0x1b56
-L1b5a:  LD_LOCAL         R14, 24   # 0x1b5a
-        SETP_EQ_NPI      P0, R0, R14, 0   # 0x1b5e
-        BRA_PRED         0, L1b80   # 0x1b62
-        MUL_LO           R15, R5, R1, R0   # 0x1b66
-        SHLI             R9, R3, 1   # 0x1b6a
-        C_ADD            R9, R6   # 0x1b6e
-        SZ_GLOBAL_LD_S16 R9, R13, R9, 0, 0   # 0x1b70
-        C_ADD            R3, R15   # 0x1b74
-        C_SHLI           R3, 1   # 0x1b76
-        C_ADD            R3, R4   # 0x1b78
-        SZ_GLOBAL_LD_S16 R3, R0, R3, 0, 0   # 0x1b7a
-        MAD_ACC          R7, R9, R3   # 0x1b7e
-L1b80:  SHLI             R3, R5, 2   # 0x1b80
-        LD_LOCAL         R14, 16   # 0x1b84
-        C_ADD            R3, R14   # 0x1b88
-        ST_GLOBAL_IDX    R7, R8, R3, 0, 0   # 0x1b8a
-        C_ADD            R2, R1   # 0x1b8e
-        C_ADDI           R5, 1   # 0x1b90
-        SETP_NE_NP       P0, R0, R5, R1   # 0x1b92
-        BRA_PRED         0, L1b16   # 0x1b96
-        MOVI             R9, 0   # 0x1b9a
-        MOVI             R2, 0   # 0x1b9e
-        ST_LOCAL         R2, 36   # 0x1ba2
-        MOVI             R14, 0   # 0x1ba6
-        MOVI             R12, 0   # 0x1baa
-        MOVI             R11, 0   # 0x1bae
-L1bb2:  LD_LOCAL         R2, 20   # 0x1bb2
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1bb6
-        BRA_PRED         0, L1c48   # 0x1bba
-        MOVI             R15, 0   # 0x1bbe
-        C_MOV            R3, R12   # 0x1bc2
-        LD_LOCAL         R2, 16   # 0x1bc4
-        LD_LOCAL         R2, 28   # 0x1bc8
-        C_MOV            R8, R14   # 0x1bcc
-L1bce:  ST_LOCAL         R8, 32   # 0x1bce
-        C_MOV            R14, R9   # 0x1bd2
-        ADD              R9, R14, R15, R0   # 0x1bd4
-        C_SHLI           R9, 2   # 0x1bd8
-        LD_LOCAL         R2, 16   # 0x1bda
-        C_ADD            R9, R2   # 0x1bde
-        LD_LOCAL         R5, 12   # 0x1be0
-        LD_GLOBAL_IDX    R2, R5, R9, 0, 0   # 0x1be4
-        C_ADDI           R9, 4   # 0x1be8
-        LD_GLOBAL_IDX    R12, R5, R9, 0, 0   # 0x1bea
-        SETP_LT_NP       P0, R0, R2, R12   # 0x1bee
-        MOVI             R9, 0   # 0x1bf2
-        ADDI_P           R9, 0, R9, 1   # 0x1bf6
-        C_ADD            R11, R2   # 0x1bfa
-        LD_LOCAL         R8, 28   # 0x1bfc
-        SETP_LT_NP       P0, R0, R8, R11   # 0x1c00
-        MOVI             R7, 0   # 0x1c04
-        MOV_P            R11, 0, R7, R0, R0   # 0x1c08
-        C_ADD            R11, R12   # 0x1c0c
-        SETP_LT_NP       P1, R0, R8, R11   # 0x1c0e
-        MOV_P            R11, 1, R7, R0, R0   # 0x1c12
-        MOVI             R5, 10   # 0x1c16
-        MOV_P            R9, 1, R5, R0, R0   # 0x1c1a
-        SETP_LT_NP       P1, R0, R3, R2   # 0x1c1e
-        MOVI             R2, 0   # 0x1c22
-        ADDI_P           R2, 1, R2, 1   # 0x1c26
-        MOV_P            R2, 0, R5, R0, R0   # 0x1c2a
-        LD_LOCAL         R3, 32   # 0x1c2e
-        C_ADD            R2, R3   # 0x1c32
-        ADD              R8, R9, R2, R0   # 0x1c34
-        C_MOV            R9, R14   # 0x1c38
-        C_ADDI           R15, 2   # 0x1c3a
-        SETP_NE_NP       P0, R0, R10, R15   # 0x1c3c
-        C_MOV            R3, R12   # 0x1c40
-        BRA_PRED         0, L1bce   # 0x1c42
-        C_BRA            L1c4e   # 0x1c46
-L1c48:  MOVI             R15, 0   # 0x1c48
-        C_MOV            R8, R14   # 0x1c4c
-L1c4e:  LD_LOCAL         R2, 24   # 0x1c4e
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1c52
-        MOVI             R5, 0   # 0x1c56
-        MOVI             R7, 10   # 0x1c5a
-        C_MOV            R14, R8   # 0x1c5e
-        LD_LOCAL         R8, 12   # 0x1c60
-        BRA_PRED         0, L1c9e   # 0x1c64
-        LD_LOCAL         R2, 36   # 0x1c68
-        C_MUL_LO         R2, R1   # 0x1c6c
-        C_ADD            R2, R15   # 0x1c6e
-        C_SHLI           R2, 2   # 0x1c70
-        LD_LOCAL         R3, 16   # 0x1c72
-        C_ADD            R2, R3   # 0x1c76
-        LD_GLOBAL_IDX    R2, R8, R2, 0, 0   # 0x1c78
-        C_ADD            R11, R2   # 0x1c7c
-        LD_LOCAL         R3, 28   # 0x1c7e
-        SETP_LT_NP       P0, R0, R3, R11   # 0x1c82
-        MOV_P            R11, 0, R5, R0, R0   # 0x1c86
-        SETP_LT_NP       P1, R0, R12, R2   # 0x1c8a
-        MOVI             R3, 0   # 0x1c8e
-        ADDI_P           R3, 1, R3, 1   # 0x1c92
-        MOV_P            R3, 0, R7, R0, R0   # 0x1c96
-        C_ADD            R14, R3   # 0x1c9a
-        C_MOV            R12, R2   # 0x1c9c
-L1c9e:  C_ADD            R9, R1   # 0x1c9e
-        LD_LOCAL         R2, 36   # 0x1ca0
-        C_ADDI           R2, 1   # 0x1ca4
-        ST_LOCAL         R2, 36   # 0x1ca6
-        SETP_NE_NP       P0, R0, R2, R1   # 0x1caa
-        BRA_PRED         0, L1bb2   # 0x1cae
-L1cb2:  ST_LOCAL         R14, 32   # 0x1cb2
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1cb6
-        SHLI             R2, R1, 1   # 0x1cba
-        MOVI             R14, 0   # 0x1cbe
-        BRA_PRED         0, L1eac   # 0x1cc2
-        MOVI             R5, 0   # 0x1cc6
-        MOVI             R7, 0   # 0x1cca
-L1cce:  ST_LOCAL         R7, 36   # 0x1cce
-        MUL_LO           R15, R7, R1, R0   # 0x1cd2
-        MOVI             R12, 0   # 0x1cd6
-L1cda:  LD_LOCAL         R3, 20   # 0x1cda
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1cde
-        BRA_PRED         0, L1d2c   # 0x1ce2
-        MOVI             R9, 0   # 0x1ce6
-        C_MOV            R3, R12   # 0x1cea
-        MOVI             R7, 0   # 0x1cec
-L1cf0:  ADD              R11, R5, R9, R0   # 0x1cf0
-        C_SHLI           R11, 1   # 0x1cf4
-        C_ADD            R11, R4   # 0x1cf6
-        SHLI             R8, R3, 1   # 0x1cf8
-        C_ADD            R8, R6   # 0x1cfc
-        SZ_GLOBAL_LD_S16 R8, R13, R8, 0, 0   # 0x1cfe
-        SZ_GLOBAL_LD_S16 R14, R0, R11, 0, 0   # 0x1d02
-        MAD_ACC          R7, R8, R14   # 0x1d06
-        ADD              R14, R1, R3, R0   # 0x1d08
-        C_SHLI           R14, 1   # 0x1d0c
-        C_ADD            R14, R6   # 0x1d0e
-        SZ_GLOBAL_LD_S16 R14, R13, R14, 0, 0   # 0x1d10
-        ADDI             R8, R11, 2   # 0x1d14
-        SZ_GLOBAL_LD_S16 R8, R0, R8, 0, 0   # 0x1d18
-        MAD_ACC          R7, R14, R8   # 0x1d1c
-        C_ADD            R3, R2   # 0x1d1e
-        C_ADDI           R9, 2   # 0x1d20
-        SETP_NE_NP       P0, R0, R10, R9   # 0x1d22
-        BRA_PRED         0, L1cf0   # 0x1d26
-        C_BRA            L1d34   # 0x1d2a
-L1d2c:  MOVI             R9, 0   # 0x1d2c
-        MOVI             R7, 0   # 0x1d30
-L1d34:  LD_LOCAL         R3, 24   # 0x1d34
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1d38
-        BRA_PRED         0, L1d5a   # 0x1d3c
-        MADLO            R3, R9, R1, R12   # 0x1d40
-        C_SHLI           R3, 1   # 0x1d44
-        C_ADD            R3, R6   # 0x1d46
-        SZ_GLOBAL_LD_S16 R3, R13, R3, 0, 0   # 0x1d48
-        ADD              R14, R9, R15, R0   # 0x1d4c
-        C_SHLI           R14, 1   # 0x1d50
-        C_ADD            R14, R4   # 0x1d52
-        SZ_GLOBAL_LD_S16 R14, R0, R14, 0, 0   # 0x1d54
-        MAD_ACC          R7, R3, R14   # 0x1d58
-L1d5a:  ADD              R3, R12, R15, R0   # 0x1d5a
-        C_SHLI           R3, 2   # 0x1d5e
-        LD_LOCAL         R14, 16   # 0x1d60
-        C_ADD            R3, R14   # 0x1d64
-        LD_LOCAL         R8, 12   # 0x1d66
-        ST_GLOBAL_IDX    R7, R8, R3, 0, 0   # 0x1d6a
-        C_ADDI           R12, 1   # 0x1d6e
-        SETP_NE_NP       P0, R0, R12, R1   # 0x1d70
-        BRA_PRED         0, L1cda   # 0x1d74
-        C_ADD            R5, R1   # 0x1d78
-        LD_LOCAL         R7, 36   # 0x1d7a
-        C_ADDI           R7, 1   # 0x1d7e
-        SETP_NE_NP       P0, R0, R7, R1   # 0x1d80
-        BRA_PRED         0, L1cce   # 0x1d84
-        MOVI             R9, 0   # 0x1d88
-        MOVI             R3, 0   # 0x1d8c
-        ST_LOCAL         R3, 44   # 0x1d90
-        MOVI             R14, 0   # 0x1d94
-        MOVI             R12, 0   # 0x1d98
-        MOVI             R5, 0   # 0x1d9c
-        LD_LOCAL         R7, 16   # 0x1da0
-L1da4:  ST_LOCAL         R9, 40   # 0x1da4
-        LD_LOCAL         R3, 20   # 0x1da8
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1dac
-        BRA_PRED         0, L1e46   # 0x1db0
-        MOVI             R9, 0   # 0x1db4
-        C_MOV            R3, R12   # 0x1db8
-        LD_LOCAL         R15, 28   # 0x1dba
-        LD_LOCAL         R15, 40   # 0x1dbe
-L1dc2:  ST_LOCAL         R14, 36   # 0x1dc2
-        LD_LOCAL         R14, 40   # 0x1dc6
-        C_ADD            R14, R9   # 0x1dca
-        C_SHLI           R14, 2   # 0x1dcc
-        C_ADD            R14, R7   # 0x1dce
-        LD_LOCAL         R7, 12   # 0x1dd0
-        LD_GLOBAL_IDX    R8, R7, R14, 0, 0   # 0x1dd4
-        C_ADDI           R14, 4   # 0x1dd8
-        LD_LOCAL         R7, 12   # 0x1dda
-        LD_GLOBAL_IDX    R12, R7, R14, 0, 0   # 0x1dde
-        LD_LOCAL         R15, 16   # 0x1de2
-        SETP_LT_NP       P0, R0, R8, R12   # 0x1de6
-        MOVI             R14, 0   # 0x1dea
-        ADDI_P           R14, 0, R14, 1   # 0x1dee
-        C_ADD            R5, R8   # 0x1df2
-        LD_LOCAL         R7, 28   # 0x1df4
-        SETP_LT_NP       P0, R0, R7, R5   # 0x1df8
-        MOVI             R11, 0   # 0x1dfc
-        MOV_P            R5, 0, R11, R0, R0   # 0x1e00
-        C_ADD            R5, R12   # 0x1e04
-        SETP_LT_NP       P1, R0, R7, R5   # 0x1e06
-        C_MOV            R7, R15   # 0x1e0a
-        MOVI             R15, 0   # 0x1e0c
-        MOV_P            R5, 1, R15, R0, R0   # 0x1e10
-        MOVI             R15, 10   # 0x1e14
-        MOV_P            R14, 1, R15, R0, R0   # 0x1e18
-        SETP_LT_NP       P1, R0, R3, R8   # 0x1e1c
-        LD_LOCAL         R8, 12   # 0x1e20
-        MOVI             R3, 0   # 0x1e24
-        ADDI_P           R3, 1, R3, 1   # 0x1e28
-        MOV_P            R3, 0, R15, R0, R0   # 0x1e2c
-        LD_LOCAL         R15, 36   # 0x1e30
-        C_ADD            R3, R15   # 0x1e34
-        C_ADD            R14, R3   # 0x1e36
-        C_ADDI           R9, 2   # 0x1e38
-        SETP_NE_NP       P0, R0, R10, R9   # 0x1e3a
-        C_MOV            R3, R12   # 0x1e3e
-        BRA_PRED         0, L1dc2   # 0x1e40
-        C_BRA            L1e4a   # 0x1e44
-L1e46:  MOVI             R9, 0   # 0x1e46
-L1e4a:  LD_LOCAL         R3, 24   # 0x1e4a
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1e4e
-        MOVI             R11, 0   # 0x1e52
-        MOVI             R15, 10   # 0x1e56
-        BRA_PRED         0, L1e94   # 0x1e5a
-        LD_LOCAL         R3, 44   # 0x1e5e
-        C_MUL_LO         R3, R1   # 0x1e62
-        C_ADD            R3, R9   # 0x1e64
-        C_SHLI           R3, 2   # 0x1e66
-        C_ADD            R3, R7   # 0x1e68
-        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x1e6a
-        C_ADD            R5, R3   # 0x1e6e
-        C_MOV            R9, R14   # 0x1e70
-        LD_LOCAL         R14, 28   # 0x1e72
-        SETP_LT_NP       P0, R0, R14, R5   # 0x1e76
-        MOV_P            R5, 0, R11, R0, R0   # 0x1e7a
-        SETP_LT_NP       P1, R0, R12, R3   # 0x1e7e
-        MOVI             R14, 0   # 0x1e82
-        ADDI_P           R14, 1, R14, 1   # 0x1e86
-        MOV_P            R14, 0, R15, R0, R0   # 0x1e8a
-        C_ADD            R9, R14   # 0x1e8e
-        C_MOV            R14, R9   # 0x1e90
-        C_MOV            R12, R3   # 0x1e92
-L1e94:  LD_LOCAL         R9, 40   # 0x1e94
-        C_ADD            R9, R1   # 0x1e98
-        LD_LOCAL         R3, 44   # 0x1e9a
-        C_ADDI           R3, 1   # 0x1e9e
-        ST_LOCAL         R3, 44   # 0x1ea0
-        SETP_NE_NP       P0, R0, R3, R1   # 0x1ea4
-        BRA_PRED         0, L1da4   # 0x1ea8
-L1eac:  ST_LOCAL         R14, 36   # 0x1eac
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1eb0
-        MOVI             R14, 0   # 0x1eb4
-        BRA_PRED         0, L20a8   # 0x1eb8
-        MOVI             R5, 0   # 0x1ebc
-        MOVI             R7, 0   # 0x1ec0
-L1ec4:  ST_LOCAL         R7, 40   # 0x1ec4
-        MUL_LO           R11, R7, R1, R0   # 0x1ec8
-        MOVI             R3, 0   # 0x1ecc
-L1ed0:  LD_LOCAL         R7, 20   # 0x1ed0
-        SETP_EQ_NPI      P0, R0, R7, 0   # 0x1ed4
-        BRA_PRED         0, L1f40   # 0x1ed8
-        MOVI             R9, 0   # 0x1edc
-        C_MOV            R12, R3   # 0x1ee0
-        MOVI             R15, 0   # 0x1ee2
-L1ee6:  ADD              R14, R5, R9, R0   # 0x1ee6
-        C_SHLI           R14, 1   # 0x1eea
-        C_ADD            R14, R4   # 0x1eec
-        SHLI             R8, R12, 1   # 0x1eee
-        C_ADD            R8, R6   # 0x1ef2
-        SZ_GLOBAL_LD_U16 R8, R13, R8, 0, 0   # 0x1ef4
-        SZ_GLOBAL_LD_U16 R7, R0, R14, 0, 0   # 0x1ef8
-        C_MUL_LO         R7, R8   # 0x1efc
-        SHRI             R8, R7, 5   # 0x1efe
-        ANDI             R8, R8, 127   # 0x1f02
-        C_SHRI           R7, 2   # 0x1f06
-        C_ANDI           R7, 15   # 0x1f08
-        MADLO            R7, R7, R8, R15   # 0x1f0a
-        ADD              R15, R1, R12, R0   # 0x1f0e
-        C_SHLI           R15, 1   # 0x1f12
-        C_ADD            R15, R6   # 0x1f14
-        SZ_GLOBAL_LD_U16 R15, R13, R15, 0, 0   # 0x1f16
-        C_ADDI           R14, 2   # 0x1f1a
-        SZ_GLOBAL_LD_U16 R14, R0, R14, 0, 0   # 0x1f1c
-        C_MUL_LO         R14, R15   # 0x1f20
-        SHRI             R15, R14, 5   # 0x1f22
-        ANDI             R15, R15, 127   # 0x1f26
-        C_SHRI           R14, 2   # 0x1f2a
-        C_ANDI           R14, 15   # 0x1f2c
-        MADLO            R15, R14, R15, R7   # 0x1f2e
-        C_ADD            R12, R2   # 0x1f32
-        C_ADDI           R9, 2   # 0x1f34
-        SETP_NE_NP       P0, R0, R10, R9   # 0x1f36
-        BRA_PRED         0, L1ee6   # 0x1f3a
-        C_BRA            L1f48   # 0x1f3e
-L1f40:  MOVI             R9, 0   # 0x1f40
-        MOVI             R15, 0   # 0x1f44
-L1f48:  LD_LOCAL         R7, 24   # 0x1f48
-        SETP_EQ_NPI      P0, R0, R7, 0   # 0x1f4c
-        BRA_PRED         0, L1f7c   # 0x1f50
-        MADLO            R7, R9, R1, R3   # 0x1f54
-        C_SHLI           R7, 1   # 0x1f58
-        C_ADD            R7, R6   # 0x1f5a
-        SZ_GLOBAL_LD_U16 R7, R13, R7, 0, 0   # 0x1f5c
-        ADD              R14, R9, R11, R0   # 0x1f60
-        C_SHLI           R14, 1   # 0x1f64
-        C_ADD            R14, R4   # 0x1f66
-        SZ_GLOBAL_LD_U16 R14, R0, R14, 0, 0   # 0x1f68
-        C_MUL_LO         R7, R14   # 0x1f6c
-        SHRI             R14, R7, 5   # 0x1f6e
-        ANDI             R14, R14, 127   # 0x1f72
-        C_SHRI           R7, 2   # 0x1f76
-        C_ANDI           R7, 15   # 0x1f78
-        MAD_ACC          R15, R7, R14   # 0x1f7a
-L1f7c:  ADD              R7, R3, R11, R0   # 0x1f7c
-        C_SHLI           R7, 2   # 0x1f80
-        LD_LOCAL         R14, 16   # 0x1f82
-        C_ADD            R7, R14   # 0x1f86
-        LD_LOCAL         R8, 12   # 0x1f88
-        ST_GLOBAL_IDX    R15, R8, R7, 0, 0   # 0x1f8c
-        C_ADDI           R3, 1   # 0x1f90
-        SETP_NE_NP       P0, R0, R3, R1   # 0x1f92
-        BRA_PRED         0, L1ed0   # 0x1f96
-        C_ADD            R5, R1   # 0x1f9a
-        LD_LOCAL         R7, 40   # 0x1f9c
-        C_ADDI           R7, 1   # 0x1fa0
-        SETP_NE_NP       P0, R0, R7, R1   # 0x1fa2
-        BRA_PRED         0, L1ec4   # 0x1fa6
-        MOVI             R11, 0   # 0x1faa
-        MOVI             R6, 0   # 0x1fae
-        MOVI             R15, 0   # 0x1fb2
-        MOVI             R14, 0   # 0x1fb6
-        MOVI             R13, 0   # 0x1fba
-        MOVI             R12, 0   # 0x1fbe
-L1fc2:  ST_LOCAL         R15, 40   # 0x1fc2
-        LD_LOCAL         R3, 20   # 0x1fc6
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1fca
-        BRA_PRED         0, L2050   # 0x1fce
-        MOVI             R9, 0   # 0x1fd2
-        C_MOV            R3, R13   # 0x1fd6
-        LD_LOCAL         R2, 16   # 0x1fd8
-        LD_LOCAL         R2, 28   # 0x1fdc
-L1fe0:  ADD              R7, R6, R9, R0   # 0x1fe0
-        C_SHLI           R7, 2   # 0x1fe4
-        LD_LOCAL         R5, 16   # 0x1fe6
-        C_ADD            R7, R5   # 0x1fea
-        C_MOV            R5, R14   # 0x1fec
-        LD_GLOBAL_IDX    R14, R8, R7, 0, 0   # 0x1fee
-        C_ADDI           R7, 4   # 0x1ff2
-        LD_GLOBAL_IDX    R13, R8, R7, 0, 0   # 0x1ff4
-        SETP_LT_NP       P0, R0, R14, R13   # 0x1ff8
-        MOVI             R7, 0   # 0x1ffc
-        ADDI_P           R7, 0, R7, 1   # 0x2000
-        ADD              R8, R14, R12, R0   # 0x2004
-        SETP_LT_NP       P0, R0, R2, R8   # 0x2008
-        MOVI             R11, 0   # 0x200c
-        MOV_P            R8, 0, R11, R0, R0   # 0x2010
-        ADD              R12, R13, R8, R0   # 0x2014
-        SETP_LT_NP       P1, R0, R2, R12   # 0x2018
-        LD_LOCAL         R8, 12   # 0x201c
-        MOV_P            R12, 1, R11, R0, R0   # 0x2020
-        MOVI             R15, 10   # 0x2024
-        MOV_P            R7, 1, R15, R0, R0   # 0x2028
-        SETP_LT_NP       P1, R0, R3, R14   # 0x202c
-        MOVI             R3, 0   # 0x2030
-        ADDI_P           R3, 1, R3, 1   # 0x2034
-        MOV_P            R3, 0, R15, R0, R0   # 0x2038
-        C_ADD            R3, R5   # 0x203c
-        ADD              R14, R7, R3, R0   # 0x203e
-        C_ADDI           R9, 2   # 0x2042
-        SETP_NE_NP       P0, R0, R10, R9   # 0x2044
-        C_MOV            R3, R13   # 0x2048
-        BRA_PRED         0, L1fe0   # 0x204a
-        C_BRA            L2058   # 0x204e
-L2050:  MOVI             R9, 0   # 0x2050
-        LD_LOCAL         R2, 28   # 0x2054
-L2058:  LD_LOCAL         R3, 24   # 0x2058
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x205c
-        MOVI             R5, 10   # 0x2060
-        LD_LOCAL         R15, 40   # 0x2064
-        BRA_PRED         0, L209c   # 0x2068
-        MUL_LO           R3, R15, R1, R0   # 0x206c
-        C_ADD            R3, R9   # 0x2070
-        C_SHLI           R3, 2   # 0x2072
-        LD_LOCAL         R7, 16   # 0x2074
-        C_ADD            R3, R7   # 0x2078
-        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x207a
-        C_ADD            R12, R3   # 0x207e
-        SETP_LT_NP       P0, R0, R2, R12   # 0x2080
-        MOV_P            R12, 0, R11, R0, R0   # 0x2084
-        SETP_LT_NP       P1, R0, R13, R3   # 0x2088
-        MOVI             R7, 0   # 0x208c
-        ADDI_P           R7, 1, R7, 1   # 0x2090
-        MOV_P            R7, 0, R5, R0, R0   # 0x2094
-        C_ADD            R14, R7   # 0x2098
-        C_MOV            R13, R3   # 0x209a
-L209c:  C_ADD            R6, R1   # 0x209c
-        C_ADDI           R15, 1   # 0x209e
-        SETP_NE_NP       P0, R0, R15, R1   # 0x20a0
-        BRA_PRED         0, L1fc2   # 0x20a4
-L20a8:  C_MOV            R10, R14   # 0x20a8
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x20aa
-        LD_LOCAL         R8, 48   # 0x20ae
-        LD_LOCAL         R9, 52   # 0x20b2
-        BRA_PRED         0, L2150   # 0x20b6
-        MOVI             R2, 0   # 0x20ba
-        ANDI             R3, R1, 3   # 0x20be
-        MOVI             R5, 0   # 0x20c2
-L20c6:  LD_LOCAL         R6, 20   # 0x20c6
-        SETP_LT_U_NPI    P0, R0, R6, 3   # 0x20ca
-        MOVI             R6, 0   # 0x20ce
-        BRA_PRED         0, L211a   # 0x20d2
-L20d6:  ADD              R7, R2, R6, R0   # 0x20d6
-        C_SHLI           R7, 1   # 0x20da
-        C_ADD            R7, R4   # 0x20dc
-        SZ_GLOBAL_LD_U16 R14, R0, R7, 0, 0   # 0x20de
-        C_SUB            R14, R8   # 0x20e2
-        SZ_GLOBAL_ST_16  R14, R0, R7, 0, 0   # 0x20e4
-        ADDI             R14, R7, 2   # 0x20e8
-        SZ_GLOBAL_LD_U16 R15, R0, R14, 0, 0   # 0x20ec
-        C_SUB            R15, R8   # 0x20f0
-        SZ_GLOBAL_ST_16  R15, R0, R14, 0, 0   # 0x20f2
-        ADDI             R14, R7, 4   # 0x20f6
-        SZ_GLOBAL_LD_U16 R15, R0, R14, 0, 0   # 0x20fa
-        C_SUB            R15, R8   # 0x20fe
-        SZ_GLOBAL_ST_16  R15, R0, R14, 0, 0   # 0x2100
-        C_ADDI           R7, 6   # 0x2104
-        SZ_GLOBAL_LD_U16 R14, R0, R7, 0, 0   # 0x2106
-        C_SUB            R14, R8   # 0x210a
-        SZ_GLOBAL_ST_16  R14, R0, R7, 0, 0   # 0x210c
-        C_ADDI           R6, 4   # 0x2110
-        SETP_NE_NP       P0, R0, R9, R6   # 0x2112
-        BRA_PRED         0, L20d6   # 0x2116
-L211a:  SETP_EQ_NPI      P0, R0, R3, 0   # 0x211a
-        BRA_PRED         0, L2144   # 0x211e
-        C_ADD            R6, R2   # 0x2122
-        C_MOV            R14, R3   # 0x2124
-L2126:  SHLI             R7, R6, 1   # 0x2126
-        C_ADD            R7, R4   # 0x212a
-        SZ_GLOBAL_LD_U16 R15, R0, R7, 0, 0   # 0x212c
-        C_SUB            R15, R8   # 0x2130
-        SZ_GLOBAL_ST_16  R15, R0, R7, 0, 0   # 0x2132
-        C_ADDI           R6, 1   # 0x2136
-        ADDI             R14, R14, -1   # 0x2138
-        SETP_NE_NPI      P0, R0, R14, 0   # 0x213c
-        BRA_PRED         0, L2126   # 0x2140
-L2144:  C_ADD            R2, R1   # 0x2144
-        C_ADDI           R5, 1   # 0x2146
-        SETP_NE_NP       P0, R0, R5, R1   # 0x2148
-        BRA_PRED         0, L20c6   # 0x214c
-L2150:  LD_LOCAL         R0, 64   # 0x2150
-        SHLI             R0, R0, 16   # 0x2154
-        SRAI             R1, R0, 16   # 0x2158
-        MOVI             R2, 0   # 0x215c
-        CALL             R14, 129650   # 0x2160
-        C_MOV            R2, R1   # 0x2164
-        LD_LOCAL         R0, 32   # 0x2166
-        SHLI             R0, R0, 16   # 0x216a
-        SRAI             R1, R0, 16   # 0x216e
-        CALL             R14, 129641   # 0x2172
-        C_MOV            R2, R1   # 0x2176
-        LD_LOCAL         R0, 36   # 0x2178
-        SHLI             R0, R0, 16   # 0x217c
-        SRAI             R1, R0, 16   # 0x2180
-        CALL             R14, 129632   # 0x2184
-        C_MOV            R2, R1   # 0x2188
-        SHLI             R0, R10, 16   # 0x218a
-        SRAI             R1, R0, 16   # 0x218e
-        CALL             R14, 129625   # 0x2192
-        MOVI             R0, 65535   # 0x2196
-        LD_LOCAL         R2, 60   # 0x219a
-        C_AND            R2, R0   # 0x219e
-        SHLI             R0, R1, 16   # 0x21a0
-        SRAI             R1, R0, 16   # 0x21a4
-        CALL             R14, 129614   # 0x21a8
-        LD_LOCAL         R14, 56   # 0x21ac
-        LD_LOCAL         R13, 92   # 0x21b0
-        LD_LOCAL         R12, 88   # 0x21b4
-        LD_LOCAL         R11, 84   # 0x21b8
-        LD_LOCAL         R10, 80   # 0x21bc
-        LD_LOCAL         R9, 76   # 0x21c0
-        LD_LOCAL         R8, 72   # 0x21c4
-        C_RET            224   # 0x21c8
-        XOR              R0, R2, R1, R0   # 0x21ca
-        C_ANDI           R0, 1   # 0x21ce
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x21d0
-        C_SHRI           R2, 1   # 0x21d4
-        MOVI48           R3, 4294942721   # 0x21d6
-        XOR              R0, R2, R3, R0   # 0x21dc
-        MOV_P            R2, 0, R0, R0, R0   # 0x21e0
-        SHRI             R0, R1, 1   # 0x21e4
-        C_XOR            R0, R2   # 0x21e8
-        C_ANDI           R0, 1   # 0x21ea
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x21ec
-        C_SHRI           R2, 1   # 0x21f0
-        MOVI             R0, 32767   # 0x21f2
-        C_AND            R2, R0   # 0x21f6
-        XOR              R4, R2, R3, R0   # 0x21f8
-        MOV_P            R2, 0, R4, R0, R0   # 0x21fc
-        SHRI             R4, R1, 2   # 0x2200
-        C_XOR            R4, R2   # 0x2204
-        C_ANDI           R4, 1   # 0x2206
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2208
-        C_SHRI           R2, 1   # 0x220c
-        C_AND            R2, R0   # 0x220e
-        XOR              R4, R2, R3, R0   # 0x2210
-        MOV_P            R2, 0, R4, R0, R0   # 0x2214
-        SHRI             R4, R1, 3   # 0x2218
-        C_XOR            R4, R2   # 0x221c
-        C_ANDI           R4, 1   # 0x221e
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2220
-        C_SHRI           R2, 1   # 0x2224
-        C_AND            R2, R0   # 0x2226
-        XOR              R4, R2, R3, R0   # 0x2228
-        MOV_P            R2, 0, R4, R0, R0   # 0x222c
-        SHRI             R4, R1, 4   # 0x2230
-        C_XOR            R4, R2   # 0x2234
-        C_ANDI           R4, 1   # 0x2236
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2238
-        C_SHRI           R2, 1   # 0x223c
-        C_AND            R2, R0   # 0x223e
-        XOR              R4, R2, R3, R0   # 0x2240
-        MOV_P            R2, 0, R4, R0, R0   # 0x2244
-        SHRI             R4, R1, 5   # 0x2248
-        C_XOR            R4, R2   # 0x224c
-        C_ANDI           R4, 1   # 0x224e
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2250
-        C_SHRI           R2, 1   # 0x2254
-        C_AND            R2, R0   # 0x2256
-        XOR              R4, R2, R3, R0   # 0x2258
-        MOV_P            R2, 0, R4, R0, R0   # 0x225c
-        SHRI             R4, R1, 6   # 0x2260
-        C_XOR            R4, R2   # 0x2264
-        C_ANDI           R4, 1   # 0x2266
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2268
-        C_SHRI           R2, 1   # 0x226c
-        C_AND            R2, R0   # 0x226e
-        XOR              R4, R2, R3, R0   # 0x2270
-        MOV_P            R2, 0, R4, R0, R0   # 0x2274
-        ANDI             R4, R1, 128   # 0x2278
-        C_SHRI           R4, 7   # 0x227c
-        ANDI             R5, R2, 1   # 0x227e
-        SETP_EQ_NP       P0, R0, R4, R5   # 0x2282
-        C_SHRI           R2, 1   # 0x2286
-        C_AND            R2, R0   # 0x2288
-        XOR              R4, R2, R3, R0   # 0x228a
-        MOV_P            R4, 0, R2, R0, R0   # 0x228e
-        SHRI             R2, R1, 8   # 0x2292
-        C_XOR            R2, R4   # 0x2296
-        C_ANDI           R2, 1   # 0x2298
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x229a
-        C_SHRI           R4, 1   # 0x229e
-        AND              R2, R4, R0, R0   # 0x22a0
-        XOR              R4, R2, R3, R0   # 0x22a4
-        MOV_P            R2, 0, R4, R0, R0   # 0x22a8
-        SHRI             R4, R1, 9   # 0x22ac
-        C_XOR            R4, R2   # 0x22b0
-        C_ANDI           R4, 1   # 0x22b2
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x22b4
-        C_SHRI           R2, 1   # 0x22b8
-        C_AND            R2, R0   # 0x22ba
-        XOR              R4, R2, R3, R0   # 0x22bc
-        MOV_P            R2, 0, R4, R0, R0   # 0x22c0
-        SHRI             R4, R1, 10   # 0x22c4
-        C_XOR            R4, R2   # 0x22c8
-        C_ANDI           R4, 1   # 0x22ca
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x22cc
-        C_SHRI           R2, 1   # 0x22d0
-        C_AND            R2, R0   # 0x22d2
-        XOR              R4, R2, R3, R0   # 0x22d4
-        MOV_P            R2, 0, R4, R0, R0   # 0x22d8
-        SHRI             R4, R1, 11   # 0x22dc
-        C_XOR            R4, R2   # 0x22e0
-        C_ANDI           R4, 1   # 0x22e2
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x22e4
-        C_SHRI           R2, 1   # 0x22e8
-        C_AND            R2, R0   # 0x22ea
-        XOR              R4, R2, R3, R0   # 0x22ec
-        MOV_P            R2, 0, R4, R0, R0   # 0x22f0
-        SHRI             R4, R1, 12   # 0x22f4
-        C_XOR            R4, R2   # 0x22f8
-        C_ANDI           R4, 1   # 0x22fa
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x22fc
-        C_SHRI           R2, 1   # 0x2300
-        C_AND            R2, R0   # 0x2302
-        XOR              R4, R2, R3, R0   # 0x2304
-        MOV_P            R2, 0, R4, R0, R0   # 0x2308
-        SHRI             R4, R1, 13   # 0x230c
-        C_XOR            R4, R2   # 0x2310
-        C_ANDI           R4, 1   # 0x2312
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2314
-        C_SHRI           R2, 1   # 0x2318
-        C_AND            R2, R0   # 0x231a
-        XOR              R4, R2, R3, R0   # 0x231c
-        MOV_P            R2, 0, R4, R0, R0   # 0x2320
-        SHRI             R4, R1, 14   # 0x2324
-        C_XOR            R4, R2   # 0x2328
-        C_SHRI           R2, 1   # 0x232a
-        C_AND            R2, R0   # 0x232c
-        C_XOR            R3, R2   # 0x232e
-        C_ANDI           R4, 1   # 0x2330
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2332
-        MOV_P            R2, 0, R3, R0, R0   # 0x2336
-        C_SHRI           R1, 15   # 0x233a
-        ANDI             R3, R2, 1   # 0x233c
-        SETP_EQ_NP       P0, R0, R1, R3   # 0x2340
-        C_SHRI           R2, 1   # 0x2344
-        C_AND            R0, R2   # 0x2346
-        MOVI             R1, 40961   # 0x2348
-        C_XOR            R1, R0   # 0x234c
-        MOV_P            R1, 0, R0, R0, R0   # 0x234e
-        C_RET            224   # 0x2352
-        MOVI             R15, 2   # 0x2354
-        LD_GLOBAL        R15, R15, 24   # 0x2358
-        SRD              R0, 3   # 0x235c
-        C_ADD            R15, R0   # 0x235e
-        ST_LOCAL         R8, 176   # 0x2360
-        ST_LOCAL         R9, 180   # 0x2364
-        ST_LOCAL         R10, 184   # 0x2368
-        ST_LOCAL         R11, 188   # 0x236c
-        ST_LOCAL         R12, 192   # 0x2370
-        ST_LOCAL         R13, 196   # 0x2374
-        ST_LOCAL         R14, 168   # 0x2378
-        C_MOV            R14, R3   # 0x237c
-        ST_LOCAL         R2, 116   # 0x237e
-        ST_LOCAL         R1, 120   # 0x2382
-        LD_GLOBAL_IDX    R0, R1, R2, 0, 60   # 0x2386
-        SHLI             R0, R0, 16   # 0x238a
-        LD_GLOBAL_IDX    R4, R1, R2, 0, 56   # 0x238e
-        SHRI             R3, R4, 16   # 0x2392
-        OR               R12, R0, R3, R0   # 0x2396
-        MOVI             R0, 65535   # 0x239a
-        AND              R6, R4, R0, R0   # 0x239e
-        SZ_GLOBAL_LD_S16 R1, R1, R2, 0, 4   # 0x23a2
-        SETP_LT_NPI      P0, R0, R1, 1   # 0x23a6
-        BRA_PRED         0, L2668   # 0x23aa
-        MOVI             R4, 0   # 0x23ae
-        ADDI             R2, R1, 255   # 0x23b2
-        ST_LOCAL         R2, 104   # 0x23b6
-        MOVI             R5, 0   # 0x23ba
-        MOVI             R7, 0   # 0x23be
-        MOVI             R2, 0   # 0x23c2
-        ST_LOCAL         R2, 96   # 0x23c6
-        ST_LOCAL         R14, 100   # 0x23ca
-        C_MOV            R3, R14   # 0x23ce
-L23d0:  SHLI             R2, R12, 16   # 0x23d0
-        AND              R9, R2, R6, R0   # 0x23d4
-        ADD              R10, R2, R6, R0   # 0x23d8
-        C_OR             R2, R6   # 0x23dc
-        C_ANDN           R2, R10   # 0x23de
-        C_OR             R2, R9   # 0x23e0
-        SHRI             R2, R2, 31   # 0x23e2
-        SHRI             R9, R12, 16   # 0x23e6
-        C_ADD            R2, R9   # 0x23ea
-        OR               R11, R10, R2, R0   # 0x23ec
-        SHLI             R2, R3, 16   # 0x23f0
-        SRAI             R2, R2, 16   # 0x23f4
-        MOVI48           R14, 4294967295   # 0x23f8
-        SETP_LT_NP       P0, R0, R14, R2   # 0x23fe
-        BRA_PRED         4, L2462   # 0x2402
-        MOVI             R9, 0   # 0x2406
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x240a
-        BRA_PRED         0, L24d2   # 0x240e
-        C_MOV            R14, R12   # 0x2412
-        C_MOV            R8, R6   # 0x2414
-        C_MOV            R10, R6   # 0x2416
-L2418:  LD_GLOBAL_IDX    R2, R12, R10, 0, 8   # 0x2418
-        LD_GLOBAL_IDX    R13, R12, R10, 0, 12   # 0x241c
-        SHLI             R13, R13, 16   # 0x2420
-        SHRI             R6, R2, 16   # 0x2424
-        C_OR             R6, R13   # 0x2428
-        C_MOV            R13, R3   # 0x242a
-        C_AND            R2, R0   # 0x242c
-        SZ_GLOBAL_LD_U16 R2, R6, R2, 0, 2   # 0x242e
-        AND              R6, R13, R0, R0   # 0x2432
-        SETP_EQ_NP       P0, R0, R2, R6   # 0x2436
-        BRA_PRED         0, L24c2   # 0x243a
-        LD_GLOBAL_IDX    R2, R12, R10, 0, 4   # 0x243e
-        LD_GLOBAL_IDX    R6, R12, R10, 0, 0   # 0x2442
-        SHRI             R10, R6, 16   # 0x2446
-        SHLI             R12, R2, 16   # 0x244a
-        C_OR             R12, R10   # 0x244e
-        C_AND            R2, R0   # 0x2450
-        C_OR             R2, R6   # 0x2452
-        AND              R10, R6, R0, R0   # 0x2454
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x2458
-        BRA_PRED         4, L2418   # 0x245c
-        C_BRA            L24bc   # 0x2460
-L2462:  MOVI             R9, 0   # 0x2462
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x2466
-        C_MOV            R14, R12   # 0x246a
-        C_MOV            R8, R6   # 0x246c
-        C_MOV            R10, R6   # 0x246e
-        BRA_PRED         0, L24bc   # 0x2470
-L2474:  LD_GLOBAL_IDX    R2, R12, R10, 0, 8   # 0x2474
-        LD_GLOBAL_IDX    R6, R12, R10, 0, 12   # 0x2478
-        SHLI             R6, R6, 16   # 0x247c
-        SHRI             R13, R2, 16   # 0x2480
-        C_OR             R6, R13   # 0x2484
-        C_AND            R2, R0   # 0x2486
-        SZ_GLOBAL_LD_U16 R2, R6, R2, 0, 0   # 0x2488
-        C_XOR            R2, R4   # 0x248c
-        ANDI             R2, R2, 255   # 0x248e
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x2492
-        BRA_PRED         0, L24c2   # 0x2496
-        LD_GLOBAL_IDX    R2, R12, R10, 0, 4   # 0x249a
-        LD_GLOBAL_IDX    R6, R12, R10, 0, 0   # 0x249e
-        SHRI             R10, R6, 16   # 0x24a2
-        SHLI             R12, R2, 16   # 0x24a6
-        C_OR             R12, R10   # 0x24aa
-        C_AND            R2, R0   # 0x24ac
-        C_OR             R2, R6   # 0x24ae
-        AND              R10, R6, R0, R0   # 0x24b0
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x24b4
-        BRA_PRED         0, L2474   # 0x24b8
-L24bc:  MOVI             R10, 0   # 0x24bc
-        C_BRA            L24c4   # 0x24c0
-L24c2:  C_MOV            R9, R12   # 0x24c2
-L24c4:  C_MOV            R12, R14   # 0x24c4
-        C_MOV            R6, R8   # 0x24c6
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x24c8
-        BRA_PRED         0, L2536   # 0x24cc
-        C_BRA            L24de   # 0x24d0
-L24d2:  MOVI             R10, 0   # 0x24d2
-        SETP_EQ_NPI      P0, R0, R11, 0   # 0x24d6
-        BRA_PRED         0, L2536   # 0x24da
-L24de:  MOVI             R14, 0   # 0x24de
-        MOVI             R2, 0   # 0x24e2
-L24e6:  C_MOV            R13, R6   # 0x24e6
-        C_MOV            R11, R12   # 0x24e8
-        SHLI             R6, R14, 16   # 0x24ea
-        AND              R12, R6, R2, R0   # 0x24ee
-        ADD              R8, R6, R2, R0   # 0x24f2
-        C_OR             R2, R6   # 0x24f6
-        C_ANDN           R2, R8   # 0x24f8
-        C_OR             R2, R12   # 0x24fa
-        SHRI             R2, R2, 31   # 0x24fc
-        SHRI             R6, R14, 16   # 0x2500
-        C_ADD            R2, R6   # 0x2504
-        LD_GLOBAL_IDX    R6, R11, R13, 0, 0   # 0x2506
-        ST_GLOBAL_IDX    R8, R11, R13, 0, 0   # 0x250a
-        LD_GLOBAL_IDX    R14, R11, R13, 0, 4   # 0x250e
-        ST_GLOBAL_IDX    R2, R11, R13, 0, 4   # 0x2512
-        SHRI             R2, R6, 16   # 0x2516
-        SHLI             R12, R14, 16   # 0x251a
-        C_OR             R12, R2   # 0x251e
-        AND              R2, R14, R0, R0   # 0x2520
-        C_OR             R2, R6   # 0x2524
-        C_AND            R6, R0   # 0x2526
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x2528
-        C_MOV            R14, R11   # 0x252c
-        C_MOV            R2, R13   # 0x252e
-        BRA_PRED         0, L24e6   # 0x2530
-        C_BRA            L253e   # 0x2534
-L2536:  MOVI             R11, 0   # 0x2536
-        MOVI             R13, 0   # 0x253a
-L253e:  C_MOV            R8, R13   # 0x253e
-        C_MOV            R14, R11   # 0x2540
-        SHLI             R2, R9, 16   # 0x2542
-        AND              R6, R2, R10, R0   # 0x2546
-        ADD              R11, R2, R10, R0   # 0x254a
-        C_OR             R2, R10   # 0x254e
-        C_ANDN           R2, R11   # 0x2550
-        C_OR             R2, R6   # 0x2552
-        SHRI             R2, R2, 31   # 0x2554
-        SHRI             R6, R9, 16   # 0x2558
-        C_ADD            R2, R6   # 0x255c
-        C_OR             R2, R11   # 0x255e
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x2560
-        BRA_PRED         0, L25ac   # 0x2564
-        C_MOV            R12, R14   # 0x2568
-        C_MOV            R6, R8   # 0x256a
-        LD_GLOBAL_IDX    R2, R12, R6, 0, 0   # 0x256c
-        LD_GLOBAL_IDX    R6, R12, R6, 0, 4   # 0x2570
-        SHLI             R6, R6, 16   # 0x2574
-        SHRI             R9, R2, 16   # 0x2578
-        C_OR             R6, R9   # 0x257c
-        C_AND            R2, R0   # 0x257e
-        LD_GLOBAL_IDX    R9, R6, R2, 0, 8   # 0x2580
-        LD_GLOBAL_IDX    R2, R6, R2, 0, 12   # 0x2584
-        SHLI             R2, R2, 16   # 0x2588
-        SHRI             R6, R9, 16   # 0x258c
-        C_OR             R2, R6   # 0x2590
-        AND              R6, R9, R0, R0   # 0x2592
-        SZ_GLOBAL_LD_U16 R2, R2, R6, 0, 0   # 0x2596
-        LD_LOCAL         R6, 96   # 0x259a
-        C_ADDI           R6, 1   # 0x259e
-        ST_LOCAL         R6, 96   # 0x25a0
-        C_SHRI           R2, 8   # 0x25a4
-        ANDI             R11, R2, 1   # 0x25a6
-        C_BRA            L262e   # 0x25aa
-L25ac:  LD_GLOBAL_IDX    R2, R9, R10, 0, 12   # 0x25ac
-        SHLI             R2, R2, 16   # 0x25b0
-        LD_GLOBAL_IDX    R6, R9, R10, 0, 8   # 0x25b4
-        SHRI             R11, R6, 16   # 0x25b8
-        C_OR             R2, R11   # 0x25bc
-        C_AND            R6, R0   # 0x25be
-        SZ_GLOBAL_LD_U16 R6, R2, R6, 0, 0   # 0x25c0
-        LD_GLOBAL_IDX    R12, R9, R10, 0, 4   # 0x25c4
-        LD_GLOBAL_IDX    R2, R9, R10, 0, 0   # 0x25c8
-        SHRI             R11, R6, 9   # 0x25cc
-        C_AND            R6, R11   # 0x25d0
-        AND              R11, R12, R0, R0   # 0x25d2
-        OR               R13, R2, R11, R0   # 0x25d6
-        C_ADDI           R7, 1   # 0x25da
-        ANDI             R11, R6, 1   # 0x25dc
-        SETP_EQ_NPI      P0, R0, R13, 0   # 0x25e0
-        BRA_PRED         0, L262c   # 0x25e4
-        SHRI             R6, R2, 16   # 0x25e8
-        SHLI             R12, R12, 16   # 0x25ec
-        C_OR             R6, R12   # 0x25f0
-        C_AND            R2, R0   # 0x25f2
-        LD_GLOBAL_IDX    R12, R6, R2, 0, 0   # 0x25f4
-        SZ_GLOBAL_LD_U16 R13, R6, R2, 0, 4   # 0x25f8
-        ST_GLOBAL_IDX    R13, R9, R10, 0, 4   # 0x25fc
-        ST_GLOBAL_IDX    R12, R9, R10, 0, 0   # 0x2600
-        C_MOV            R12, R14   # 0x2604
-        C_MOV            R14, R8   # 0x2606
-        LD_GLOBAL_IDX    R9, R12, R14, 0, 0   # 0x2608
-        SZ_GLOBAL_LD_U16 R10, R12, R14, 0, 4   # 0x260c
-        ST_GLOBAL_IDX    R10, R6, R2, 0, 4   # 0x2610
-        ST_GLOBAL_IDX    R9, R6, R2, 0, 0   # 0x2614
-        SHRI             R9, R6, 16   # 0x2618
-        ST_GLOBAL_IDX    R9, R12, R14, 0, 4   # 0x261c
-        SHLI             R6, R6, 16   # 0x2620
-        C_OR             R2, R6   # 0x2624
-        ST_GLOBAL_IDX    R2, R12, R14, 0, 0   # 0x2626
-        C_BRA            L262e   # 0x262a
-L262c:  C_MOV            R12, R14   # 0x262c
-L262e:  AND              R2, R1, R0, R0   # 0x262e
-        C_ADDI           R4, 1   # 0x2632
-        AND              R6, R4, R0, R0   # 0x2634
-        SETP_NE_NP       P0, R0, R6, R2   # 0x2638
-        C_ADD            R5, R11   # 0x263c
-        MOVI             R2, 32768   # 0x263e
-        C_ANDN           R2, R3   # 0x2642
-        C_SHRI           R2, 15   # 0x2644
-        C_ADD            R3, R2   # 0x2646
-        C_MOV            R6, R8   # 0x2648
-        BRA_PRED         0, L23d0   # 0x264a
-        C_SHLI           R7, 2   # 0x264e
-        LD_LOCAL         R0, 96   # 0x2650
-        SUB              R0, R7, R0, R0   # 0x2654
-        C_ADD            R0, R5   # 0x2658
-        LD_LOCAL         R1, 104   # 0x265a
-        ANDI             R1, R1, 255   # 0x265e
-        LD_LOCAL         R14, 100   # 0x2662
-        C_BRA            L2672   # 0x2666
-L2668:  MOVI             R1, 0   # 0x2668
-        C_MOV            R3, R14   # 0x266c
-        MOVI             R0, 0   # 0x266e
-L2672:  ST_LOCAL         R1, 172   # 0x2672
-        ST_LOCAL         R3, 164   # 0x2676
-        ST_LOCAL         R0, 160   # 0x267a
-        SHLI             R0, R14, 16   # 0x267e
-        SRAI             R0, R0, 16   # 0x2682
-        SETP_LT_NPI      P0, R0, R0, 1   # 0x2686
-        BRA_PRED         0, L2ba4   # 0x268a
-        MOVI             R4, 1   # 0x268e
-        MOVI             R7, 65535   # 0x2692
-        MOVI             R8, 0   # 0x2696
-L269a:  MOVI             R5, 0   # 0x269a
-        MOVI             R11, 0   # 0x269e
-        MOVI             R10, 0   # 0x26a2
-        MOVI             R0, 0   # 0x26a6
-        ST_LOCAL         R0, 140   # 0x26aa
-        ST_LOCAL         R0, 144   # 0x26ae
-        LD_LOCAL         R0, 120   # 0x26b2
-        ST_LOCAL         R4, 148   # 0x26b6
-L26ba:  SETP_LT_NPI      P0, R0, R4, 1   # 0x26ba
-        BRA_PRED         0, L26f8   # 0x26be
-        MOVI             R2, 0   # 0x26c2
-        C_MOV            R0, R12   # 0x26c6
-        C_MOV            R1, R6   # 0x26c8
-L26ca:  LD_GLOBAL_IDX    R3, R0, R1, 0, 4   # 0x26ca
-        LD_GLOBAL_IDX    R1, R0, R1, 0, 0   # 0x26ce
-        AND              R0, R3, R7, R0   # 0x26d2
-        C_OR             R0, R1   # 0x26d6
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x26d8
-        BRA_PRED         4, L2702   # 0x26dc
-        SHRI             R0, R1, 16   # 0x26e0
-        SHLI             R3, R3, 16   # 0x26e4
-        C_OR             R0, R3   # 0x26e8
-        C_AND            R1, R7   # 0x26ea
-        C_ADDI           R2, 1   # 0x26ec
-        SETP_EQ_NP       P0, R0, R4, R2   # 0x26ee
-        BRA_PRED         4, L26ca   # 0x26f2
-        C_BRA            L270e   # 0x26f6
-L26f8:  MOVI             R4, 0   # 0x26f8
-        C_MOV            R0, R12   # 0x26fc
-        C_MOV            R1, R6   # 0x26fe
-        C_BRA            L270e   # 0x2700
-L2702:  MOVI             R0, 0   # 0x2702
-        ADDI             R4, R2, 1   # 0x2706
-        MOVI             R1, 0   # 0x270a
-L270e:  ST_LOCAL         R5, 156   # 0x270e
-        ADDI             R2, R5, 1   # 0x2712
-        ST_LOCAL         R2, 152   # 0x2716
-        C_MOV            R9, R12   # 0x271a
-        C_MOV            R14, R6   # 0x271c
-        C_MOV            R12, R0   # 0x271e
-        C_MOV            R6, R1   # 0x2720
-        LD_LOCAL         R0, 148   # 0x2722
-        ST_LOCAL         R0, 100   # 0x2726
-L272a:  SETP_LT_NP       P0, R0, R8, R4   # 0x272a
-        BRA_PRED         0, L2764   # 0x272e
-        SHLI             R0, R12, 16   # 0x2732
-        AND              R1, R0, R6, R0   # 0x2736
-        ADD              R2, R0, R6, R0   # 0x273a
-        C_OR             R0, R6   # 0x273e
-        C_ANDN           R0, R2   # 0x2740
-        C_OR             R0, R1   # 0x2742
-        SHRI             R0, R0, 31   # 0x2744
-        SHRI             R1, R12, 16   # 0x2748
-        C_ADD            R0, R1   # 0x274c
-        C_OR             R0, R2   # 0x274e
-        LD_LOCAL         R1, 100   # 0x2750
-        SETP_LT_NPI      P0, R0, R1, 1   # 0x2754
-        BRA_PRED         0, L2b6e   # 0x2758
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x275c
-        BRA_PRED         0, L2b6e   # 0x2760
-L2764:  SETP_NE_NPI      P0, R0, R4, 0   # 0x2764
-        BRA_PRED         4, L2874   # 0x2768
-        LD_LOCAL         R0, 100   # 0x276c
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x2770
-        BRA_PRED         0, L28aa   # 0x2774
-        SHLI             R0, R12, 16   # 0x2778
-        AND              R1, R0, R6, R0   # 0x277c
-        ADD              R2, R0, R6, R0   # 0x2780
-        C_OR             R0, R6   # 0x2784
-        C_ANDN           R0, R2   # 0x2786
-        C_OR             R0, R1   # 0x2788
-        SHRI             R0, R0, 31   # 0x278a
-        SHRI             R1, R12, 16   # 0x278e
-        C_ADD            R0, R1   # 0x2792
-        C_OR             R0, R2   # 0x2794
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2796
-        BRA_PRED         4, L28aa   # 0x279a
-        LD_GLOBAL_IDX    R3, R12, R6, 0, 8   # 0x279e
-        ST_LOCAL         R12, 104   # 0x27a2
-        LD_GLOBAL_IDX    R5, R12, R6, 0, 12   # 0x27a6
-        LD_GLOBAL_IDX    R0, R9, R14, 0, 8   # 0x27aa
-        LD_GLOBAL_IDX    R1, R9, R14, 0, 12   # 0x27ae
-        SHLI             R1, R1, 16   # 0x27b2
-        SHRI             R2, R0, 16   # 0x27b6
-        OR               R13, R1, R2, R0   # 0x27ba
-        AND              R1, R0, R7, R0   # 0x27be
-        SZ_GLOBAL_LD_U16 R12, R13, R1, 0, 0   # 0x27c2
-        ANDI             R0, R12, 128   # 0x27c6
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x27ca
-        ST_LOCAL         R4, 96   # 0x27ce
-        ST_LOCAL         R6, 108   # 0x27d2
-        ST_LOCAL         R14, 112   # 0x27d6
-        BRA_PRED         4, L28d4   # 0x27da
-        ST_LOCAL         R1, 132   # 0x27de
-        ST_LOCAL         R13, 136   # 0x27e2
-        ST_LOCAL         R5, 128   # 0x27e6
-        ST_LOCAL         R3, 124   # 0x27ea
-        SHRI             R0, R12, 3   # 0x27ee
-        C_ANDI           R0, 15   # 0x27f2
-        MULI             R3, R0, 17   # 0x27f4
-        ANDI             R0, R12, 7   # 0x27f8
-        SETP_EQ_NPI      P0, R0, R0, 1   # 0x27fc
-        LD_LOCAL         R8, 120   # 0x2800
-        BRA_PRED         0, L28de   # 0x2804
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2808
-        C_MOV            R6, R12   # 0x280c
-        BRA_PRED         0, L2912   # 0x280e
-        MOVI             R1, 34   # 0x2812
-        SETP_LT_U_NP     P0, R0, R1, R3   # 0x2816
-        SEL              R6, 0, R3, R1, R0   # 0x281a
-        C_MOV            R13, R8   # 0x281e
-        LD_LOCAL         R8, 116   # 0x2820
-        SZ_GLOBAL_LD_U16 R5, R13, R8, 0, 2   # 0x2824
-        SZ_GLOBAL_LD_U16 R4, R13, R8, 0, 0   # 0x2828
-        LD_GLOBAL_IDX    R1, R13, R8, 0, 40   # 0x282c
-        LD_GLOBAL_IDX    R0, R13, R8, 0, 32   # 0x2830
-        LD_GLOBAL_IDX    R2, R13, R8, 0, 36   # 0x2834
-        SZ_GLOBAL_LD_U16 R3, R13, R8, 0, 96   # 0x2838
-        ST_GLOBAL        R3, R15, 32   # 0x283c
-        SHLI             R2, R2, 16   # 0x2840
-        SHRI             R3, R0, 16   # 0x2844
-        C_OR             R2, R3   # 0x2848
-        AND              R3, R0, R7, R0   # 0x284a
-        CALL             R14, 127826   # 0x284e
-        MOVI             R15, 2   # 0x2852
-        LD_GLOBAL        R15, R15, 24   # 0x2856
-        SRD              R3, 3   # 0x285a
-        C_ADD            R15, R3   # 0x285c
-        C_MOV            R6, R1   # 0x285e
-        SZ_GLOBAL_LD_U16 R0, R13, R8, 0, 102   # 0x2860
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2864
-        BRA_PRED         0, L2870   # 0x2868
-        SZ_GLOBAL_ST_16  R6, R13, R8, 0, 102   # 0x286c
-L2870:  C_MOV            R8, R13   # 0x2870
-        C_BRA            L290e   # 0x2872
-L2874:  LD_GLOBAL_IDX    R1, R12, R6, 0, 0   # 0x2874
-        LD_GLOBAL_IDX    R0, R12, R6, 0, 4   # 0x2878
-        SHLI             R0, R0, 16   # 0x287c
-        SHRI             R2, R1, 16   # 0x2880
-        C_OR             R0, R2   # 0x2884
-        AND              R2, R1, R7, R0   # 0x2886
-        MOVI             R1, 0   # 0x288a
-        ST_LOCAL         R1, 96   # 0x288e
-        LD_LOCAL         R1, 100   # 0x2892
-        ADDI             R1, R1, -1   # 0x2896
-        ST_LOCAL         R1, 100   # 0x289a
-        C_MOV            R1, R9   # 0x289e
-        C_MOV            R3, R14   # 0x28a0
-        C_MOV            R4, R12   # 0x28a2
-        C_MOV            R5, R6   # 0x28a4
-        BRA              L2b00   # 0x28a6
-L28aa:  LD_GLOBAL_IDX    R0, R9, R14, 0, 0   # 0x28aa
-        LD_GLOBAL_IDX    R1, R9, R14, 0, 4   # 0x28ae
-        SHLI             R1, R1, 16   # 0x28b2
-        SHRI             R2, R0, 16   # 0x28b6
-        C_OR             R1, R2   # 0x28ba
-        AND              R3, R0, R7, R0   # 0x28bc
-        ADDI             R4, R4, -1   # 0x28c0
-        ST_LOCAL         R4, 96   # 0x28c4
-        C_MOV            R0, R12   # 0x28c8
-        C_MOV            R2, R6   # 0x28ca
-        C_MOV            R4, R9   # 0x28cc
-        C_MOV            R5, R14   # 0x28ce
-        BRA              L2b00   # 0x28d0
-L28d4:  ANDI             R2, R12, 127   # 0x28d4
-        LD_LOCAL         R8, 120   # 0x28d8
-        C_BRA            L2962   # 0x28dc
-L28de:  LD_LOCAL         R13, 116   # 0x28de
-        SZ_GLOBAL_LD_U16 R4, R8, R13, 0, 96   # 0x28e2
-        ADDI             R2, R13, 64   # 0x28e6
-        C_MOV            R1, R8   # 0x28ea
-        CALL             R14, 128884   # 0x28ec
-        MOVI             R15, 2   # 0x28f0
-        LD_GLOBAL        R15, R15, 24   # 0x28f4
-        SRD              R3, 3   # 0x28f8
-        C_ADD            R15, R3   # 0x28fa
-        C_MOV            R6, R1   # 0x28fc
-        SZ_GLOBAL_LD_U16 R0, R8, R13, 0, 100   # 0x28fe
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2902
-        BRA_PRED         0, L290e   # 0x2906
-        SZ_GLOBAL_ST_16  R6, R8, R13, 0, 100   # 0x290a
-L290e:  MOVI             R7, 65535   # 0x290e
-L2912:  AND              R1, R6, R7, R0   # 0x2912
-        LD_LOCAL         R7, 116   # 0x2916
-        SZ_GLOBAL_LD_U16 R2, R8, R7, 0, 96   # 0x291a
-        CALL             R14, 130132   # 0x291e
-        MOVI             R15, 2   # 0x2922
-        LD_GLOBAL        R15, R15, 24   # 0x2926
-        SRD              R3, 3   # 0x292a
-        C_ADD            R15, R3   # 0x292c
-        SZ_GLOBAL_ST_16  R1, R8, R7, 0, 96   # 0x292e
-        MOVI             R7, 65535   # 0x2932
-        MOVI             R0, 65280   # 0x2936
-        C_AND            R0, R12   # 0x293a
-        ANDI             R2, R6, 127   # 0x293c
-        C_OR             R0, R2   # 0x2940
-        ORI              R0, R0, 128   # 0x2942
-        LD_LOCAL         R1, 132   # 0x2946
-        LD_LOCAL         R3, 136   # 0x294a
-        SZ_GLOBAL_ST_16  R0, R3, R1, 0, 0   # 0x294e
-        LD_LOCAL         R6, 108   # 0x2952
-        LD_LOCAL         R14, 112   # 0x2956
-        LD_LOCAL         R3, 124   # 0x295a
-        LD_LOCAL         R5, 128   # 0x295e
-L2962:  SHLI             R0, R5, 16   # 0x2962
-        SHRI             R1, R3, 16   # 0x2966
-        OR               R13, R0, R1, R0   # 0x296a
-        AND              R1, R3, R7, R0   # 0x296e
-        SZ_GLOBAL_LD_U16 R12, R13, R1, 0, 0   # 0x2972
-        ANDI             R0, R12, 128   # 0x2976
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x297a
-        BRA_PRED         4, L2a0c   # 0x297e
-        ST_LOCAL         R1, 132   # 0x2982
-        ST_LOCAL         R2, 124   # 0x2986
-        SHRI             R0, R12, 3   # 0x298a
-        C_ANDI           R0, 15   # 0x298e
-        MULI             R3, R0, 17   # 0x2990
-        ANDI             R0, R12, 7   # 0x2994
-        SETP_EQ_NPI      P0, R0, R0, 1   # 0x2998
-        ST_LOCAL         R13, 128   # 0x299c
-        BRA_PRED         0, L2a16   # 0x29a0
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x29a4
-        C_MOV            R6, R12   # 0x29a8
-        BRA_PRED         0, L2a4e   # 0x29aa
-        MOVI             R1, 34   # 0x29ae
-        SETP_LT_U_NP     P0, R0, R1, R3   # 0x29b2
-        SEL              R6, 0, R3, R1, R0   # 0x29b6
-        LD_LOCAL         R13, 116   # 0x29ba
-        SZ_GLOBAL_LD_U16 R5, R8, R13, 0, 2   # 0x29be
-        SZ_GLOBAL_LD_U16 R4, R8, R13, 0, 0   # 0x29c2
-        LD_GLOBAL_IDX    R1, R8, R13, 0, 40   # 0x29c6
-        LD_GLOBAL_IDX    R0, R8, R13, 0, 32   # 0x29ca
-        LD_GLOBAL_IDX    R2, R8, R13, 0, 36   # 0x29ce
-        SZ_GLOBAL_LD_U16 R3, R8, R13, 0, 96   # 0x29d2
-        ST_GLOBAL        R3, R15, 32   # 0x29d6
-        SHLI             R2, R2, 16   # 0x29da
-        SHRI             R3, R0, 16   # 0x29de
-        C_OR             R2, R3   # 0x29e2
-        AND              R3, R0, R7, R0   # 0x29e4
-        CALL             R14, 127621   # 0x29e8
-        MOVI             R15, 2   # 0x29ec
-        LD_GLOBAL        R15, R15, 24   # 0x29f0
-        SRD              R3, 3   # 0x29f4
-        C_ADD            R15, R3   # 0x29f6
-        C_MOV            R6, R1   # 0x29f8
-        SZ_GLOBAL_LD_U16 R0, R8, R13, 0, 102   # 0x29fa
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x29fe
-        BRA_PRED         0, L2a4a   # 0x2a02
-        SZ_GLOBAL_ST_16  R6, R8, R13, 0, 102   # 0x2a06
-        C_BRA            L2a4a   # 0x2a0a
-L2a0c:  MOVI             R13, 65535   # 0x2a0c
-        ANDI             R0, R12, 127   # 0x2a10
-        C_BRA            L2a9c   # 0x2a14
-L2a16:  LD_LOCAL         R0, 116   # 0x2a16
-        SZ_GLOBAL_LD_U16 R4, R8, R0, 0, 96   # 0x2a1a
-        ADDI             R2, R0, 64   # 0x2a1e
-        C_MOV            R1, R8   # 0x2a22
-        CALL             R14, 128728   # 0x2a24
-        MOVI             R15, 2   # 0x2a28
-        LD_GLOBAL        R15, R15, 24   # 0x2a2c
-        SRD              R3, 3   # 0x2a30
-        C_ADD            R15, R3   # 0x2a32
-        C_MOV            R6, R1   # 0x2a34
-        LD_LOCAL         R1, 116   # 0x2a36
-        SZ_GLOBAL_LD_U16 R0, R8, R1, 0, 100   # 0x2a3a
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2a3e
-        BRA_PRED         0, L2a4a   # 0x2a42
-        SZ_GLOBAL_ST_16  R6, R8, R1, 0, 100   # 0x2a46
-L2a4a:  MOVI             R7, 65535   # 0x2a4a
-L2a4e:  MOVI             R13, 65535   # 0x2a4e
-        AND              R1, R6, R7, R0   # 0x2a52
-        LD_LOCAL         R7, 116   # 0x2a56
-        SZ_GLOBAL_LD_U16 R2, R8, R7, 0, 96   # 0x2a5a
-        CALL             R14, 129972   # 0x2a5e
-        MOVI             R15, 2   # 0x2a62
-        LD_GLOBAL        R15, R15, 24   # 0x2a66
-        SRD              R3, 3   # 0x2a6a
-        C_ADD            R15, R3   # 0x2a6c
-        SZ_GLOBAL_ST_16  R1, R8, R7, 0, 96   # 0x2a6e
-        MOVI             R0, 65280   # 0x2a72
-        AND              R1, R12, R0, R0   # 0x2a76
-        ANDI             R0, R6, 127   # 0x2a7a
-        C_OR             R1, R0   # 0x2a7e
-        ORI              R1, R1, 128   # 0x2a80
-        LD_LOCAL         R2, 128   # 0x2a84
-        LD_LOCAL         R3, 132   # 0x2a88
-        SZ_GLOBAL_ST_16  R1, R2, R3, 0, 0   # 0x2a8c
-        LD_LOCAL         R6, 108   # 0x2a90
-        LD_LOCAL         R14, 112   # 0x2a94
-        LD_LOCAL         R2, 124   # 0x2a98
-L2a9c:  SETP_LT_U_NP     P0, R0, R0, R2   # 0x2a9c
-        LD_LOCAL         R4, 104   # 0x2aa0
-        BRA_PRED         4, L2ad2   # 0x2aa4
-        LD_GLOBAL_IDX    R1, R4, R6, 0, 0   # 0x2aa8
-        LD_GLOBAL_IDX    R0, R4, R6, 0, 4   # 0x2aac
-        SHLI             R0, R0, 16   # 0x2ab0
-        SHRI             R2, R1, 16   # 0x2ab4
-        C_OR             R0, R2   # 0x2ab8
-        AND              R2, R1, R13, R0   # 0x2aba
-        LD_LOCAL         R1, 100   # 0x2abe
-        ADDI             R1, R1, -1   # 0x2ac2
-        ST_LOCAL         R1, 100   # 0x2ac6
-        C_MOV            R1, R9   # 0x2aca
-        C_MOV            R3, R14   # 0x2acc
-        C_MOV            R5, R6   # 0x2ace
-        C_BRA            L2afc   # 0x2ad0
-L2ad2:  LD_GLOBAL_IDX    R0, R9, R14, 0, 0   # 0x2ad2
-        LD_GLOBAL_IDX    R1, R9, R14, 0, 4   # 0x2ad6
-        SHLI             R1, R1, 16   # 0x2ada
-        SHRI             R2, R0, 16   # 0x2ade
-        C_OR             R1, R2   # 0x2ae2
-        AND              R3, R0, R13, R0   # 0x2ae4
-        LD_LOCAL         R0, 96   # 0x2ae8
-        ADDI             R0, R0, -1   # 0x2aec
-        ST_LOCAL         R0, 96   # 0x2af0
-        C_MOV            R0, R4   # 0x2af4
-        C_MOV            R2, R6   # 0x2af6
-        C_MOV            R4, R9   # 0x2af8
-        C_MOV            R5, R14   # 0x2afa
-L2afc:  MOVI             R8, 0   # 0x2afc
-L2b00:  SHLI             R6, R11, 16   # 0x2b00
-        AND              R7, R6, R10, R0   # 0x2b04
-        ADD              R14, R6, R10, R0   # 0x2b08
-        C_OR             R6, R10   # 0x2b0c
-        C_ANDN           R6, R14   # 0x2b0e
-        C_OR             R6, R7   # 0x2b10
-        SHRI             R6, R6, 31   # 0x2b12
-        SHRI             R7, R11, 16   # 0x2b16
-        C_ADD            R6, R7   # 0x2b1a
-        C_OR             R6, R14   # 0x2b1c
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2b1e
-        BRA_PRED         4, L2b30   # 0x2b22
-        ST_LOCAL         R4, 140   # 0x2b26
-        ST_LOCAL         R5, 144   # 0x2b2a
-        C_BRA            L2b56   # 0x2b2e
-L2b30:  SHLI             R6, R4, 16   # 0x2b30
-        ADD              R7, R6, R5, R0   # 0x2b34
-        ST_GLOBAL_IDX    R7, R11, R10, 0, 0   # 0x2b38
-        OR               R14, R6, R5, R0   # 0x2b3c
-        ANDN             R7, R14, R7, R0   # 0x2b40
-        C_AND            R6, R5   # 0x2b44
-        C_OR             R6, R7   # 0x2b46
-        SHRI             R6, R6, 31   # 0x2b48
-        SHRI             R7, R4, 16   # 0x2b4c
-        C_ADD            R6, R7   # 0x2b50
-        ST_GLOBAL_IDX    R6, R11, R10, 0, 4   # 0x2b52
-L2b56:  C_MOV            R9, R1   # 0x2b56
-        C_MOV            R14, R3   # 0x2b58
-        C_MOV            R12, R0   # 0x2b5a
-        C_MOV            R6, R2   # 0x2b5c
-        C_MOV            R11, R4   # 0x2b5e
-        C_MOV            R10, R5   # 0x2b60
-        MOVI             R7, 65535   # 0x2b62
-        LD_LOCAL         R4, 96   # 0x2b66
-        BRA              L272a   # 0x2b6a
-L2b6e:  SETP_EQ_NPI      P0, R0, R0, 0   # 0x2b6e
-        LD_LOCAL         R4, 148   # 0x2b72
-        LD_LOCAL         R5, 152   # 0x2b76
-        BRA_PRED         4, L26ba   # 0x2b7a
-        ST_GLOBAL_IDX    R8, R11, R10, 0, 4   # 0x2b7e
-        ST_GLOBAL_IDX    R8, R11, R10, 0, 0   # 0x2b82
-        C_SHLI           R4, 1   # 0x2b86
-        LD_LOCAL         R0, 156   # 0x2b88
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2b8c
-        LD_LOCAL         R9, 140   # 0x2b90
-        C_MOV            R12, R9   # 0x2b94
-        LD_LOCAL         R13, 144   # 0x2b96
-        C_MOV            R6, R13   # 0x2b9a
-        BRA_PRED         4, L2ba8   # 0x2b9c
-        BRA              L269a   # 0x2ba0
-L2ba4:  C_MOV            R9, R12   # 0x2ba4
-        C_MOV            R13, R6   # 0x2ba6
-L2ba8:  LD_GLOBAL_IDX    R1, R9, R13, 0, 0   # 0x2ba8
-        LD_GLOBAL_IDX    R0, R9, R13, 0, 4   # 0x2bac
-        SHLI             R0, R0, 16   # 0x2bb0
-        SHRI             R2, R1, 16   # 0x2bb4
-        OR               R3, R0, R2, R0   # 0x2bb8
-        MOVI             R0, 65535   # 0x2bbc
-        AND              R4, R1, R0, R0   # 0x2bc0
-        LD_GLOBAL_IDX    R1, R3, R4, 0, 4   # 0x2bc4
-        SHLI             R1, R1, 16   # 0x2bc8
-        LD_GLOBAL_IDX    R2, R3, R4, 0, 0   # 0x2bcc
-        SHRI             R5, R2, 16   # 0x2bd0
-        OR               R7, R1, R5, R0   # 0x2bd4
-        AND              R8, R2, R0, R0   # 0x2bd8
-        LD_GLOBAL_IDX    R5, R7, R8, 0, 8   # 0x2bdc
-        SZ_GLOBAL_LD_U16 R1, R7, R8, 0, 12   # 0x2be0
-        LD_GLOBAL_IDX    R2, R3, R4, 0, 12   # 0x2be4
-        ST_GLOBAL_IDX    R1, R3, R4, 0, 12   # 0x2be8
-        LD_GLOBAL_IDX    R1, R3, R4, 0, 8   # 0x2bec
-        ST_GLOBAL_IDX    R5, R3, R4, 0, 8   # 0x2bf0
-        AND              R5, R2, R0, R0   # 0x2bf4
-        ST_GLOBAL_IDX    R5, R7, R8, 0, 12   # 0x2bf8
-        ST_GLOBAL_IDX    R1, R7, R8, 0, 8   # 0x2bfc
-        LD_GLOBAL_IDX    R5, R7, R8, 0, 0   # 0x2c00
-        SZ_GLOBAL_LD_U16 R6, R7, R8, 0, 4   # 0x2c04
-        ST_GLOBAL_IDX    R6, R3, R4, 0, 4   # 0x2c08
-        ST_GLOBAL_IDX    R5, R3, R4, 0, 0   # 0x2c0c
-        LD_LOCAL         R3, 164   # 0x2c10
-        SHLI             R3, R3, 16   # 0x2c14
-        SRAI             R3, R3, 16   # 0x2c18
-        MOVI48           R4, 4294967295   # 0x2c1c
-        SETP_LT_NP       P0, R0, R4, R3   # 0x2c22
-        MOVI             R3, 0   # 0x2c26
-        ST_GLOBAL_IDX    R3, R7, R8, 0, 4   # 0x2c2a
-        ST_GLOBAL_IDX    R3, R7, R8, 0, 0   # 0x2c2e
-        ST_LOCAL         R9, 140   # 0x2c32
-        C_MOV            R14, R13   # 0x2c36
-        C_MOV            R10, R14   # 0x2c38
-        BRA_PRED         4, L2c8c   # 0x2c3a
-        LD_LOCAL         R11, 164   # 0x2c3e
-L2c42:  LD_GLOBAL_IDX    R3, R9, R10, 0, 8   # 0x2c42
-        LD_GLOBAL_IDX    R4, R9, R10, 0, 12   # 0x2c46
-        SHLI             R4, R4, 16   # 0x2c4a
-        SHRI             R5, R3, 16   # 0x2c4e
-        C_OR             R4, R5   # 0x2c52
-        C_AND            R3, R0   # 0x2c54
-        SZ_GLOBAL_LD_U16 R3, R4, R3, 0, 2   # 0x2c56
-        AND              R4, R11, R0, R0   # 0x2c5a
-        SETP_EQ_NP       P0, R0, R3, R4   # 0x2c5e
-        BRA_PRED         0, L2cdc   # 0x2c62
-        LD_GLOBAL_IDX    R3, R9, R10, 0, 4   # 0x2c66
-        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2c6a
-        SHRI             R5, R4, 16   # 0x2c6e
-        SHLI             R6, R3, 16   # 0x2c72
-        OR               R9, R6, R5, R0   # 0x2c76
-        C_AND            R3, R0   # 0x2c7a
-        C_OR             R3, R4   # 0x2c7c
-        AND              R10, R4, R0, R0   # 0x2c7e
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2c82
-        BRA_PRED         4, L2c42   # 0x2c86
-        C_BRA            L2cd4   # 0x2c8a
-L2c8c:  LD_LOCAL         R11, 172   # 0x2c8c
-L2c90:  LD_GLOBAL_IDX    R3, R9, R10, 0, 8   # 0x2c90
-        LD_GLOBAL_IDX    R4, R9, R10, 0, 12   # 0x2c94
-        SHLI             R4, R4, 16   # 0x2c98
-        SHRI             R5, R3, 16   # 0x2c9c
-        C_OR             R4, R5   # 0x2ca0
-        C_AND            R3, R0   # 0x2ca2
-        SZ_GLOBAL_LD_U8  R3, R4, R3, 0, 0   # 0x2ca4
-        SETP_EQ_NP       P0, R0, R3, R11   # 0x2ca8
-        BRA_PRED         0, L2cdc   # 0x2cac
-        LD_GLOBAL_IDX    R3, R9, R10, 0, 4   # 0x2cb0
-        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2cb4
-        SHRI             R5, R4, 16   # 0x2cb8
-        SHLI             R6, R3, 16   # 0x2cbc
-        OR               R9, R6, R5, R0   # 0x2cc0
-        C_AND            R3, R0   # 0x2cc4
-        C_OR             R3, R4   # 0x2cc6
-        AND              R10, R4, R0, R0   # 0x2cc8
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x2ccc
-        BRA_PRED         0, L2c90   # 0x2cd0
-L2cd4:  MOVI             R9, 0   # 0x2cd4
-        MOVI             R10, 0   # 0x2cd8
-L2cdc:  SHLI             R2, R2, 16   # 0x2cdc
-        SHRI             R3, R1, 16   # 0x2ce0
-        SHLI             R4, R9, 16   # 0x2ce4
-        AND              R5, R4, R10, R0   # 0x2ce8
-        ADD              R6, R4, R10, R0   # 0x2cec
-        C_OR             R4, R10   # 0x2cf0
-        C_ANDN           R4, R6   # 0x2cf2
-        C_OR             R4, R5   # 0x2cf4
-        SHRI             R4, R4, 31   # 0x2cf6
-        SHRI             R5, R9, 16   # 0x2cfa
-        C_ADD            R4, R5   # 0x2cfe
-        C_OR             R4, R6   # 0x2d00
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x2d02
-        BRA_PRED         0, L2d2a   # 0x2d06
-        LD_LOCAL         R5, 140   # 0x2d0a
-        LD_GLOBAL_IDX    R4, R5, R14, 0, 0   # 0x2d0e
-        LD_GLOBAL_IDX    R5, R5, R14, 0, 4   # 0x2d12
-        SHLI             R5, R5, 16   # 0x2d16
-        SHRI             R6, R4, 16   # 0x2d1a
-        OR               R9, R5, R6, R0   # 0x2d1e
-        MOVI             R5, 65535   # 0x2d22
-        AND              R10, R4, R5, R0   # 0x2d26
-L2d2a:  OR               R11, R2, R3, R0   # 0x2d2a
-        C_AND            R0, R1   # 0x2d2e
-        ST_LOCAL         R0, 96   # 0x2d30
-        SHLI             R0, R9, 16   # 0x2d34
-        AND              R1, R0, R10, R0   # 0x2d38
-        ADD              R2, R0, R10, R0   # 0x2d3c
-        C_OR             R0, R10   # 0x2d40
-        C_ANDN           R0, R2   # 0x2d42
-        C_OR             R0, R1   # 0x2d44
-        SHRI             R0, R0, 31   # 0x2d46
-        SHRI             R1, R9, 16   # 0x2d4a
-        C_ADD            R0, R1   # 0x2d4e
-        C_OR             R0, R2   # 0x2d50
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x2d52
-        BRA_PRED         0, L2dbc   # 0x2d56
-        LD_LOCAL         R1, 140   # 0x2d5a
-        LD_GLOBAL_IDX    R0, R1, R14, 0, 8   # 0x2d5e
-        C_MOV            R12, R14   # 0x2d62
-        LD_GLOBAL_IDX    R1, R1, R14, 0, 12   # 0x2d64
-        SHLI             R1, R1, 16   # 0x2d68
-        SHRI             R2, R0, 16   # 0x2d6c
-        C_OR             R1, R2   # 0x2d70
-        MOVI             R13, 65535   # 0x2d72
-        C_AND            R0, R13   # 0x2d76
-        SZ_GLOBAL_LD_S16 R6, R1, R0, 0, 0   # 0x2d78
-        LD_LOCAL         R1, 160   # 0x2d7c
-L2d80:  AND              R2, R1, R13, R0   # 0x2d80
-        C_MOV            R1, R6   # 0x2d84
-        CALL             R14, 128095   # 0x2d86
-        MOVI             R15, 2   # 0x2d8a
-        LD_GLOBAL        R15, R15, 24   # 0x2d8e
-        SRD              R3, 3   # 0x2d92
-        C_ADD            R15, R3   # 0x2d94
-        LD_GLOBAL_IDX    R0, R9, R10, 0, 4   # 0x2d96
-        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2d9a
-        SHRI             R2, R4, 16   # 0x2d9e
-        SHLI             R3, R0, 16   # 0x2da2
-        OR               R9, R3, R2, R0   # 0x2da6
-        C_AND            R0, R13   # 0x2daa
-        C_OR             R0, R4   # 0x2dac
-        AND              R10, R4, R13, R0   # 0x2dae
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x2db2
-        BRA_PRED         0, L2d80   # 0x2db6
-        C_BRA            L2dc2   # 0x2dba
-L2dbc:  C_MOV            R12, R14   # 0x2dbc
-        LD_LOCAL         R1, 160   # 0x2dbe
-L2dc2:  ST_LOCAL         R1, 160   # 0x2dc2
-        LD_LOCAL         R5, 140   # 0x2dc6
-        C_MOV            R13, R12   # 0x2dca
-        LD_GLOBAL_IDX    R1, R5, R13, 0, 0   # 0x2dcc
-        LD_GLOBAL_IDX    R0, R5, R13, 0, 4   # 0x2dd0
-        SHLI             R0, R0, 16   # 0x2dd4
-        SHRI             R2, R1, 16   # 0x2dd8
-        C_OR             R2, R0   # 0x2ddc
-        MOVI             R0, 65535   # 0x2dde
-        C_AND            R1, R0   # 0x2de2
-        LD_GLOBAL_IDX    R3, R2, R1, 0, 8   # 0x2de4
-        SZ_GLOBAL_LD_U16 R4, R2, R1, 0, 12   # 0x2de8
-        ST_GLOBAL_IDX    R4, R7, R8, 0, 12   # 0x2dec
-        ST_GLOBAL_IDX    R3, R7, R8, 0, 8   # 0x2df0
-        SHRI             R3, R11, 16   # 0x2df4
-        ST_GLOBAL_IDX    R3, R2, R1, 0, 12   # 0x2df8
-        SHLI             R3, R11, 16   # 0x2dfc
-        LD_LOCAL         R4, 96   # 0x2e00
-        C_OR             R3, R4   # 0x2e04
-        ST_GLOBAL_IDX    R3, R2, R1, 0, 8   # 0x2e06
-        LD_GLOBAL_IDX    R3, R2, R1, 0, 0   # 0x2e0a
-        SZ_GLOBAL_LD_U16 R4, R2, R1, 0, 4   # 0x2e0e
-        ST_GLOBAL_IDX    R4, R7, R8, 0, 4   # 0x2e12
-        ST_GLOBAL_IDX    R3, R7, R8, 0, 0   # 0x2e16
-        SHRI             R3, R7, 16   # 0x2e1a
-        ST_GLOBAL_IDX    R3, R2, R1, 0, 4   # 0x2e1e
-        SHLI             R3, R7, 16   # 0x2e22
-        C_OR             R3, R8   # 0x2e26
-        ST_GLOBAL_IDX    R3, R2, R1, 0, 0   # 0x2e28
-        C_MOV            R1, R5   # 0x2e2c
-        MOVI             R9, 1   # 0x2e2e
-        MOVI             R3, 0   # 0x2e32
-L2e36:  MOVI             R6, 0   # 0x2e36
-        MOVI             R2, 0   # 0x2e3a
-        MOVI             R4, 0   # 0x2e3e
-        MOVI             R5, 0   # 0x2e42
-        ST_LOCAL         R5, 96   # 0x2e46
-        ST_LOCAL         R5, 100   # 0x2e4a
-        ST_LOCAL         R9, 112   # 0x2e4e
-L2e52:  ST_LOCAL         R6, 104   # 0x2e52
-        SETP_LT_NPI      P0, R0, R9, 1   # 0x2e56
-        BRA_PRED         0, L2e96   # 0x2e5a
-        MOVI             R5, 0   # 0x2e5e
-        C_MOV            R6, R1   # 0x2e62
-        C_MOV            R7, R13   # 0x2e64
-L2e66:  LD_GLOBAL_IDX    R14, R6, R7, 0, 4   # 0x2e66
-        LD_GLOBAL_IDX    R7, R6, R7, 0, 0   # 0x2e6a
-        AND              R6, R14, R0, R0   # 0x2e6e
-        C_OR             R6, R7   # 0x2e72
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x2e74
-        BRA_PRED         4, L2ea0   # 0x2e78
-        SHRI             R6, R7, 16   # 0x2e7c
-        SHLI             R14, R14, 16   # 0x2e80
-        C_OR             R6, R14   # 0x2e84
-        C_AND            R7, R0   # 0x2e86
-        C_ADDI           R5, 1   # 0x2e88
-        SETP_EQ_NP       P0, R0, R9, R5   # 0x2e8a
-        BRA_PRED         4, L2e66   # 0x2e8e
-        C_MOV            R8, R9   # 0x2e92
-        C_BRA            L2eac   # 0x2e94
-L2e96:  MOVI             R8, 0   # 0x2e96
-        C_MOV            R6, R1   # 0x2e9a
-        C_MOV            R7, R13   # 0x2e9c
-        C_BRA            L2eac   # 0x2e9e
-L2ea0:  MOVI             R6, 0   # 0x2ea0
-        ADDI             R8, R5, 1   # 0x2ea4
-        MOVI             R7, 0   # 0x2ea8
-L2eac:  LD_LOCAL         R5, 104   # 0x2eac
-        C_ADDI           R5, 1   # 0x2eb0
-        ST_LOCAL         R5, 108   # 0x2eb2
-        C_MOV            R5, R1   # 0x2eb6
-        C_MOV            R14, R13   # 0x2eb8
-        C_MOV            R1, R6   # 0x2eba
-        C_MOV            R13, R7   # 0x2ebc
-L2ebe:  SETP_LT_NP       P0, R0, R3, R8   # 0x2ebe
-        BRA_PRED         0, L2ef4   # 0x2ec2
-        SHLI             R6, R1, 16   # 0x2ec6
-        AND              R7, R6, R13, R0   # 0x2eca
-        ADD              R10, R6, R13, R0   # 0x2ece
-        C_OR             R6, R13   # 0x2ed2
-        C_ANDN           R6, R10   # 0x2ed4
-        C_OR             R6, R7   # 0x2ed6
-        SHRI             R6, R6, 31   # 0x2ed8
-        SHRI             R7, R1, 16   # 0x2edc
-        C_ADD            R6, R7   # 0x2ee0
-        C_OR             R6, R10   # 0x2ee2
-        SETP_LT_NPI      P0, R0, R9, 1   # 0x2ee4
-        BRA_PRED         0, L304e   # 0x2ee8
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2eec
-        BRA_PRED         0, L304e   # 0x2ef0
-L2ef4:  SETP_NE_NPI      P0, R0, R8, 0   # 0x2ef4
-        BRA_PRED         4, L2fc2   # 0x2ef8
-        SETP_EQ_NPI      P0, R0, R9, 0   # 0x2efc
-        BRA_PRED         0, L2f9e   # 0x2f00
-        SHLI             R6, R1, 16   # 0x2f04
-        AND              R7, R6, R13, R0   # 0x2f08
-        ADD              R10, R6, R13, R0   # 0x2f0c
-        C_OR             R6, R13   # 0x2f10
-        C_ANDN           R6, R10   # 0x2f12
-        C_OR             R6, R7   # 0x2f14
-        SHRI             R6, R6, 31   # 0x2f16
-        SHRI             R7, R1, 16   # 0x2f1a
-        C_ADD            R6, R7   # 0x2f1e
-        C_OR             R6, R10   # 0x2f20
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x2f22
-        BRA_PRED         4, L2f9e   # 0x2f26
-        LD_GLOBAL_IDX    R6, R5, R14, 0, 8   # 0x2f2a
-        LD_GLOBAL_IDX    R7, R5, R14, 0, 12   # 0x2f2e
-        SHLI             R7, R7, 16   # 0x2f32
-        SHRI             R10, R6, 16   # 0x2f36
-        C_OR             R7, R10   # 0x2f3a
-        LD_GLOBAL_IDX    R10, R1, R13, 0, 8   # 0x2f3c
-        LD_GLOBAL_IDX    R11, R1, R13, 0, 12   # 0x2f40
-        C_AND            R6, R0   # 0x2f44
-        SZ_GLOBAL_LD_U8  R12, R7, R6, 0, 1   # 0x2f46
-        SZ_GLOBAL_ST_8   R12, R7, R6, 0, 0   # 0x2f4a
-        SHLI             R11, R11, 16   # 0x2f4e
-        SHRI             R12, R10, 16   # 0x2f52
-        C_OR             R11, R12   # 0x2f56
-        C_AND            R10, R0   # 0x2f58
-        SZ_GLOBAL_LD_U8  R12, R11, R10, 0, 1   # 0x2f5a
-        SZ_GLOBAL_ST_8   R12, R11, R10, 0, 0   # 0x2f5e
-        SZ_GLOBAL_LD_U16 R6, R7, R6, 0, 2   # 0x2f62
-        SZ_GLOBAL_LD_U16 R7, R11, R10, 0, 2   # 0x2f66
-        SHLI             R7, R7, 16   # 0x2f6a
-        SRAI             R7, R7, 16   # 0x2f6e
-        SHLI             R6, R6, 16   # 0x2f72
-        SRAI             R6, R6, 16   # 0x2f76
-        SETP_LT_NP       P0, R0, R7, R6   # 0x2f7a
-        BRA_PRED         4, L2f9e   # 0x2f7e
-        LD_GLOBAL_IDX    R6, R1, R13, 0, 0   # 0x2f82
-        LD_GLOBAL_IDX    R7, R1, R13, 0, 4   # 0x2f86
-        SHLI             R7, R7, 16   # 0x2f8a
-        SHRI             R10, R6, 16   # 0x2f8e
-        OR               R12, R7, R10, R0   # 0x2f92
-        C_MOV            R7, R13   # 0x2f96
-        AND              R13, R6, R0, R0   # 0x2f98
-        C_BRA            L2fe0   # 0x2f9c
-L2f9e:  LD_GLOBAL_IDX    R6, R5, R14, 0, 0   # 0x2f9e
-        LD_GLOBAL_IDX    R7, R5, R14, 0, 4   # 0x2fa2
-        SHLI             R7, R7, 16   # 0x2fa6
-        SHRI             R10, R6, 16   # 0x2faa
-        OR               R11, R7, R10, R0   # 0x2fae
-        AND              R10, R6, R0, R0   # 0x2fb2
-        ADDI             R8, R8, -1   # 0x2fb6
-        C_MOV            R12, R1   # 0x2fba
-        C_MOV            R6, R5   # 0x2fbc
-        C_MOV            R7, R14   # 0x2fbe
-        C_BRA            L2fea   # 0x2fc0
-L2fc2:  LD_GLOBAL_IDX    R6, R1, R13, 0, 0   # 0x2fc2
-        LD_GLOBAL_IDX    R7, R1, R13, 0, 4   # 0x2fc6
-        SHLI             R7, R7, 16   # 0x2fca
-        SHRI             R8, R6, 16   # 0x2fce
-        OR               R12, R7, R8, R0   # 0x2fd2
-        C_MOV            R7, R13   # 0x2fd6
-        AND              R13, R6, R0, R0   # 0x2fd8
-        MOVI             R8, 0   # 0x2fdc
-L2fe0:  ADDI             R9, R9, -1   # 0x2fe0
-        C_MOV            R11, R5   # 0x2fe4
-        C_MOV            R10, R14   # 0x2fe6
-        C_MOV            R6, R1   # 0x2fe8
-L2fea:  SHLI             R5, R2, 16   # 0x2fea
-        AND              R14, R5, R4, R0   # 0x2fee
-        ADD              R1, R5, R4, R0   # 0x2ff2
-        C_OR             R5, R4   # 0x2ff6
-        C_ANDN           R5, R1   # 0x2ff8
-        C_OR             R5, R14   # 0x2ffa
-        SHRI             R5, R5, 31   # 0x2ffc
-        SHRI             R14, R2, 16   # 0x3000
-        C_ADD            R5, R14   # 0x3004
-        C_OR             R1, R5   # 0x3006
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x3008
-        BRA_PRED         4, L301a   # 0x300c
-        ST_LOCAL         R6, 96   # 0x3010
-        ST_LOCAL         R7, 100   # 0x3014
-        C_BRA            L3040   # 0x3018
-L301a:  SHLI             R1, R6, 16   # 0x301a
-        ADD              R5, R1, R7, R0   # 0x301e
-        ST_GLOBAL_IDX    R5, R2, R4, 0, 0   # 0x3022
-        OR               R14, R1, R7, R0   # 0x3026
-        ANDN             R5, R14, R5, R0   # 0x302a
-        C_AND            R1, R7   # 0x302e
-        C_OR             R1, R5   # 0x3030
-        SHRI             R1, R1, 31   # 0x3032
-        SHRI             R5, R6, 16   # 0x3036
-        C_ADD            R1, R5   # 0x303a
-        ST_GLOBAL_IDX    R1, R2, R4, 0, 4   # 0x303c
-L3040:  C_MOV            R5, R11   # 0x3040
-        C_MOV            R14, R10   # 0x3042
-        C_MOV            R1, R12   # 0x3044
-        C_MOV            R2, R6   # 0x3046
-        C_MOV            R4, R7   # 0x3048
-        BRA              L2ebe   # 0x304a
-L304e:  SETP_EQ_NPI      P0, R0, R6, 0   # 0x304e
-        LD_LOCAL         R9, 112   # 0x3052
-        LD_LOCAL         R6, 108   # 0x3056
-        BRA_PRED         4, L2e52   # 0x305a
-        ST_GLOBAL_IDX    R3, R2, R4, 0, 4   # 0x305e
-        ST_GLOBAL_IDX    R3, R2, R4, 0, 0   # 0x3062
-        C_SHLI           R9, 1   # 0x3066
-        LD_LOCAL         R1, 104   # 0x3068
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x306c
-        LD_LOCAL         R4, 96   # 0x3070
-        C_MOV            R1, R4   # 0x3074
-        LD_LOCAL         R5, 100   # 0x3076
-        C_MOV            R13, R5   # 0x307a
-        BRA_PRED         0, L2e36   # 0x307c
-        LD_GLOBAL_IDX    R1, R4, R5, 0, 4   # 0x3080
-        LD_GLOBAL_IDX    R0, R4, R5, 0, 0   # 0x3084
-        MOVI             R7, 65535   # 0x3088
-        AND              R2, R1, R7, R0   # 0x308c
-        C_OR             R2, R0   # 0x3090
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x3092
-        BRA_PRED         0, L3102   # 0x3096
-        SHRI             R2, R0, 16   # 0x309a
-        SHLI             R1, R1, 16   # 0x309e
-        OR               R8, R1, R2, R0   # 0x30a2
-        AND              R9, R0, R7, R0   # 0x30a6
-        LD_GLOBAL_IDX    R0, R4, R5, 0, 8   # 0x30aa
-        LD_GLOBAL_IDX    R1, R4, R5, 0, 12   # 0x30ae
-        SHLI             R1, R1, 16   # 0x30b2
-        SHRI             R2, R0, 16   # 0x30b6
-        C_OR             R1, R2   # 0x30ba
-        C_AND            R0, R7   # 0x30bc
-        SZ_GLOBAL_LD_S16 R6, R1, R0, 0, 0   # 0x30be
-        LD_LOCAL         R1, 160   # 0x30c2
-L30c6:  AND              R2, R1, R7, R0   # 0x30c6
-        C_MOV            R1, R6   # 0x30ca
-        CALL             R14, 127676   # 0x30cc
-        MOVI             R15, 2   # 0x30d0
-        LD_GLOBAL        R15, R15, 24   # 0x30d4
-        SRD              R3, 3   # 0x30d8
-        C_ADD            R15, R3   # 0x30da
-        LD_GLOBAL_IDX    R0, R8, R9, 0, 4   # 0x30dc
-        LD_GLOBAL_IDX    R4, R8, R9, 0, 0   # 0x30e0
-        SHRI             R2, R4, 16   # 0x30e4
-        SHLI             R3, R0, 16   # 0x30e8
-        OR               R8, R3, R2, R0   # 0x30ec
-        C_AND            R0, R7   # 0x30f0
-        C_OR             R0, R4   # 0x30f2
-        AND              R9, R4, R7, R0   # 0x30f4
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x30f8
-        BRA_PRED         0, L30c6   # 0x30fc
-        C_BRA            L3106   # 0x3100
-L3102:  LD_LOCAL         R1, 160   # 0x3102
-L3106:  LD_LOCAL         R14, 168   # 0x3106
-        LD_LOCAL         R13, 196   # 0x310a
-        LD_LOCAL         R12, 192   # 0x310e
-        LD_LOCAL         R11, 188   # 0x3112
-        LD_LOCAL         R10, 184   # 0x3116
-        LD_LOCAL         R9, 180   # 0x311a
-        LD_LOCAL         R8, 176   # 0x311e
-        C_RET            224   # 0x3122
-        MOVI             R15, 2   # 0x3124
-        LD_GLOBAL        R15, R15, 24   # 0x3128
-        SRD              R14, 3   # 0x312c
-        C_ADD            R15, R14   # 0x312e
-        PMOV_IMM         P3, 1   # 0x3130
-        MOVI             R0, 2   # 0x3136
-        LD_GLOBAL_P      R1, 3, R0, 44   # 0x313a
-        SHFL_IDX         R1, 7, R1, 0   # 0x313e
-        ST_LOCAL         R1, 208   # 0x3142
-        LD_GLOBAL_P      R1, 3, R0, 40   # 0x3146
-        SHFL_IDX         R1, 7, R1, 0   # 0x314a
-        ST_LOCAL         R1, 204   # 0x314e
-        LD_GLOBAL_P      R1, 3, R0, 48   # 0x3152
-        SHFL_IDX         R1, 7, R1, 0   # 0x3156
-        MOVI             R4, 36   # 0x315a
-        ADDI_P           R2, 3, R4, 4   # 0x315e
-        SHFL_IDX         R2, 7, R2, 0   # 0x3162
-        MOVI             R3, 102   # 0x3166
-        SZ_GLOBAL_ST_16  R3, R15, R2, 0, 0   # 0x316a
-        ADDI_P           R2, 3, R4, 2   # 0x316e
-        SHFL_IDX         R2, 7, R2, 0   # 0x3172
-        MOVI             R3, 0   # 0x3176
-        SZ_GLOBAL_ST_16  R3, R15, R2, 0, 0   # 0x317a
-        MOVI             R2, 7   # 0x317e
-        ST_GLOBAL        R2, R15, 84   # 0x3182
-        ST_GLOBAL        R1, R15, 80   # 0x3186
-        SRD              R1, 0   # 0x318a
-        SZ_GLOBAL_ST_16  R1, R15, R4, 0, 0   # 0x318c
-        C_MOV            R4, R1   # 0x3190
-        ST_LOCAL         R4, 200   # 0x3192
-        MOVI             R1, 666   # 0x3196
-        ST_GLOBAL        R1, R15, 76   # 0x319a
-        LD_GLOBAL_P      R0, 3, R0, 24   # 0x319e
-        SRD              R1, 3   # 0x31a2
-        ADD_P            R1, 3, R0, R1, R0   # 0x31a4
-        SHFL_IDX         R1, 7, R1, 0   # 0x31a8
-        SHRI_P           R0, 3, R1, 16   # 0x31ac
-        SHFL_IDX         R0, 7, R0, 0   # 0x31b0
-        ST_GLOBAL        R0, R15, 72   # 0x31b4
-        ST_GLOBAL        R0, R15, 64   # 0x31b8
-        ST_GLOBAL        R0, R15, 56   # 0x31bc
-        ST_GLOBAL        R0, R15, 48   # 0x31c0
-        SHLI_P           R0, 3, R1, 16   # 0x31c4
-        C_MOV            R2, R1   # 0x31c8
-        ST_LOCAL         R2, 212   # 0x31ca
-        MOVI             R1, 64868   # 0x31ce
-        OR_P             R1, 3, R0, R1, R0   # 0x31d2
-        SHFL_IDX         R1, 7, R1, 0   # 0x31d6
-        ST_GLOBAL        R1, R15, 68   # 0x31da
-        MOVI             R1, 64202   # 0x31de
-        OR_P             R1, 3, R0, R1, R0   # 0x31e2
-        SHFL_IDX         R1, 7, R1, 0   # 0x31e6
-        ST_GLOBAL        R1, R15, 60   # 0x31ea
-        MOVI             R1, 63536   # 0x31ee
-        OR_P             R0, 3, R0, R1, R0   # 0x31f2
-        SHFL_IDX         R0, 7, R0, 0   # 0x31f6
-        ST_GLOBAL        R0, R15, 52   # 0x31fa
-        ST_GLOBAL        R0, R15, 44   # 0x31fe
-        MOVI             R1, 666   # 0x3202
-        MOVI             R3, 63536   # 0x3206
-        CALL             R14, 124665   # 0x320a
-        MOVI             R15, 2   # 0x320e
-        LD_GLOBAL        R15, R15, 24   # 0x3212
-        SRD              R3, 3   # 0x3216
-        C_ADD            R15, R3   # 0x3218
-        SHLI             R0, R1, 16   # 0x321a
-        ADD              R3, R0, R2, R0   # 0x321e
-        OR               R4, R0, R2, R0   # 0x3222
-        C_ANDN           R4, R3   # 0x3226
-        ST_GLOBAL        R3, R15, 92   # 0x3228
-        C_AND            R0, R2   # 0x322c
-        C_OR             R0, R4   # 0x322e
-        SHRI             R0, R0, 31   # 0x3230
-        SHRI             R1, R1, 16   # 0x3234
-        C_ADD            R0, R1   # 0x3238
-        ST_GLOBAL        R0, R15, 96   # 0x323a
-        LD_LOCAL         R0, 200   # 0x323e
-        SHLI             R0, R0, 16   # 0x3242
-        SRAI             R4, R0, 16   # 0x3246
-        MOVI             R0, 36   # 0x324a
-        ADDI             R6, R0, 64   # 0x324e
-        MOVI             R1, 666   # 0x3252
-        LD_LOCAL         R2, 212   # 0x3256
-        MOVI             R3, 64202   # 0x325a
-        C_MOV            R5, R15   # 0x325e
-        CALL             R14, 125595   # 0x3260
-        MOVI             R15, 2   # 0x3264
-        LD_GLOBAL        R15, R15, 24   # 0x3268
-        SRD              R3, 3   # 0x326c
-        C_ADD            R15, R3   # 0x326e
-        MOVI             R0, 36   # 0x3270
-        SZ_GLOBAL_LD_U16 R2, R15, R0, 0, 0   # 0x3274
-        MOVI             R1, 65535   # 0x3278
-        LD_GLOBAL        R0, R15, 68   # 0x327c
-        AND              R4, R0, R1, R0   # 0x3280
-        SHRI             R0, R0, 16   # 0x3284
-        LD_GLOBAL        R1, R15, 72   # 0x3288
-        SHLI             R1, R1, 16   # 0x328c
-        OR               R3, R1, R0, R0   # 0x3290
-        LD_GLOBAL        R1, R15, 76   # 0x3294
-        CALL             R14, 125889   # 0x3298
-        MOVI             R15, 2   # 0x329c
-        LD_GLOBAL        R15, R15, 24   # 0x32a0
-        SRD              R3, 3   # 0x32a4
-        C_ADD            R15, R3   # 0x32a6
-        MOVI             R5, 0   # 0x32a8
-        ST_GLOBAL        R5, R15, 136   # 0x32ac
-        ST_GLOBAL        R5, R15, 132   # 0x32b0
-        LD_GLOBAL        R0, R15, 80   # 0x32b4
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x32b8
-        MOVI             R2, 0   # 0x32bc
-        MOVI             R0, 0   # 0x32c0
-        MOVI             R1, 0   # 0x32c4
-        BRA_PRED         0, L33fe   # 0x32c8
-        MOVI             R8, 1   # 0x32cc
-        C_MOV            R1, R15   # 0x32d0
-        MOVI             R2, 36   # 0x32d2
-        MOVI             R3, 1   # 0x32d6
-        CALL             R14, 129083   # 0x32da
-        MOVI             R15, 2   # 0x32de
-        LD_GLOBAL        R15, R15, 24   # 0x32e2
-        SRD              R3, 3   # 0x32e6
-        C_ADD            R15, R3   # 0x32e8
-        MOVI             R11, 65535   # 0x32ea
-        C_AND            R1, R11   # 0x32ee
-        MOVI             R10, 36   # 0x32f0
-        ADDI             R9, R10, 96   # 0x32f4
-        SZ_GLOBAL_LD_U16 R2, R15, R9, 0, 0   # 0x32f8
-        CALL             R14, 128869   # 0x32fc
-        MOVI             R15, 2   # 0x3300
-        LD_GLOBAL        R15, R15, 24   # 0x3304
-        SRD              R3, 3   # 0x3308
-        C_ADD            R15, R3   # 0x330a
-        SZ_GLOBAL_ST_16  R1, R15, R9, 0, 0   # 0x330c
-        C_MOV            R1, R15   # 0x3310
-        MOVI             R2, 36   # 0x3312
-        MOVI             R3, 65535   # 0x3316
-        CALL             R14, 129051   # 0x331a
-        MOVI             R15, 2   # 0x331e
-        LD_GLOBAL        R15, R15, 24   # 0x3322
-        SRD              R3, 3   # 0x3326
-        C_ADD            R15, R3   # 0x3328
-        C_AND            R1, R11   # 0x332a
-        SZ_GLOBAL_LD_U16 R2, R15, R9, 0, 0   # 0x332c
-        CALL             R14, 128843   # 0x3330
-        MOVI             R15, 2   # 0x3334
-        LD_GLOBAL        R15, R15, 24   # 0x3338
-        SRD              R3, 3   # 0x333c
-        C_ADD            R15, R3   # 0x333e
-        C_MOV            R0, R1   # 0x3340
-        ADDI             R1, R10, 98   # 0x3342
-        SZ_GLOBAL_ST_16  R0, R15, R1, 0, 0   # 0x3346
-        SZ_GLOBAL_ST_16  R0, R15, R9, 0, 0   # 0x334a
-        LD_GLOBAL        R1, R15, 80   # 0x334e
-        SETP_LT_U_NPI    P0, R0, R1, 2   # 0x3352
-        C_MOV            R1, R0   # 0x3356
-        BRA_PRED         0, L33ea   # 0x3358
-        MOVI             R0, 36   # 0x335c
-        MOVI             R9, 65535   # 0x3360
-        ADDI             R10, R0, 96   # 0x3364
-L3368:  C_MOV            R1, R15   # 0x3368
-        MOVI             R2, 36   # 0x336a
-        MOVI             R3, 1   # 0x336e
-        CALL             R14, 129007   # 0x3372
-        MOVI             R15, 2   # 0x3376
-        LD_GLOBAL        R15, R15, 24   # 0x337a
-        SRD              R3, 3   # 0x337e
-        C_ADD            R15, R3   # 0x3380
-        C_AND            R1, R9   # 0x3382
-        SZ_GLOBAL_LD_U16 R2, R15, R10, 0, 0   # 0x3384
-        CALL             R14, 128799   # 0x3388
-        MOVI             R15, 2   # 0x338c
-        LD_GLOBAL        R15, R15, 24   # 0x3390
-        SRD              R3, 3   # 0x3394
-        C_ADD            R15, R3   # 0x3396
-        SZ_GLOBAL_ST_16  R1, R15, R10, 0, 0   # 0x3398
-        C_MOV            R1, R15   # 0x339c
-        MOVI             R2, 36   # 0x339e
-        MOVI             R3, 65535   # 0x33a2
-        CALL             R14, 128981   # 0x33a6
-        MOVI             R15, 2   # 0x33aa
-        LD_GLOBAL        R15, R15, 24   # 0x33ae
-        SRD              R3, 3   # 0x33b2
-        C_ADD            R15, R3   # 0x33b4
-        C_AND            R1, R9   # 0x33b6
-        SZ_GLOBAL_LD_U16 R2, R15, R10, 0, 0   # 0x33b8
-        CALL             R14, 128773   # 0x33bc
-        MOVI             R15, 2   # 0x33c0
-        LD_GLOBAL        R15, R15, 24   # 0x33c4
-        SRD              R3, 3   # 0x33c8
-        C_ADD            R15, R3   # 0x33ca
-        SZ_GLOBAL_ST_16  R1, R15, R10, 0, 0   # 0x33cc
-        C_ADDI           R8, 1   # 0x33d0
-        LD_GLOBAL        R0, R15, 80   # 0x33d2
-        SETP_LT_U_NP     P0, R0, R8, R0   # 0x33d6
-        BRA_PRED         0, L3368   # 0x33da
-        MOVI             R0, 36   # 0x33de
-        ADDI             R0, R0, 98   # 0x33e2
-        SZ_GLOBAL_LD_U16 R0, R15, R0, 0, 0   # 0x33e6
-L33ea:  MOVI             R2, 36   # 0x33ea
-        ADDI             R3, R2, 102   # 0x33ee
-        SZ_GLOBAL_LD_U16 R5, R15, R3, 0, 0   # 0x33f2
-        ADDI             R2, R2, 100   # 0x33f6
-        SZ_GLOBAL_LD_U16 R2, R15, R2, 0, 0   # 0x33fa
-L33fe:  LD_LOCAL         R4, 200   # 0x33fe
-        C_SHLI           R4, 3   # 0x3402
-        LD_LOCAL         R3, 208   # 0x3404
-        C_ADD            R3, R4   # 0x3408
-        LD_LOCAL         R4, 204   # 0x340a
-        SZ_GLOBAL_ST_16  R1, R4, R3, 0, 0   # 0x340e
-        ADDI             R1, R3, 2   # 0x3412
-        SZ_GLOBAL_ST_16  R0, R4, R1, 0, 0   # 0x3416
-        ADDI             R0, R3, 4   # 0x341a
-        SZ_GLOBAL_ST_16  R2, R4, R0, 0, 0   # 0x341e
-        ADDI             R0, R3, 6   # 0x3422
-        SZ_GLOBAL_ST_16  R5, R4, R0, 0, 0   # 0x3426
-        C_EXIT           0   # 0x342a
+        BRA_PRED         4, L123c   # 0x1236
+L123a:  C_BRA            L11de   # 0x123a
+L123c:  SZ_GLOBAL_LD_U8  R11, R2, R3, 0, 0   # 0x123c
+L1240:  SETP_EQ_NPI      P0, R0, R11, 0   # 0x1240
+        BRA_PRED         0, L144a   # 0x1244
+        MOVI             R9, 0   # 0x1248
+        MOVI             R4, 3   # 0x124c
+        MOVI             R1, 5   # 0x1250
+        C_MOV            R13, R3   # 0x1254
+L1256:  ANDI             R14, R11, 255   # 0x1256
+        SETP_NE_NPI      P0, R0, R14, 44   # 0x125a
+        ADDI             R8, R13, 1   # 0x125e
+        BRA_PRED         4, L142a   # 0x1262
+        SETP_LT_NP       P0, R0, R4, R9   # 0x1266
+        BRA_PRED         4, L129a   # 0x126a
+        SETP_LT_NP       P0, R0, R1, R9   # 0x126e
+        BRA_PRED         0, L12ca   # 0x1272
+        SETP_EQ_NPI      P0, R0, R9, 4   # 0x1276
+        BRA_PRED         0, L133e   # 0x127a
+        SETP_EQ_NPI      P0, R0, R9, 5   # 0x127e
+        BRA_PRED         4, L1416   # 0x1282
+        ANDI             R14, R11, 223   # 0x1286
+        SETP_NE_NPI      P0, R0, R14, 69   # 0x128a
+        BRA_PRED         0, L13b6   # 0x128e
+        MOVI             R9, 3   # 0x1292
+        BRA              L13d2   # 0x1296
+L129a:  SETP_EQ_NPI      P0, R0, R9, 0   # 0x129a
+        BRA_PRED         0, L1304   # 0x129e
+        SETP_EQ_NPI      P0, R0, R9, 2   # 0x12a2
+        BRA_PRED         0, L136c   # 0x12a6
+        SETP_EQ_NPI      P0, R0, R9, 3   # 0x12aa
+        BRA_PRED         4, L1416   # 0x12ae
+        SETP_EQ_NPI      P0, R0, R14, 45   # 0x12b2
+        BRA_PRED         0, L12c2   # 0x12b6
+        SETP_NE_NPI      P0, R0, R14, 43   # 0x12ba
+        BRA_PRED         0, L13ee   # 0x12be
+L12c2:  MOVI             R9, 6   # 0x12c2
+        BRA              L13f2   # 0x12c6
+L12ca:  SETP_EQ_NPI      P0, R0, R9, 6   # 0x12ca
+        BRA_PRED         0, L134c   # 0x12ce
+        SETP_EQ_NPI      P0, R0, R9, 7   # 0x12d2
+        BRA_PRED         4, L1416   # 0x12d6
+        ADDI             R14, R11, -58   # 0x12da
+        ANDI             R14, R14, 255   # 0x12de
+        MOVI             R9, 245   # 0x12e2
+        SETP_LT_U_NP     P0, R0, R9, R14   # 0x12e6
+        MOVI             R9, 7   # 0x12ea
+        BRA_PRED         0, L1416   # 0x12ee
+        MOVI             R9, 1   # 0x12f2
+        LD_LOCAL         R14, 32   # 0x12f6
+        C_ADDI           R14, 1   # 0x12fa
+        ST_LOCAL         R14, 32   # 0x12fc
+        BRA              L1416   # 0x1300
+L1304:  ADDI             R9, R11, -58   # 0x1304
+        ANDI             R9, R9, 255   # 0x1308
+        MOVI             R10, 245   # 0x130c
+        SETP_LT_U_NP     P0, R0, R10, R9   # 0x1310
+        MOVI             R9, 4   # 0x1314
+        BRA_PRED         0, L140c   # 0x1318
+        MOVI             R9, 2   # 0x131c
+        SETP_EQ_NPI      P0, R0, R14, 43   # 0x1320
+        BRA_PRED         0, L140c   # 0x1324
+        SETP_EQ_NPI      P0, R0, R14, 45   # 0x1328
+        BRA_PRED         0, L140c   # 0x132c
+        SETP_NE_NPI      P0, R0, R14, 46   # 0x1330
+        BRA_PRED         0, L13fe   # 0x1334
+        MOVI             R9, 5   # 0x1338
+        C_BRA            L140c   # 0x133c
+L133e:  SETP_NE_NPI      P0, R0, R14, 46   # 0x133e
+        BRA_PRED         0, L138e   # 0x1342
+        MOVI             R9, 5   # 0x1346
+        C_BRA            L13aa   # 0x134a
+L134c:  ADDI             R14, R11, -58   # 0x134c
+        ANDI             R14, R14, 255   # 0x1350
+        MOVI             R9, 246   # 0x1354
+        SETP_LT_U_NP     P0, R0, R14, R9   # 0x1358
+        MOVI             R14, 1   # 0x135c
+        MOVI             R9, 7   # 0x1360
+        SEL              R9, 0, R14, R9, R0   # 0x1364
+        C_ADDI           R7, 1   # 0x1368
+        C_BRA            L1416   # 0x136a
+L136c:  ADDI             R9, R11, -58   # 0x136c
+        ANDI             R9, R9, 255   # 0x1370
+        MOVI             R10, 246   # 0x1374
+        SETP_LT_U_NP     P0, R0, R9, R10   # 0x1378
+        BRA_PRED         4, L13de   # 0x137c
+        SETP_EQ_NPI      P0, R0, R14, 46   # 0x1380
+        MOVI             R14, 1   # 0x1384
+        SEL              R9, 0, R1, R14, R0   # 0x1388
+        C_BRA            L13e2   # 0x138c
+L138e:  ADDI             R14, R11, -58   # 0x138e
+        ANDI             R14, R14, 255   # 0x1392
+        MOVI             R9, 245   # 0x1396
+        SETP_LT_U_NP     P0, R0, R9, R14   # 0x139a
+        MOVI             R9, 4   # 0x139e
+        BRA_PRED         0, L1416   # 0x13a2
+        MOVI             R9, 1   # 0x13a6
+L13aa:  LD_LOCAL         R14, 24   # 0x13aa
+        C_ADDI           R14, 1   # 0x13ae
+        ST_LOCAL         R14, 24   # 0x13b0
+        C_BRA            L1416   # 0x13b4
+L13b6:  ADDI             R14, R11, -58   # 0x13b6
+        ANDI             R14, R14, 255   # 0x13ba
+        MOVI             R9, 245   # 0x13be
+        SETP_LT_U_NP     P0, R0, R9, R14   # 0x13c2
+        MOVI             R9, 5   # 0x13c6
+        BRA_PRED         0, L1416   # 0x13ca
+        MOVI             R9, 1   # 0x13ce
+L13d2:  LD_LOCAL         R14, 20   # 0x13d2
+        C_ADDI           R14, 1   # 0x13d6
+        ST_LOCAL         R14, 20   # 0x13d8
+        C_BRA            L1416   # 0x13dc
+L13de:  MOVI             R9, 4   # 0x13de
+L13e2:  LD_LOCAL         R14, 12   # 0x13e2
+        C_ADDI           R14, 1   # 0x13e6
+        ST_LOCAL         R14, 12   # 0x13e8
+        C_BRA            L1416   # 0x13ec
+L13ee:  MOVI             R9, 1   # 0x13ee
+L13f2:  LD_LOCAL         R14, 16   # 0x13f2
+        C_ADDI           R14, 1   # 0x13f6
+        ST_LOCAL         R14, 16   # 0x13f8
+        C_BRA            L1416   # 0x13fc
+L13fe:  MOVI             R9, 1   # 0x13fe
+        LD_LOCAL         R14, 32   # 0x1402
+        C_ADDI           R14, 1   # 0x1406
+        ST_LOCAL         R14, 32   # 0x1408
+L140c:  LD_LOCAL         R14, 28   # 0x140c
+        C_ADDI           R14, 1   # 0x1410
+        ST_LOCAL         R14, 28   # 0x1412
+L1416:  SZ_GLOBAL_LD_U8  R11, R2, R13, 0, 1   # 0x1416
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x141a
+        BRA_PRED         0, L142a   # 0x141e
+        SETP_EQ_NPI      P0, R0, R9, 1   # 0x1422
+        BRA_PRED         4, L1444   # 0x1426
+L142a:  LD_GLOBAL_IDX    R14, R15, R9, 1, 0   # 0x142a
+        C_ADDI           R14, 1   # 0x142e
+        ST_GLOBAL_IDX    R14, R15, R9, 1, 0   # 0x1430
+        SZ_GLOBAL_LD_U8  R11, R2, R8, 0, 0   # 0x1434
+        MOVI             R9, 0   # 0x1438
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x143c
+        BRA_PRED         0, L144a   # 0x1440
+L1444:  C_MOV            R13, R8   # 0x1444
+        BRA              L1256   # 0x1446
+L144a:  LD_LOCAL         R1, 36   # 0x144a
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x144e
+        BRA_PRED         0, L14c8   # 0x1452
+        ADD              R14, R3, R0, R0   # 0x1456
+        LD_LOCAL         R1, 40   # 0x145a
+        SRAI             R1, R1, 16   # 0x145e
+        ADD              R4, R1, R0, R0   # 0x1462
+        C_ADD            R14, R1   # 0x1466
+        C_NOT            R14, R14   # 0x1468
+L146a:  SZ_GLOBAL_LD_U8  R8, R2, R3, 0, 0   # 0x146a
+        SETP_EQ_NPI      P0, R0, R8, 44   # 0x146e
+        BRA_PRED         0, L147c   # 0x1472
+        C_XOR            R8, R5   # 0x1476
+        SZ_GLOBAL_ST_8   R8, R2, R3, 0, 0   # 0x1478
+L147c:  ADD              R8, R1, R3, R0   # 0x147c
+        OR               R9, R0, R8, R0   # 0x1480
+        C_AND            R9, R14   # 0x1484
+        AND              R10, R0, R8, R0   # 0x1486
+        C_OR             R9, R10   # 0x148a
+        C_ADD            R3, R4   # 0x148c
+        ADD              R10, R0, R6, R0   # 0x148e
+        SETP_LT_U_NP     P0, R0, R3, R10   # 0x1492
+        OR               R3, R0, R6, R0   # 0x1496
+        C_ANDN           R3, R10   # 0x149a
+        AND              R10, R0, R6, R0   # 0x149c
+        C_OR             R3, R10   # 0x14a0
+        SHRI             R3, R3, 31   # 0x14a2
+        SHRI             R9, R9, 31   # 0x14a6
+        SETP_EQ_NP       P1, R0, R9, R3   # 0x14aa
+        C_ADD            R3, R12   # 0x14ae
+        C_ADD            R9, R12   # 0x14b0
+        SETP_LT_U_NP     P2, R0, R9, R3   # 0x14b2
+        C_SUB            R14, R1   # 0x14b6
+        C_MOV            R3, R8   # 0x14b8
+        BRA_PRED         2, L14c6   # 0x14ba
+        PAND             P0, 1, 0   # 0x14be
+        C_MOV            R3, R8   # 0x14c0
+        BRA_PRED         4, L14c8   # 0x14c2
+L14c6:  C_BRA            L146a   # 0x14c6
+L14c8:  MOVI             R0, 65535   # 0x14c8
+        LD_LOCAL         R1, 48   # 0x14cc
+        AND              R2, R1, R0, R0   # 0x14d0
+        C_LD_GLOBAL      R1, R15   # 0x14d4
+        CALL             R14, 129922   # 0x14d6
+        MOVI             R15, 2   # 0x14da
+        LD_GLOBAL        R15, R15, 24   # 0x14de
+        SRD              R3, 3   # 0x14e2
+        C_ADD            R15, R3   # 0x14e4
+        C_MOV            R2, R1   # 0x14e6
+        LD_LOCAL         R1, 28   # 0x14e8
+        CALL             R14, 129911   # 0x14ec
+        MOVI             R15, 2   # 0x14f0
+        LD_GLOBAL        R15, R15, 24   # 0x14f4
+        SRD              R3, 3   # 0x14f8
+        C_ADD            R15, R3   # 0x14fa
+        C_MOV            R2, R1   # 0x14fc
+        LD_GLOBAL        R1, R15, 4   # 0x14fe
+        CALL             R14, 129900   # 0x1502
+        MOVI             R15, 2   # 0x1506
+        LD_GLOBAL        R15, R15, 24   # 0x150a
+        SRD              R3, 3   # 0x150e
+        C_ADD            R15, R3   # 0x1510
+        C_MOV            R2, R1   # 0x1512
+        LD_LOCAL         R1, 32   # 0x1514
+        CALL             R14, 129889   # 0x1518
+        MOVI             R15, 2   # 0x151c
+        LD_GLOBAL        R15, R15, 24   # 0x1520
+        SRD              R3, 3   # 0x1524
+        C_ADD            R15, R3   # 0x1526
+        C_MOV            R2, R1   # 0x1528
+        LD_GLOBAL        R1, R15, 8   # 0x152a
+        CALL             R14, 129878   # 0x152e
+        MOVI             R15, 2   # 0x1532
+        LD_GLOBAL        R15, R15, 24   # 0x1536
+        SRD              R3, 3   # 0x153a
+        C_ADD            R15, R3   # 0x153c
+        C_MOV            R2, R1   # 0x153e
+        LD_LOCAL         R1, 12   # 0x1540
+        CALL             R14, 129867   # 0x1544
+        MOVI             R15, 2   # 0x1548
+        LD_GLOBAL        R15, R15, 24   # 0x154c
+        SRD              R3, 3   # 0x1550
+        C_ADD            R15, R3   # 0x1552
+        C_MOV            R2, R1   # 0x1554
+        LD_GLOBAL        R1, R15, 12   # 0x1556
+        CALL             R14, 129856   # 0x155a
+        MOVI             R15, 2   # 0x155e
+        LD_GLOBAL        R15, R15, 24   # 0x1562
+        SRD              R3, 3   # 0x1566
+        C_ADD            R15, R3   # 0x1568
+        C_MOV            R2, R1   # 0x156a
+        LD_LOCAL         R1, 16   # 0x156c
+        CALL             R14, 129845   # 0x1570
+        MOVI             R15, 2   # 0x1574
+        LD_GLOBAL        R15, R15, 24   # 0x1578
+        SRD              R3, 3   # 0x157c
+        C_ADD            R15, R3   # 0x157e
+        C_MOV            R2, R1   # 0x1580
+        LD_GLOBAL        R1, R15, 16   # 0x1582
+        CALL             R14, 129834   # 0x1586
+        MOVI             R15, 2   # 0x158a
+        LD_GLOBAL        R15, R15, 24   # 0x158e
+        SRD              R3, 3   # 0x1592
+        C_ADD            R15, R3   # 0x1594
+        C_MOV            R2, R1   # 0x1596
+        LD_LOCAL         R1, 24   # 0x1598
+        CALL             R14, 129823   # 0x159c
+        MOVI             R15, 2   # 0x15a0
+        LD_GLOBAL        R15, R15, 24   # 0x15a4
+        SRD              R3, 3   # 0x15a8
+        C_ADD            R15, R3   # 0x15aa
+        C_MOV            R2, R1   # 0x15ac
+        LD_GLOBAL        R1, R15, 20   # 0x15ae
+        CALL             R14, 129812   # 0x15b2
+        MOVI             R15, 2   # 0x15b6
+        LD_GLOBAL        R15, R15, 24   # 0x15ba
+        SRD              R3, 3   # 0x15be
+        C_ADD            R15, R3   # 0x15c0
+        C_MOV            R2, R1   # 0x15c2
+        LD_LOCAL         R1, 20   # 0x15c4
+        CALL             R14, 129801   # 0x15c8
+        MOVI             R15, 2   # 0x15cc
+        LD_GLOBAL        R15, R15, 24   # 0x15d0
+        SRD              R3, 3   # 0x15d4
+        C_ADD            R15, R3   # 0x15d6
+        C_MOV            R2, R1   # 0x15d8
+        LD_GLOBAL        R1, R15, 24   # 0x15da
+        CALL             R14, 129790   # 0x15de
+        MOVI             R15, 2   # 0x15e2
+        LD_GLOBAL        R15, R15, 24   # 0x15e6
+        SRD              R3, 3   # 0x15ea
+        C_ADD            R15, R3   # 0x15ec
+        C_MOV            R2, R1   # 0x15ee
+        C_MOV            R1, R7   # 0x15f0
+        CALL             R14, 129780   # 0x15f2
+        MOVI             R15, 2   # 0x15f6
+        LD_GLOBAL        R15, R15, 24   # 0x15fa
+        SRD              R3, 3   # 0x15fe
+        C_ADD            R15, R3   # 0x1600
+        C_MOV            R2, R1   # 0x1602
+        LD_GLOBAL        R1, R15, 28   # 0x1604
+        CALL             R14, 129769   # 0x1608
+        MOVI             R15, 2   # 0x160c
+        LD_GLOBAL        R15, R15, 24   # 0x1610
+        SRD              R3, 3   # 0x1614
+        C_ADD            R15, R3   # 0x1616
+        C_MOV            R2, R1   # 0x1618
+        MOVI             R1, 0   # 0x161a
+        CALL             R14, 129758   # 0x161e
+        MOVI             R15, 2   # 0x1622
+        LD_GLOBAL        R15, R15, 24   # 0x1626
+        SRD              R3, 3   # 0x162a
+        C_ADD            R15, R3   # 0x162c
+        LD_LOCAL         R14, 44   # 0x162e
+        LD_LOCAL         R13, 72   # 0x1632
+        LD_LOCAL         R12, 68   # 0x1636
+        LD_LOCAL         R11, 64   # 0x163a
+        LD_LOCAL         R10, 60   # 0x163e
+        LD_LOCAL         R9, 56   # 0x1642
+        LD_LOCAL         R8, 52   # 0x1646
+        C_RET            224   # 0x164a
+        XOR              R0, R2, R1, R0   # 0x164c
+        C_ANDI           R0, 1   # 0x1650
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x1652
+        C_SHRI           R2, 1   # 0x1656
+        MOVI48           R3, 4294942721   # 0x1658
+        XOR              R0, R2, R3, R0   # 0x165e
+        MOV_P            R2, 0, R0, R0, R0   # 0x1662
+        SHRI             R0, R1, 1   # 0x1666
+        C_XOR            R0, R2   # 0x166a
+        C_ANDI           R0, 1   # 0x166c
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x166e
+        C_SHRI           R2, 1   # 0x1672
+        MOVI             R0, 32767   # 0x1674
+        C_AND            R2, R0   # 0x1678
+        XOR              R4, R2, R3, R0   # 0x167a
+        MOV_P            R2, 0, R4, R0, R0   # 0x167e
+        SHRI             R4, R1, 2   # 0x1682
+        C_XOR            R4, R2   # 0x1686
+        C_ANDI           R4, 1   # 0x1688
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x168a
+        C_SHRI           R2, 1   # 0x168e
+        C_AND            R2, R0   # 0x1690
+        XOR              R4, R2, R3, R0   # 0x1692
+        MOV_P            R2, 0, R4, R0, R0   # 0x1696
+        SHRI             R4, R1, 3   # 0x169a
+        C_XOR            R4, R2   # 0x169e
+        C_ANDI           R4, 1   # 0x16a0
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x16a2
+        C_SHRI           R2, 1   # 0x16a6
+        C_AND            R2, R0   # 0x16a8
+        XOR              R4, R2, R3, R0   # 0x16aa
+        MOV_P            R2, 0, R4, R0, R0   # 0x16ae
+        SHRI             R4, R1, 4   # 0x16b2
+        C_XOR            R4, R2   # 0x16b6
+        C_ANDI           R4, 1   # 0x16b8
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x16ba
+        C_SHRI           R2, 1   # 0x16be
+        C_AND            R2, R0   # 0x16c0
+        XOR              R4, R2, R3, R0   # 0x16c2
+        MOV_P            R2, 0, R4, R0, R0   # 0x16c6
+        SHRI             R4, R1, 5   # 0x16ca
+        C_XOR            R4, R2   # 0x16ce
+        C_ANDI           R4, 1   # 0x16d0
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x16d2
+        C_SHRI           R2, 1   # 0x16d6
+        C_AND            R2, R0   # 0x16d8
+        XOR              R4, R2, R3, R0   # 0x16da
+        MOV_P            R2, 0, R4, R0, R0   # 0x16de
+        SHRI             R4, R1, 6   # 0x16e2
+        C_XOR            R4, R2   # 0x16e6
+        C_ANDI           R4, 1   # 0x16e8
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x16ea
+        C_SHRI           R2, 1   # 0x16ee
+        C_AND            R2, R0   # 0x16f0
+        XOR              R4, R2, R3, R0   # 0x16f2
+        MOV_P            R2, 0, R4, R0, R0   # 0x16f6
+        ANDI             R4, R1, 128   # 0x16fa
+        C_SHRI           R4, 7   # 0x16fe
+        ANDI             R5, R2, 1   # 0x1700
+        SETP_EQ_NP       P0, R0, R4, R5   # 0x1704
+        C_SHRI           R2, 1   # 0x1708
+        C_AND            R2, R0   # 0x170a
+        XOR              R4, R2, R3, R0   # 0x170c
+        MOV_P            R4, 0, R2, R0, R0   # 0x1710
+        SHRI             R2, R1, 8   # 0x1714
+        C_XOR            R2, R4   # 0x1718
+        C_ANDI           R2, 1   # 0x171a
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x171c
+        C_SHRI           R4, 1   # 0x1720
+        AND              R2, R4, R0, R0   # 0x1722
+        XOR              R4, R2, R3, R0   # 0x1726
+        MOV_P            R2, 0, R4, R0, R0   # 0x172a
+        SHRI             R4, R1, 9   # 0x172e
+        C_XOR            R4, R2   # 0x1732
+        C_ANDI           R4, 1   # 0x1734
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x1736
+        C_SHRI           R2, 1   # 0x173a
+        C_AND            R2, R0   # 0x173c
+        XOR              R4, R2, R3, R0   # 0x173e
+        MOV_P            R2, 0, R4, R0, R0   # 0x1742
+        SHRI             R4, R1, 10   # 0x1746
+        C_XOR            R4, R2   # 0x174a
+        C_ANDI           R4, 1   # 0x174c
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x174e
+        C_SHRI           R2, 1   # 0x1752
+        C_AND            R2, R0   # 0x1754
+        XOR              R4, R2, R3, R0   # 0x1756
+        MOV_P            R2, 0, R4, R0, R0   # 0x175a
+        SHRI             R4, R1, 11   # 0x175e
+        C_XOR            R4, R2   # 0x1762
+        C_ANDI           R4, 1   # 0x1764
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x1766
+        C_SHRI           R2, 1   # 0x176a
+        C_AND            R2, R0   # 0x176c
+        XOR              R4, R2, R3, R0   # 0x176e
+        MOV_P            R2, 0, R4, R0, R0   # 0x1772
+        SHRI             R4, R1, 12   # 0x1776
+        C_XOR            R4, R2   # 0x177a
+        C_ANDI           R4, 1   # 0x177c
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x177e
+        C_SHRI           R2, 1   # 0x1782
+        C_AND            R2, R0   # 0x1784
+        XOR              R4, R2, R3, R0   # 0x1786
+        MOV_P            R2, 0, R4, R0, R0   # 0x178a
+        SHRI             R4, R1, 13   # 0x178e
+        C_XOR            R4, R2   # 0x1792
+        C_ANDI           R4, 1   # 0x1794
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x1796
+        C_SHRI           R2, 1   # 0x179a
+        C_AND            R2, R0   # 0x179c
+        XOR              R4, R2, R3, R0   # 0x179e
+        MOV_P            R2, 0, R4, R0, R0   # 0x17a2
+        SHRI             R4, R1, 14   # 0x17a6
+        C_XOR            R4, R2   # 0x17aa
+        C_SHRI           R2, 1   # 0x17ac
+        C_AND            R2, R0   # 0x17ae
+        C_XOR            R3, R2   # 0x17b0
+        C_ANDI           R4, 1   # 0x17b2
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x17b4
+        MOV_P            R2, 0, R3, R0, R0   # 0x17b8
+        MOVI             R3, 32768   # 0x17bc
+        C_AND            R1, R3   # 0x17c0
+        C_SHRI           R1, 15   # 0x17c2
+        ANDI             R3, R2, 1   # 0x17c4
+        SETP_EQ_NP       P0, R0, R1, R3   # 0x17c8
+        C_SHRI           R2, 1   # 0x17cc
+        C_AND            R0, R2   # 0x17ce
+        MOVI             R1, 40961   # 0x17d0
+        C_XOR            R1, R0   # 0x17d4
+        MOV_P            R1, 0, R0, R0, R0   # 0x17d6
+        C_RET            224   # 0x17da
+        ST_LOCAL         R8, 72   # 0x17dc
+        ST_LOCAL         R9, 76   # 0x17e0
+        ST_LOCAL         R10, 80   # 0x17e4
+        ST_LOCAL         R11, 84   # 0x17e8
+        ST_LOCAL         R12, 88   # 0x17ec
+        ST_LOCAL         R13, 92   # 0x17f0
+        ST_LOCAL         R14, 56   # 0x17f4
+        ST_LOCAL         R4, 60   # 0x17f8
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 20   # 0x17fc
+        SHLI             R0, R0, 16   # 0x1800
+        ST_LOCAL         R0, 40   # 0x1804
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 16   # 0x1808
+        ST_LOCAL         R0, 44   # 0x180c
+        SHRI             R0, R0, 16   # 0x1810
+        ST_LOCAL         R0, 68   # 0x1814
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 12   # 0x1818
+        SHLI             R0, R0, 16   # 0x181c
+        LD_GLOBAL_IDX    R7, R1, R2, 0, 8   # 0x1820
+        SHRI             R4, R7, 16   # 0x1824
+        C_OR             R0, R4   # 0x1828
+        LD_GLOBAL_IDX    R4, R1, R2, 0, 28   # 0x182a
+        SHLI             R4, R4, 16   # 0x182e
+        LD_GLOBAL_IDX    R5, R1, R2, 0, 24   # 0x1832
+        SHRI             R6, R5, 16   # 0x1836
+        OR               R8, R4, R6, R0   # 0x183a
+        MOVI             R6, 65535   # 0x183e
+        AND              R4, R7, R6, R0   # 0x1842
+        C_AND            R5, R6   # 0x1846
+        ST_LOCAL         R5, 16   # 0x1848
+        LD_GLOBAL_IDX    R1, R1, R2, 0, 0   # 0x184c
+        ST_LOCAL         R3, 48   # 0x1850
+        ORI              R2, R3, -4096   # 0x1854
+        ST_LOCAL         R2, 28   # 0x1858
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x185c
+        ANDI             R10, R1, -2   # 0x1860
+        ANDI             R2, R1, 1   # 0x1864
+        ST_LOCAL         R2, 24   # 0x1868
+        ADDI             R2, R1, -1   # 0x186c
+        ST_LOCAL         R2, 20   # 0x1870
+        ANDI             R2, R1, -4   # 0x1874
+        ST_LOCAL         R2, 52   # 0x1878
+        MOVI             R9, 0   # 0x187c
+        BRA_PRED         0, L1ae6   # 0x1880
+        ANDI             R2, R1, 3   # 0x1884
+        MOVI             R5, 0   # 0x1888
+        MOVI             R6, 0   # 0x188c
+        LD_LOCAL         R7, 48   # 0x1890
+        LD_LOCAL         R14, 52   # 0x1894
+L1898:  LD_LOCAL         R3, 20   # 0x1898
+        SETP_LT_U_NPI    P0, R0, R3, 3   # 0x189c
+        MOVI             R3, 0   # 0x18a0
+        BRA_PRED         0, L18ec   # 0x18a4
+L18a8:  ADD              R15, R5, R3, R0   # 0x18a8
+        C_SHLI           R15, 1   # 0x18ac
+        C_ADD            R15, R4   # 0x18ae
+        SZ_GLOBAL_LD_U16 R9, R0, R15, 0, 0   # 0x18b0
+        C_ADD            R9, R7   # 0x18b4
+        SZ_GLOBAL_ST_16  R9, R0, R15, 0, 0   # 0x18b6
+        ADDI             R9, R15, 2   # 0x18ba
+        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18be
+        C_ADD            R11, R7   # 0x18c2
+        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x18c4
+        ADDI             R9, R15, 4   # 0x18c8
+        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18cc
+        C_ADD            R11, R7   # 0x18d0
+        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x18d2
+        C_ADDI           R15, 6   # 0x18d6
+        SZ_GLOBAL_LD_U16 R9, R0, R15, 0, 0   # 0x18d8
+        C_ADD            R9, R7   # 0x18dc
+        SZ_GLOBAL_ST_16  R9, R0, R15, 0, 0   # 0x18de
+        C_ADDI           R3, 4   # 0x18e2
+        SETP_NE_NP       P0, R0, R14, R3   # 0x18e4
+        BRA_PRED         0, L18a8   # 0x18e8
+L18ec:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x18ec
+        BRA_PRED         0, L1916   # 0x18f0
+        C_ADD            R3, R5   # 0x18f4
+        C_MOV            R15, R2   # 0x18f6
+L18f8:  SHLI             R9, R3, 1   # 0x18f8
+        C_ADD            R9, R4   # 0x18fc
+        SZ_GLOBAL_LD_U16 R11, R0, R9, 0, 0   # 0x18fe
+        C_ADD            R11, R7   # 0x1902
+        SZ_GLOBAL_ST_16  R11, R0, R9, 0, 0   # 0x1904
+        C_ADDI           R3, 1   # 0x1908
+        ADDI             R15, R15, -1   # 0x190a
+        SETP_NE_NPI      P0, R0, R15, 0   # 0x190e
+        BRA_PRED         0, L18f8   # 0x1912
+L1916:  C_ADD            R5, R1   # 0x1916
+        C_ADDI           R6, 1   # 0x1918
+        SETP_NE_NP       P0, R0, R6, R1   # 0x191a
+        BRA_PRED         0, L1898   # 0x191e
+        MOVI             R5, 0   # 0x1922
+        SHLI             R3, R7, 16   # 0x1926
+        SRAI             R15, R3, 16   # 0x192a
+        MOVI             R11, 0   # 0x192e
+        LD_LOCAL         R7, 16   # 0x1932
+L1936:  LD_LOCAL         R3, 20   # 0x1936
+        SETP_LT_U_NPI    P0, R0, R3, 3   # 0x193a
+        MOVI             R6, 0   # 0x193e
+        BRA_PRED         0, L19b0   # 0x1942
+L1946:  ADD              R3, R5, R6, R0   # 0x1946
+        SHLI             R9, R3, 2   # 0x194a
+        C_ADD            R9, R7   # 0x194e
+        SHLI             R12, R3, 1   # 0x1950
+        C_ADD            R12, R4   # 0x1954
+        SZ_GLOBAL_LD_S16 R12, R0, R12, 0, 0   # 0x1956
+        C_MUL_LO         R12, R15   # 0x195a
+        ST_GLOBAL_IDX    R12, R8, R9, 0, 0   # 0x195c
+        ADDI             R9, R3, 1   # 0x1960
+        SHLI             R12, R9, 2   # 0x1964
+        C_ADD            R12, R7   # 0x1968
+        C_SHLI           R9, 1   # 0x196a
+        C_ADD            R9, R4   # 0x196c
+        SZ_GLOBAL_LD_S16 R9, R0, R9, 0, 0   # 0x196e
+        C_MUL_LO         R9, R15   # 0x1972
+        ST_GLOBAL_IDX    R9, R8, R12, 0, 0   # 0x1974
+        ADDI             R9, R3, 2   # 0x1978
+        SHLI             R12, R9, 2   # 0x197c
+        C_ADD            R12, R7   # 0x1980
+        C_SHLI           R9, 1   # 0x1982
+        C_ADD            R9, R4   # 0x1984
+        SZ_GLOBAL_LD_S16 R9, R0, R9, 0, 0   # 0x1986
+        C_MUL_LO         R9, R15   # 0x198a
+        ST_GLOBAL_IDX    R9, R8, R12, 0, 0   # 0x198c
+        C_ADDI           R3, 3   # 0x1990
+        SHLI             R9, R3, 2   # 0x1992
+        C_ADD            R9, R7   # 0x1996
+        C_SHLI           R3, 1   # 0x1998
+        C_ADD            R3, R4   # 0x199a
+        SZ_GLOBAL_LD_S16 R3, R0, R3, 0, 0   # 0x199c
+        C_MUL_LO         R3, R15   # 0x19a0
+        ST_GLOBAL_IDX    R3, R8, R9, 0, 0   # 0x19a2
+        C_ADDI           R6, 4   # 0x19a6
+        SETP_NE_NP       P0, R0, R14, R6   # 0x19a8
+        BRA_PRED         0, L1946   # 0x19ac
+L19b0:  SETP_EQ_NPI      P0, R0, R2, 0   # 0x19b0
+        BRA_PRED         0, L19e2   # 0x19b4
+        ADD              R3, R6, R5, R0   # 0x19b8
+        C_MOV            R6, R2   # 0x19bc
+L19be:  SHLI             R9, R3, 2   # 0x19be
+        C_ADD            R9, R7   # 0x19c2
+        SHLI             R12, R3, 1   # 0x19c4
+        C_ADD            R12, R4   # 0x19c8
+        SZ_GLOBAL_LD_S16 R12, R0, R12, 0, 0   # 0x19ca
+        C_MUL_LO         R12, R15   # 0x19ce
+        ST_GLOBAL_IDX    R12, R8, R9, 0, 0   # 0x19d0
+        C_ADDI           R3, 1   # 0x19d4
+        ADDI             R6, R6, -1   # 0x19d6
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x19da
+        BRA_PRED         0, L19be   # 0x19de
+L19e2:  C_ADD            R5, R1   # 0x19e2
+        C_ADDI           R11, 1   # 0x19e4
+        SETP_NE_NP       P0, R0, R11, R1   # 0x19e6
+        BRA_PRED         0, L1936   # 0x19ea
+        MOVI             R12, 10   # 0x19ee
+        MOVI             R2, 0   # 0x19f2
+        MOVI             R14, 0   # 0x19f6
+        MOVI             R9, 0   # 0x19fa
+        MOVI             R11, 0   # 0x19fe
+        MOVI             R13, 0   # 0x1a02
+        MOVI             R15, 0   # 0x1a06
+L1a0a:  ST_LOCAL         R14, 36   # 0x1a0a
+        ST_LOCAL         R2, 32   # 0x1a0e
+        LD_LOCAL         R3, 20   # 0x1a12
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1a16
+        BRA_PRED         0, L1a8e   # 0x1a1a
+        MOVI             R6, 0   # 0x1a1e
+        C_MOV            R3, R11   # 0x1a22
+        LD_LOCAL         R2, 28   # 0x1a24
+        LD_LOCAL         R14, 32   # 0x1a28
+L1a2c:  C_MOV            R5, R9   # 0x1a2c
+        ADD              R9, R14, R6, R0   # 0x1a2e
+        C_SHLI           R9, 2   # 0x1a32
+        C_ADD            R9, R7   # 0x1a34
+        LD_GLOBAL_IDX    R7, R8, R9, 0, 0   # 0x1a36
+        C_ADDI           R9, 4   # 0x1a3a
+        LD_GLOBAL_IDX    R11, R8, R9, 0, 0   # 0x1a3c
+        SETP_LT_NP       P0, R0, R7, R11   # 0x1a40
+        MOVI             R9, 0   # 0x1a44
+        ADDI_P           R9, 0, R9, 1   # 0x1a48
+        C_ADD            R13, R7   # 0x1a4c
+        SETP_LT_NP       P0, R0, R2, R13   # 0x1a4e
+        MOV_P            R13, 0, R15, R0, R0   # 0x1a52
+        C_ADD            R13, R11   # 0x1a56
+        SETP_LT_NP       P1, R0, R2, R13   # 0x1a58
+        MOVI             R12, 10   # 0x1a5c
+        MOV_P            R13, 1, R15, R0, R0   # 0x1a60
+        MOV_P            R9, 1, R12, R0, R0   # 0x1a64
+        SETP_LT_NP       P1, R0, R3, R7   # 0x1a68
+        LD_LOCAL         R7, 16   # 0x1a6c
+        MOVI             R3, 0   # 0x1a70
+        ADDI_P           R3, 1, R3, 1   # 0x1a74
+        MOV_P            R3, 0, R12, R0, R0   # 0x1a78
+        C_ADD            R3, R5   # 0x1a7c
+        C_ADD            R9, R3   # 0x1a7e
+        C_ADDI           R6, 2   # 0x1a80
+        SETP_NE_NP       P0, R0, R10, R6   # 0x1a82
+        C_MOV            R3, R11   # 0x1a86
+        BRA_PRED         0, L1a2c   # 0x1a88
+        C_BRA            L1a92   # 0x1a8c
+L1a8e:  MOVI             R6, 0   # 0x1a8e
+L1a92:  LD_LOCAL         R2, 24   # 0x1a92
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1a96
+        MOVI             R5, 0   # 0x1a9a
+        LD_LOCAL         R14, 36   # 0x1a9e
+        BRA_PRED         0, L1ad6   # 0x1aa2
+        MUL_LO           R3, R14, R1, R0   # 0x1aa6
+        C_ADD            R3, R6   # 0x1aaa
+        C_SHLI           R3, 2   # 0x1aac
+        C_ADD            R3, R7   # 0x1aae
+        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x1ab0
+        C_ADD            R13, R3   # 0x1ab4
+        LD_LOCAL         R2, 28   # 0x1ab6
+        SETP_LT_NP       P0, R0, R2, R13   # 0x1aba
+        MOV_P            R13, 0, R5, R0, R0   # 0x1abe
+        SETP_LT_NP       P1, R0, R11, R3   # 0x1ac2
+        MOVI             R6, 0   # 0x1ac6
+        ADDI_P           R6, 1, R6, 1   # 0x1aca
+        MOV_P            R6, 0, R12, R0, R0   # 0x1ace
+        C_ADD            R9, R6   # 0x1ad2
+        C_MOV            R11, R3   # 0x1ad4
+L1ad6:  LD_LOCAL         R2, 32   # 0x1ad6
+        C_ADD            R2, R1   # 0x1ada
+        C_ADDI           R14, 1   # 0x1adc
+        SETP_NE_NP       P0, R0, R14, R1   # 0x1ade
+        BRA_PRED         0, L1a0a   # 0x1ae2
+L1ae6:  ST_LOCAL         R9, 64   # 0x1ae6
+        LD_LOCAL         R2, 40   # 0x1aea
+        LD_LOCAL         R3, 68   # 0x1aee
+        OR               R13, R2, R3, R0   # 0x1af2
+        LD_LOCAL         R2, 44   # 0x1af6
+        MOVI             R3, 65535   # 0x1afa
+        AND              R6, R2, R3, R0   # 0x1afe
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1b02
+        MOVI             R14, 0   # 0x1b06
+        ST_LOCAL         R8, 12   # 0x1b0a
+        BRA_PRED         0, L1cb6   # 0x1b0e
+        MOVI             R2, 0   # 0x1b12
+        MOVI             R5, 0   # 0x1b16
+L1b1a:  LD_LOCAL         R3, 20   # 0x1b1a
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1b1e
+        MOVI             R3, 0   # 0x1b22
+        MOVI             R7, 0   # 0x1b26
+        BRA_PRED         0, L1b5e   # 0x1b2a
+L1b2e:  ADD              R15, R2, R3, R0   # 0x1b2e
+        C_SHLI           R15, 1   # 0x1b32
+        C_ADD            R15, R4   # 0x1b34
+        SHLI             R9, R3, 1   # 0x1b36
+        C_ADD            R9, R6   # 0x1b3a
+        SZ_GLOBAL_LD_S16 R11, R13, R9, 0, 0   # 0x1b3c
+        SZ_GLOBAL_LD_S16 R12, R0, R15, 0, 0   # 0x1b40
+        MAD_ACC          R7, R11, R12   # 0x1b44
+        C_ADDI           R9, 2   # 0x1b46
+        SZ_GLOBAL_LD_S16 R9, R13, R9, 0, 0   # 0x1b48
+        C_ADDI           R15, 2   # 0x1b4c
+        SZ_GLOBAL_LD_S16 R15, R0, R15, 0, 0   # 0x1b4e
+        MAD_ACC          R7, R9, R15   # 0x1b52
+        C_ADDI           R3, 2   # 0x1b54
+        SETP_NE_NP       P0, R0, R10, R3   # 0x1b56
+        BRA_PRED         0, L1b2e   # 0x1b5a
+L1b5e:  LD_LOCAL         R14, 24   # 0x1b5e
+        SETP_EQ_NPI      P0, R0, R14, 0   # 0x1b62
+        BRA_PRED         0, L1b84   # 0x1b66
+        MUL_LO           R15, R5, R1, R0   # 0x1b6a
+        SHLI             R9, R3, 1   # 0x1b6e
+        C_ADD            R9, R6   # 0x1b72
+        SZ_GLOBAL_LD_S16 R9, R13, R9, 0, 0   # 0x1b74
+        C_ADD            R3, R15   # 0x1b78
+        C_SHLI           R3, 1   # 0x1b7a
+        C_ADD            R3, R4   # 0x1b7c
+        SZ_GLOBAL_LD_S16 R3, R0, R3, 0, 0   # 0x1b7e
+        MAD_ACC          R7, R9, R3   # 0x1b82
+L1b84:  SHLI             R3, R5, 2   # 0x1b84
+        LD_LOCAL         R14, 16   # 0x1b88
+        C_ADD            R3, R14   # 0x1b8c
+        ST_GLOBAL_IDX    R7, R8, R3, 0, 0   # 0x1b8e
+        C_ADD            R2, R1   # 0x1b92
+        C_ADDI           R5, 1   # 0x1b94
+        SETP_NE_NP       P0, R0, R5, R1   # 0x1b96
+        BRA_PRED         0, L1b1a   # 0x1b9a
+        MOVI             R9, 0   # 0x1b9e
+        MOVI             R2, 0   # 0x1ba2
+        ST_LOCAL         R2, 36   # 0x1ba6
+        MOVI             R14, 0   # 0x1baa
+        MOVI             R12, 0   # 0x1bae
+        MOVI             R11, 0   # 0x1bb2
+L1bb6:  LD_LOCAL         R2, 20   # 0x1bb6
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1bba
+        BRA_PRED         0, L1c4c   # 0x1bbe
+        MOVI             R15, 0   # 0x1bc2
+        C_MOV            R3, R12   # 0x1bc6
+        LD_LOCAL         R2, 16   # 0x1bc8
+        LD_LOCAL         R2, 28   # 0x1bcc
+        C_MOV            R8, R14   # 0x1bd0
+L1bd2:  ST_LOCAL         R8, 32   # 0x1bd2
+        C_MOV            R14, R9   # 0x1bd6
+        ADD              R9, R14, R15, R0   # 0x1bd8
+        C_SHLI           R9, 2   # 0x1bdc
+        LD_LOCAL         R2, 16   # 0x1bde
+        C_ADD            R9, R2   # 0x1be2
+        LD_LOCAL         R5, 12   # 0x1be4
+        LD_GLOBAL_IDX    R2, R5, R9, 0, 0   # 0x1be8
+        C_ADDI           R9, 4   # 0x1bec
+        LD_GLOBAL_IDX    R12, R5, R9, 0, 0   # 0x1bee
+        SETP_LT_NP       P0, R0, R2, R12   # 0x1bf2
+        MOVI             R9, 0   # 0x1bf6
+        ADDI_P           R9, 0, R9, 1   # 0x1bfa
+        C_ADD            R11, R2   # 0x1bfe
+        LD_LOCAL         R8, 28   # 0x1c00
+        SETP_LT_NP       P0, R0, R8, R11   # 0x1c04
+        MOVI             R7, 0   # 0x1c08
+        MOV_P            R11, 0, R7, R0, R0   # 0x1c0c
+        C_ADD            R11, R12   # 0x1c10
+        SETP_LT_NP       P1, R0, R8, R11   # 0x1c12
+        MOV_P            R11, 1, R7, R0, R0   # 0x1c16
+        MOVI             R5, 10   # 0x1c1a
+        MOV_P            R9, 1, R5, R0, R0   # 0x1c1e
+        SETP_LT_NP       P1, R0, R3, R2   # 0x1c22
+        MOVI             R2, 0   # 0x1c26
+        ADDI_P           R2, 1, R2, 1   # 0x1c2a
+        MOV_P            R2, 0, R5, R0, R0   # 0x1c2e
+        LD_LOCAL         R3, 32   # 0x1c32
+        C_ADD            R2, R3   # 0x1c36
+        ADD              R8, R9, R2, R0   # 0x1c38
+        C_MOV            R9, R14   # 0x1c3c
+        C_ADDI           R15, 2   # 0x1c3e
+        SETP_NE_NP       P0, R0, R10, R15   # 0x1c40
+        C_MOV            R3, R12   # 0x1c44
+        BRA_PRED         0, L1bd2   # 0x1c46
+        C_BRA            L1c52   # 0x1c4a
+L1c4c:  MOVI             R15, 0   # 0x1c4c
+        C_MOV            R8, R14   # 0x1c50
+L1c52:  LD_LOCAL         R2, 24   # 0x1c52
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1c56
+        MOVI             R5, 0   # 0x1c5a
+        MOVI             R7, 10   # 0x1c5e
+        C_MOV            R14, R8   # 0x1c62
+        LD_LOCAL         R8, 12   # 0x1c64
+        BRA_PRED         0, L1ca2   # 0x1c68
+        LD_LOCAL         R2, 36   # 0x1c6c
+        C_MUL_LO         R2, R1   # 0x1c70
+        C_ADD            R2, R15   # 0x1c72
+        C_SHLI           R2, 2   # 0x1c74
+        LD_LOCAL         R3, 16   # 0x1c76
+        C_ADD            R2, R3   # 0x1c7a
+        LD_GLOBAL_IDX    R2, R8, R2, 0, 0   # 0x1c7c
+        C_ADD            R11, R2   # 0x1c80
+        LD_LOCAL         R3, 28   # 0x1c82
+        SETP_LT_NP       P0, R0, R3, R11   # 0x1c86
+        MOV_P            R11, 0, R5, R0, R0   # 0x1c8a
+        SETP_LT_NP       P1, R0, R12, R2   # 0x1c8e
+        MOVI             R3, 0   # 0x1c92
+        ADDI_P           R3, 1, R3, 1   # 0x1c96
+        MOV_P            R3, 0, R7, R0, R0   # 0x1c9a
+        C_ADD            R14, R3   # 0x1c9e
+        C_MOV            R12, R2   # 0x1ca0
+L1ca2:  C_ADD            R9, R1   # 0x1ca2
+        LD_LOCAL         R2, 36   # 0x1ca4
+        C_ADDI           R2, 1   # 0x1ca8
+        ST_LOCAL         R2, 36   # 0x1caa
+        SETP_NE_NP       P0, R0, R2, R1   # 0x1cae
+        BRA_PRED         0, L1bb6   # 0x1cb2
+L1cb6:  ST_LOCAL         R14, 32   # 0x1cb6
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1cba
+        SHLI             R2, R1, 1   # 0x1cbe
+        MOVI             R14, 0   # 0x1cc2
+        BRA_PRED         0, L1eb0   # 0x1cc6
+        MOVI             R5, 0   # 0x1cca
+        MOVI             R7, 0   # 0x1cce
+L1cd2:  ST_LOCAL         R7, 36   # 0x1cd2
+        MUL_LO           R15, R7, R1, R0   # 0x1cd6
+        MOVI             R12, 0   # 0x1cda
+L1cde:  LD_LOCAL         R3, 20   # 0x1cde
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1ce2
+        BRA_PRED         0, L1d30   # 0x1ce6
+        MOVI             R9, 0   # 0x1cea
+        C_MOV            R3, R12   # 0x1cee
+        MOVI             R7, 0   # 0x1cf0
+L1cf4:  ADD              R11, R5, R9, R0   # 0x1cf4
+        C_SHLI           R11, 1   # 0x1cf8
+        C_ADD            R11, R4   # 0x1cfa
+        SHLI             R8, R3, 1   # 0x1cfc
+        C_ADD            R8, R6   # 0x1d00
+        SZ_GLOBAL_LD_S16 R8, R13, R8, 0, 0   # 0x1d02
+        SZ_GLOBAL_LD_S16 R14, R0, R11, 0, 0   # 0x1d06
+        MAD_ACC          R7, R8, R14   # 0x1d0a
+        ADD              R14, R1, R3, R0   # 0x1d0c
+        C_SHLI           R14, 1   # 0x1d10
+        C_ADD            R14, R6   # 0x1d12
+        SZ_GLOBAL_LD_S16 R14, R13, R14, 0, 0   # 0x1d14
+        ADDI             R8, R11, 2   # 0x1d18
+        SZ_GLOBAL_LD_S16 R8, R0, R8, 0, 0   # 0x1d1c
+        MAD_ACC          R7, R14, R8   # 0x1d20
+        C_ADD            R3, R2   # 0x1d22
+        C_ADDI           R9, 2   # 0x1d24
+        SETP_NE_NP       P0, R0, R10, R9   # 0x1d26
+        BRA_PRED         0, L1cf4   # 0x1d2a
+        C_BRA            L1d38   # 0x1d2e
+L1d30:  MOVI             R9, 0   # 0x1d30
+        MOVI             R7, 0   # 0x1d34
+L1d38:  LD_LOCAL         R3, 24   # 0x1d38
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1d3c
+        BRA_PRED         0, L1d5e   # 0x1d40
+        MADLO            R3, R9, R1, R12   # 0x1d44
+        C_SHLI           R3, 1   # 0x1d48
+        C_ADD            R3, R6   # 0x1d4a
+        SZ_GLOBAL_LD_S16 R3, R13, R3, 0, 0   # 0x1d4c
+        ADD              R14, R9, R15, R0   # 0x1d50
+        C_SHLI           R14, 1   # 0x1d54
+        C_ADD            R14, R4   # 0x1d56
+        SZ_GLOBAL_LD_S16 R14, R0, R14, 0, 0   # 0x1d58
+        MAD_ACC          R7, R3, R14   # 0x1d5c
+L1d5e:  ADD              R3, R12, R15, R0   # 0x1d5e
+        C_SHLI           R3, 2   # 0x1d62
+        LD_LOCAL         R14, 16   # 0x1d64
+        C_ADD            R3, R14   # 0x1d68
+        LD_LOCAL         R8, 12   # 0x1d6a
+        ST_GLOBAL_IDX    R7, R8, R3, 0, 0   # 0x1d6e
+        C_ADDI           R12, 1   # 0x1d72
+        SETP_NE_NP       P0, R0, R12, R1   # 0x1d74
+        BRA_PRED         0, L1cde   # 0x1d78
+        C_ADD            R5, R1   # 0x1d7c
+        LD_LOCAL         R7, 36   # 0x1d7e
+        C_ADDI           R7, 1   # 0x1d82
+        SETP_NE_NP       P0, R0, R7, R1   # 0x1d84
+        BRA_PRED         0, L1cd2   # 0x1d88
+        MOVI             R9, 0   # 0x1d8c
+        MOVI             R3, 0   # 0x1d90
+        ST_LOCAL         R3, 44   # 0x1d94
+        MOVI             R14, 0   # 0x1d98
+        MOVI             R12, 0   # 0x1d9c
+        MOVI             R5, 0   # 0x1da0
+        LD_LOCAL         R7, 16   # 0x1da4
+L1da8:  ST_LOCAL         R9, 40   # 0x1da8
+        LD_LOCAL         R3, 20   # 0x1dac
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1db0
+        BRA_PRED         0, L1e4a   # 0x1db4
+        MOVI             R9, 0   # 0x1db8
+        C_MOV            R3, R12   # 0x1dbc
+        LD_LOCAL         R15, 28   # 0x1dbe
+        LD_LOCAL         R15, 40   # 0x1dc2
+L1dc6:  ST_LOCAL         R14, 36   # 0x1dc6
+        LD_LOCAL         R14, 40   # 0x1dca
+        C_ADD            R14, R9   # 0x1dce
+        C_SHLI           R14, 2   # 0x1dd0
+        C_ADD            R14, R7   # 0x1dd2
+        LD_LOCAL         R7, 12   # 0x1dd4
+        LD_GLOBAL_IDX    R8, R7, R14, 0, 0   # 0x1dd8
+        C_ADDI           R14, 4   # 0x1ddc
+        LD_LOCAL         R7, 12   # 0x1dde
+        LD_GLOBAL_IDX    R12, R7, R14, 0, 0   # 0x1de2
+        LD_LOCAL         R15, 16   # 0x1de6
+        SETP_LT_NP       P0, R0, R8, R12   # 0x1dea
+        MOVI             R14, 0   # 0x1dee
+        ADDI_P           R14, 0, R14, 1   # 0x1df2
+        C_ADD            R5, R8   # 0x1df6
+        LD_LOCAL         R7, 28   # 0x1df8
+        SETP_LT_NP       P0, R0, R7, R5   # 0x1dfc
+        MOVI             R11, 0   # 0x1e00
+        MOV_P            R5, 0, R11, R0, R0   # 0x1e04
+        C_ADD            R5, R12   # 0x1e08
+        SETP_LT_NP       P1, R0, R7, R5   # 0x1e0a
+        C_MOV            R7, R15   # 0x1e0e
+        MOVI             R15, 0   # 0x1e10
+        MOV_P            R5, 1, R15, R0, R0   # 0x1e14
+        MOVI             R15, 10   # 0x1e18
+        MOV_P            R14, 1, R15, R0, R0   # 0x1e1c
+        SETP_LT_NP       P1, R0, R3, R8   # 0x1e20
+        LD_LOCAL         R8, 12   # 0x1e24
+        MOVI             R3, 0   # 0x1e28
+        ADDI_P           R3, 1, R3, 1   # 0x1e2c
+        MOV_P            R3, 0, R15, R0, R0   # 0x1e30
+        LD_LOCAL         R15, 36   # 0x1e34
+        C_ADD            R3, R15   # 0x1e38
+        C_ADD            R14, R3   # 0x1e3a
+        C_ADDI           R9, 2   # 0x1e3c
+        SETP_NE_NP       P0, R0, R10, R9   # 0x1e3e
+        C_MOV            R3, R12   # 0x1e42
+        BRA_PRED         0, L1dc6   # 0x1e44
+        C_BRA            L1e4e   # 0x1e48
+L1e4a:  MOVI             R9, 0   # 0x1e4a
+L1e4e:  LD_LOCAL         R3, 24   # 0x1e4e
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1e52
+        MOVI             R11, 0   # 0x1e56
+        MOVI             R15, 10   # 0x1e5a
+        BRA_PRED         0, L1e98   # 0x1e5e
+        LD_LOCAL         R3, 44   # 0x1e62
+        C_MUL_LO         R3, R1   # 0x1e66
+        C_ADD            R3, R9   # 0x1e68
+        C_SHLI           R3, 2   # 0x1e6a
+        C_ADD            R3, R7   # 0x1e6c
+        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x1e6e
+        C_ADD            R5, R3   # 0x1e72
+        C_MOV            R9, R14   # 0x1e74
+        LD_LOCAL         R14, 28   # 0x1e76
+        SETP_LT_NP       P0, R0, R14, R5   # 0x1e7a
+        MOV_P            R5, 0, R11, R0, R0   # 0x1e7e
+        SETP_LT_NP       P1, R0, R12, R3   # 0x1e82
+        MOVI             R14, 0   # 0x1e86
+        ADDI_P           R14, 1, R14, 1   # 0x1e8a
+        MOV_P            R14, 0, R15, R0, R0   # 0x1e8e
+        C_ADD            R9, R14   # 0x1e92
+        C_MOV            R14, R9   # 0x1e94
+        C_MOV            R12, R3   # 0x1e96
+L1e98:  LD_LOCAL         R9, 40   # 0x1e98
+        C_ADD            R9, R1   # 0x1e9c
+        LD_LOCAL         R3, 44   # 0x1e9e
+        C_ADDI           R3, 1   # 0x1ea2
+        ST_LOCAL         R3, 44   # 0x1ea4
+        SETP_NE_NP       P0, R0, R3, R1   # 0x1ea8
+        BRA_PRED         0, L1da8   # 0x1eac
+L1eb0:  ST_LOCAL         R14, 36   # 0x1eb0
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x1eb4
+        MOVI             R14, 0   # 0x1eb8
+        BRA_PRED         0, L20ac   # 0x1ebc
+        MOVI             R5, 0   # 0x1ec0
+        MOVI             R7, 0   # 0x1ec4
+L1ec8:  ST_LOCAL         R7, 40   # 0x1ec8
+        MUL_LO           R11, R7, R1, R0   # 0x1ecc
+        MOVI             R3, 0   # 0x1ed0
+L1ed4:  LD_LOCAL         R7, 20   # 0x1ed4
+        SETP_EQ_NPI      P0, R0, R7, 0   # 0x1ed8
+        BRA_PRED         0, L1f44   # 0x1edc
+        MOVI             R9, 0   # 0x1ee0
+        C_MOV            R12, R3   # 0x1ee4
+        MOVI             R15, 0   # 0x1ee6
+L1eea:  ADD              R14, R5, R9, R0   # 0x1eea
+        C_SHLI           R14, 1   # 0x1eee
+        C_ADD            R14, R4   # 0x1ef0
+        SHLI             R8, R12, 1   # 0x1ef2
+        C_ADD            R8, R6   # 0x1ef6
+        SZ_GLOBAL_LD_U16 R8, R13, R8, 0, 0   # 0x1ef8
+        SZ_GLOBAL_LD_U16 R7, R0, R14, 0, 0   # 0x1efc
+        C_MUL_LO         R7, R8   # 0x1f00
+        SHRI             R8, R7, 5   # 0x1f02
+        ANDI             R8, R8, 127   # 0x1f06
+        C_SHRI           R7, 2   # 0x1f0a
+        C_ANDI           R7, 15   # 0x1f0c
+        MADLO            R7, R7, R8, R15   # 0x1f0e
+        ADD              R15, R1, R12, R0   # 0x1f12
+        C_SHLI           R15, 1   # 0x1f16
+        C_ADD            R15, R6   # 0x1f18
+        SZ_GLOBAL_LD_U16 R15, R13, R15, 0, 0   # 0x1f1a
+        C_ADDI           R14, 2   # 0x1f1e
+        SZ_GLOBAL_LD_U16 R14, R0, R14, 0, 0   # 0x1f20
+        C_MUL_LO         R14, R15   # 0x1f24
+        SHRI             R15, R14, 5   # 0x1f26
+        ANDI             R15, R15, 127   # 0x1f2a
+        C_SHRI           R14, 2   # 0x1f2e
+        C_ANDI           R14, 15   # 0x1f30
+        MADLO            R15, R14, R15, R7   # 0x1f32
+        C_ADD            R12, R2   # 0x1f36
+        C_ADDI           R9, 2   # 0x1f38
+        SETP_NE_NP       P0, R0, R10, R9   # 0x1f3a
+        BRA_PRED         0, L1eea   # 0x1f3e
+        C_BRA            L1f4c   # 0x1f42
+L1f44:  MOVI             R9, 0   # 0x1f44
+        MOVI             R15, 0   # 0x1f48
+L1f4c:  LD_LOCAL         R7, 24   # 0x1f4c
+        SETP_EQ_NPI      P0, R0, R7, 0   # 0x1f50
+        BRA_PRED         0, L1f80   # 0x1f54
+        MADLO            R7, R9, R1, R3   # 0x1f58
+        C_SHLI           R7, 1   # 0x1f5c
+        C_ADD            R7, R6   # 0x1f5e
+        SZ_GLOBAL_LD_U16 R7, R13, R7, 0, 0   # 0x1f60
+        ADD              R14, R9, R11, R0   # 0x1f64
+        C_SHLI           R14, 1   # 0x1f68
+        C_ADD            R14, R4   # 0x1f6a
+        SZ_GLOBAL_LD_U16 R14, R0, R14, 0, 0   # 0x1f6c
+        C_MUL_LO         R7, R14   # 0x1f70
+        SHRI             R14, R7, 5   # 0x1f72
+        ANDI             R14, R14, 127   # 0x1f76
+        C_SHRI           R7, 2   # 0x1f7a
+        C_ANDI           R7, 15   # 0x1f7c
+        MAD_ACC          R15, R7, R14   # 0x1f7e
+L1f80:  ADD              R7, R3, R11, R0   # 0x1f80
+        C_SHLI           R7, 2   # 0x1f84
+        LD_LOCAL         R14, 16   # 0x1f86
+        C_ADD            R7, R14   # 0x1f8a
+        LD_LOCAL         R8, 12   # 0x1f8c
+        ST_GLOBAL_IDX    R15, R8, R7, 0, 0   # 0x1f90
+        C_ADDI           R3, 1   # 0x1f94
+        SETP_NE_NP       P0, R0, R3, R1   # 0x1f96
+        BRA_PRED         0, L1ed4   # 0x1f9a
+        C_ADD            R5, R1   # 0x1f9e
+        LD_LOCAL         R7, 40   # 0x1fa0
+        C_ADDI           R7, 1   # 0x1fa4
+        SETP_NE_NP       P0, R0, R7, R1   # 0x1fa6
+        BRA_PRED         0, L1ec8   # 0x1faa
+        MOVI             R11, 0   # 0x1fae
+        MOVI             R6, 0   # 0x1fb2
+        MOVI             R15, 0   # 0x1fb6
+        MOVI             R14, 0   # 0x1fba
+        MOVI             R13, 0   # 0x1fbe
+        MOVI             R12, 0   # 0x1fc2
+L1fc6:  ST_LOCAL         R15, 40   # 0x1fc6
+        LD_LOCAL         R3, 20   # 0x1fca
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1fce
+        BRA_PRED         0, L2054   # 0x1fd2
+        MOVI             R9, 0   # 0x1fd6
+        C_MOV            R3, R13   # 0x1fda
+        LD_LOCAL         R2, 16   # 0x1fdc
+        LD_LOCAL         R2, 28   # 0x1fe0
+L1fe4:  ADD              R7, R6, R9, R0   # 0x1fe4
+        C_SHLI           R7, 2   # 0x1fe8
+        LD_LOCAL         R5, 16   # 0x1fea
+        C_ADD            R7, R5   # 0x1fee
+        C_MOV            R5, R14   # 0x1ff0
+        LD_GLOBAL_IDX    R14, R8, R7, 0, 0   # 0x1ff2
+        C_ADDI           R7, 4   # 0x1ff6
+        LD_GLOBAL_IDX    R13, R8, R7, 0, 0   # 0x1ff8
+        SETP_LT_NP       P0, R0, R14, R13   # 0x1ffc
+        MOVI             R7, 0   # 0x2000
+        ADDI_P           R7, 0, R7, 1   # 0x2004
+        ADD              R8, R14, R12, R0   # 0x2008
+        SETP_LT_NP       P0, R0, R2, R8   # 0x200c
+        MOVI             R11, 0   # 0x2010
+        MOV_P            R8, 0, R11, R0, R0   # 0x2014
+        ADD              R12, R13, R8, R0   # 0x2018
+        SETP_LT_NP       P1, R0, R2, R12   # 0x201c
+        LD_LOCAL         R8, 12   # 0x2020
+        MOV_P            R12, 1, R11, R0, R0   # 0x2024
+        MOVI             R15, 10   # 0x2028
+        MOV_P            R7, 1, R15, R0, R0   # 0x202c
+        SETP_LT_NP       P1, R0, R3, R14   # 0x2030
+        MOVI             R3, 0   # 0x2034
+        ADDI_P           R3, 1, R3, 1   # 0x2038
+        MOV_P            R3, 0, R15, R0, R0   # 0x203c
+        C_ADD            R3, R5   # 0x2040
+        ADD              R14, R7, R3, R0   # 0x2042
+        C_ADDI           R9, 2   # 0x2046
+        SETP_NE_NP       P0, R0, R10, R9   # 0x2048
+        C_MOV            R3, R13   # 0x204c
+        BRA_PRED         0, L1fe4   # 0x204e
+        C_BRA            L205c   # 0x2052
+L2054:  MOVI             R9, 0   # 0x2054
+        LD_LOCAL         R2, 28   # 0x2058
+L205c:  LD_LOCAL         R3, 24   # 0x205c
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2060
+        MOVI             R5, 10   # 0x2064
+        LD_LOCAL         R15, 40   # 0x2068
+        BRA_PRED         0, L20a0   # 0x206c
+        MUL_LO           R3, R15, R1, R0   # 0x2070
+        C_ADD            R3, R9   # 0x2074
+        C_SHLI           R3, 2   # 0x2076
+        LD_LOCAL         R7, 16   # 0x2078
+        C_ADD            R3, R7   # 0x207c
+        LD_GLOBAL_IDX    R3, R8, R3, 0, 0   # 0x207e
+        C_ADD            R12, R3   # 0x2082
+        SETP_LT_NP       P0, R0, R2, R12   # 0x2084
+        MOV_P            R12, 0, R11, R0, R0   # 0x2088
+        SETP_LT_NP       P1, R0, R13, R3   # 0x208c
+        MOVI             R7, 0   # 0x2090
+        ADDI_P           R7, 1, R7, 1   # 0x2094
+        MOV_P            R7, 0, R5, R0, R0   # 0x2098
+        C_ADD            R14, R7   # 0x209c
+        C_MOV            R13, R3   # 0x209e
+L20a0:  C_ADD            R6, R1   # 0x20a0
+        C_ADDI           R15, 1   # 0x20a2
+        SETP_NE_NP       P0, R0, R15, R1   # 0x20a4
+        BRA_PRED         0, L1fc6   # 0x20a8
+L20ac:  C_MOV            R10, R14   # 0x20ac
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x20ae
+        LD_LOCAL         R8, 48   # 0x20b2
+        LD_LOCAL         R9, 52   # 0x20b6
+        BRA_PRED         0, L2154   # 0x20ba
+        MOVI             R2, 0   # 0x20be
+        ANDI             R3, R1, 3   # 0x20c2
+        MOVI             R5, 0   # 0x20c6
+L20ca:  LD_LOCAL         R6, 20   # 0x20ca
+        SETP_LT_U_NPI    P0, R0, R6, 3   # 0x20ce
+        MOVI             R6, 0   # 0x20d2
+        BRA_PRED         0, L211e   # 0x20d6
+L20da:  ADD              R7, R2, R6, R0   # 0x20da
+        C_SHLI           R7, 1   # 0x20de
+        C_ADD            R7, R4   # 0x20e0
+        SZ_GLOBAL_LD_U16 R14, R0, R7, 0, 0   # 0x20e2
+        C_SUB            R14, R8   # 0x20e6
+        SZ_GLOBAL_ST_16  R14, R0, R7, 0, 0   # 0x20e8
+        ADDI             R14, R7, 2   # 0x20ec
+        SZ_GLOBAL_LD_U16 R15, R0, R14, 0, 0   # 0x20f0
+        C_SUB            R15, R8   # 0x20f4
+        SZ_GLOBAL_ST_16  R15, R0, R14, 0, 0   # 0x20f6
+        ADDI             R14, R7, 4   # 0x20fa
+        SZ_GLOBAL_LD_U16 R15, R0, R14, 0, 0   # 0x20fe
+        C_SUB            R15, R8   # 0x2102
+        SZ_GLOBAL_ST_16  R15, R0, R14, 0, 0   # 0x2104
+        C_ADDI           R7, 6   # 0x2108
+        SZ_GLOBAL_LD_U16 R14, R0, R7, 0, 0   # 0x210a
+        C_SUB            R14, R8   # 0x210e
+        SZ_GLOBAL_ST_16  R14, R0, R7, 0, 0   # 0x2110
+        C_ADDI           R6, 4   # 0x2114
+        SETP_NE_NP       P0, R0, R9, R6   # 0x2116
+        BRA_PRED         0, L20da   # 0x211a
+L211e:  SETP_EQ_NPI      P0, R0, R3, 0   # 0x211e
+        BRA_PRED         0, L2148   # 0x2122
+        C_ADD            R6, R2   # 0x2126
+        C_MOV            R14, R3   # 0x2128
+L212a:  SHLI             R7, R6, 1   # 0x212a
+        C_ADD            R7, R4   # 0x212e
+        SZ_GLOBAL_LD_U16 R15, R0, R7, 0, 0   # 0x2130
+        C_SUB            R15, R8   # 0x2134
+        SZ_GLOBAL_ST_16  R15, R0, R7, 0, 0   # 0x2136
+        C_ADDI           R6, 1   # 0x213a
+        ADDI             R14, R14, -1   # 0x213c
+        SETP_NE_NPI      P0, R0, R14, 0   # 0x2140
+        BRA_PRED         0, L212a   # 0x2144
+L2148:  C_ADD            R2, R1   # 0x2148
+        C_ADDI           R5, 1   # 0x214a
+        SETP_NE_NP       P0, R0, R5, R1   # 0x214c
+        BRA_PRED         0, L20ca   # 0x2150
+L2154:  LD_LOCAL         R0, 64   # 0x2154
+        SHLI             R0, R0, 16   # 0x2158
+        SRAI             R1, R0, 16   # 0x215c
+        MOVI             R2, 0   # 0x2160
+        CALL             R14, 129650   # 0x2164
+        C_MOV            R2, R1   # 0x2168
+        LD_LOCAL         R0, 32   # 0x216a
+        SHLI             R0, R0, 16   # 0x216e
+        SRAI             R1, R0, 16   # 0x2172
+        CALL             R14, 129641   # 0x2176
+        C_MOV            R2, R1   # 0x217a
+        LD_LOCAL         R0, 36   # 0x217c
+        SHLI             R0, R0, 16   # 0x2180
+        SRAI             R1, R0, 16   # 0x2184
+        CALL             R14, 129632   # 0x2188
+        C_MOV            R2, R1   # 0x218c
+        SHLI             R0, R10, 16   # 0x218e
+        SRAI             R1, R0, 16   # 0x2192
+        CALL             R14, 129625   # 0x2196
+        MOVI             R0, 65535   # 0x219a
+        LD_LOCAL         R2, 60   # 0x219e
+        C_AND            R2, R0   # 0x21a2
+        SHLI             R0, R1, 16   # 0x21a4
+        SRAI             R1, R0, 16   # 0x21a8
+        CALL             R14, 129614   # 0x21ac
+        LD_LOCAL         R14, 56   # 0x21b0
+        LD_LOCAL         R13, 92   # 0x21b4
+        LD_LOCAL         R12, 88   # 0x21b8
+        LD_LOCAL         R11, 84   # 0x21bc
+        LD_LOCAL         R10, 80   # 0x21c0
+        LD_LOCAL         R9, 76   # 0x21c4
+        LD_LOCAL         R8, 72   # 0x21c8
+        C_RET            224   # 0x21cc
+        XOR              R0, R2, R1, R0   # 0x21ce
+        C_ANDI           R0, 1   # 0x21d2
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x21d4
+        C_SHRI           R2, 1   # 0x21d8
+        MOVI48           R3, 4294942721   # 0x21da
+        XOR              R0, R2, R3, R0   # 0x21e0
+        MOV_P            R2, 0, R0, R0, R0   # 0x21e4
+        SHRI             R0, R1, 1   # 0x21e8
+        C_XOR            R0, R2   # 0x21ec
+        C_ANDI           R0, 1   # 0x21ee
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x21f0
+        C_SHRI           R2, 1   # 0x21f4
+        MOVI             R0, 32767   # 0x21f6
+        C_AND            R2, R0   # 0x21fa
+        XOR              R4, R2, R3, R0   # 0x21fc
+        MOV_P            R2, 0, R4, R0, R0   # 0x2200
+        SHRI             R4, R1, 2   # 0x2204
+        C_XOR            R4, R2   # 0x2208
+        C_ANDI           R4, 1   # 0x220a
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x220c
+        C_SHRI           R2, 1   # 0x2210
+        C_AND            R2, R0   # 0x2212
+        XOR              R4, R2, R3, R0   # 0x2214
+        MOV_P            R2, 0, R4, R0, R0   # 0x2218
+        SHRI             R4, R1, 3   # 0x221c
+        C_XOR            R4, R2   # 0x2220
+        C_ANDI           R4, 1   # 0x2222
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2224
+        C_SHRI           R2, 1   # 0x2228
+        C_AND            R2, R0   # 0x222a
+        XOR              R4, R2, R3, R0   # 0x222c
+        MOV_P            R2, 0, R4, R0, R0   # 0x2230
+        SHRI             R4, R1, 4   # 0x2234
+        C_XOR            R4, R2   # 0x2238
+        C_ANDI           R4, 1   # 0x223a
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x223c
+        C_SHRI           R2, 1   # 0x2240
+        C_AND            R2, R0   # 0x2242
+        XOR              R4, R2, R3, R0   # 0x2244
+        MOV_P            R2, 0, R4, R0, R0   # 0x2248
+        SHRI             R4, R1, 5   # 0x224c
+        C_XOR            R4, R2   # 0x2250
+        C_ANDI           R4, 1   # 0x2252
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2254
+        C_SHRI           R2, 1   # 0x2258
+        C_AND            R2, R0   # 0x225a
+        XOR              R4, R2, R3, R0   # 0x225c
+        MOV_P            R2, 0, R4, R0, R0   # 0x2260
+        SHRI             R4, R1, 6   # 0x2264
+        C_XOR            R4, R2   # 0x2268
+        C_ANDI           R4, 1   # 0x226a
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x226c
+        C_SHRI           R2, 1   # 0x2270
+        C_AND            R2, R0   # 0x2272
+        XOR              R4, R2, R3, R0   # 0x2274
+        MOV_P            R2, 0, R4, R0, R0   # 0x2278
+        ANDI             R4, R1, 128   # 0x227c
+        C_SHRI           R4, 7   # 0x2280
+        ANDI             R5, R2, 1   # 0x2282
+        SETP_EQ_NP       P0, R0, R4, R5   # 0x2286
+        C_SHRI           R2, 1   # 0x228a
+        C_AND            R2, R0   # 0x228c
+        XOR              R4, R2, R3, R0   # 0x228e
+        MOV_P            R4, 0, R2, R0, R0   # 0x2292
+        SHRI             R2, R1, 8   # 0x2296
+        C_XOR            R2, R4   # 0x229a
+        C_ANDI           R2, 1   # 0x229c
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x229e
+        C_SHRI           R4, 1   # 0x22a2
+        AND              R2, R4, R0, R0   # 0x22a4
+        XOR              R4, R2, R3, R0   # 0x22a8
+        MOV_P            R2, 0, R4, R0, R0   # 0x22ac
+        SHRI             R4, R1, 9   # 0x22b0
+        C_XOR            R4, R2   # 0x22b4
+        C_ANDI           R4, 1   # 0x22b6
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x22b8
+        C_SHRI           R2, 1   # 0x22bc
+        C_AND            R2, R0   # 0x22be
+        XOR              R4, R2, R3, R0   # 0x22c0
+        MOV_P            R2, 0, R4, R0, R0   # 0x22c4
+        SHRI             R4, R1, 10   # 0x22c8
+        C_XOR            R4, R2   # 0x22cc
+        C_ANDI           R4, 1   # 0x22ce
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x22d0
+        C_SHRI           R2, 1   # 0x22d4
+        C_AND            R2, R0   # 0x22d6
+        XOR              R4, R2, R3, R0   # 0x22d8
+        MOV_P            R2, 0, R4, R0, R0   # 0x22dc
+        SHRI             R4, R1, 11   # 0x22e0
+        C_XOR            R4, R2   # 0x22e4
+        C_ANDI           R4, 1   # 0x22e6
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x22e8
+        C_SHRI           R2, 1   # 0x22ec
+        C_AND            R2, R0   # 0x22ee
+        XOR              R4, R2, R3, R0   # 0x22f0
+        MOV_P            R2, 0, R4, R0, R0   # 0x22f4
+        SHRI             R4, R1, 12   # 0x22f8
+        C_XOR            R4, R2   # 0x22fc
+        C_ANDI           R4, 1   # 0x22fe
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2300
+        C_SHRI           R2, 1   # 0x2304
+        C_AND            R2, R0   # 0x2306
+        XOR              R4, R2, R3, R0   # 0x2308
+        MOV_P            R2, 0, R4, R0, R0   # 0x230c
+        SHRI             R4, R1, 13   # 0x2310
+        C_XOR            R4, R2   # 0x2314
+        C_ANDI           R4, 1   # 0x2316
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2318
+        C_SHRI           R2, 1   # 0x231c
+        C_AND            R2, R0   # 0x231e
+        XOR              R4, R2, R3, R0   # 0x2320
+        MOV_P            R2, 0, R4, R0, R0   # 0x2324
+        SHRI             R4, R1, 14   # 0x2328
+        C_XOR            R4, R2   # 0x232c
+        C_SHRI           R2, 1   # 0x232e
+        C_AND            R2, R0   # 0x2330
+        C_XOR            R3, R2   # 0x2332
+        C_ANDI           R4, 1   # 0x2334
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2336
+        MOV_P            R2, 0, R3, R0, R0   # 0x233a
+        C_SHRI           R1, 15   # 0x233e
+        ANDI             R3, R2, 1   # 0x2340
+        SETP_EQ_NP       P0, R0, R1, R3   # 0x2344
+        C_SHRI           R2, 1   # 0x2348
+        C_AND            R0, R2   # 0x234a
+        MOVI             R1, 40961   # 0x234c
+        C_XOR            R1, R0   # 0x2350
+        MOV_P            R1, 0, R0, R0, R0   # 0x2352
+        C_RET            224   # 0x2356
+        MOVI             R15, 2   # 0x2358
+        LD_GLOBAL        R15, R15, 24   # 0x235c
+        SRD              R0, 3   # 0x2360
+        C_ADD            R15, R0   # 0x2362
+        ST_LOCAL         R8, 176   # 0x2364
+        ST_LOCAL         R9, 180   # 0x2368
+        ST_LOCAL         R10, 184   # 0x236c
+        ST_LOCAL         R11, 188   # 0x2370
+        ST_LOCAL         R12, 192   # 0x2374
+        ST_LOCAL         R13, 196   # 0x2378
+        ST_LOCAL         R14, 168   # 0x237c
+        C_MOV            R14, R3   # 0x2380
+        ST_LOCAL         R2, 116   # 0x2382
+        ST_LOCAL         R1, 120   # 0x2386
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 60   # 0x238a
+        SHLI             R0, R0, 16   # 0x238e
+        LD_GLOBAL_IDX    R4, R1, R2, 0, 56   # 0x2392
+        SHRI             R3, R4, 16   # 0x2396
+        OR               R12, R0, R3, R0   # 0x239a
+        MOVI             R0, 65535   # 0x239e
+        AND              R6, R4, R0, R0   # 0x23a2
+        SZ_GLOBAL_LD_S16 R1, R1, R2, 0, 4   # 0x23a6
+        SETP_LT_NPI      P0, R0, R1, 1   # 0x23aa
+        BRA_PRED         0, L266c   # 0x23ae
+        MOVI             R4, 0   # 0x23b2
+        ADDI             R2, R1, 255   # 0x23b6
+        ST_LOCAL         R2, 104   # 0x23ba
+        MOVI             R5, 0   # 0x23be
+        MOVI             R7, 0   # 0x23c2
+        MOVI             R2, 0   # 0x23c6
+        ST_LOCAL         R2, 96   # 0x23ca
+        ST_LOCAL         R14, 100   # 0x23ce
+        C_MOV            R3, R14   # 0x23d2
+L23d4:  SHLI             R2, R12, 16   # 0x23d4
+        AND              R9, R2, R6, R0   # 0x23d8
+        ADD              R10, R2, R6, R0   # 0x23dc
+        C_OR             R2, R6   # 0x23e0
+        C_ANDN           R2, R10   # 0x23e2
+        C_OR             R2, R9   # 0x23e4
+        SHRI             R2, R2, 31   # 0x23e6
+        SHRI             R9, R12, 16   # 0x23ea
+        C_ADD            R2, R9   # 0x23ee
+        OR               R11, R10, R2, R0   # 0x23f0
+        SHLI             R2, R3, 16   # 0x23f4
+        SRAI             R2, R2, 16   # 0x23f8
+        MOVI48           R14, 4294967295   # 0x23fc
+        SETP_LT_NP       P0, R0, R14, R2   # 0x2402
+        BRA_PRED         4, L2466   # 0x2406
+        MOVI             R9, 0   # 0x240a
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x240e
+        BRA_PRED         0, L24d6   # 0x2412
+        C_MOV            R14, R12   # 0x2416
+        C_MOV            R8, R6   # 0x2418
+        C_MOV            R10, R6   # 0x241a
+L241c:  LD_GLOBAL_IDX    R2, R12, R10, 0, 8   # 0x241c
+        LD_GLOBAL_IDX    R13, R12, R10, 0, 12   # 0x2420
+        SHLI             R13, R13, 16   # 0x2424
+        SHRI             R6, R2, 16   # 0x2428
+        C_OR             R6, R13   # 0x242c
+        C_MOV            R13, R3   # 0x242e
+        C_AND            R2, R0   # 0x2430
+        SZ_GLOBAL_LD_U16 R2, R6, R2, 0, 2   # 0x2432
+        AND              R6, R13, R0, R0   # 0x2436
+        SETP_EQ_NP       P0, R0, R2, R6   # 0x243a
+        BRA_PRED         0, L24c6   # 0x243e
+        LD_GLOBAL_IDX    R2, R12, R10, 0, 4   # 0x2442
+        LD_GLOBAL_IDX    R6, R12, R10, 0, 0   # 0x2446
+        SHRI             R10, R6, 16   # 0x244a
+        SHLI             R12, R2, 16   # 0x244e
+        C_OR             R12, R10   # 0x2452
+        C_AND            R2, R0   # 0x2454
+        C_OR             R2, R6   # 0x2456
+        AND              R10, R6, R0, R0   # 0x2458
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x245c
+        BRA_PRED         4, L241c   # 0x2460
+        C_BRA            L24c0   # 0x2464
+L2466:  MOVI             R9, 0   # 0x2466
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x246a
+        C_MOV            R14, R12   # 0x246e
+        C_MOV            R8, R6   # 0x2470
+        C_MOV            R10, R6   # 0x2472
+        BRA_PRED         0, L24c0   # 0x2474
+L2478:  LD_GLOBAL_IDX    R2, R12, R10, 0, 8   # 0x2478
+        LD_GLOBAL_IDX    R6, R12, R10, 0, 12   # 0x247c
+        SHLI             R6, R6, 16   # 0x2480
+        SHRI             R13, R2, 16   # 0x2484
+        C_OR             R6, R13   # 0x2488
+        C_AND            R2, R0   # 0x248a
+        SZ_GLOBAL_LD_U16 R2, R6, R2, 0, 0   # 0x248c
+        C_XOR            R2, R4   # 0x2490
+        ANDI             R2, R2, 255   # 0x2492
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x2496
+        BRA_PRED         0, L24c6   # 0x249a
+        LD_GLOBAL_IDX    R2, R12, R10, 0, 4   # 0x249e
+        LD_GLOBAL_IDX    R6, R12, R10, 0, 0   # 0x24a2
+        SHRI             R10, R6, 16   # 0x24a6
+        SHLI             R12, R2, 16   # 0x24aa
+        C_OR             R12, R10   # 0x24ae
+        C_AND            R2, R0   # 0x24b0
+        C_OR             R2, R6   # 0x24b2
+        AND              R10, R6, R0, R0   # 0x24b4
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x24b8
+        BRA_PRED         0, L2478   # 0x24bc
+L24c0:  MOVI             R10, 0   # 0x24c0
+        C_BRA            L24c8   # 0x24c4
+L24c6:  C_MOV            R9, R12   # 0x24c6
+L24c8:  C_MOV            R12, R14   # 0x24c8
+        C_MOV            R6, R8   # 0x24ca
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x24cc
+        BRA_PRED         0, L253a   # 0x24d0
+        C_BRA            L24e2   # 0x24d4
+L24d6:  MOVI             R10, 0   # 0x24d6
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x24da
+        BRA_PRED         0, L253a   # 0x24de
+L24e2:  MOVI             R14, 0   # 0x24e2
+        MOVI             R2, 0   # 0x24e6
+L24ea:  C_MOV            R13, R6   # 0x24ea
+        C_MOV            R11, R12   # 0x24ec
+        SHLI             R6, R14, 16   # 0x24ee
+        AND              R12, R6, R2, R0   # 0x24f2
+        ADD              R8, R6, R2, R0   # 0x24f6
+        C_OR             R2, R6   # 0x24fa
+        C_ANDN           R2, R8   # 0x24fc
+        C_OR             R2, R12   # 0x24fe
+        SHRI             R2, R2, 31   # 0x2500
+        SHRI             R6, R14, 16   # 0x2504
+        C_ADD            R2, R6   # 0x2508
+        LD_GLOBAL_IDX    R6, R11, R13, 0, 0   # 0x250a
+        ST_GLOBAL_IDX    R8, R11, R13, 0, 0   # 0x250e
+        LD_GLOBAL_IDX    R14, R11, R13, 0, 4   # 0x2512
+        ST_GLOBAL_IDX    R2, R11, R13, 0, 4   # 0x2516
+        SHRI             R2, R6, 16   # 0x251a
+        SHLI             R12, R14, 16   # 0x251e
+        C_OR             R12, R2   # 0x2522
+        AND              R2, R14, R0, R0   # 0x2524
+        C_OR             R2, R6   # 0x2528
+        C_AND            R6, R0   # 0x252a
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x252c
+        C_MOV            R14, R11   # 0x2530
+        C_MOV            R2, R13   # 0x2532
+        BRA_PRED         0, L24ea   # 0x2534
+        C_BRA            L2542   # 0x2538
+L253a:  MOVI             R11, 0   # 0x253a
+        MOVI             R13, 0   # 0x253e
+L2542:  C_MOV            R8, R13   # 0x2542
+        C_MOV            R14, R11   # 0x2544
+        SHLI             R2, R9, 16   # 0x2546
+        AND              R6, R2, R10, R0   # 0x254a
+        ADD              R11, R2, R10, R0   # 0x254e
+        C_OR             R2, R10   # 0x2552
+        C_ANDN           R2, R11   # 0x2554
+        C_OR             R2, R6   # 0x2556
+        SHRI             R2, R2, 31   # 0x2558
+        SHRI             R6, R9, 16   # 0x255c
+        C_ADD            R2, R6   # 0x2560
+        C_OR             R2, R11   # 0x2562
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x2564
+        BRA_PRED         0, L25b0   # 0x2568
+        C_MOV            R12, R14   # 0x256c
+        C_MOV            R6, R8   # 0x256e
+        LD_GLOBAL_IDX    R2, R12, R6, 0, 0   # 0x2570
+        LD_GLOBAL_IDX    R6, R12, R6, 0, 4   # 0x2574
+        SHLI             R6, R6, 16   # 0x2578
+        SHRI             R9, R2, 16   # 0x257c
+        C_OR             R6, R9   # 0x2580
+        C_AND            R2, R0   # 0x2582
+        LD_GLOBAL_IDX    R9, R6, R2, 0, 8   # 0x2584
+        LD_GLOBAL_IDX    R2, R6, R2, 0, 12   # 0x2588
+        SHLI             R2, R2, 16   # 0x258c
+        SHRI             R6, R9, 16   # 0x2590
+        C_OR             R2, R6   # 0x2594
+        AND              R6, R9, R0, R0   # 0x2596
+        SZ_GLOBAL_LD_U16 R2, R2, R6, 0, 0   # 0x259a
+        LD_LOCAL         R6, 96   # 0x259e
+        C_ADDI           R6, 1   # 0x25a2
+        ST_LOCAL         R6, 96   # 0x25a4
+        C_SHRI           R2, 8   # 0x25a8
+        ANDI             R11, R2, 1   # 0x25aa
+        C_BRA            L2632   # 0x25ae
+L25b0:  LD_GLOBAL_IDX    R2, R9, R10, 0, 12   # 0x25b0
+        SHLI             R2, R2, 16   # 0x25b4
+        LD_GLOBAL_IDX    R6, R9, R10, 0, 8   # 0x25b8
+        SHRI             R11, R6, 16   # 0x25bc
+        C_OR             R2, R11   # 0x25c0
+        C_AND            R6, R0   # 0x25c2
+        SZ_GLOBAL_LD_U16 R6, R2, R6, 0, 0   # 0x25c4
+        LD_GLOBAL_IDX    R12, R9, R10, 0, 4   # 0x25c8
+        LD_GLOBAL_IDX    R2, R9, R10, 0, 0   # 0x25cc
+        SHRI             R11, R6, 9   # 0x25d0
+        C_AND            R6, R11   # 0x25d4
+        AND              R11, R12, R0, R0   # 0x25d6
+        OR               R13, R2, R11, R0   # 0x25da
+        C_ADDI           R7, 1   # 0x25de
+        ANDI             R11, R6, 1   # 0x25e0
+        SETP_EQ_NPI      P0, R0, R13, 0   # 0x25e4
+        BRA_PRED         0, L2630   # 0x25e8
+        SHRI             R6, R2, 16   # 0x25ec
+        SHLI             R12, R12, 16   # 0x25f0
+        C_OR             R6, R12   # 0x25f4
+        C_AND            R2, R0   # 0x25f6
+        LD_GLOBAL_IDX    R12, R6, R2, 0, 0   # 0x25f8
+        SZ_GLOBAL_LD_U16 R13, R6, R2, 0, 4   # 0x25fc
+        ST_GLOBAL_IDX    R13, R9, R10, 0, 4   # 0x2600
+        ST_GLOBAL_IDX    R12, R9, R10, 0, 0   # 0x2604
+        C_MOV            R12, R14   # 0x2608
+        C_MOV            R14, R8   # 0x260a
+        LD_GLOBAL_IDX    R9, R12, R14, 0, 0   # 0x260c
+        SZ_GLOBAL_LD_U16 R10, R12, R14, 0, 4   # 0x2610
+        ST_GLOBAL_IDX    R10, R6, R2, 0, 4   # 0x2614
+        ST_GLOBAL_IDX    R9, R6, R2, 0, 0   # 0x2618
+        SHRI             R9, R6, 16   # 0x261c
+        ST_GLOBAL_IDX    R9, R12, R14, 0, 4   # 0x2620
+        SHLI             R6, R6, 16   # 0x2624
+        C_OR             R2, R6   # 0x2628
+        ST_GLOBAL_IDX    R2, R12, R14, 0, 0   # 0x262a
+        C_BRA            L2632   # 0x262e
+L2630:  C_MOV            R12, R14   # 0x2630
+L2632:  AND              R2, R1, R0, R0   # 0x2632
+        C_ADDI           R4, 1   # 0x2636
+        AND              R6, R4, R0, R0   # 0x2638
+        SETP_NE_NP       P0, R0, R6, R2   # 0x263c
+        C_ADD            R5, R11   # 0x2640
+        MOVI             R2, 32768   # 0x2642
+        C_ANDN           R2, R3   # 0x2646
+        C_SHRI           R2, 15   # 0x2648
+        C_ADD            R3, R2   # 0x264a
+        C_MOV            R6, R8   # 0x264c
+        BRA_PRED         0, L23d4   # 0x264e
+        C_SHLI           R7, 2   # 0x2652
+        LD_LOCAL         R0, 96   # 0x2654
+        SUB              R0, R7, R0, R0   # 0x2658
+        C_ADD            R0, R5   # 0x265c
+        LD_LOCAL         R1, 104   # 0x265e
+        ANDI             R1, R1, 255   # 0x2662
+        LD_LOCAL         R14, 100   # 0x2666
+        C_BRA            L2676   # 0x266a
+L266c:  MOVI             R1, 0   # 0x266c
+        C_MOV            R3, R14   # 0x2670
+        MOVI             R0, 0   # 0x2672
+L2676:  ST_LOCAL         R1, 172   # 0x2676
+        ST_LOCAL         R3, 164   # 0x267a
+        ST_LOCAL         R0, 160   # 0x267e
+        SHLI             R0, R14, 16   # 0x2682
+        SRAI             R0, R0, 16   # 0x2686
+        SETP_LT_NPI      P0, R0, R0, 1   # 0x268a
+        BRA_PRED         0, L2ba8   # 0x268e
+        MOVI             R4, 1   # 0x2692
+        MOVI             R7, 65535   # 0x2696
+        MOVI             R8, 0   # 0x269a
+L269e:  MOVI             R5, 0   # 0x269e
+        MOVI             R11, 0   # 0x26a2
+        MOVI             R10, 0   # 0x26a6
+        MOVI             R0, 0   # 0x26aa
+        ST_LOCAL         R0, 140   # 0x26ae
+        ST_LOCAL         R0, 144   # 0x26b2
+        LD_LOCAL         R0, 120   # 0x26b6
+        ST_LOCAL         R4, 148   # 0x26ba
+L26be:  SETP_LT_NPI      P0, R0, R4, 1   # 0x26be
+        BRA_PRED         0, L26fc   # 0x26c2
+        MOVI             R2, 0   # 0x26c6
+        C_MOV            R0, R12   # 0x26ca
+        C_MOV            R1, R6   # 0x26cc
+L26ce:  LD_GLOBAL_IDX    R3, R0, R1, 0, 4   # 0x26ce
+        LD_GLOBAL_IDX    R1, R0, R1, 0, 0   # 0x26d2
+        AND              R0, R3, R7, R0   # 0x26d6
+        C_OR             R0, R1   # 0x26da
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x26dc
+        BRA_PRED         4, L2706   # 0x26e0
+        SHRI             R0, R1, 16   # 0x26e4
+        SHLI             R3, R3, 16   # 0x26e8
+        C_OR             R0, R3   # 0x26ec
+        C_AND            R1, R7   # 0x26ee
+        C_ADDI           R2, 1   # 0x26f0
+        SETP_EQ_NP       P0, R0, R4, R2   # 0x26f2
+        BRA_PRED         4, L26ce   # 0x26f6
+        C_BRA            L2712   # 0x26fa
+L26fc:  MOVI             R4, 0   # 0x26fc
+        C_MOV            R0, R12   # 0x2700
+        C_MOV            R1, R6   # 0x2702
+        C_BRA            L2712   # 0x2704
+L2706:  MOVI             R0, 0   # 0x2706
+        ADDI             R4, R2, 1   # 0x270a
+        MOVI             R1, 0   # 0x270e
+L2712:  ST_LOCAL         R5, 156   # 0x2712
+        ADDI             R2, R5, 1   # 0x2716
+        ST_LOCAL         R2, 152   # 0x271a
+        C_MOV            R9, R12   # 0x271e
+        C_MOV            R14, R6   # 0x2720
+        C_MOV            R12, R0   # 0x2722
+        C_MOV            R6, R1   # 0x2724
+        LD_LOCAL         R0, 148   # 0x2726
+        ST_LOCAL         R0, 100   # 0x272a
+L272e:  SETP_LT_NP       P0, R0, R8, R4   # 0x272e
+        BRA_PRED         0, L2768   # 0x2732
+        SHLI             R0, R12, 16   # 0x2736
+        AND              R1, R0, R6, R0   # 0x273a
+        ADD              R2, R0, R6, R0   # 0x273e
+        C_OR             R0, R6   # 0x2742
+        C_ANDN           R0, R2   # 0x2744
+        C_OR             R0, R1   # 0x2746
+        SHRI             R0, R0, 31   # 0x2748
+        SHRI             R1, R12, 16   # 0x274c
+        C_ADD            R0, R1   # 0x2750
+        C_OR             R0, R2   # 0x2752
+        LD_LOCAL         R1, 100   # 0x2754
+        SETP_LT_NPI      P0, R0, R1, 1   # 0x2758
+        BRA_PRED         0, L2b72   # 0x275c
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x2760
+        BRA_PRED         0, L2b72   # 0x2764
+L2768:  SETP_NE_NPI      P0, R0, R4, 0   # 0x2768
+        BRA_PRED         4, L2878   # 0x276c
+        LD_LOCAL         R0, 100   # 0x2770
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x2774
+        BRA_PRED         0, L28ae   # 0x2778
+        SHLI             R0, R12, 16   # 0x277c
+        AND              R1, R0, R6, R0   # 0x2780
+        ADD              R2, R0, R6, R0   # 0x2784
+        C_OR             R0, R6   # 0x2788
+        C_ANDN           R0, R2   # 0x278a
+        C_OR             R0, R1   # 0x278c
+        SHRI             R0, R0, 31   # 0x278e
+        SHRI             R1, R12, 16   # 0x2792
+        C_ADD            R0, R1   # 0x2796
+        C_OR             R0, R2   # 0x2798
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x279a
+        BRA_PRED         4, L28ae   # 0x279e
+        LD_GLOBAL_IDX    R3, R12, R6, 0, 8   # 0x27a2
+        ST_LOCAL         R12, 104   # 0x27a6
+        LD_GLOBAL_IDX    R5, R12, R6, 0, 12   # 0x27aa
+        LD_GLOBAL_IDX    R0, R9, R14, 0, 8   # 0x27ae
+        LD_GLOBAL_IDX    R1, R9, R14, 0, 12   # 0x27b2
+        SHLI             R1, R1, 16   # 0x27b6
+        SHRI             R2, R0, 16   # 0x27ba
+        OR               R13, R1, R2, R0   # 0x27be
+        AND              R1, R0, R7, R0   # 0x27c2
+        SZ_GLOBAL_LD_U16 R12, R13, R1, 0, 0   # 0x27c6
+        ANDI             R0, R12, 128   # 0x27ca
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x27ce
+        ST_LOCAL         R4, 96   # 0x27d2
+        ST_LOCAL         R6, 108   # 0x27d6
+        ST_LOCAL         R14, 112   # 0x27da
+        BRA_PRED         4, L28d8   # 0x27de
+        ST_LOCAL         R1, 132   # 0x27e2
+        ST_LOCAL         R13, 136   # 0x27e6
+        ST_LOCAL         R5, 128   # 0x27ea
+        ST_LOCAL         R3, 124   # 0x27ee
+        SHRI             R0, R12, 3   # 0x27f2
+        C_ANDI           R0, 15   # 0x27f6
+        MULI             R3, R0, 17   # 0x27f8
+        ANDI             R0, R12, 7   # 0x27fc
+        SETP_EQ_NPI      P0, R0, R0, 1   # 0x2800
+        LD_LOCAL         R8, 120   # 0x2804
+        BRA_PRED         0, L28e2   # 0x2808
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x280c
+        C_MOV            R6, R12   # 0x2810
+        BRA_PRED         0, L2916   # 0x2812
+        MOVI             R1, 34   # 0x2816
+        SETP_LT_U_NP     P0, R0, R1, R3   # 0x281a
+        SEL              R6, 0, R3, R1, R0   # 0x281e
+        C_MOV            R13, R8   # 0x2822
+        LD_LOCAL         R8, 116   # 0x2824
+        SZ_GLOBAL_LD_U16 R5, R13, R8, 0, 2   # 0x2828
+        SZ_GLOBAL_LD_U16 R4, R13, R8, 0, 0   # 0x282c
+        LD_GLOBAL_IDX    R1, R13, R8, 0, 40   # 0x2830
+        LD_GLOBAL_IDX    R0, R13, R8, 0, 32   # 0x2834
+        LD_GLOBAL_IDX    R2, R13, R8, 0, 36   # 0x2838
+        SZ_GLOBAL_LD_U16 R3, R13, R8, 0, 96   # 0x283c
+        ST_GLOBAL        R3, R15, 32   # 0x2840
+        SHLI             R2, R2, 16   # 0x2844
+        SHRI             R3, R0, 16   # 0x2848
+        C_OR             R2, R3   # 0x284c
+        AND              R3, R0, R7, R0   # 0x284e
+        CALL             R14, 127824   # 0x2852
+        MOVI             R15, 2   # 0x2856
+        LD_GLOBAL        R15, R15, 24   # 0x285a
+        SRD              R3, 3   # 0x285e
+        C_ADD            R15, R3   # 0x2860
+        C_MOV            R6, R1   # 0x2862
+        SZ_GLOBAL_LD_U16 R0, R13, R8, 0, 102   # 0x2864
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2868
+        BRA_PRED         0, L2874   # 0x286c
+        SZ_GLOBAL_ST_16  R6, R13, R8, 0, 102   # 0x2870
+L2874:  C_MOV            R8, R13   # 0x2874
+        C_BRA            L2912   # 0x2876
+L2878:  LD_GLOBAL_IDX    R1, R12, R6, 0, 0   # 0x2878
+        LD_GLOBAL_IDX    R0, R12, R6, 0, 4   # 0x287c
+        SHLI             R0, R0, 16   # 0x2880
+        SHRI             R2, R1, 16   # 0x2884
+        C_OR             R0, R2   # 0x2888
+        AND              R2, R1, R7, R0   # 0x288a
+        MOVI             R1, 0   # 0x288e
+        ST_LOCAL         R1, 96   # 0x2892
+        LD_LOCAL         R1, 100   # 0x2896
+        ADDI             R1, R1, -1   # 0x289a
+        ST_LOCAL         R1, 100   # 0x289e
+        C_MOV            R1, R9   # 0x28a2
+        C_MOV            R3, R14   # 0x28a4
+        C_MOV            R4, R12   # 0x28a6
+        C_MOV            R5, R6   # 0x28a8
+        BRA              L2b04   # 0x28aa
+L28ae:  LD_GLOBAL_IDX    R0, R9, R14, 0, 0   # 0x28ae
+        LD_GLOBAL_IDX    R1, R9, R14, 0, 4   # 0x28b2
+        SHLI             R1, R1, 16   # 0x28b6
+        SHRI             R2, R0, 16   # 0x28ba
+        C_OR             R1, R2   # 0x28be
+        AND              R3, R0, R7, R0   # 0x28c0
+        ADDI             R4, R4, -1   # 0x28c4
+        ST_LOCAL         R4, 96   # 0x28c8
+        C_MOV            R0, R12   # 0x28cc
+        C_MOV            R2, R6   # 0x28ce
+        C_MOV            R4, R9   # 0x28d0
+        C_MOV            R5, R14   # 0x28d2
+        BRA              L2b04   # 0x28d4
+L28d8:  ANDI             R2, R12, 127   # 0x28d8
+        LD_LOCAL         R8, 120   # 0x28dc
+        C_BRA            L2966   # 0x28e0
+L28e2:  LD_LOCAL         R13, 116   # 0x28e2
+        SZ_GLOBAL_LD_U16 R4, R8, R13, 0, 96   # 0x28e6
+        ADDI             R2, R13, 64   # 0x28ea
+        C_MOV            R1, R8   # 0x28ee
+        CALL             R14, 128884   # 0x28f0
+        MOVI             R15, 2   # 0x28f4
+        LD_GLOBAL        R15, R15, 24   # 0x28f8
+        SRD              R3, 3   # 0x28fc
+        C_ADD            R15, R3   # 0x28fe
+        C_MOV            R6, R1   # 0x2900
+        SZ_GLOBAL_LD_U16 R0, R8, R13, 0, 100   # 0x2902
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2906
+        BRA_PRED         0, L2912   # 0x290a
+        SZ_GLOBAL_ST_16  R6, R8, R13, 0, 100   # 0x290e
+L2912:  MOVI             R7, 65535   # 0x2912
+L2916:  AND              R1, R6, R7, R0   # 0x2916
+        LD_LOCAL         R7, 116   # 0x291a
+        SZ_GLOBAL_LD_U16 R2, R8, R7, 0, 96   # 0x291e
+        CALL             R14, 130132   # 0x2922
+        MOVI             R15, 2   # 0x2926
+        LD_GLOBAL        R15, R15, 24   # 0x292a
+        SRD              R3, 3   # 0x292e
+        C_ADD            R15, R3   # 0x2930
+        SZ_GLOBAL_ST_16  R1, R8, R7, 0, 96   # 0x2932
+        MOVI             R7, 65535   # 0x2936
+        MOVI             R0, 65280   # 0x293a
+        C_AND            R0, R12   # 0x293e
+        ANDI             R2, R6, 127   # 0x2940
+        C_OR             R0, R2   # 0x2944
+        ORI              R0, R0, 128   # 0x2946
+        LD_LOCAL         R1, 132   # 0x294a
+        LD_LOCAL         R3, 136   # 0x294e
+        SZ_GLOBAL_ST_16  R0, R3, R1, 0, 0   # 0x2952
+        LD_LOCAL         R6, 108   # 0x2956
+        LD_LOCAL         R14, 112   # 0x295a
+        LD_LOCAL         R3, 124   # 0x295e
+        LD_LOCAL         R5, 128   # 0x2962
+L2966:  SHLI             R0, R5, 16   # 0x2966
+        SHRI             R1, R3, 16   # 0x296a
+        OR               R13, R0, R1, R0   # 0x296e
+        AND              R1, R3, R7, R0   # 0x2972
+        SZ_GLOBAL_LD_U16 R12, R13, R1, 0, 0   # 0x2976
+        ANDI             R0, R12, 128   # 0x297a
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x297e
+        BRA_PRED         4, L2a10   # 0x2982
+        ST_LOCAL         R1, 132   # 0x2986
+        ST_LOCAL         R2, 124   # 0x298a
+        SHRI             R0, R12, 3   # 0x298e
+        C_ANDI           R0, 15   # 0x2992
+        MULI             R3, R0, 17   # 0x2994
+        ANDI             R0, R12, 7   # 0x2998
+        SETP_EQ_NPI      P0, R0, R0, 1   # 0x299c
+        ST_LOCAL         R13, 128   # 0x29a0
+        BRA_PRED         0, L2a1a   # 0x29a4
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x29a8
+        C_MOV            R6, R12   # 0x29ac
+        BRA_PRED         0, L2a52   # 0x29ae
+        MOVI             R1, 34   # 0x29b2
+        SETP_LT_U_NP     P0, R0, R1, R3   # 0x29b6
+        SEL              R6, 0, R3, R1, R0   # 0x29ba
+        LD_LOCAL         R13, 116   # 0x29be
+        SZ_GLOBAL_LD_U16 R5, R8, R13, 0, 2   # 0x29c2
+        SZ_GLOBAL_LD_U16 R4, R8, R13, 0, 0   # 0x29c6
+        LD_GLOBAL_IDX    R1, R8, R13, 0, 40   # 0x29ca
+        LD_GLOBAL_IDX    R0, R8, R13, 0, 32   # 0x29ce
+        LD_GLOBAL_IDX    R2, R8, R13, 0, 36   # 0x29d2
+        SZ_GLOBAL_LD_U16 R3, R8, R13, 0, 96   # 0x29d6
+        ST_GLOBAL        R3, R15, 32   # 0x29da
+        SHLI             R2, R2, 16   # 0x29de
+        SHRI             R3, R0, 16   # 0x29e2
+        C_OR             R2, R3   # 0x29e6
+        AND              R3, R0, R7, R0   # 0x29e8
+        CALL             R14, 127619   # 0x29ec
+        MOVI             R15, 2   # 0x29f0
+        LD_GLOBAL        R15, R15, 24   # 0x29f4
+        SRD              R3, 3   # 0x29f8
+        C_ADD            R15, R3   # 0x29fa
+        C_MOV            R6, R1   # 0x29fc
+        SZ_GLOBAL_LD_U16 R0, R8, R13, 0, 102   # 0x29fe
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2a02
+        BRA_PRED         0, L2a4e   # 0x2a06
+        SZ_GLOBAL_ST_16  R6, R8, R13, 0, 102   # 0x2a0a
+        C_BRA            L2a4e   # 0x2a0e
+L2a10:  MOVI             R13, 65535   # 0x2a10
+        ANDI             R0, R12, 127   # 0x2a14
+        C_BRA            L2aa0   # 0x2a18
+L2a1a:  LD_LOCAL         R0, 116   # 0x2a1a
+        SZ_GLOBAL_LD_U16 R4, R8, R0, 0, 96   # 0x2a1e
+        ADDI             R2, R0, 64   # 0x2a22
+        C_MOV            R1, R8   # 0x2a26
+        CALL             R14, 128728   # 0x2a28
+        MOVI             R15, 2   # 0x2a2c
+        LD_GLOBAL        R15, R15, 24   # 0x2a30
+        SRD              R3, 3   # 0x2a34
+        C_ADD            R15, R3   # 0x2a36
+        C_MOV            R6, R1   # 0x2a38
+        LD_LOCAL         R1, 116   # 0x2a3a
+        SZ_GLOBAL_LD_U16 R0, R8, R1, 0, 100   # 0x2a3e
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2a42
+        BRA_PRED         0, L2a4e   # 0x2a46
+        SZ_GLOBAL_ST_16  R6, R8, R1, 0, 100   # 0x2a4a
+L2a4e:  MOVI             R7, 65535   # 0x2a4e
+L2a52:  MOVI             R13, 65535   # 0x2a52
+        AND              R1, R6, R7, R0   # 0x2a56
+        LD_LOCAL         R7, 116   # 0x2a5a
+        SZ_GLOBAL_LD_U16 R2, R8, R7, 0, 96   # 0x2a5e
+        CALL             R14, 129972   # 0x2a62
+        MOVI             R15, 2   # 0x2a66
+        LD_GLOBAL        R15, R15, 24   # 0x2a6a
+        SRD              R3, 3   # 0x2a6e
+        C_ADD            R15, R3   # 0x2a70
+        SZ_GLOBAL_ST_16  R1, R8, R7, 0, 96   # 0x2a72
+        MOVI             R0, 65280   # 0x2a76
+        AND              R1, R12, R0, R0   # 0x2a7a
+        ANDI             R0, R6, 127   # 0x2a7e
+        C_OR             R1, R0   # 0x2a82
+        ORI              R1, R1, 128   # 0x2a84
+        LD_LOCAL         R2, 128   # 0x2a88
+        LD_LOCAL         R3, 132   # 0x2a8c
+        SZ_GLOBAL_ST_16  R1, R2, R3, 0, 0   # 0x2a90
+        LD_LOCAL         R6, 108   # 0x2a94
+        LD_LOCAL         R14, 112   # 0x2a98
+        LD_LOCAL         R2, 124   # 0x2a9c
+L2aa0:  SETP_LT_U_NP     P0, R0, R0, R2   # 0x2aa0
+        LD_LOCAL         R4, 104   # 0x2aa4
+        BRA_PRED         4, L2ad6   # 0x2aa8
+        LD_GLOBAL_IDX    R1, R4, R6, 0, 0   # 0x2aac
+        LD_GLOBAL_IDX    R0, R4, R6, 0, 4   # 0x2ab0
+        SHLI             R0, R0, 16   # 0x2ab4
+        SHRI             R2, R1, 16   # 0x2ab8
+        C_OR             R0, R2   # 0x2abc
+        AND              R2, R1, R13, R0   # 0x2abe
+        LD_LOCAL         R1, 100   # 0x2ac2
+        ADDI             R1, R1, -1   # 0x2ac6
+        ST_LOCAL         R1, 100   # 0x2aca
+        C_MOV            R1, R9   # 0x2ace
+        C_MOV            R3, R14   # 0x2ad0
+        C_MOV            R5, R6   # 0x2ad2
+        C_BRA            L2b00   # 0x2ad4
+L2ad6:  LD_GLOBAL_IDX    R0, R9, R14, 0, 0   # 0x2ad6
+        LD_GLOBAL_IDX    R1, R9, R14, 0, 4   # 0x2ada
+        SHLI             R1, R1, 16   # 0x2ade
+        SHRI             R2, R0, 16   # 0x2ae2
+        C_OR             R1, R2   # 0x2ae6
+        AND              R3, R0, R13, R0   # 0x2ae8
+        LD_LOCAL         R0, 96   # 0x2aec
+        ADDI             R0, R0, -1   # 0x2af0
+        ST_LOCAL         R0, 96   # 0x2af4
+        C_MOV            R0, R4   # 0x2af8
+        C_MOV            R2, R6   # 0x2afa
+        C_MOV            R4, R9   # 0x2afc
+        C_MOV            R5, R14   # 0x2afe
+L2b00:  MOVI             R8, 0   # 0x2b00
+L2b04:  SHLI             R6, R11, 16   # 0x2b04
+        AND              R7, R6, R10, R0   # 0x2b08
+        ADD              R14, R6, R10, R0   # 0x2b0c
+        C_OR             R6, R10   # 0x2b10
+        C_ANDN           R6, R14   # 0x2b12
+        C_OR             R6, R7   # 0x2b14
+        SHRI             R6, R6, 31   # 0x2b16
+        SHRI             R7, R11, 16   # 0x2b1a
+        C_ADD            R6, R7   # 0x2b1e
+        C_OR             R6, R14   # 0x2b20
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2b22
+        BRA_PRED         4, L2b34   # 0x2b26
+        ST_LOCAL         R4, 140   # 0x2b2a
+        ST_LOCAL         R5, 144   # 0x2b2e
+        C_BRA            L2b5a   # 0x2b32
+L2b34:  SHLI             R6, R4, 16   # 0x2b34
+        ADD              R7, R6, R5, R0   # 0x2b38
+        ST_GLOBAL_IDX    R7, R11, R10, 0, 0   # 0x2b3c
+        OR               R14, R6, R5, R0   # 0x2b40
+        ANDN             R7, R14, R7, R0   # 0x2b44
+        C_AND            R6, R5   # 0x2b48
+        C_OR             R6, R7   # 0x2b4a
+        SHRI             R6, R6, 31   # 0x2b4c
+        SHRI             R7, R4, 16   # 0x2b50
+        C_ADD            R6, R7   # 0x2b54
+        ST_GLOBAL_IDX    R6, R11, R10, 0, 4   # 0x2b56
+L2b5a:  C_MOV            R9, R1   # 0x2b5a
+        C_MOV            R14, R3   # 0x2b5c
+        C_MOV            R12, R0   # 0x2b5e
+        C_MOV            R6, R2   # 0x2b60
+        C_MOV            R11, R4   # 0x2b62
+        C_MOV            R10, R5   # 0x2b64
+        MOVI             R7, 65535   # 0x2b66
+        LD_LOCAL         R4, 96   # 0x2b6a
+        BRA              L272e   # 0x2b6e
+L2b72:  SETP_EQ_NPI      P0, R0, R0, 0   # 0x2b72
+        LD_LOCAL         R4, 148   # 0x2b76
+        LD_LOCAL         R5, 152   # 0x2b7a
+        BRA_PRED         4, L26be   # 0x2b7e
+        ST_GLOBAL_IDX    R8, R11, R10, 0, 4   # 0x2b82
+        ST_GLOBAL_IDX    R8, R11, R10, 0, 0   # 0x2b86
+        C_SHLI           R4, 1   # 0x2b8a
+        LD_LOCAL         R0, 156   # 0x2b8c
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2b90
+        LD_LOCAL         R9, 140   # 0x2b94
+        C_MOV            R12, R9   # 0x2b98
+        LD_LOCAL         R13, 144   # 0x2b9a
+        C_MOV            R6, R13   # 0x2b9e
+        BRA_PRED         4, L2bac   # 0x2ba0
+        BRA              L269e   # 0x2ba4
+L2ba8:  C_MOV            R9, R12   # 0x2ba8
+        C_MOV            R13, R6   # 0x2baa
+L2bac:  LD_GLOBAL_IDX    R1, R9, R13, 0, 0   # 0x2bac
+        LD_GLOBAL_IDX    R0, R9, R13, 0, 4   # 0x2bb0
+        SHLI             R0, R0, 16   # 0x2bb4
+        SHRI             R2, R1, 16   # 0x2bb8
+        OR               R3, R0, R2, R0   # 0x2bbc
+        MOVI             R0, 65535   # 0x2bc0
+        AND              R4, R1, R0, R0   # 0x2bc4
+        LD_GLOBAL_IDX    R1, R3, R4, 0, 4   # 0x2bc8
+        SHLI             R1, R1, 16   # 0x2bcc
+        LD_GLOBAL_IDX    R2, R3, R4, 0, 0   # 0x2bd0
+        SHRI             R5, R2, 16   # 0x2bd4
+        OR               R7, R1, R5, R0   # 0x2bd8
+        AND              R8, R2, R0, R0   # 0x2bdc
+        LD_GLOBAL_IDX    R5, R7, R8, 0, 8   # 0x2be0
+        SZ_GLOBAL_LD_U16 R1, R7, R8, 0, 12   # 0x2be4
+        LD_GLOBAL_IDX    R2, R3, R4, 0, 12   # 0x2be8
+        ST_GLOBAL_IDX    R1, R3, R4, 0, 12   # 0x2bec
+        LD_GLOBAL_IDX    R1, R3, R4, 0, 8   # 0x2bf0
+        ST_GLOBAL_IDX    R5, R3, R4, 0, 8   # 0x2bf4
+        AND              R5, R2, R0, R0   # 0x2bf8
+        ST_GLOBAL_IDX    R5, R7, R8, 0, 12   # 0x2bfc
+        ST_GLOBAL_IDX    R1, R7, R8, 0, 8   # 0x2c00
+        LD_GLOBAL_IDX    R5, R7, R8, 0, 0   # 0x2c04
+        SZ_GLOBAL_LD_U16 R6, R7, R8, 0, 4   # 0x2c08
+        ST_GLOBAL_IDX    R6, R3, R4, 0, 4   # 0x2c0c
+        ST_GLOBAL_IDX    R5, R3, R4, 0, 0   # 0x2c10
+        LD_LOCAL         R3, 164   # 0x2c14
+        SHLI             R3, R3, 16   # 0x2c18
+        SRAI             R3, R3, 16   # 0x2c1c
+        MOVI48           R4, 4294967295   # 0x2c20
+        SETP_LT_NP       P0, R0, R4, R3   # 0x2c26
+        MOVI             R3, 0   # 0x2c2a
+        ST_GLOBAL_IDX    R3, R7, R8, 0, 4   # 0x2c2e
+        ST_GLOBAL_IDX    R3, R7, R8, 0, 0   # 0x2c32
+        ST_LOCAL         R9, 140   # 0x2c36
+        C_MOV            R14, R13   # 0x2c3a
+        C_MOV            R10, R14   # 0x2c3c
+        BRA_PRED         4, L2c90   # 0x2c3e
+        LD_LOCAL         R11, 164   # 0x2c42
+L2c46:  LD_GLOBAL_IDX    R3, R9, R10, 0, 8   # 0x2c46
+        LD_GLOBAL_IDX    R4, R9, R10, 0, 12   # 0x2c4a
+        SHLI             R4, R4, 16   # 0x2c4e
+        SHRI             R5, R3, 16   # 0x2c52
+        C_OR             R4, R5   # 0x2c56
+        C_AND            R3, R0   # 0x2c58
+        SZ_GLOBAL_LD_U16 R3, R4, R3, 0, 2   # 0x2c5a
+        AND              R4, R11, R0, R0   # 0x2c5e
+        SETP_EQ_NP       P0, R0, R3, R4   # 0x2c62
+        BRA_PRED         0, L2ce0   # 0x2c66
+        LD_GLOBAL_IDX    R3, R9, R10, 0, 4   # 0x2c6a
+        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2c6e
+        SHRI             R5, R4, 16   # 0x2c72
+        SHLI             R6, R3, 16   # 0x2c76
+        OR               R9, R6, R5, R0   # 0x2c7a
+        C_AND            R3, R0   # 0x2c7e
+        C_OR             R3, R4   # 0x2c80
+        AND              R10, R4, R0, R0   # 0x2c82
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2c86
+        BRA_PRED         4, L2c46   # 0x2c8a
+        C_BRA            L2cd8   # 0x2c8e
+L2c90:  LD_LOCAL         R11, 172   # 0x2c90
+L2c94:  LD_GLOBAL_IDX    R3, R9, R10, 0, 8   # 0x2c94
+        LD_GLOBAL_IDX    R4, R9, R10, 0, 12   # 0x2c98
+        SHLI             R4, R4, 16   # 0x2c9c
+        SHRI             R5, R3, 16   # 0x2ca0
+        C_OR             R4, R5   # 0x2ca4
+        C_AND            R3, R0   # 0x2ca6
+        SZ_GLOBAL_LD_U8  R3, R4, R3, 0, 0   # 0x2ca8
+        SETP_EQ_NP       P0, R0, R3, R11   # 0x2cac
+        BRA_PRED         0, L2ce0   # 0x2cb0
+        LD_GLOBAL_IDX    R3, R9, R10, 0, 4   # 0x2cb4
+        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2cb8
+        SHRI             R5, R4, 16   # 0x2cbc
+        SHLI             R6, R3, 16   # 0x2cc0
+        OR               R9, R6, R5, R0   # 0x2cc4
+        C_AND            R3, R0   # 0x2cc8
+        C_OR             R3, R4   # 0x2cca
+        AND              R10, R4, R0, R0   # 0x2ccc
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x2cd0
+        BRA_PRED         0, L2c94   # 0x2cd4
+L2cd8:  MOVI             R9, 0   # 0x2cd8
+        MOVI             R10, 0   # 0x2cdc
+L2ce0:  SHLI             R2, R2, 16   # 0x2ce0
+        SHRI             R3, R1, 16   # 0x2ce4
+        SHLI             R4, R9, 16   # 0x2ce8
+        AND              R5, R4, R10, R0   # 0x2cec
+        ADD              R6, R4, R10, R0   # 0x2cf0
+        C_OR             R4, R10   # 0x2cf4
+        C_ANDN           R4, R6   # 0x2cf6
+        C_OR             R4, R5   # 0x2cf8
+        SHRI             R4, R4, 31   # 0x2cfa
+        SHRI             R5, R9, 16   # 0x2cfe
+        C_ADD            R4, R5   # 0x2d02
+        C_OR             R4, R6   # 0x2d04
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x2d06
+        BRA_PRED         0, L2d2e   # 0x2d0a
+        LD_LOCAL         R5, 140   # 0x2d0e
+        LD_GLOBAL_IDX    R4, R5, R14, 0, 0   # 0x2d12
+        LD_GLOBAL_IDX    R5, R5, R14, 0, 4   # 0x2d16
+        SHLI             R5, R5, 16   # 0x2d1a
+        SHRI             R6, R4, 16   # 0x2d1e
+        OR               R9, R5, R6, R0   # 0x2d22
+        MOVI             R5, 65535   # 0x2d26
+        AND              R10, R4, R5, R0   # 0x2d2a
+L2d2e:  OR               R11, R2, R3, R0   # 0x2d2e
+        C_AND            R0, R1   # 0x2d32
+        ST_LOCAL         R0, 96   # 0x2d34
+        SHLI             R0, R9, 16   # 0x2d38
+        AND              R1, R0, R10, R0   # 0x2d3c
+        ADD              R2, R0, R10, R0   # 0x2d40
+        C_OR             R0, R10   # 0x2d44
+        C_ANDN           R0, R2   # 0x2d46
+        C_OR             R0, R1   # 0x2d48
+        SHRI             R0, R0, 31   # 0x2d4a
+        SHRI             R1, R9, 16   # 0x2d4e
+        C_ADD            R0, R1   # 0x2d52
+        C_OR             R0, R2   # 0x2d54
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x2d56
+        BRA_PRED         0, L2dc0   # 0x2d5a
+        LD_LOCAL         R1, 140   # 0x2d5e
+        LD_GLOBAL_IDX    R0, R1, R14, 0, 8   # 0x2d62
+        C_MOV            R12, R14   # 0x2d66
+        LD_GLOBAL_IDX    R1, R1, R14, 0, 12   # 0x2d68
+        SHLI             R1, R1, 16   # 0x2d6c
+        SHRI             R2, R0, 16   # 0x2d70
+        C_OR             R1, R2   # 0x2d74
+        MOVI             R13, 65535   # 0x2d76
+        C_AND            R0, R13   # 0x2d7a
+        SZ_GLOBAL_LD_S16 R6, R1, R0, 0, 0   # 0x2d7c
+        LD_LOCAL         R1, 160   # 0x2d80
+L2d84:  AND              R2, R1, R13, R0   # 0x2d84
+        C_MOV            R1, R6   # 0x2d88
+        CALL             R14, 128095   # 0x2d8a
+        MOVI             R15, 2   # 0x2d8e
+        LD_GLOBAL        R15, R15, 24   # 0x2d92
+        SRD              R3, 3   # 0x2d96
+        C_ADD            R15, R3   # 0x2d98
+        LD_GLOBAL_IDX    R0, R9, R10, 0, 4   # 0x2d9a
+        LD_GLOBAL_IDX    R4, R9, R10, 0, 0   # 0x2d9e
+        SHRI             R2, R4, 16   # 0x2da2
+        SHLI             R3, R0, 16   # 0x2da6
+        OR               R9, R3, R2, R0   # 0x2daa
+        C_AND            R0, R13   # 0x2dae
+        C_OR             R0, R4   # 0x2db0
+        AND              R10, R4, R13, R0   # 0x2db2
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x2db6
+        BRA_PRED         0, L2d84   # 0x2dba
+        C_BRA            L2dc6   # 0x2dbe
+L2dc0:  C_MOV            R12, R14   # 0x2dc0
+        LD_LOCAL         R1, 160   # 0x2dc2
+L2dc6:  ST_LOCAL         R1, 160   # 0x2dc6
+        LD_LOCAL         R5, 140   # 0x2dca
+        C_MOV            R13, R12   # 0x2dce
+        LD_GLOBAL_IDX    R1, R5, R13, 0, 0   # 0x2dd0
+        LD_GLOBAL_IDX    R0, R5, R13, 0, 4   # 0x2dd4
+        SHLI             R0, R0, 16   # 0x2dd8
+        SHRI             R2, R1, 16   # 0x2ddc
+        C_OR             R2, R0   # 0x2de0
+        MOVI             R0, 65535   # 0x2de2
+        C_AND            R1, R0   # 0x2de6
+        LD_GLOBAL_IDX    R3, R2, R1, 0, 8   # 0x2de8
+        SZ_GLOBAL_LD_U16 R4, R2, R1, 0, 12   # 0x2dec
+        ST_GLOBAL_IDX    R4, R7, R8, 0, 12   # 0x2df0
+        ST_GLOBAL_IDX    R3, R7, R8, 0, 8   # 0x2df4
+        SHRI             R3, R11, 16   # 0x2df8
+        ST_GLOBAL_IDX    R3, R2, R1, 0, 12   # 0x2dfc
+        SHLI             R3, R11, 16   # 0x2e00
+        LD_LOCAL         R4, 96   # 0x2e04
+        C_OR             R3, R4   # 0x2e08
+        ST_GLOBAL_IDX    R3, R2, R1, 0, 8   # 0x2e0a
+        LD_GLOBAL_IDX    R3, R2, R1, 0, 0   # 0x2e0e
+        SZ_GLOBAL_LD_U16 R4, R2, R1, 0, 4   # 0x2e12
+        ST_GLOBAL_IDX    R4, R7, R8, 0, 4   # 0x2e16
+        ST_GLOBAL_IDX    R3, R7, R8, 0, 0   # 0x2e1a
+        SHRI             R3, R7, 16   # 0x2e1e
+        ST_GLOBAL_IDX    R3, R2, R1, 0, 4   # 0x2e22
+        SHLI             R3, R7, 16   # 0x2e26
+        C_OR             R3, R8   # 0x2e2a
+        ST_GLOBAL_IDX    R3, R2, R1, 0, 0   # 0x2e2c
+        C_MOV            R1, R5   # 0x2e30
+        MOVI             R9, 1   # 0x2e32
+        MOVI             R3, 0   # 0x2e36
+L2e3a:  MOVI             R6, 0   # 0x2e3a
+        MOVI             R2, 0   # 0x2e3e
+        MOVI             R4, 0   # 0x2e42
+        MOVI             R5, 0   # 0x2e46
+        ST_LOCAL         R5, 96   # 0x2e4a
+        ST_LOCAL         R5, 100   # 0x2e4e
+        ST_LOCAL         R9, 112   # 0x2e52
+L2e56:  ST_LOCAL         R6, 104   # 0x2e56
+        SETP_LT_NPI      P0, R0, R9, 1   # 0x2e5a
+        BRA_PRED         0, L2e9a   # 0x2e5e
+        MOVI             R5, 0   # 0x2e62
+        C_MOV            R6, R1   # 0x2e66
+        C_MOV            R7, R13   # 0x2e68
+L2e6a:  LD_GLOBAL_IDX    R14, R6, R7, 0, 4   # 0x2e6a
+        LD_GLOBAL_IDX    R7, R6, R7, 0, 0   # 0x2e6e
+        AND              R6, R14, R0, R0   # 0x2e72
+        C_OR             R6, R7   # 0x2e76
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x2e78
+        BRA_PRED         4, L2ea4   # 0x2e7c
+        SHRI             R6, R7, 16   # 0x2e80
+        SHLI             R14, R14, 16   # 0x2e84
+        C_OR             R6, R14   # 0x2e88
+        C_AND            R7, R0   # 0x2e8a
+        C_ADDI           R5, 1   # 0x2e8c
+        SETP_EQ_NP       P0, R0, R9, R5   # 0x2e8e
+        BRA_PRED         4, L2e6a   # 0x2e92
+        C_MOV            R8, R9   # 0x2e96
+        C_BRA            L2eb0   # 0x2e98
+L2e9a:  MOVI             R8, 0   # 0x2e9a
+        C_MOV            R6, R1   # 0x2e9e
+        C_MOV            R7, R13   # 0x2ea0
+        C_BRA            L2eb0   # 0x2ea2
+L2ea4:  MOVI             R6, 0   # 0x2ea4
+        ADDI             R8, R5, 1   # 0x2ea8
+        MOVI             R7, 0   # 0x2eac
+L2eb0:  LD_LOCAL         R5, 104   # 0x2eb0
+        C_ADDI           R5, 1   # 0x2eb4
+        ST_LOCAL         R5, 108   # 0x2eb6
+        C_MOV            R5, R1   # 0x2eba
+        C_MOV            R14, R13   # 0x2ebc
+        C_MOV            R1, R6   # 0x2ebe
+        C_MOV            R13, R7   # 0x2ec0
+L2ec2:  SETP_LT_NP       P0, R0, R3, R8   # 0x2ec2
+        BRA_PRED         0, L2ef8   # 0x2ec6
+        SHLI             R6, R1, 16   # 0x2eca
+        AND              R7, R6, R13, R0   # 0x2ece
+        ADD              R10, R6, R13, R0   # 0x2ed2
+        C_OR             R6, R13   # 0x2ed6
+        C_ANDN           R6, R10   # 0x2ed8
+        C_OR             R6, R7   # 0x2eda
+        SHRI             R6, R6, 31   # 0x2edc
+        SHRI             R7, R1, 16   # 0x2ee0
+        C_ADD            R6, R7   # 0x2ee4
+        C_OR             R6, R10   # 0x2ee6
+        SETP_LT_NPI      P0, R0, R9, 1   # 0x2ee8
+        BRA_PRED         0, L3052   # 0x2eec
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2ef0
+        BRA_PRED         0, L3052   # 0x2ef4
+L2ef8:  SETP_NE_NPI      P0, R0, R8, 0   # 0x2ef8
+        BRA_PRED         4, L2fc6   # 0x2efc
+        SETP_EQ_NPI      P0, R0, R9, 0   # 0x2f00
+        BRA_PRED         0, L2fa2   # 0x2f04
+        SHLI             R6, R1, 16   # 0x2f08
+        AND              R7, R6, R13, R0   # 0x2f0c
+        ADD              R10, R6, R13, R0   # 0x2f10
+        C_OR             R6, R13   # 0x2f14
+        C_ANDN           R6, R10   # 0x2f16
+        C_OR             R6, R7   # 0x2f18
+        SHRI             R6, R6, 31   # 0x2f1a
+        SHRI             R7, R1, 16   # 0x2f1e
+        C_ADD            R6, R7   # 0x2f22
+        C_OR             R6, R10   # 0x2f24
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x2f26
+        BRA_PRED         4, L2fa2   # 0x2f2a
+        LD_GLOBAL_IDX    R6, R5, R14, 0, 8   # 0x2f2e
+        LD_GLOBAL_IDX    R7, R5, R14, 0, 12   # 0x2f32
+        SHLI             R7, R7, 16   # 0x2f36
+        SHRI             R10, R6, 16   # 0x2f3a
+        C_OR             R7, R10   # 0x2f3e
+        LD_GLOBAL_IDX    R10, R1, R13, 0, 8   # 0x2f40
+        LD_GLOBAL_IDX    R11, R1, R13, 0, 12   # 0x2f44
+        C_AND            R6, R0   # 0x2f48
+        SZ_GLOBAL_LD_U8  R12, R7, R6, 0, 1   # 0x2f4a
+        SZ_GLOBAL_ST_8   R12, R7, R6, 0, 0   # 0x2f4e
+        SHLI             R11, R11, 16   # 0x2f52
+        SHRI             R12, R10, 16   # 0x2f56
+        C_OR             R11, R12   # 0x2f5a
+        C_AND            R10, R0   # 0x2f5c
+        SZ_GLOBAL_LD_U8  R12, R11, R10, 0, 1   # 0x2f5e
+        SZ_GLOBAL_ST_8   R12, R11, R10, 0, 0   # 0x2f62
+        SZ_GLOBAL_LD_U16 R6, R7, R6, 0, 2   # 0x2f66
+        SZ_GLOBAL_LD_U16 R7, R11, R10, 0, 2   # 0x2f6a
+        SHLI             R7, R7, 16   # 0x2f6e
+        SRAI             R7, R7, 16   # 0x2f72
+        SHLI             R6, R6, 16   # 0x2f76
+        SRAI             R6, R6, 16   # 0x2f7a
+        SETP_LT_NP       P0, R0, R7, R6   # 0x2f7e
+        BRA_PRED         4, L2fa2   # 0x2f82
+        LD_GLOBAL_IDX    R6, R1, R13, 0, 0   # 0x2f86
+        LD_GLOBAL_IDX    R7, R1, R13, 0, 4   # 0x2f8a
+        SHLI             R7, R7, 16   # 0x2f8e
+        SHRI             R10, R6, 16   # 0x2f92
+        OR               R12, R7, R10, R0   # 0x2f96
+        C_MOV            R7, R13   # 0x2f9a
+        AND              R13, R6, R0, R0   # 0x2f9c
+        C_BRA            L2fe4   # 0x2fa0
+L2fa2:  LD_GLOBAL_IDX    R6, R5, R14, 0, 0   # 0x2fa2
+        LD_GLOBAL_IDX    R7, R5, R14, 0, 4   # 0x2fa6
+        SHLI             R7, R7, 16   # 0x2faa
+        SHRI             R10, R6, 16   # 0x2fae
+        OR               R11, R7, R10, R0   # 0x2fb2
+        AND              R10, R6, R0, R0   # 0x2fb6
+        ADDI             R8, R8, -1   # 0x2fba
+        C_MOV            R12, R1   # 0x2fbe
+        C_MOV            R6, R5   # 0x2fc0
+        C_MOV            R7, R14   # 0x2fc2
+        C_BRA            L2fee   # 0x2fc4
+L2fc6:  LD_GLOBAL_IDX    R6, R1, R13, 0, 0   # 0x2fc6
+        LD_GLOBAL_IDX    R7, R1, R13, 0, 4   # 0x2fca
+        SHLI             R7, R7, 16   # 0x2fce
+        SHRI             R8, R6, 16   # 0x2fd2
+        OR               R12, R7, R8, R0   # 0x2fd6
+        C_MOV            R7, R13   # 0x2fda
+        AND              R13, R6, R0, R0   # 0x2fdc
+        MOVI             R8, 0   # 0x2fe0
+L2fe4:  ADDI             R9, R9, -1   # 0x2fe4
+        C_MOV            R11, R5   # 0x2fe8
+        C_MOV            R10, R14   # 0x2fea
+        C_MOV            R6, R1   # 0x2fec
+L2fee:  SHLI             R5, R2, 16   # 0x2fee
+        AND              R14, R5, R4, R0   # 0x2ff2
+        ADD              R1, R5, R4, R0   # 0x2ff6
+        C_OR             R5, R4   # 0x2ffa
+        C_ANDN           R5, R1   # 0x2ffc
+        C_OR             R5, R14   # 0x2ffe
+        SHRI             R5, R5, 31   # 0x3000
+        SHRI             R14, R2, 16   # 0x3004
+        C_ADD            R5, R14   # 0x3008
+        C_OR             R1, R5   # 0x300a
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x300c
+        BRA_PRED         4, L301e   # 0x3010
+        ST_LOCAL         R6, 96   # 0x3014
+        ST_LOCAL         R7, 100   # 0x3018
+        C_BRA            L3044   # 0x301c
+L301e:  SHLI             R1, R6, 16   # 0x301e
+        ADD              R5, R1, R7, R0   # 0x3022
+        ST_GLOBAL_IDX    R5, R2, R4, 0, 0   # 0x3026
+        OR               R14, R1, R7, R0   # 0x302a
+        ANDN             R5, R14, R5, R0   # 0x302e
+        C_AND            R1, R7   # 0x3032
+        C_OR             R1, R5   # 0x3034
+        SHRI             R1, R1, 31   # 0x3036
+        SHRI             R5, R6, 16   # 0x303a
+        C_ADD            R1, R5   # 0x303e
+        ST_GLOBAL_IDX    R1, R2, R4, 0, 4   # 0x3040
+L3044:  C_MOV            R5, R11   # 0x3044
+        C_MOV            R14, R10   # 0x3046
+        C_MOV            R1, R12   # 0x3048
+        C_MOV            R2, R6   # 0x304a
+        C_MOV            R4, R7   # 0x304c
+        BRA              L2ec2   # 0x304e
+L3052:  SETP_EQ_NPI      P0, R0, R6, 0   # 0x3052
+        LD_LOCAL         R9, 112   # 0x3056
+        LD_LOCAL         R6, 108   # 0x305a
+        BRA_PRED         4, L2e56   # 0x305e
+        ST_GLOBAL_IDX    R3, R2, R4, 0, 4   # 0x3062
+        ST_GLOBAL_IDX    R3, R2, R4, 0, 0   # 0x3066
+        C_SHLI           R9, 1   # 0x306a
+        LD_LOCAL         R1, 104   # 0x306c
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x3070
+        LD_LOCAL         R4, 96   # 0x3074
+        C_MOV            R1, R4   # 0x3078
+        LD_LOCAL         R5, 100   # 0x307a
+        C_MOV            R13, R5   # 0x307e
+        BRA_PRED         0, L2e3a   # 0x3080
+        LD_GLOBAL_IDX    R1, R4, R5, 0, 4   # 0x3084
+        LD_GLOBAL_IDX    R0, R4, R5, 0, 0   # 0x3088
+        MOVI             R7, 65535   # 0x308c
+        AND              R2, R1, R7, R0   # 0x3090
+        C_OR             R2, R0   # 0x3094
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x3096
+        BRA_PRED         0, L3106   # 0x309a
+        SHRI             R2, R0, 16   # 0x309e
+        SHLI             R1, R1, 16   # 0x30a2
+        OR               R8, R1, R2, R0   # 0x30a6
+        AND              R9, R0, R7, R0   # 0x30aa
+        LD_GLOBAL_IDX    R0, R4, R5, 0, 8   # 0x30ae
+        LD_GLOBAL_IDX    R1, R4, R5, 0, 12   # 0x30b2
+        SHLI             R1, R1, 16   # 0x30b6
+        SHRI             R2, R0, 16   # 0x30ba
+        C_OR             R1, R2   # 0x30be
+        C_AND            R0, R7   # 0x30c0
+        SZ_GLOBAL_LD_S16 R6, R1, R0, 0, 0   # 0x30c2
+        LD_LOCAL         R1, 160   # 0x30c6
+L30ca:  AND              R2, R1, R7, R0   # 0x30ca
+        C_MOV            R1, R6   # 0x30ce
+        CALL             R14, 127676   # 0x30d0
+        MOVI             R15, 2   # 0x30d4
+        LD_GLOBAL        R15, R15, 24   # 0x30d8
+        SRD              R3, 3   # 0x30dc
+        C_ADD            R15, R3   # 0x30de
+        LD_GLOBAL_IDX    R0, R8, R9, 0, 4   # 0x30e0
+        LD_GLOBAL_IDX    R4, R8, R9, 0, 0   # 0x30e4
+        SHRI             R2, R4, 16   # 0x30e8
+        SHLI             R3, R0, 16   # 0x30ec
+        OR               R8, R3, R2, R0   # 0x30f0
+        C_AND            R0, R7   # 0x30f4
+        C_OR             R0, R4   # 0x30f6
+        AND              R9, R4, R7, R0   # 0x30f8
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x30fc
+        BRA_PRED         0, L30ca   # 0x3100
+        C_BRA            L310a   # 0x3104
+L3106:  LD_LOCAL         R1, 160   # 0x3106
+L310a:  LD_LOCAL         R14, 168   # 0x310a
+        LD_LOCAL         R13, 196   # 0x310e
+        LD_LOCAL         R12, 192   # 0x3112
+        LD_LOCAL         R11, 188   # 0x3116
+        LD_LOCAL         R10, 184   # 0x311a
+        LD_LOCAL         R9, 180   # 0x311e
+        LD_LOCAL         R8, 176   # 0x3122
+        C_RET            224   # 0x3126
+        MOVI             R15, 2   # 0x3128
+        LD_GLOBAL        R15, R15, 24   # 0x312c
+        SRD              R14, 3   # 0x3130
+        C_ADD            R15, R14   # 0x3132
+        PMOV_IMM         P3, 1   # 0x3134
+        MOVI             R0, 2   # 0x313a
+        LD_GLOBAL_P      R1, 3, R0, 44   # 0x313e
+        SHFL_IDX         R1, 7, R1, 0   # 0x3142
+        ST_LOCAL         R1, 208   # 0x3146
+        LD_GLOBAL_P      R1, 3, R0, 40   # 0x314a
+        SHFL_IDX         R1, 7, R1, 0   # 0x314e
+        ST_LOCAL         R1, 204   # 0x3152
+        LD_GLOBAL_P      R1, 3, R0, 48   # 0x3156
+        SHFL_IDX         R1, 7, R1, 0   # 0x315a
+        MOVI             R4, 36   # 0x315e
+        ADDI_P           R2, 3, R4, 4   # 0x3162
+        SHFL_IDX         R2, 7, R2, 0   # 0x3166
+        MOVI             R3, 102   # 0x316a
+        SZ_GLOBAL_ST_16  R3, R15, R2, 0, 0   # 0x316e
+        ADDI_P           R2, 3, R4, 2   # 0x3172
+        SHFL_IDX         R2, 7, R2, 0   # 0x3176
+        MOVI             R3, 0   # 0x317a
+        SZ_GLOBAL_ST_16  R3, R15, R2, 0, 0   # 0x317e
+        MOVI             R2, 7   # 0x3182
+        ST_GLOBAL        R2, R15, 84   # 0x3186
+        ST_GLOBAL        R1, R15, 80   # 0x318a
+        SRD              R1, 0   # 0x318e
+        SZ_GLOBAL_ST_16  R1, R15, R4, 0, 0   # 0x3190
+        C_MOV            R4, R1   # 0x3194
+        ST_LOCAL         R4, 200   # 0x3196
+        MOVI             R1, 666   # 0x319a
+        ST_GLOBAL        R1, R15, 76   # 0x319e
+        LD_GLOBAL_P      R0, 3, R0, 24   # 0x31a2
+        SRD              R1, 3   # 0x31a6
+        ADD_P            R1, 3, R0, R1, R0   # 0x31a8
+        SHFL_IDX         R1, 7, R1, 0   # 0x31ac
+        SHRI_P           R0, 3, R1, 16   # 0x31b0
+        SHFL_IDX         R0, 7, R0, 0   # 0x31b4
+        ST_GLOBAL        R0, R15, 72   # 0x31b8
+        ST_GLOBAL        R0, R15, 64   # 0x31bc
+        ST_GLOBAL        R0, R15, 56   # 0x31c0
+        ST_GLOBAL        R0, R15, 48   # 0x31c4
+        SHLI_P           R0, 3, R1, 16   # 0x31c8
+        C_MOV            R2, R1   # 0x31cc
+        ST_LOCAL         R2, 212   # 0x31ce
+        MOVI             R1, 64868   # 0x31d2
+        OR_P             R1, 3, R0, R1, R0   # 0x31d6
+        SHFL_IDX         R1, 7, R1, 0   # 0x31da
+        ST_GLOBAL        R1, R15, 68   # 0x31de
+        MOVI             R1, 64202   # 0x31e2
+        OR_P             R1, 3, R0, R1, R0   # 0x31e6
+        SHFL_IDX         R1, 7, R1, 0   # 0x31ea
+        ST_GLOBAL        R1, R15, 60   # 0x31ee
+        MOVI             R1, 63536   # 0x31f2
+        OR_P             R0, 3, R0, R1, R0   # 0x31f6
+        SHFL_IDX         R0, 7, R0, 0   # 0x31fa
+        ST_GLOBAL        R0, R15, 52   # 0x31fe
+        ST_GLOBAL        R0, R15, 44   # 0x3202
+        MOVI             R1, 666   # 0x3206
+        MOVI             R3, 63536   # 0x320a
+        CALL             R14, 124663   # 0x320e
+        MOVI             R15, 2   # 0x3212
+        LD_GLOBAL        R15, R15, 24   # 0x3216
+        SRD              R3, 3   # 0x321a
+        C_ADD            R15, R3   # 0x321c
+        SHLI             R0, R1, 16   # 0x321e
+        ADD              R3, R0, R2, R0   # 0x3222
+        OR               R4, R0, R2, R0   # 0x3226
+        C_ANDN           R4, R3   # 0x322a
+        ST_GLOBAL        R3, R15, 92   # 0x322c
+        C_AND            R0, R2   # 0x3230
+        C_OR             R0, R4   # 0x3232
+        SHRI             R0, R0, 31   # 0x3234
+        SHRI             R1, R1, 16   # 0x3238
+        C_ADD            R0, R1   # 0x323c
+        ST_GLOBAL        R0, R15, 96   # 0x323e
+        LD_LOCAL         R0, 200   # 0x3242
+        SHLI             R0, R0, 16   # 0x3246
+        SRAI             R4, R0, 16   # 0x324a
+        MOVI             R0, 36   # 0x324e
+        ADDI             R6, R0, 64   # 0x3252
+        MOVI             R1, 666   # 0x3256
+        LD_LOCAL         R2, 212   # 0x325a
+        MOVI             R3, 64202   # 0x325e
+        C_MOV            R5, R15   # 0x3262
+        CALL             R14, 125593   # 0x3264
+        MOVI             R15, 2   # 0x3268
+        LD_GLOBAL        R15, R15, 24   # 0x326c
+        SRD              R3, 3   # 0x3270
+        C_ADD            R15, R3   # 0x3272
+        MOVI             R0, 36   # 0x3274
+        SZ_GLOBAL_LD_U16 R2, R15, R0, 0, 0   # 0x3278
+        MOVI             R1, 65535   # 0x327c
+        LD_GLOBAL        R0, R15, 68   # 0x3280
+        AND              R4, R0, R1, R0   # 0x3284
+        SHRI             R0, R0, 16   # 0x3288
+        LD_GLOBAL        R1, R15, 72   # 0x328c
+        SHLI             R1, R1, 16   # 0x3290
+        OR               R3, R1, R0, R0   # 0x3294
+        LD_GLOBAL        R1, R15, 76   # 0x3298
+        CALL             R14, 125887   # 0x329c
+        MOVI             R15, 2   # 0x32a0
+        LD_GLOBAL        R15, R15, 24   # 0x32a4
+        SRD              R3, 3   # 0x32a8
+        C_ADD            R15, R3   # 0x32aa
+        MOVI             R5, 0   # 0x32ac
+        ST_GLOBAL        R5, R15, 136   # 0x32b0
+        ST_GLOBAL        R5, R15, 132   # 0x32b4
+        LD_GLOBAL        R0, R15, 80   # 0x32b8
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x32bc
+        MOVI             R2, 0   # 0x32c0
+        MOVI             R0, 0   # 0x32c4
+        MOVI             R1, 0   # 0x32c8
+        BRA_PRED         0, L3402   # 0x32cc
+        MOVI             R8, 1   # 0x32d0
+        C_MOV            R1, R15   # 0x32d4
+        MOVI             R2, 36   # 0x32d6
+        MOVI             R3, 1   # 0x32da
+        CALL             R14, 129083   # 0x32de
+        MOVI             R15, 2   # 0x32e2
+        LD_GLOBAL        R15, R15, 24   # 0x32e6
+        SRD              R3, 3   # 0x32ea
+        C_ADD            R15, R3   # 0x32ec
+        MOVI             R11, 65535   # 0x32ee
+        C_AND            R1, R11   # 0x32f2
+        MOVI             R10, 36   # 0x32f4
+        ADDI             R9, R10, 96   # 0x32f8
+        SZ_GLOBAL_LD_U16 R2, R15, R9, 0, 0   # 0x32fc
+        CALL             R14, 128869   # 0x3300
+        MOVI             R15, 2   # 0x3304
+        LD_GLOBAL        R15, R15, 24   # 0x3308
+        SRD              R3, 3   # 0x330c
+        C_ADD            R15, R3   # 0x330e
+        SZ_GLOBAL_ST_16  R1, R15, R9, 0, 0   # 0x3310
+        C_MOV            R1, R15   # 0x3314
+        MOVI             R2, 36   # 0x3316
+        MOVI             R3, 65535   # 0x331a
+        CALL             R14, 129051   # 0x331e
+        MOVI             R15, 2   # 0x3322
+        LD_GLOBAL        R15, R15, 24   # 0x3326
+        SRD              R3, 3   # 0x332a
+        C_ADD            R15, R3   # 0x332c
+        C_AND            R1, R11   # 0x332e
+        SZ_GLOBAL_LD_U16 R2, R15, R9, 0, 0   # 0x3330
+        CALL             R14, 128843   # 0x3334
+        MOVI             R15, 2   # 0x3338
+        LD_GLOBAL        R15, R15, 24   # 0x333c
+        SRD              R3, 3   # 0x3340
+        C_ADD            R15, R3   # 0x3342
+        C_MOV            R0, R1   # 0x3344
+        ADDI             R1, R10, 98   # 0x3346
+        SZ_GLOBAL_ST_16  R0, R15, R1, 0, 0   # 0x334a
+        SZ_GLOBAL_ST_16  R0, R15, R9, 0, 0   # 0x334e
+        LD_GLOBAL        R1, R15, 80   # 0x3352
+        SETP_LT_U_NPI    P0, R0, R1, 2   # 0x3356
+        C_MOV            R1, R0   # 0x335a
+        BRA_PRED         0, L33ee   # 0x335c
+        MOVI             R0, 36   # 0x3360
+        MOVI             R9, 65535   # 0x3364
+        ADDI             R10, R0, 96   # 0x3368
+L336c:  C_MOV            R1, R15   # 0x336c
+        MOVI             R2, 36   # 0x336e
+        MOVI             R3, 1   # 0x3372
+        CALL             R14, 129007   # 0x3376
+        MOVI             R15, 2   # 0x337a
+        LD_GLOBAL        R15, R15, 24   # 0x337e
+        SRD              R3, 3   # 0x3382
+        C_ADD            R15, R3   # 0x3384
+        C_AND            R1, R9   # 0x3386
+        SZ_GLOBAL_LD_U16 R2, R15, R10, 0, 0   # 0x3388
+        CALL             R14, 128799   # 0x338c
+        MOVI             R15, 2   # 0x3390
+        LD_GLOBAL        R15, R15, 24   # 0x3394
+        SRD              R3, 3   # 0x3398
+        C_ADD            R15, R3   # 0x339a
+        SZ_GLOBAL_ST_16  R1, R15, R10, 0, 0   # 0x339c
+        C_MOV            R1, R15   # 0x33a0
+        MOVI             R2, 36   # 0x33a2
+        MOVI             R3, 65535   # 0x33a6
+        CALL             R14, 128981   # 0x33aa
+        MOVI             R15, 2   # 0x33ae
+        LD_GLOBAL        R15, R15, 24   # 0x33b2
+        SRD              R3, 3   # 0x33b6
+        C_ADD            R15, R3   # 0x33b8
+        C_AND            R1, R9   # 0x33ba
+        SZ_GLOBAL_LD_U16 R2, R15, R10, 0, 0   # 0x33bc
+        CALL             R14, 128773   # 0x33c0
+        MOVI             R15, 2   # 0x33c4
+        LD_GLOBAL        R15, R15, 24   # 0x33c8
+        SRD              R3, 3   # 0x33cc
+        C_ADD            R15, R3   # 0x33ce
+        SZ_GLOBAL_ST_16  R1, R15, R10, 0, 0   # 0x33d0
+        C_ADDI           R8, 1   # 0x33d4
+        LD_GLOBAL        R0, R15, 80   # 0x33d6
+        SETP_LT_U_NP     P0, R0, R8, R0   # 0x33da
+        BRA_PRED         0, L336c   # 0x33de
+        MOVI             R0, 36   # 0x33e2
+        ADDI             R0, R0, 98   # 0x33e6
+        SZ_GLOBAL_LD_U16 R0, R15, R0, 0, 0   # 0x33ea
+L33ee:  MOVI             R2, 36   # 0x33ee
+        ADDI             R3, R2, 102   # 0x33f2
+        SZ_GLOBAL_LD_U16 R5, R15, R3, 0, 0   # 0x33f6
+        ADDI             R2, R2, 100   # 0x33fa
+        SZ_GLOBAL_LD_U16 R2, R15, R2, 0, 0   # 0x33fe
+L3402:  LD_LOCAL         R4, 200   # 0x3402
+        C_SHLI           R4, 3   # 0x3406
+        LD_LOCAL         R3, 208   # 0x3408
+        C_ADD            R3, R4   # 0x340c
+        LD_LOCAL         R4, 204   # 0x340e
+        SZ_GLOBAL_ST_16  R1, R4, R3, 0, 0   # 0x3412
+        ADDI             R1, R3, 2   # 0x3416
+        SZ_GLOBAL_ST_16  R0, R4, R1, 0, 0   # 0x341a
+        ADDI             R0, R3, 4   # 0x341e
+        SZ_GLOBAL_ST_16  R2, R4, R0, 0, 0   # 0x3422
+        ADDI             R0, R3, 6   # 0x3426
+        SZ_GLOBAL_ST_16  R5, R4, R0, 0, 0   # 0x342a
+        C_EXIT           0   # 0x342e

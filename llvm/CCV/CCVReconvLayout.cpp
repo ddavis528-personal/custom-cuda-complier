@@ -22,11 +22,16 @@
 //  (R) for every conditional branch B with an immediate post-dominator P,
 //      every block that lies on a path from B to P, without passing P and
 //      without taking the back edge of a loop that holds both B and P, sits
-//      below P in PC (round that back edge is the next iteration: a
-//      `continue` past P's loop-mate meets P's lanes at the loop's header,
-//      whatever its place);
+//      below P in PC (round that back edge is the next iteration, which (L)
+//      makes a meeting point of its own);
 //  (X) for every loop, every block its exits reach sits above every block
-//      of the loop.
+//      of the loop;
+//  (L) every loop has one latch, the only block that branches to its header,
+//      and it is the loop's highest block. Lanes that `continue` then wait
+//      there for the rest of the iteration's lanes, which sit below it, and
+//      the warp starts the next iteration whole. With two latches, the lanes
+//      at the lower one go round first and run the next iteration while the
+//      others are still in this one (FA rev 235).
 // A branch whose paths end in different exits has no P and is not counted;
 // an exit edge to an enclosing loop's header is a back edge of that loop, so
 // it cannot sit above, and is counted apart.
@@ -40,6 +45,12 @@
 // function, or one whose terminators cannot be analysed, keeps block
 // placement's order and is reported.
 //
+// THE LATCH. A loop with more than one latch gets a new block at its end that
+// branches to the header, and its latches branch to that block instead
+// (-ccv-merge-latches, LLVM's loop-simplify form, which later passes undo).
+// The latch the order puts just below it falls through; each other one pays
+// one branch, taken by the lanes on that arm only.
+//
 // Placed first in addPreEmitPass: after block placement, whose order it
 // starts from, and before chwidth, pseudo expansion and compression, none of
 // which moves a block.
@@ -49,6 +60,7 @@
 #include "CCVInstrInfo.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/CodeGen/MachineDominators.h"
 #include "llvm/CodeGen/MachineFunctionPass.h"
 #include "llvm/CodeGen/MachineJumpTableInfo.h"
 #include "llvm/CodeGen/MachineLoopInfo.h"
@@ -69,6 +81,11 @@ static cl::opt<bool> ReconvLayout(
              "post-dominator sits above its region and every loop's exits "
              "above its body"));
 
+static cl::opt<bool> MergeLatches(
+    "ccv-merge-latches", cl::init(true), cl::Hidden,
+    cl::desc("with -ccv-reconv-layout, give every loop one latch, at its "
+             "highest PC (FA rev 235)"));
+
 static cl::opt<bool> LayoutDetail(
     "ccv-layout-detail", cl::init(false), cl::Hidden,
     cl::desc("with -ccv-layout-report, name each violation's blocks"));
@@ -86,6 +103,7 @@ struct Counts {
   unsigned Loops = 0;
   unsigned ExitBad = 0;   // (X) violated
   unsigned ExitBack = 0;  // exits to an enclosing header: unavoidable
+  unsigned LatchBad = 0;  // (L) violated
 };
 
 class CCVReconvLayout : public MachineFunctionPass {
@@ -110,7 +128,8 @@ private:
   bool order(MachineLoop *L, MachineBasicBlock *Entry,
              const DenseMap<MachineBasicBlock *, unsigned> &Idx,
              std::vector<MachineBasicBlock *> &Out);
-  bool relayout(MachineFunction &MF);
+  bool relayout(MachineFunction &MF, MachinePostDominatorTree &PDT);
+  bool mergeLatches(MachineFunction &MF);
 };
 
 } // namespace
@@ -194,6 +213,15 @@ Counts CCVReconvLayout::measure(MachineFunction &MF,
       unsigned Max = 0;
       for (MachineBasicBlock *B : L->blocks())
         Max = std::max(Max, Pos[B]);
+      MachineBasicBlock *Latch = L->getLoopLatch(); // null unless just one
+      bool LatchBad = !Latch || Pos[Latch] != Max;
+      C.LatchBad += LatchBad;
+      if (LatchBad && LayoutDetail)
+        errs() << "ccv-layout-detail: " << MF.getName() << " loop bb."
+               << L->getHeader()->getNumber() << ": "
+               << (Latch ? "its latch is not its highest block"
+                         : "more than one latch")
+               << "\n";
       SmallVector<MachineBasicBlock *, 4> Exits;
       L->getExitBlocks(Exits);
       for (MachineBasicBlock *E : Exits) {
@@ -266,8 +294,15 @@ bool CCVReconvLayout::order(MachineLoop *L, MachineBasicBlock *Entry,
       }
   }
 
+  // L's latch, or the subloop holding it, goes last, so that it is L's
+  // highest block (L).
+  MachineBasicBlock *LatchNode = nullptr;
+  if (L)
+    if (MachineBasicBlock *Latch = L->getLoopLatch())
+      LatchNode = NodeOf(Latch);
   auto Later = [&](MachineBasicBlock *A, MachineBasicBlock *B) {
-    return Idx.lookup(A) > Idx.lookup(B);
+    return std::make_pair(A == LatchNode, Idx.lookup(A)) >
+           std::make_pair(B == LatchNode, Idx.lookup(B));
   };
   std::priority_queue<MachineBasicBlock *, std::vector<MachineBasicBlock *>,
                       decltype(Later)>
@@ -300,28 +335,93 @@ bool CCVReconvLayout::order(MachineLoop *L, MachineBasicBlock *Entry,
   return Out.empty() || L || Out.front() == Entry;
 }
 
-bool CCVReconvLayout::relayout(MachineFunction &MF) {
+/// Give every loop with more than one latch a new block that branches to its
+/// header, and send its latches there. Loops whose latches cannot all be
+/// analysed are left as they are, and (L) reports them.
+bool CCVReconvLayout::mergeLatches(MachineFunction &MF) {
+  struct Merge {
+    MachineBasicBlock *Header;
+    SmallVector<MachineBasicBlock *, 4> Latches;
+  };
+  SmallVector<Merge, 8> Todo;
+  SmallVector<MachineLoop *, 8> Work(MLI->begin(), MLI->end());
+  while (!Work.empty()) {
+    MachineLoop *L = Work.pop_back_val();
+    Work.append(L->begin(), L->end());
+    Merge M{L->getHeader(), {}};
+    bool Ok = true;
+    for (MachineBasicBlock *P : M.Header->predecessors())
+      if (L->contains(P)) {
+        MachineBasicBlock *T = nullptr, *F = nullptr;
+        SmallVector<MachineOperand, 2> Cond;
+        Ok &= !TII->analyzeBranch(*P, T, F, Cond);
+        M.Latches.push_back(P);
+      }
+    if (Ok && M.Latches.size() > 1)
+      Todo.push_back(M);
+  }
+  // Each loop's latches branch to its own header, so the merges are
+  // independent: a new block belongs to its loop alone.
+  for (Merge &M : Todo) {
+    MachineBasicBlock *NB = MF.CreateMachineBasicBlock();
+    MF.insert(MF.end(), NB);
+    for (MachineBasicBlock *X : M.Latches) {
+      auto Next = std::next(X->getIterator());
+      MachineBasicBlock *Prev = Next == MF.end() ? nullptr : &*Next;
+      X->ReplaceUsesOfBlockWith(M.Header, NB);
+      // A latch that fell through to the header now needs a branch to NB:
+      // telling updateTerminator NB was its fall-through puts one there.
+      X->updateTerminator(Prev == M.Header ? NB : Prev);
+    }
+    TII->insertBranch(*NB, M.Header, nullptr, {}, DebugLoc());
+    NB->addSuccessor(M.Header);
+  }
+  return !Todo.empty();
+}
+
+bool CCVReconvLayout::relayout(MachineFunction &MF,
+                               MachinePostDominatorTree &PDT) {
   if (MF.getJumpTableInfo() && !MF.getJumpTableInfo()->isEmpty())
     return false;
   DenseMap<MachineBasicBlock *, unsigned> Idx;
   DenseMap<MachineBasicBlock *, MachineBasicBlock *> OldNext;
-  unsigned N = 0;
-  for (MachineBasicBlock &B : MF) {
-    Idx[&B] = N++;
-    auto Next = std::next(B.getIterator());
-    OldNext[&B] = Next == MF.end() ? nullptr : &*Next;
-    if (B.hasAddressTaken() || B.isEHPad())
-      return false;
-    MachineBasicBlock *T = nullptr, *F = nullptr;
-    SmallVector<MachineOperand, 2> Cond;
-    if (TII->analyzeBranch(B, T, F, Cond) && B.canFallThrough())
-      return false; // falls through past a terminator we cannot rewrite
-  }
+  auto Snapshot = [&]() {
+    Idx.clear();
+    OldNext.clear();
+    unsigned N = 0;
+    for (MachineBasicBlock &B : MF) {
+      Idx[&B] = N++;
+      auto Next = std::next(B.getIterator());
+      OldNext[&B] = Next == MF.end() ? nullptr : &*Next;
+      if (B.hasAddressTaken() || B.isEHPad())
+        return false;
+      MachineBasicBlock *T = nullptr, *F = nullptr;
+      SmallVector<MachineOperand, 2> Cond;
+      if (TII->analyzeBranch(B, T, F, Cond) && B.canFallThrough())
+        return false; // falls through past a terminator we cannot rewrite
+    }
+    return true;
+  };
+  if (!Snapshot())
+    return false;
 
   std::vector<MachineBasicBlock *> Out;
   if (!order(nullptr, &MF.front(), Idx, Out) || Out.size() != MF.size())
     return false;
-  bool Same = true;
+  // The order exists (the CFG is reducible); merging latches keeps it so.
+  bool Merged = false;
+  if (MergeLatches && mergeLatches(MF)) {
+    Merged = true;
+    MachineDominatorTree MDT(MF);
+    MLI->releaseMemory();
+    MLI->calculate(MDT);
+    PDT.getBase().recalculate(MF);
+    Out.clear();
+    if (!Snapshot() || !order(nullptr, &MF.front(), Idx, Out) ||
+        Out.size() != MF.size())
+      report_fatal_error("ccv-reconv-layout: no order after merging latches");
+  }
+  bool Same = !Merged;
   for (unsigned I = 0; I != Out.size(); ++I)
     Same &= Idx[Out[I]] == I;
   if (Same)
@@ -346,7 +446,7 @@ bool CCVReconvLayout::runOnMachineFunction(MachineFunction &MF) {
   bool Changed = false;
   bool Kept = false;
   if (ccvOptOn(ReconvLayout)) {
-    Changed = relayout(MF);
+    Changed = relayout(MF, PDT);
     // relayout returns false both when the order already held and when it
     // could not run; the report below says which by its violations.
     Kept = !Changed;
@@ -356,11 +456,13 @@ bool CCVReconvLayout::runOnMachineFunction(MachineFunction &MF) {
     errs() << "ccv-layout: " << MF.getName() << " branches=" << C.Branches
            << " region-bad=" << C.RegionBad << " loops=" << C.Loops
            << " exit-bad=" << C.ExitBad << " exit-back=" << C.ExitBack
+           << " latch-bad=" << C.LatchBad
            << (ccvOptOn(ReconvLayout) ? (Kept ? " kept" : " moved") : " off")
            << "\n";
   }
-  // Moving blocks leaves the CFG, and so the loop and post-dominator trees, as
-  // they were; nothing after this pass reads block order from an analysis.
+  // Moving blocks leaves the CFG as it was; merging latches changes it, and
+  // the trees were recalculated then. Nothing after this pass reads block
+  // order from an analysis.
   return Changed;
 }
 

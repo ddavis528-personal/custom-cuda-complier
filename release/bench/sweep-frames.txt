@@ -77,8 +77,8 @@
   sgemm                    496      243       0          0       0     0.0%
   rope                     169       53       5          2       0     0.0%
   layernorm                237       83       0          0       1     1.2%
-  coremark-derived      656875   102215    5414       3628   15815    15.5%
-  total                 658389   102819    5422       3631   15817    15.4%
+  coremark-derived      656967   102215    5414       3628   15815    15.5%
+  total                 658481   102819    5422       3631   15817    15.4%
 
   frame traffic by kind, issued (IS-19)
   kernel               spill   args  object  via ptr

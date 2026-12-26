@@ -1,4 +1,4 @@
-# coremark-derived-priv: opcodes issued by one warp of 32 lanes, by ccv-sim's names; 656865 issue groups
+# coremark-derived-priv: opcodes issued by one warp of 32 lanes, by ccv-sim's names; 656957 issue groups
 ADD                17542
 ADDI               12762
 ADDI_P             1300
@@ -14,7 +14,7 @@ C_ADDI             11890
 C_AND              24009
 C_ANDI             7112
 C_ANDN             8275
-C_BRA              4250
+C_BRA              4342
 C_EXIT             1
 C_LD_GLOBAL        4
 C_MOV              45194

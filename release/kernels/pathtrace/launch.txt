@@ -10,8 +10,8 @@
 # warm (FA's F17 (8)): the record pc (code base included, as the oracle's
 # records carry it; not an offset like entry) of the first instruction of
 # the loop over samples 2..spp. A warp's warm region runs from its first
-# issue there to its exit: 63753 control records (branches, returns,
-# the exit) and 1962494 issue groups.
+# issue there to its exit: 58337 control records (branches, returns,
+# the exit) and 1658489 issue groups.
 threads 32
 ctas 1
 entry 0x0
