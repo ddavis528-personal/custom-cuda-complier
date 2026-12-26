@@ -55,16 +55,16 @@ L00ac:  C_BAR_ARRIVE     0   # 0x00ac
         SETP_LT_U_NPI    P0, R0, R9, 4   # 0x00b0
         C_MOV            R9, R10   # 0x00b4
         BRA_PRED         4, L007c   # 0x00b6
-L00ba:  MOVI             R6, 0   # 0x00ba
-        LD_SHARED        R6, R6, 0   # 0x00be
-        CVT_F32_S32_P    R8, 3, R0, R0, R0   # 0x00c2
-        RCP_F32_P        R8, 3, R8, R0, R0   # 0x00c6
-        SHFL_IDX         R8, 7, R8, 0   # 0x00cc
-        C_FMUL           R6, R8   # 0x00d0
+L00ba:  CVT_F32_S32_P    R6, 3, R0, R0, R0   # 0x00ba
+        RCP_F32_P        R7, 3, R6, R0, R0   # 0x00be
+        SHFL_IDX         R7, 7, R7, 0   # 0x00c4
+        MOVI             R8, 0   # 0x00c8
+        LD_SHARED        R6, R8, 0   # 0x00cc
+        C_FMUL           R6, R7   # 0x00d0
         FMUL             R9, R6, R6, R0   # 0x00d2
         FNEG_F0          R9, R9, R0, R0   # 0x00d6
-        LD_SHARED        R7, R7, 0   # 0x00da
-        FFMA_F0          R7, R8, R7, R9   # 0x00de
+        LD_SHARED        R8, R8, 512   # 0x00da
+        FFMA_F0          R7, R7, R8, R9   # 0x00de
         C_FADD           R7, R5   # 0x00e2
         RSQRT_F32        R5, R7, R0, R0   # 0x00e4
         SETP_EQ_NPI      P0, R0, R2, 0   # 0x00e8

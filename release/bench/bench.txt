@@ -12,7 +12,7 @@
   dot        |     48    156   26.0 |     39    130 |     60    300   40.0 |     46
   reduce     |     44    144   26.2 |     37    124 |     54    268   39.7 |     41
   transpose  |     63    216   27.4 |     55    192 |     64    308   38.5 |     43
-  gemv       |    202    714   28.3 |    193    690 |    306   1688   44.1 |    228
+  gemv       |    167    576   27.6 |    158    552 |    306   1688   44.1 |    228
   sgemm      |    372   1328   28.6 |    347   1256 |    238   1376   46.3 |    201
 
   DYNAMIC -- instructions actually issued, per thread of work.
@@ -27,7 +27,7 @@
   dot            66.9    70%         -- |      2141       100%   has 3 loops; not modelled
   reduce         64.9    70%         -- |      2077       100%   has 3 loops; not modelled
   transpose      55.0   100%         64 |      1189        68%   exact: no backward branch
-  gemv          191.0   100%         -- |      6112       100%   has 2 loops; not modelled
+  gemv          156.0   100%         -- |      4992       100%   has 2 loops; not modelled
   sgemm         496.0   100%         -- |     15299        96%   has 5 loops; not modelled
 
   O-33 A/B -- what lane-0 masking costs and buys, measured.
@@ -50,8 +50,8 @@
   reduce, masking on                  64.9        2077      2077       100%
   transpose, masking off              45.0        1440      1344        93%
   transpose, masking on               55.0        1760      1189        68%
-  gemv, masking off                  191.0        6112      6112       100%
-  gemv, masking on                   191.0        6112      6112       100%
+  gemv, masking off                  156.0        4992      4992       100%
+  gemv, masking on                   156.0        4992      4992       100%
   sgemm, masking off                 487.0       15584     15488        99%
   sgemm, masking on                  496.0       15872     15299        96%
 
@@ -72,7 +72,7 @@
   dot               95         80       0   0.000        95.0       --
   reduce            93         78       0   0.000        93.0       --
   transpose         55         51       0   0.000        55.0       --
-  gemv             191        187       0   0.000       191.0       --
+  gemv             156        152       0   0.000       156.0       --
   sgemm            496        476       0   0.000       496.0       --
 
   CYCLES IS A MODEL, NOT A MEASUREMENT. The simulator retires one
@@ -126,10 +126,10 @@
   dot                   26.0             --           40.0           41.5           40.9           42.3           42.1
   reduce                26.2             --           39.7           42.9           39.2           41.4           40.2
   transpose             27.4             --           38.5           41.1           39.6           39.2           38.7
-  gemv                  28.3             --           44.1           48.1           50.3           49.4           43.4
+  gemv                  27.6             --           44.1           48.1           50.3           49.4           43.4
   sgemm                 28.6             --           46.3           43.4           43.6           43.4           42.9
   --------------------------------------------------------------------------------------------------------------------
-  pooled                27.8             --           43.4           45.2           45.0           45.6           43.1
+  pooled                27.7             --           43.4           45.2           45.0           45.6           43.1
 
   Pooled is total bytes over total instructions across every kernel above,
   not the mean of the per-kernel ratios, so a big kernel counts for more.
@@ -146,7 +146,7 @@
   dot                     48             --             60             64             68             62             54
   reduce                  44             --             54             50             71             58             51
   transpose               63             --             64             60             76             76             62
-  gemv                   202             --            306            305            312            323            238
+  gemv                   167             --            306            305            312            323            238
   sgemm                  372             --            238            222            245            247            205
 
   A kernel's tail padding is EXCLUDED, on both vendors: gfx10+ pads with

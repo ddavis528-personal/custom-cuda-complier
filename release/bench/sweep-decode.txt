@@ -1,8 +1,8 @@
   decode and fused shapes -- what binds when there is no tile to fill
   kernel         instrs     bits  spills  div/unif   uni-ld
   ------------------------------------------------------------
-  gemv              202     6272       4       6/7       2%
-  gemv8             202     6272       4       6/7       2%
+  gemv              167     5152       0       6/7       3%
+  gemv8             167     5152       0       6/7       3%
   fused NT=1         23      624       0       3/5      26%
   fused NT=4         35      960       0       3/8      26%
   fused NT=8         51     1408       0      3/12      25%

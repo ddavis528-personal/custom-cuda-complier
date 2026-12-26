@@ -538,12 +538,12 @@
   {
     "kernel": "gemv",
     "ccv": {
-      "instrs": 202,
-      "bytes": 714
+      "instrs": 167,
+      "bytes": 576
     },
     "ccv_aligned": {
-      "instrs": 193,
-      "bytes": 690
+      "instrs": 158,
+      "bytes": 552
     },
     "amdgcn": {
       "instrs": 306,
@@ -554,13 +554,13 @@
       "instrs": 228
     },
     "dyn": {
-      "per_thread": 191.0,
+      "per_thread": 156.0,
       "simt": 100.0,
-      "lane_act": 6112,
-      "lane_instr": 6112,
-      "issues": 191,
+      "lane_act": 4992,
+      "lane_instr": 4992,
+      "issues": 156,
       "narrow": 0,
-      "element_work": 187
+      "element_work": 152
     },
     "arches": {
       "gfx900": {
@@ -590,13 +590,13 @@
       }
     },
     "mask_off": {
-      "per_thread": 191.0,
+      "per_thread": 156.0,
       "simt": 100.0,
-      "lane_act": 6112,
-      "lane_instr": 6112,
-      "issues": 191,
+      "lane_act": 4992,
+      "lane_instr": 4992,
+      "issues": 156,
       "narrow": 0,
-      "element_work": 187
+      "element_work": 152
     },
     "sass": {
       "error": "ptxas not installed -- run tools/fetch-ptxas.sh"

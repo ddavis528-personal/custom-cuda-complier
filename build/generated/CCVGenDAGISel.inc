@@ -54,7 +54,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
   // this.
   #define TARGET_VAL(X) X & 255, unsigned(X) >> 8
   static const unsigned char MatcherTable[] = {
-/*     0*/ OPC_SwitchOpcode /*48 cases */, 41|128,7/*937*/, TARGET_VAL(ISD::LOAD),// ->942
+/*     0*/ OPC_SwitchOpcode /*48 cases */, 112|128,7/*1008*/, TARGET_VAL(ISD::LOAD),// ->1013
 /*     5*/  OPC_RecordMemRef,
 /*     6*/  OPC_RecordNode, // #0 = 'ld' chained node
 /*     7*/  OPC_Scope, 38|128,1/*166*/, /*->176*/ // 6 children in Scope
@@ -68,7 +68,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*    19*/   OPC_SwitchType /*2 cases */, 125, MVT::i32,// ->147
 /*    22*/    OPC_Scope, 19, /*->43*/ // 6 children in Scope
 /*    24*/     OPC_CheckPredicate, 9, // Predicate_extload
-/*    26*/     OPC_CheckPredicate3,  // Predicate_extloadi8
+/*    26*/     OPC_CheckPredicate5,  // Predicate_extloadi8
 /*    27*/     OPC_CheckPredicate0,  // Predicate_ld_shared_u8
 /*    28*/     OPC_EmitMergeInputChains1_0,
 /*    29*/     OPC_EmitInteger32, 0, 
@@ -79,7 +79,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
                // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*    43*/    /*Scope*/ 19, /*->63*/
 /*    44*/     OPC_CheckPredicate, 10, // Predicate_zextload
-/*    46*/     OPC_CheckPredicate3,  // Predicate_zextloadi8
+/*    46*/     OPC_CheckPredicate5,  // Predicate_zextloadi8
 /*    47*/     OPC_CheckPredicate0,  // Predicate_ld_shared_z8
 /*    48*/     OPC_EmitMergeInputChains1_0,
 /*    49*/     OPC_EmitInteger32, 0, 
@@ -90,7 +90,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
                // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*    63*/    /*Scope*/ 19, /*->83*/
 /*    64*/     OPC_CheckPredicate, 11, // Predicate_sextload
-/*    66*/     OPC_CheckPredicate3,  // Predicate_sextloadi8
+/*    66*/     OPC_CheckPredicate5,  // Predicate_sextloadi8
 /*    67*/     OPC_CheckPredicate0,  // Predicate_ld_shared_s8
 /*    68*/     OPC_EmitMergeInputChains1_0,
 /*    69*/     OPC_EmitInteger32, 0, 
@@ -102,39 +102,39 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*    83*/    /*Scope*/ 20, /*->104*/
 /*    84*/     OPC_CheckPredicate, 9, // Predicate_extload
 /*    86*/     OPC_CheckPredicate, 13, // Predicate_extloadi16
-/*    88*/     OPC_CheckPredicate0,  // Predicate_anonymous_7398
+/*    88*/     OPC_CheckPredicate0,  // Predicate_anonymous_7402
 /*    89*/     OPC_EmitMergeInputChains1_0,
 /*    90*/     OPC_EmitInteger32, 0, 
 /*    92*/     OPC_EmitInteger32, 0, 
 /*    94*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7398>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7402>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   104*/    /*Scope*/ 20, /*->125*/
 /*   105*/     OPC_CheckPredicate, 10, // Predicate_zextload
 /*   107*/     OPC_CheckPredicate, 13, // Predicate_zextloadi16
-/*   109*/     OPC_CheckPredicate0,  // Predicate_anonymous_7399
+/*   109*/     OPC_CheckPredicate0,  // Predicate_anonymous_7403
 /*   110*/     OPC_EmitMergeInputChains1_0,
 /*   111*/     OPC_EmitInteger32, 0, 
 /*   113*/     OPC_EmitInteger32, 0, 
 /*   115*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7399>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7403>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   125*/    /*Scope*/ 20, /*->146*/
 /*   126*/     OPC_CheckPredicate, 11, // Predicate_sextload
 /*   128*/     OPC_CheckPredicate, 13, // Predicate_sextloadi16
-/*   130*/     OPC_CheckPredicate0,  // Predicate_anonymous_7405
+/*   130*/     OPC_CheckPredicate0,  // Predicate_anonymous_7409
 /*   131*/     OPC_EmitMergeInputChains1_0,
 /*   132*/     OPC_EmitInteger32, 0, 
 /*   134*/     OPC_EmitInteger32, 0, 
 /*   136*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7405>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_S16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   146*/    0, /*End of Scope*/
 /*   147*/   /*SwitchType*/ 26, MVT::i16,// ->175
-/*   149*/    OPC_CheckPredicate4,  // Predicate_load
+/*   149*/    OPC_CheckPredicate3,  // Predicate_load
 /*   150*/    OPC_CheckPredicate0,  // Predicate_ld_shared
 /*   151*/    OPC_EmitMergeInputChains1_0,
 /*   152*/    OPC_EmitInteger32, 0, 
@@ -147,1767 +147,1848 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
               // Src: (ld:{ *:[i16] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 107
               // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] }), 0:{ *:[i32] })
 /*   175*/   0, // EndSwitchType
-/*   176*/  /*Scope*/ 89|128,1/*217*/, /*->395*/
+/*   176*/  /*Scope*/ 124|128,1/*252*/, /*->430*/
 /*   178*/   OPC_RecordChild1, // #1 = $rbase
-/*   179*/   OPC_CheckChild1TypeI32,
-/*   180*/   OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   181*/   OPC_SwitchType /*2 cases */, 45|128,1/*173*/, MVT::i32,// ->358
-/*   185*/    OPC_Scope, 27, /*->214*/ // 6 children in Scope
-/*   187*/     OPC_CheckPredicate, 9, // Predicate_extload
-/*   189*/     OPC_CheckPredicate3,  // Predicate_extloadi8
-/*   190*/     OPC_CheckPredicate0,  // Predicate_ld_shared_u8
-/*   191*/     OPC_EmitMergeInputChains1_0,
-/*   192*/     OPC_EmitInteger32, 0, 
-/*   194*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*   179*/   OPC_Scope, 88|128,1/*216*/, /*->398*/ // 2 children in Scope
+/*   182*/    OPC_CheckChild1TypeI32,
+/*   183*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   184*/    OPC_SwitchType /*2 cases */, 45|128,1/*173*/, MVT::i32,// ->361
+/*   188*/     OPC_Scope, 27, /*->217*/ // 6 children in Scope
+/*   190*/      OPC_CheckPredicate, 9, // Predicate_extload
+/*   192*/      OPC_CheckPredicate5,  // Predicate_extloadi8
+/*   193*/      OPC_CheckPredicate0,  // Predicate_ld_shared_u8
+/*   194*/      OPC_EmitMergeInputChains1_0,
+/*   195*/      OPC_EmitInteger32, 0, 
+/*   197*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   203*/      OPC_EmitInteger32, 0, 
+/*   205*/      OPC_EmitInteger32, 0, 
+/*   207*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   217*/     /*Scope*/ 27, /*->245*/
+/*   218*/      OPC_CheckPredicate, 10, // Predicate_zextload
+/*   220*/      OPC_CheckPredicate5,  // Predicate_zextloadi8
+/*   221*/      OPC_CheckPredicate0,  // Predicate_ld_shared_z8
+/*   222*/      OPC_EmitMergeInputChains1_0,
+/*   223*/      OPC_EmitInteger32, 0, 
+/*   225*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   231*/      OPC_EmitInteger32, 0, 
+/*   233*/      OPC_EmitInteger32, 0, 
+/*   235*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   245*/     /*Scope*/ 27, /*->273*/
+/*   246*/      OPC_CheckPredicate, 11, // Predicate_sextload
+/*   248*/      OPC_CheckPredicate5,  // Predicate_sextloadi8
+/*   249*/      OPC_CheckPredicate0,  // Predicate_ld_shared_s8
+/*   250*/      OPC_EmitMergeInputChains1_0,
+/*   251*/      OPC_EmitInteger32, 0, 
+/*   253*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   259*/      OPC_EmitInteger32, 0, 
+/*   261*/      OPC_EmitInteger32, 0, 
+/*   263*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_S8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   273*/     /*Scope*/ 28, /*->302*/
+/*   274*/      OPC_CheckPredicate, 9, // Predicate_extload
+/*   276*/      OPC_CheckPredicate, 13, // Predicate_extloadi16
+/*   278*/      OPC_CheckPredicate0,  // Predicate_anonymous_7402
+/*   279*/      OPC_EmitMergeInputChains1_0,
+/*   280*/      OPC_EmitInteger32, 0, 
+/*   282*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   288*/      OPC_EmitInteger32, 0, 
+/*   290*/      OPC_EmitInteger32, 0, 
+/*   292*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7402>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   302*/     /*Scope*/ 28, /*->331*/
+/*   303*/      OPC_CheckPredicate, 10, // Predicate_zextload
+/*   305*/      OPC_CheckPredicate, 13, // Predicate_zextloadi16
+/*   307*/      OPC_CheckPredicate0,  // Predicate_anonymous_7403
+/*   308*/      OPC_EmitMergeInputChains1_0,
+/*   309*/      OPC_EmitInteger32, 0, 
+/*   311*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   317*/      OPC_EmitInteger32, 0, 
+/*   319*/      OPC_EmitInteger32, 0, 
+/*   321*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7403>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   331*/     /*Scope*/ 28, /*->360*/
+/*   332*/      OPC_CheckPredicate, 11, // Predicate_sextload
+/*   334*/      OPC_CheckPredicate, 13, // Predicate_sextloadi16
+/*   336*/      OPC_CheckPredicate0,  // Predicate_anonymous_7409
+/*   337*/      OPC_EmitMergeInputChains1_0,
+/*   338*/      OPC_EmitInteger32, 0, 
+/*   340*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   346*/      OPC_EmitInteger32, 0, 
+/*   348*/      OPC_EmitInteger32, 0, 
+/*   350*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S16), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 104
+                // Dst: (SZ_SHARED_LD_S16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*   360*/     0, /*End of Scope*/
+/*   361*/    /*SwitchType*/ 34, MVT::i16,// ->397
+/*   363*/     OPC_CheckPredicate3,  // Predicate_load
+/*   364*/     OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   365*/     OPC_EmitMergeInputChains1_0,
+/*   366*/     OPC_EmitInteger32, 0, 
+/*   368*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                    MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   200*/     OPC_EmitInteger32, 0, 
-/*   202*/     OPC_EmitInteger32, 0, 
-/*   204*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   214*/    /*Scope*/ 27, /*->242*/
-/*   215*/     OPC_CheckPredicate, 10, // Predicate_zextload
-/*   217*/     OPC_CheckPredicate3,  // Predicate_zextloadi8
-/*   218*/     OPC_CheckPredicate0,  // Predicate_ld_shared_z8
-/*   219*/     OPC_EmitMergeInputChains1_0,
-/*   220*/     OPC_EmitInteger32, 0, 
-/*   222*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   228*/     OPC_EmitInteger32, 0, 
-/*   230*/     OPC_EmitInteger32, 0, 
-/*   232*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_U8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   242*/    /*Scope*/ 27, /*->270*/
-/*   243*/     OPC_CheckPredicate, 11, // Predicate_sextload
-/*   245*/     OPC_CheckPredicate3,  // Predicate_sextloadi8
-/*   246*/     OPC_CheckPredicate0,  // Predicate_ld_shared_s8
-/*   247*/     OPC_EmitMergeInputChains1_0,
-/*   248*/     OPC_EmitInteger32, 0, 
-/*   250*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   256*/     OPC_EmitInteger32, 0, 
-/*   258*/     OPC_EmitInteger32, 0, 
-/*   260*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_S8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   270*/    /*Scope*/ 28, /*->299*/
-/*   271*/     OPC_CheckPredicate, 9, // Predicate_extload
-/*   273*/     OPC_CheckPredicate, 13, // Predicate_extloadi16
-/*   275*/     OPC_CheckPredicate0,  // Predicate_anonymous_7398
-/*   276*/     OPC_EmitMergeInputChains1_0,
-/*   277*/     OPC_EmitInteger32, 0, 
-/*   279*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   285*/     OPC_EmitInteger32, 0, 
-/*   287*/     OPC_EmitInteger32, 0, 
-/*   289*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7398>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   299*/    /*Scope*/ 28, /*->328*/
-/*   300*/     OPC_CheckPredicate, 10, // Predicate_zextload
-/*   302*/     OPC_CheckPredicate, 13, // Predicate_zextloadi16
-/*   304*/     OPC_CheckPredicate0,  // Predicate_anonymous_7399
-/*   305*/     OPC_EmitMergeInputChains1_0,
-/*   306*/     OPC_EmitInteger32, 0, 
-/*   308*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   314*/     OPC_EmitInteger32, 0, 
-/*   316*/     OPC_EmitInteger32, 0, 
-/*   318*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7399>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   328*/    /*Scope*/ 28, /*->357*/
-/*   329*/     OPC_CheckPredicate, 11, // Predicate_sextload
-/*   331*/     OPC_CheckPredicate, 13, // Predicate_sextloadi16
-/*   333*/     OPC_CheckPredicate0,  // Predicate_anonymous_7405
-/*   334*/     OPC_EmitMergeInputChains1_0,
-/*   335*/     OPC_EmitInteger32, 0, 
-/*   337*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   343*/     OPC_EmitInteger32, 0, 
-/*   345*/     OPC_EmitInteger32, 0, 
-/*   347*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S16), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7405>> - Complexity = 104
-               // Dst: (SZ_SHARED_LD_S16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   357*/    0, /*End of Scope*/
-/*   358*/   /*SwitchType*/ 34, MVT::i16,// ->394
-/*   360*/    OPC_CheckPredicate4,  // Predicate_load
-/*   361*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   362*/    OPC_EmitMergeInputChains1_0,
-/*   363*/    OPC_EmitInteger32, 0, 
-/*   365*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*   374*/     OPC_EmitInteger32, 0, 
+/*   376*/     OPC_EmitInteger32, 0, 
+/*   378*/     OPC_EmitNode1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
+                   MVT::i32, 4/*#Ops*/, 1, 3, 4, 5,  // Results = #6
+/*   388*/     OPC_EmitInteger32, 0, 
+/*   390*/     OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+                   MVT::i16, 2/*#Ops*/, 6, 7, 
+               // Src: (ld:{ *:[i16] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 104
+               // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] }), 0:{ *:[i32] })
+/*   397*/    0, // EndSwitchType
+/*   398*/   /*Scope*/ 30, /*->429*/
+/*   399*/    OPC_MoveChild1,
+/*   400*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*   403*/    OPC_CheckPredicate, 14, // Predicate_shared_const_addr
+/*   405*/    OPC_CheckTypeI32,
+/*   406*/    OPC_MoveParent,
+/*   407*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   408*/    OPC_CheckPredicate3,  // Predicate_load
+/*   409*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   410*/    OPC_CheckTypeI32,
+/*   411*/    OPC_EmitMergeInputChains1_0,
+/*   412*/    OPC_EmitInteger32, 0, 
+/*   414*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                   MVT::i32, 1/*#Ops*/, 2,  // Results = #3
-/*   371*/    OPC_EmitInteger32, 0, 
-/*   373*/    OPC_EmitInteger32, 0, 
-/*   375*/    OPC_EmitNode1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
-                  MVT::i32, 4/*#Ops*/, 1, 3, 4, 5,  // Results = #6
-/*   385*/    OPC_EmitInteger32, 0, 
-/*   387*/    OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::PSEUDO_TRUNC16),
-                  MVT::i16, 2/*#Ops*/, 6, 7, 
-              // Src: (ld:{ *:[i16] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 104
-              // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] }), 0:{ *:[i32] })
-/*   394*/   0, // EndSwitchType
-/*   395*/  /*Scope*/ 40|128,2/*296*/, /*->693*/
-/*   397*/   OPC_MoveChild1,
-/*   398*/   OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*   401*/   OPC_Scope, 31, /*->434*/ // 3 children in Scope
-/*   403*/    OPC_RecordChild0, // #1 = $rbase
-/*   404*/    OPC_MoveChild1,
-/*   405*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*   408*/    OPC_RecordChild0, // #2 = $ri
-/*   409*/    OPC_CheckChild1Integer, 4, 
-/*   411*/    OPC_CheckChild1TypeI32,
-/*   412*/    OPC_MoveParent,
-/*   413*/    OPC_CheckTypeI32,
-/*   414*/    OPC_MoveParent,
-/*   415*/    OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   416*/    OPC_CheckPredicate4,  // Predicate_load
-/*   417*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   418*/    OPC_CheckTypeI32,
-/*   419*/    OPC_EmitMergeInputChains1_0,
-/*   420*/    OPC_EmitInteger32, 2, 
-/*   422*/    OPC_EmitInteger32, 0, 
-/*   424*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   420*/    OPC_EmitConvertToTarget1,
+/*   421*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+                  MVT::i32, 2/*#Ops*/, 3, 4, 
+              // Src: (ld:{ *:[i32] } (imm:{ *:[i32] })<<P:Predicate_shared_const_addr>>:$a)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 28
+              // Dst: (LD_SHARED:{ *:[i32] } (MOVI:{ *:[i32] } 0:{ *:[i32] }), (imm:{ *:[i32] }):$a)
+/*   429*/   0, /*End of Scope*/
+/*   430*/  /*Scope*/ 40|128,2/*296*/, /*->728*/
+/*   432*/   OPC_MoveChild1,
+/*   433*/   OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*   436*/   OPC_Scope, 31, /*->469*/ // 3 children in Scope
+/*   438*/    OPC_RecordChild0, // #1 = $rbase
+/*   439*/    OPC_MoveChild1,
+/*   440*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*   443*/    OPC_RecordChild0, // #2 = $ri
+/*   444*/    OPC_CheckChild1Integer, 4, 
+/*   446*/    OPC_CheckChild1TypeI32,
+/*   447*/    OPC_MoveParent,
+/*   448*/    OPC_CheckTypeI32,
+/*   449*/    OPC_MoveParent,
+/*   450*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   451*/    OPC_CheckPredicate3,  // Predicate_load
+/*   452*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   453*/    OPC_CheckTypeI32,
+/*   454*/    OPC_EmitMergeInputChains1_0,
+/*   455*/    OPC_EmitInteger32, 2, 
+/*   457*/    OPC_EmitInteger32, 0, 
+/*   459*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                   MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] })))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 15
               // Dst: (LD_SHARED_IDX:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*   434*/   /*Scope*/ 31, /*->466*/
-/*   435*/    OPC_MoveChild0,
-/*   436*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*   439*/    OPC_RecordChild0, // #1 = $ri
-/*   440*/    OPC_CheckChild1Integer, 4, 
-/*   442*/    OPC_CheckChild1TypeI32,
-/*   443*/    OPC_MoveParent,
-/*   444*/    OPC_RecordChild1, // #2 = $rbase
-/*   445*/    OPC_CheckTypeI32,
-/*   446*/    OPC_MoveParent,
-/*   447*/    OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   448*/    OPC_CheckPredicate4,  // Predicate_load
-/*   449*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   450*/    OPC_CheckTypeI32,
-/*   451*/    OPC_EmitMergeInputChains1_0,
-/*   452*/    OPC_EmitInteger32, 2, 
-/*   454*/    OPC_EmitInteger32, 0, 
-/*   456*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   469*/   /*Scope*/ 31, /*->501*/
+/*   470*/    OPC_MoveChild0,
+/*   471*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*   474*/    OPC_RecordChild0, // #1 = $ri
+/*   475*/    OPC_CheckChild1Integer, 4, 
+/*   477*/    OPC_CheckChild1TypeI32,
+/*   478*/    OPC_MoveParent,
+/*   479*/    OPC_RecordChild1, // #2 = $rbase
+/*   480*/    OPC_CheckTypeI32,
+/*   481*/    OPC_MoveParent,
+/*   482*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   483*/    OPC_CheckPredicate3,  // Predicate_load
+/*   484*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   485*/    OPC_CheckTypeI32,
+/*   486*/    OPC_EmitMergeInputChains1_0,
+/*   487*/    OPC_EmitInteger32, 2, 
+/*   489*/    OPC_EmitInteger32, 0, 
+/*   491*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                   MVT::i32, 4/*#Ops*/, 2, 1, 3, 4, 
               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] }), GPR:{ *:[i32] }:$rbase))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 15
               // Dst: (LD_SHARED_IDX:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*   466*/   /*Scope*/ 96|128,1/*224*/, /*->692*/
-/*   468*/    OPC_RecordChild0, // #1 = $rbase
-/*   469*/    OPC_RecordChild1, // #2 = $off
-/*   470*/    OPC_Scope, 104, /*->576*/ // 2 children in Scope
-/*   472*/     OPC_MoveChild1,
-/*   473*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*   476*/     OPC_MoveParent,
-/*   477*/     OPC_CheckTypeI32,
-/*   478*/     OPC_MoveParent,
-/*   479*/     OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   480*/     OPC_SwitchType /*2 cases */, 78, MVT::i32,// ->561
-/*   483*/      OPC_Scope, 12, /*->497*/ // 4 children in Scope
-/*   485*/       OPC_CheckPredicate4,  // Predicate_load
-/*   486*/       OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   487*/       OPC_EmitMergeInputChains1_0,
-/*   488*/       OPC_EmitConvertToTarget2,
-/*   489*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*   501*/   /*Scope*/ 96|128,1/*224*/, /*->727*/
+/*   503*/    OPC_RecordChild0, // #1 = $rbase
+/*   504*/    OPC_RecordChild1, // #2 = $off
+/*   505*/    OPC_Scope, 104, /*->611*/ // 2 children in Scope
+/*   507*/     OPC_MoveChild1,
+/*   508*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*   511*/     OPC_MoveParent,
+/*   512*/     OPC_CheckTypeI32,
+/*   513*/     OPC_MoveParent,
+/*   514*/     OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   515*/     OPC_SwitchType /*2 cases */, 78, MVT::i32,// ->596
+/*   518*/      OPC_Scope, 12, /*->532*/ // 4 children in Scope
+/*   520*/       OPC_CheckPredicate3,  // Predicate_load
+/*   521*/       OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   522*/       OPC_EmitMergeInputChains1_0,
+/*   523*/       OPC_EmitConvertToTarget2,
+/*   524*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                      MVT::i32, 2/*#Ops*/, 1, 3, 
                  // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 10
                  // Dst: (LD_SHARED:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*   497*/      /*Scope*/ 14, /*->512*/
-/*   498*/       OPC_CheckPredicate, 9, // Predicate_extload
-/*   500*/       OPC_CheckPredicate3,  // Predicate_extloadi8
-/*   501*/       OPC_CheckPredicate0,  // Predicate_ld_shared_u8
-/*   502*/       OPC_EmitMergeInputChains1_0,
-/*   503*/       OPC_EmitConvertToTarget2,
-/*   504*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   532*/      /*Scope*/ 14, /*->547*/
+/*   533*/       OPC_CheckPredicate, 9, // Predicate_extload
+/*   535*/       OPC_CheckPredicate5,  // Predicate_extloadi8
+/*   536*/       OPC_CheckPredicate0,  // Predicate_ld_shared_u8
+/*   537*/       OPC_EmitMergeInputChains1_0,
+/*   538*/       OPC_EmitConvertToTarget2,
+/*   539*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                      MVT::i32, 2/*#Ops*/, 1, 3, 
                  // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 10
                  // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*   512*/      /*Scope*/ 14, /*->527*/
-/*   513*/       OPC_CheckPredicate, 10, // Predicate_zextload
-/*   515*/       OPC_CheckPredicate3,  // Predicate_zextloadi8
-/*   516*/       OPC_CheckPredicate0,  // Predicate_ld_shared_z8
-/*   517*/       OPC_EmitMergeInputChains1_0,
-/*   518*/       OPC_EmitConvertToTarget2,
-/*   519*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   547*/      /*Scope*/ 14, /*->562*/
+/*   548*/       OPC_CheckPredicate, 10, // Predicate_zextload
+/*   550*/       OPC_CheckPredicate5,  // Predicate_zextloadi8
+/*   551*/       OPC_CheckPredicate0,  // Predicate_ld_shared_z8
+/*   552*/       OPC_EmitMergeInputChains1_0,
+/*   553*/       OPC_EmitConvertToTarget2,
+/*   554*/       OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                      MVT::i32, 2/*#Ops*/, 1, 3, 
                  // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 10
                  // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*   527*/      /*Scope*/ 32, /*->560*/
-/*   528*/       OPC_CheckPredicate, 11, // Predicate_sextload
-/*   530*/       OPC_CheckPredicate3,  // Predicate_sextloadi8
-/*   531*/       OPC_CheckPredicate0,  // Predicate_ld_shared_s8
-/*   532*/       OPC_EmitMergeInputChains1_0,
-/*   533*/       OPC_EmitConvertToTarget2,
-/*   534*/       OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   562*/      /*Scope*/ 32, /*->595*/
+/*   563*/       OPC_CheckPredicate, 11, // Predicate_sextload
+/*   565*/       OPC_CheckPredicate5,  // Predicate_sextloadi8
+/*   566*/       OPC_CheckPredicate0,  // Predicate_ld_shared_s8
+/*   567*/       OPC_EmitMergeInputChains1_0,
+/*   568*/       OPC_EmitConvertToTarget2,
+/*   569*/       OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                      MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
-/*   542*/       OPC_EmitInteger32, 48, 
-/*   544*/       OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
+/*   577*/       OPC_EmitInteger32, 48, 
+/*   579*/       OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
                      MVT::i32, 2/*#Ops*/, 4, 5,  // Results = #6
-/*   551*/       OPC_EmitInteger32, 48, 
-/*   553*/       OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
+/*   586*/       OPC_EmitInteger32, 48, 
+/*   588*/       OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
                      MVT::i32, 2/*#Ops*/, 6, 7, 
                  // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 10
                  // Dst: (SRAI:{ *:[i32] } (SHLI:{ *:[i32] } (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off), 24:{ *:[i32] }), 24:{ *:[i32] })
-/*   560*/      0, /*End of Scope*/
-/*   561*/     /*SwitchType*/ 12, MVT::i16,// ->575
-/*   563*/      OPC_CheckPredicate4,  // Predicate_load
-/*   564*/      OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   565*/      OPC_EmitMergeInputChains1_0,
-/*   566*/      OPC_EmitConvertToTarget2,
-/*   567*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
+/*   595*/      0, /*End of Scope*/
+/*   596*/     /*SwitchType*/ 12, MVT::i16,// ->610
+/*   598*/      OPC_CheckPredicate3,  // Predicate_load
+/*   599*/      OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   600*/      OPC_EmitMergeInputChains1_0,
+/*   601*/      OPC_EmitConvertToTarget2,
+/*   602*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i16, 2/*#Ops*/, 1, 3, 
                 // Src: (ld:{ *:[i16] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 10
                 // Dst: (LD_SHARED_W16:{ *:[i16] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*   575*/     0, // EndSwitchType
-/*   576*/    /*Scope*/ 114, /*->691*/
-/*   577*/     OPC_CheckTypeI32,
-/*   578*/     OPC_MoveParent,
-/*   579*/     OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   580*/     OPC_CheckTypeI32,
-/*   581*/     OPC_Scope, 17, /*->600*/ // 4 children in Scope
-/*   583*/      OPC_CheckPredicate4,  // Predicate_load
-/*   584*/      OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   585*/      OPC_EmitMergeInputChains1_0,
-/*   586*/      OPC_EmitInteger32, 0, 
-/*   588*/      OPC_EmitInteger32, 0, 
-/*   590*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   610*/     0, // EndSwitchType
+/*   611*/    /*Scope*/ 114, /*->726*/
+/*   612*/     OPC_CheckTypeI32,
+/*   613*/     OPC_MoveParent,
+/*   614*/     OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   615*/     OPC_CheckTypeI32,
+/*   616*/     OPC_Scope, 17, /*->635*/ // 4 children in Scope
+/*   618*/      OPC_CheckPredicate3,  // Predicate_load
+/*   619*/      OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   620*/      OPC_EmitMergeInputChains1_0,
+/*   621*/      OPC_EmitInteger32, 0, 
+/*   623*/      OPC_EmitInteger32, 0, 
+/*   625*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
                 // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 7
                 // Dst: (LD_SHARED_IDX:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   600*/     /*Scope*/ 23, /*->624*/
-/*   601*/      OPC_CheckPredicate, 9, // Predicate_extload
-/*   603*/      OPC_CheckPredicate3,  // Predicate_extloadi8
-/*   604*/      OPC_CheckPredicate0,  // Predicate_ld_shared_u8
-/*   605*/      OPC_EmitMergeInputChains1_0,
-/*   606*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
+/*   635*/     /*Scope*/ 23, /*->659*/
+/*   636*/      OPC_CheckPredicate, 9, // Predicate_extload
+/*   638*/      OPC_CheckPredicate5,  // Predicate_extloadi8
+/*   639*/      OPC_CheckPredicate0,  // Predicate_ld_shared_u8
+/*   640*/      OPC_EmitMergeInputChains1_0,
+/*   641*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
                     MVT::i32, 3/*#Ops*/, 1, 2, 1,  // Results = #3
-/*   614*/      OPC_EmitInteger32, 0, 
-/*   616*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   649*/      OPC_EmitInteger32, 0, 
+/*   651*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 2/*#Ops*/, 3, 4, 
                 // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 7
                 // Dst: (LD_SHARED_W8:{ *:[i32] } (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] })
-/*   624*/     /*Scope*/ 23, /*->648*/
-/*   625*/      OPC_CheckPredicate, 10, // Predicate_zextload
-/*   627*/      OPC_CheckPredicate3,  // Predicate_zextloadi8
-/*   628*/      OPC_CheckPredicate0,  // Predicate_ld_shared_z8
-/*   629*/      OPC_EmitMergeInputChains1_0,
-/*   630*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
+/*   659*/     /*Scope*/ 23, /*->683*/
+/*   660*/      OPC_CheckPredicate, 10, // Predicate_zextload
+/*   662*/      OPC_CheckPredicate5,  // Predicate_zextloadi8
+/*   663*/      OPC_CheckPredicate0,  // Predicate_ld_shared_z8
+/*   664*/      OPC_EmitMergeInputChains1_0,
+/*   665*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
                     MVT::i32, 3/*#Ops*/, 1, 2, 1,  // Results = #3
-/*   638*/      OPC_EmitInteger32, 0, 
-/*   640*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   673*/      OPC_EmitInteger32, 0, 
+/*   675*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 2/*#Ops*/, 3, 4, 
                 // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 7
                 // Dst: (LD_SHARED_W8:{ *:[i32] } (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] })
-/*   648*/     /*Scope*/ 41, /*->690*/
-/*   649*/      OPC_CheckPredicate, 11, // Predicate_sextload
-/*   651*/      OPC_CheckPredicate3,  // Predicate_sextloadi8
-/*   652*/      OPC_CheckPredicate0,  // Predicate_ld_shared_s8
-/*   653*/      OPC_EmitMergeInputChains1_0,
-/*   654*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
+/*   683*/     /*Scope*/ 41, /*->725*/
+/*   684*/      OPC_CheckPredicate, 11, // Predicate_sextload
+/*   686*/      OPC_CheckPredicate5,  // Predicate_sextloadi8
+/*   687*/      OPC_CheckPredicate0,  // Predicate_ld_shared_s8
+/*   688*/      OPC_EmitMergeInputChains1_0,
+/*   689*/      OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
                     MVT::i32, 3/*#Ops*/, 1, 2, 1,  // Results = #3
-/*   662*/      OPC_EmitInteger32, 0, 
-/*   664*/      OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*   697*/      OPC_EmitInteger32, 0, 
+/*   699*/      OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 2/*#Ops*/, 3, 4,  // Results = #5
-/*   672*/      OPC_EmitInteger32, 48, 
-/*   674*/      OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
+/*   707*/      OPC_EmitInteger32, 48, 
+/*   709*/      OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
                     MVT::i32, 2/*#Ops*/, 5, 6,  // Results = #7
-/*   681*/      OPC_EmitInteger32, 48, 
-/*   683*/      OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
+/*   716*/      OPC_EmitInteger32, 48, 
+/*   718*/      OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
                     MVT::i32, 2/*#Ops*/, 7, 8, 
                 // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 7
                 // Dst: (SRAI:{ *:[i32] } (SHLI:{ *:[i32] } (LD_SHARED_W8:{ *:[i32] } (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] }), 24:{ *:[i32] }), 24:{ *:[i32] })
-/*   690*/     0, /*End of Scope*/
-/*   691*/    0, /*End of Scope*/
-/*   692*/   0, /*End of Scope*/
-/*   693*/  /*Scope*/ 104, /*->798*/
-/*   694*/   OPC_RecordChild1, // #1 = $rbase
-/*   695*/   OPC_CheckChild1TypeI32,
-/*   696*/   OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   697*/   OPC_SwitchType /*2 cases */, 82, MVT::i32,// ->782
-/*   700*/    OPC_Scope, 13, /*->715*/ // 4 children in Scope
-/*   702*/     OPC_CheckPredicate4,  // Predicate_load
-/*   703*/     OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   704*/     OPC_EmitMergeInputChains1_0,
-/*   705*/     OPC_EmitInteger32, 0, 
-/*   707*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 2/*#Ops*/, 1, 2, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 4
-               // Dst: (LD_SHARED:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*   715*/    /*Scope*/ 15, /*->731*/
-/*   716*/     OPC_CheckPredicate, 9, // Predicate_extload
-/*   718*/     OPC_CheckPredicate3,  // Predicate_extloadi8
-/*   719*/     OPC_CheckPredicate0,  // Predicate_ld_shared_u8
-/*   720*/     OPC_EmitMergeInputChains1_0,
-/*   721*/     OPC_EmitInteger32, 0, 
-/*   723*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 2/*#Ops*/, 1, 2, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 4
-               // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*   731*/    /*Scope*/ 15, /*->747*/
-/*   732*/     OPC_CheckPredicate, 10, // Predicate_zextload
-/*   734*/     OPC_CheckPredicate3,  // Predicate_zextloadi8
-/*   735*/     OPC_CheckPredicate0,  // Predicate_ld_shared_z8
-/*   736*/     OPC_EmitMergeInputChains1_0,
-/*   737*/     OPC_EmitInteger32, 0, 
-/*   739*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 2/*#Ops*/, 1, 2, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 4
-               // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*   747*/    /*Scope*/ 33, /*->781*/
-/*   748*/     OPC_CheckPredicate, 11, // Predicate_sextload
-/*   750*/     OPC_CheckPredicate3,  // Predicate_sextloadi8
-/*   751*/     OPC_CheckPredicate0,  // Predicate_ld_shared_s8
-/*   752*/     OPC_EmitMergeInputChains1_0,
-/*   753*/     OPC_EmitInteger32, 0, 
-/*   755*/     OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
-                   MVT::i32, 2/*#Ops*/, 1, 2,  // Results = #3
-/*   763*/     OPC_EmitInteger32, 48, 
-/*   765*/     OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
-                   MVT::i32, 2/*#Ops*/, 3, 4,  // Results = #5
-/*   772*/     OPC_EmitInteger32, 48, 
-/*   774*/     OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
-                   MVT::i32, 2/*#Ops*/, 5, 6, 
-               // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 4
-               // Dst: (SRAI:{ *:[i32] } (SHLI:{ *:[i32] } (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] }), 24:{ *:[i32] }), 24:{ *:[i32] })
-/*   781*/    0, /*End of Scope*/
-/*   782*/   /*SwitchType*/ 13, MVT::i16,// ->797
-/*   784*/    OPC_CheckPredicate4,  // Predicate_load
-/*   785*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   786*/    OPC_EmitMergeInputChains1_0,
-/*   787*/    OPC_EmitInteger32, 0, 
-/*   789*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
-                  MVT::i16, 2/*#Ops*/, 1, 2, 
-              // Src: (ld:{ *:[i16] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 4
-              // Dst: (LD_SHARED_W16:{ *:[i16] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*   797*/   0, // EndSwitchType
-/*   798*/  /*Scope*/ 123, /*->922*/
-/*   799*/   OPC_MoveChild1,
-/*   800*/   OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*   803*/   OPC_Scope, 32, /*->837*/ // 3 children in Scope
-/*   805*/    OPC_RecordChild0, // #1 = $rbase
-/*   806*/    OPC_MoveChild1,
-/*   807*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*   810*/    OPC_RecordChild0, // #2 = $ri
-/*   811*/    OPC_CheckChild1Integer, 4, 
-/*   813*/    OPC_CheckChild1TypeI32,
-/*   814*/    OPC_MoveParent,
-/*   815*/    OPC_CheckTypeI32,
-/*   816*/    OPC_MoveParent,
-/*   817*/    OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   818*/    OPC_CheckPredicate4,  // Predicate_load
-/*   819*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   820*/    OPC_CheckType, MVT::f32,
-/*   822*/    OPC_EmitMergeInputChains1_0,
-/*   823*/    OPC_EmitInteger32, 2, 
-/*   825*/    OPC_EmitInteger32, 0, 
-/*   827*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   725*/     0, /*End of Scope*/
+/*   726*/    0, /*End of Scope*/
+/*   727*/   0, /*End of Scope*/
+/*   728*/  /*Scope*/ 11|128,1/*139*/, /*->869*/
+/*   730*/   OPC_RecordChild1, // #1 = $rbase
+/*   731*/   OPC_Scope, 103, /*->836*/ // 2 children in Scope
+/*   733*/    OPC_CheckChild1TypeI32,
+/*   734*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   735*/    OPC_SwitchType /*2 cases */, 82, MVT::i32,// ->820
+/*   738*/     OPC_Scope, 13, /*->753*/ // 4 children in Scope
+/*   740*/      OPC_CheckPredicate3,  // Predicate_load
+/*   741*/      OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   742*/      OPC_EmitMergeInputChains1_0,
+/*   743*/      OPC_EmitInteger32, 0, 
+/*   745*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 2/*#Ops*/, 1, 2, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 4
+                // Dst: (LD_SHARED:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*   753*/     /*Scope*/ 15, /*->769*/
+/*   754*/      OPC_CheckPredicate, 9, // Predicate_extload
+/*   756*/      OPC_CheckPredicate5,  // Predicate_extloadi8
+/*   757*/      OPC_CheckPredicate0,  // Predicate_ld_shared_u8
+/*   758*/      OPC_EmitMergeInputChains1_0,
+/*   759*/      OPC_EmitInteger32, 0, 
+/*   761*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 2/*#Ops*/, 1, 2, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi8>><<P:Predicate_ld_shared_u8>> - Complexity = 4
+                // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*   769*/     /*Scope*/ 15, /*->785*/
+/*   770*/      OPC_CheckPredicate, 10, // Predicate_zextload
+/*   772*/      OPC_CheckPredicate5,  // Predicate_zextloadi8
+/*   773*/      OPC_CheckPredicate0,  // Predicate_ld_shared_z8
+/*   774*/      OPC_EmitMergeInputChains1_0,
+/*   775*/      OPC_EmitInteger32, 0, 
+/*   777*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 2/*#Ops*/, 1, 2, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi8>><<P:Predicate_ld_shared_z8>> - Complexity = 4
+                // Dst: (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*   785*/     /*Scope*/ 33, /*->819*/
+/*   786*/      OPC_CheckPredicate, 11, // Predicate_sextload
+/*   788*/      OPC_CheckPredicate5,  // Predicate_sextloadi8
+/*   789*/      OPC_CheckPredicate0,  // Predicate_ld_shared_s8
+/*   790*/      OPC_EmitMergeInputChains1_0,
+/*   791*/      OPC_EmitInteger32, 0, 
+/*   793*/      OPC_EmitNode1, TARGET_VAL(CCV::LD_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+                    MVT::i32, 2/*#Ops*/, 1, 2,  // Results = #3
+/*   801*/      OPC_EmitInteger32, 48, 
+/*   803*/      OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
+                    MVT::i32, 2/*#Ops*/, 3, 4,  // Results = #5
+/*   810*/      OPC_EmitInteger32, 48, 
+/*   812*/      OPC_MorphNodeTo1Chain, TARGET_VAL(CCV::SRAI),
+                    MVT::i32, 2/*#Ops*/, 5, 6, 
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi8>><<P:Predicate_ld_shared_s8>> - Complexity = 4
+                // Dst: (SRAI:{ *:[i32] } (SHLI:{ *:[i32] } (LD_SHARED_W8:{ *:[i32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] }), 24:{ *:[i32] }), 24:{ *:[i32] })
+/*   819*/     0, /*End of Scope*/
+/*   820*/    /*SwitchType*/ 13, MVT::i16,// ->835
+/*   822*/     OPC_CheckPredicate3,  // Predicate_load
+/*   823*/     OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   824*/     OPC_EmitMergeInputChains1_0,
+/*   825*/     OPC_EmitInteger32, 0, 
+/*   827*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
+                   MVT::i16, 2/*#Ops*/, 1, 2, 
+               // Src: (ld:{ *:[i16] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 4
+               // Dst: (LD_SHARED_W16:{ *:[i16] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*   835*/    0, // EndSwitchType
+/*   836*/   /*Scope*/ 31, /*->868*/
+/*   837*/    OPC_MoveChild1,
+/*   838*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*   841*/    OPC_CheckPredicate, 14, // Predicate_shared_const_addr
+/*   843*/    OPC_CheckTypeI32,
+/*   844*/    OPC_MoveParent,
+/*   845*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   846*/    OPC_CheckPredicate3,  // Predicate_load
+/*   847*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   848*/    OPC_CheckType, MVT::f32,
+/*   850*/    OPC_EmitMergeInputChains1_0,
+/*   851*/    OPC_EmitInteger32, 0, 
+/*   853*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                  MVT::i32, 1/*#Ops*/, 2,  // Results = #3
+/*   859*/    OPC_EmitConvertToTarget1,
+/*   860*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+                  MVT::f32, 2/*#Ops*/, 3, 4, 
+              // Src: (ld:{ *:[f32] } (imm:{ *:[i32] })<<P:Predicate_shared_const_addr>>:$a)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 28
+              // Dst: (LD_SHARED:{ *:[f32] } (MOVI:{ *:[i32] } 0:{ *:[i32] }), (imm:{ *:[i32] }):$a)
+/*   868*/   0, /*End of Scope*/
+/*   869*/  /*Scope*/ 123, /*->993*/
+/*   870*/   OPC_MoveChild1,
+/*   871*/   OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*   874*/   OPC_Scope, 32, /*->908*/ // 3 children in Scope
+/*   876*/    OPC_RecordChild0, // #1 = $rbase
+/*   877*/    OPC_MoveChild1,
+/*   878*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*   881*/    OPC_RecordChild0, // #2 = $ri
+/*   882*/    OPC_CheckChild1Integer, 4, 
+/*   884*/    OPC_CheckChild1TypeI32,
+/*   885*/    OPC_MoveParent,
+/*   886*/    OPC_CheckTypeI32,
+/*   887*/    OPC_MoveParent,
+/*   888*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   889*/    OPC_CheckPredicate3,  // Predicate_load
+/*   890*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   891*/    OPC_CheckType, MVT::f32,
+/*   893*/    OPC_EmitMergeInputChains1_0,
+/*   894*/    OPC_EmitInteger32, 2, 
+/*   896*/    OPC_EmitInteger32, 0, 
+/*   898*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                   MVT::f32, 4/*#Ops*/, 1, 2, 3, 4, 
               // Src: (ld:{ *:[f32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] })))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 15
               // Dst: (LD_SHARED_IDX:{ *:[f32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*   837*/   /*Scope*/ 32, /*->870*/
-/*   838*/    OPC_MoveChild0,
-/*   839*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*   842*/    OPC_RecordChild0, // #1 = $ri
-/*   843*/    OPC_CheckChild1Integer, 4, 
-/*   845*/    OPC_CheckChild1TypeI32,
-/*   846*/    OPC_MoveParent,
-/*   847*/    OPC_RecordChild1, // #2 = $rbase
-/*   848*/    OPC_CheckTypeI32,
-/*   849*/    OPC_MoveParent,
-/*   850*/    OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   851*/    OPC_CheckPredicate4,  // Predicate_load
-/*   852*/    OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   853*/    OPC_CheckType, MVT::f32,
-/*   855*/    OPC_EmitMergeInputChains1_0,
-/*   856*/    OPC_EmitInteger32, 2, 
-/*   858*/    OPC_EmitInteger32, 0, 
-/*   860*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   908*/   /*Scope*/ 32, /*->941*/
+/*   909*/    OPC_MoveChild0,
+/*   910*/    OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*   913*/    OPC_RecordChild0, // #1 = $ri
+/*   914*/    OPC_CheckChild1Integer, 4, 
+/*   916*/    OPC_CheckChild1TypeI32,
+/*   917*/    OPC_MoveParent,
+/*   918*/    OPC_RecordChild1, // #2 = $rbase
+/*   919*/    OPC_CheckTypeI32,
+/*   920*/    OPC_MoveParent,
+/*   921*/    OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   922*/    OPC_CheckPredicate3,  // Predicate_load
+/*   923*/    OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   924*/    OPC_CheckType, MVT::f32,
+/*   926*/    OPC_EmitMergeInputChains1_0,
+/*   927*/    OPC_EmitInteger32, 2, 
+/*   929*/    OPC_EmitInteger32, 0, 
+/*   931*/    OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                   MVT::f32, 4/*#Ops*/, 2, 1, 3, 4, 
               // Src: (ld:{ *:[f32] } (add:{ *:[i32] } (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] }), GPR:{ *:[i32] }:$rbase))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 15
               // Dst: (LD_SHARED_IDX:{ *:[f32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*   870*/   /*Scope*/ 50, /*->921*/
-/*   871*/    OPC_RecordChild0, // #1 = $rbase
-/*   872*/    OPC_RecordChild1, // #2 = $off
-/*   873*/    OPC_Scope, 22, /*->897*/ // 2 children in Scope
-/*   875*/     OPC_MoveChild1,
-/*   876*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*   879*/     OPC_MoveParent,
-/*   880*/     OPC_CheckTypeI32,
-/*   881*/     OPC_MoveParent,
-/*   882*/     OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   883*/     OPC_CheckPredicate4,  // Predicate_load
-/*   884*/     OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   885*/     OPC_CheckType, MVT::f32,
-/*   887*/     OPC_EmitMergeInputChains1_0,
-/*   888*/     OPC_EmitConvertToTarget2,
-/*   889*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*   941*/   /*Scope*/ 50, /*->992*/
+/*   942*/    OPC_RecordChild0, // #1 = $rbase
+/*   943*/    OPC_RecordChild1, // #2 = $off
+/*   944*/    OPC_Scope, 22, /*->968*/ // 2 children in Scope
+/*   946*/     OPC_MoveChild1,
+/*   947*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*   950*/     OPC_MoveParent,
+/*   951*/     OPC_CheckTypeI32,
+/*   952*/     OPC_MoveParent,
+/*   953*/     OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   954*/     OPC_CheckPredicate3,  // Predicate_load
+/*   955*/     OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   956*/     OPC_CheckType, MVT::f32,
+/*   958*/     OPC_EmitMergeInputChains1_0,
+/*   959*/     OPC_EmitConvertToTarget2,
+/*   960*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::f32, 2/*#Ops*/, 1, 3, 
                // Src: (ld:{ *:[f32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 10
                // Dst: (LD_SHARED:{ *:[f32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*   897*/    /*Scope*/ 22, /*->920*/
-/*   898*/     OPC_CheckTypeI32,
-/*   899*/     OPC_MoveParent,
-/*   900*/     OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   901*/     OPC_CheckPredicate4,  // Predicate_load
-/*   902*/     OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   903*/     OPC_CheckType, MVT::f32,
-/*   905*/     OPC_EmitMergeInputChains1_0,
-/*   906*/     OPC_EmitInteger32, 0, 
-/*   908*/     OPC_EmitInteger32, 0, 
-/*   910*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*   968*/    /*Scope*/ 22, /*->991*/
+/*   969*/     OPC_CheckTypeI32,
+/*   970*/     OPC_MoveParent,
+/*   971*/     OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   972*/     OPC_CheckPredicate3,  // Predicate_load
+/*   973*/     OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   974*/     OPC_CheckType, MVT::f32,
+/*   976*/     OPC_EmitMergeInputChains1_0,
+/*   977*/     OPC_EmitInteger32, 0, 
+/*   979*/     OPC_EmitInteger32, 0, 
+/*   981*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::f32, 4/*#Ops*/, 1, 2, 3, 4, 
                // Src: (ld:{ *:[f32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 7
                // Dst: (LD_SHARED_IDX:{ *:[f32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   920*/    0, /*End of Scope*/
-/*   921*/   0, /*End of Scope*/
-/*   922*/  /*Scope*/ 18, /*->941*/
-/*   923*/   OPC_RecordChild1, // #1 = $rbase
-/*   924*/   OPC_CheckChild1TypeI32,
-/*   925*/   OPC_CheckPredicate6,  // Predicate_unindexedload
-/*   926*/   OPC_CheckPredicate4,  // Predicate_load
-/*   927*/   OPC_CheckPredicate0,  // Predicate_ld_shared
-/*   928*/   OPC_CheckType, MVT::f32,
-/*   930*/   OPC_EmitMergeInputChains1_0,
-/*   931*/   OPC_EmitInteger32, 0, 
-/*   933*/   OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*   991*/    0, /*End of Scope*/
+/*   992*/   0, /*End of Scope*/
+/*   993*/  /*Scope*/ 18, /*->1012*/
+/*   994*/   OPC_RecordChild1, // #1 = $rbase
+/*   995*/   OPC_CheckChild1TypeI32,
+/*   996*/   OPC_CheckPredicate6,  // Predicate_unindexedload
+/*   997*/   OPC_CheckPredicate3,  // Predicate_load
+/*   998*/   OPC_CheckPredicate0,  // Predicate_ld_shared
+/*   999*/   OPC_CheckType, MVT::f32,
+/*  1001*/   OPC_EmitMergeInputChains1_0,
+/*  1002*/   OPC_EmitInteger32, 0, 
+/*  1004*/   OPC_MorphNodeTo1, TARGET_VAL(CCV::LD_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                  MVT::f32, 2/*#Ops*/, 1, 2, 
              // Src: (ld:{ *:[f32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_load>><<P:Predicate_ld_shared>> - Complexity = 4
              // Dst: (LD_SHARED:{ *:[f32] } GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*   941*/  0, /*End of Scope*/
-/*   942*/ /*SwitchOpcode*/ 8|128,6/*776*/, TARGET_VAL(ISD::STORE),// ->1722
-/*   946*/  OPC_RecordMemRef,
-/*   947*/  OPC_RecordNode, // #0 = 'st' chained node
-/*   948*/  OPC_RecordChild1, // #1 = $v
-/*   949*/  OPC_Scope, 84|128,2/*340*/, /*->1292*/ // 3 children in Scope
-/*   952*/   OPC_CheckChild1TypeI32,
-/*   953*/   OPC_Scope, 50, /*->1005*/ // 4 children in Scope
-/*   955*/    OPC_MoveChild2,
-/*   956*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*   959*/    OPC_RecordChild0, // #2 = $rbase
-/*   960*/    OPC_RecordChild1, // #3 = $ri
-/*   961*/    OPC_CheckTypeI32,
-/*   962*/    OPC_MoveParent,
-/*   963*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*   964*/    OPC_CheckPredicate7,  // Predicate_truncstore
-/*   965*/    OPC_Scope, 18, /*->985*/ // 2 children in Scope
-/*   967*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*   969*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*   970*/     OPC_EmitMergeInputChains1_0,
-/*   971*/     OPC_EmitInteger32, 0, 
-/*   973*/     OPC_EmitInteger32, 0, 
-/*   975*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1012*/  0, /*End of Scope*/
+/*  1013*/ /*SwitchOpcode*/ 72|128,6/*840*/, TARGET_VAL(ISD::STORE),// ->1857
+/*  1017*/  OPC_RecordMemRef,
+/*  1018*/  OPC_RecordNode, // #0 = 'st' chained node
+/*  1019*/  OPC_RecordChild1, // #1 = $v
+/*  1020*/  OPC_Scope, 117|128,2/*373*/, /*->1396*/ // 3 children in Scope
+/*  1023*/   OPC_CheckChild1TypeI32,
+/*  1024*/   OPC_Scope, 50, /*->1076*/ // 4 children in Scope
+/*  1026*/    OPC_MoveChild2,
+/*  1027*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*  1030*/    OPC_RecordChild0, // #2 = $rbase
+/*  1031*/    OPC_RecordChild1, // #3 = $ri
+/*  1032*/    OPC_CheckTypeI32,
+/*  1033*/    OPC_MoveParent,
+/*  1034*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1035*/    OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1036*/    OPC_Scope, 18, /*->1056*/ // 2 children in Scope
+/*  1038*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1040*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1041*/     OPC_EmitMergeInputChains1_0,
+/*  1042*/     OPC_EmitInteger32, 0, 
+/*  1044*/     OPC_EmitInteger32, 0, 
+/*  1046*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 2, 3, 4, 5, 
                // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 107
                // Dst: (SZ_SHARED_ST_8 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*   985*/    /*Scope*/ 18, /*->1004*/
-/*   986*/     OPC_CheckPredicate, 16, // Predicate_truncstorei16
-/*   988*/     OPC_CheckPredicate1,  // Predicate_anonymous_7408
-/*   989*/     OPC_EmitMergeInputChains1_0,
-/*   990*/     OPC_EmitInteger32, 0, 
-/*   992*/     OPC_EmitInteger32, 0, 
-/*   994*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1056*/    /*Scope*/ 18, /*->1075*/
+/*  1057*/     OPC_CheckPredicate, 17, // Predicate_truncstorei16
+/*  1059*/     OPC_CheckPredicate1,  // Predicate_anonymous_7412
+/*  1060*/     OPC_EmitMergeInputChains1_0,
+/*  1061*/     OPC_EmitInteger32, 0, 
+/*  1063*/     OPC_EmitInteger32, 0, 
+/*  1065*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 2, 3, 4, 5, 
-               // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7408>> - Complexity = 107
+               // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7412>> - Complexity = 107
                // Dst: (SZ_SHARED_ST_16 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1004*/    0, /*End of Scope*/
-/*  1005*/   /*Scope*/ 60, /*->1066*/
-/*  1006*/    OPC_RecordChild2, // #2 = $rbase
-/*  1007*/    OPC_CheckChild2TypeI32,
-/*  1008*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1009*/    OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1010*/    OPC_Scope, 26, /*->1038*/ // 2 children in Scope
-/*  1012*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1014*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1015*/     OPC_EmitMergeInputChains1_0,
-/*  1016*/     OPC_EmitInteger32, 0, 
-/*  1018*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*  1075*/    0, /*End of Scope*/
+/*  1076*/   /*Scope*/ 93, /*->1170*/
+/*  1077*/    OPC_RecordChild2, // #2 = $rbase
+/*  1078*/    OPC_Scope, 59, /*->1139*/ // 2 children in Scope
+/*  1080*/     OPC_CheckChild2TypeI32,
+/*  1081*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1082*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1083*/     OPC_Scope, 26, /*->1111*/ // 2 children in Scope
+/*  1085*/      OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1087*/      OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1088*/      OPC_EmitMergeInputChains1_0,
+/*  1089*/      OPC_EmitInteger32, 0, 
+/*  1091*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 3,  // Results = #4
+/*  1097*/      OPC_EmitInteger32, 0, 
+/*  1099*/      OPC_EmitInteger32, 0, 
+/*  1101*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
+                    5/*#Ops*/, 1, 2, 4, 5, 6, 
+                // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 104
+                // Dst: (SZ_SHARED_ST_8 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*  1111*/     /*Scope*/ 26, /*->1138*/
+/*  1112*/      OPC_CheckPredicate, 17, // Predicate_truncstorei16
+/*  1114*/      OPC_CheckPredicate1,  // Predicate_anonymous_7412
+/*  1115*/      OPC_EmitMergeInputChains1_0,
+/*  1116*/      OPC_EmitInteger32, 0, 
+/*  1118*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                    MVT::i32, 1/*#Ops*/, 3,  // Results = #4
+/*  1124*/      OPC_EmitInteger32, 0, 
+/*  1126*/      OPC_EmitInteger32, 0, 
+/*  1128*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
+                    5/*#Ops*/, 1, 2, 4, 5, 6, 
+                // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7412>> - Complexity = 104
+                // Dst: (SZ_SHARED_ST_16 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
+/*  1138*/     0, /*End of Scope*/
+/*  1139*/    /*Scope*/ 29, /*->1169*/
+/*  1140*/     OPC_MoveChild2,
+/*  1141*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1144*/     OPC_CheckPredicate, 14, // Predicate_shared_const_addr
+/*  1146*/     OPC_CheckTypeI32,
+/*  1147*/     OPC_MoveParent,
+/*  1148*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1149*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1150*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1151*/     OPC_EmitMergeInputChains1_0,
+/*  1152*/     OPC_EmitInteger32, 0, 
+/*  1154*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                    MVT::i32, 1/*#Ops*/, 3,  // Results = #4
-/*  1024*/     OPC_EmitInteger32, 0, 
-/*  1026*/     OPC_EmitInteger32, 0, 
-/*  1028*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
-                   5/*#Ops*/, 1, 2, 4, 5, 6, 
-               // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 104
-               // Dst: (SZ_SHARED_ST_8 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1038*/    /*Scope*/ 26, /*->1065*/
-/*  1039*/     OPC_CheckPredicate, 16, // Predicate_truncstorei16
-/*  1041*/     OPC_CheckPredicate1,  // Predicate_anonymous_7408
-/*  1042*/     OPC_EmitMergeInputChains1_0,
-/*  1043*/     OPC_EmitInteger32, 0, 
-/*  1045*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
-                   MVT::i32, 1/*#Ops*/, 3,  // Results = #4
-/*  1051*/     OPC_EmitInteger32, 0, 
-/*  1053*/     OPC_EmitInteger32, 0, 
-/*  1055*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
-                   5/*#Ops*/, 1, 2, 4, 5, 6, 
-               // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7408>> - Complexity = 104
-               // Dst: (SZ_SHARED_ST_16 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1065*/    0, /*End of Scope*/
-/*  1066*/   /*Scope*/ 50|128,1/*178*/, /*->1246*/
-/*  1068*/    OPC_MoveChild2,
-/*  1069*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*  1072*/    OPC_Scope, 30, /*->1104*/ // 3 children in Scope
-/*  1074*/     OPC_RecordChild0, // #2 = $rbase
-/*  1075*/     OPC_MoveChild1,
-/*  1076*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*  1079*/     OPC_RecordChild0, // #3 = $ri
-/*  1080*/     OPC_CheckChild1Integer, 4, 
-/*  1082*/     OPC_CheckChild1TypeI32,
-/*  1083*/     OPC_MoveParent,
-/*  1084*/     OPC_CheckTypeI32,
-/*  1085*/     OPC_MoveParent,
-/*  1086*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1087*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1088*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1089*/     OPC_EmitMergeInputChains1_0,
-/*  1090*/     OPC_EmitInteger32, 2, 
-/*  1092*/     OPC_EmitInteger32, 0, 
-/*  1094*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1160*/     OPC_EmitConvertToTarget2,
+/*  1161*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+                   3/*#Ops*/, 1, 4, 5, 
+               // Src: (st i32:{ *:[i32] }:$v, (imm:{ *:[i32] })<<P:Predicate_shared_const_addr>>:$a)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 28
+               // Dst: (ST_SHARED GPR:{ *:[i32] }:$v, (MOVI:{ *:[i32] } 0:{ *:[i32] }), (imm:{ *:[i32] }):$a)
+/*  1169*/    0, /*End of Scope*/
+/*  1170*/   /*Scope*/ 50|128,1/*178*/, /*->1350*/
+/*  1172*/    OPC_MoveChild2,
+/*  1173*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*  1176*/    OPC_Scope, 30, /*->1208*/ // 3 children in Scope
+/*  1178*/     OPC_RecordChild0, // #2 = $rbase
+/*  1179*/     OPC_MoveChild1,
+/*  1180*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*  1183*/     OPC_RecordChild0, // #3 = $ri
+/*  1184*/     OPC_CheckChild1Integer, 4, 
+/*  1186*/     OPC_CheckChild1TypeI32,
+/*  1187*/     OPC_MoveParent,
+/*  1188*/     OPC_CheckTypeI32,
+/*  1189*/     OPC_MoveParent,
+/*  1190*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1191*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1192*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1193*/     OPC_EmitMergeInputChains1_0,
+/*  1194*/     OPC_EmitInteger32, 2, 
+/*  1196*/     OPC_EmitInteger32, 0, 
+/*  1198*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 2, 3, 4, 5, 
                // Src: (st i32:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] })))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 15
                // Dst: (ST_SHARED_IDX GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*  1104*/    /*Scope*/ 30, /*->1135*/
-/*  1105*/     OPC_MoveChild0,
-/*  1106*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*  1109*/     OPC_RecordChild0, // #2 = $ri
-/*  1110*/     OPC_CheckChild1Integer, 4, 
-/*  1112*/     OPC_CheckChild1TypeI32,
-/*  1113*/     OPC_MoveParent,
-/*  1114*/     OPC_RecordChild1, // #3 = $rbase
-/*  1115*/     OPC_CheckTypeI32,
-/*  1116*/     OPC_MoveParent,
-/*  1117*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1118*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1119*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1120*/     OPC_EmitMergeInputChains1_0,
-/*  1121*/     OPC_EmitInteger32, 2, 
-/*  1123*/     OPC_EmitInteger32, 0, 
-/*  1125*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1208*/    /*Scope*/ 30, /*->1239*/
+/*  1209*/     OPC_MoveChild0,
+/*  1210*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*  1213*/     OPC_RecordChild0, // #2 = $ri
+/*  1214*/     OPC_CheckChild1Integer, 4, 
+/*  1216*/     OPC_CheckChild1TypeI32,
+/*  1217*/     OPC_MoveParent,
+/*  1218*/     OPC_RecordChild1, // #3 = $rbase
+/*  1219*/     OPC_CheckTypeI32,
+/*  1220*/     OPC_MoveParent,
+/*  1221*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1222*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1223*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1224*/     OPC_EmitMergeInputChains1_0,
+/*  1225*/     OPC_EmitInteger32, 2, 
+/*  1227*/     OPC_EmitInteger32, 0, 
+/*  1229*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 3, 2, 4, 5, 
                // Src: (st i32:{ *:[i32] }:$v, (add:{ *:[i32] } (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] }), GPR:{ *:[i32] }:$rbase))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 15
                // Dst: (ST_SHARED_IDX GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*  1135*/    /*Scope*/ 109, /*->1245*/
-/*  1136*/     OPC_RecordChild0, // #2 = $rbase
-/*  1137*/     OPC_RecordChild1, // #3 = $off
-/*  1138*/     OPC_Scope, 47, /*->1187*/ // 2 children in Scope
-/*  1140*/      OPC_MoveChild1,
-/*  1141*/      OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  1144*/      OPC_MoveParent,
-/*  1145*/      OPC_CheckTypeI32,
-/*  1146*/      OPC_MoveParent,
-/*  1147*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1148*/      OPC_Scope, 12, /*->1162*/ // 2 children in Scope
-/*  1150*/       OPC_CheckPredicate5,  // Predicate_store
-/*  1151*/       OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1152*/       OPC_EmitMergeInputChains1_0,
-/*  1153*/       OPC_EmitConvertToTarget3,
-/*  1154*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1239*/    /*Scope*/ 109, /*->1349*/
+/*  1240*/     OPC_RecordChild0, // #2 = $rbase
+/*  1241*/     OPC_RecordChild1, // #3 = $off
+/*  1242*/     OPC_Scope, 47, /*->1291*/ // 2 children in Scope
+/*  1244*/      OPC_MoveChild1,
+/*  1245*/      OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1248*/      OPC_MoveParent,
+/*  1249*/      OPC_CheckTypeI32,
+/*  1250*/      OPC_MoveParent,
+/*  1251*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1252*/      OPC_Scope, 12, /*->1266*/ // 2 children in Scope
+/*  1254*/       OPC_CheckPredicate4,  // Predicate_store
+/*  1255*/       OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1256*/       OPC_EmitMergeInputChains1_0,
+/*  1257*/       OPC_EmitConvertToTarget3,
+/*  1258*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                      3/*#Ops*/, 1, 2, 4, 
                  // Src: (st i32:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 10
                  // Dst: (ST_SHARED GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*  1162*/      /*Scope*/ 23, /*->1186*/
-/*  1163*/       OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1164*/       OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1166*/       OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1167*/       OPC_EmitMergeInputChains1_0,
-/*  1168*/       OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1170*/       OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1266*/      /*Scope*/ 23, /*->1290*/
+/*  1267*/       OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1268*/       OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1270*/       OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1271*/       OPC_EmitMergeInputChains1_0,
+/*  1272*/       OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1274*/       OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                      MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1177*/       OPC_EmitConvertToTarget3,
-/*  1178*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1281*/       OPC_EmitConvertToTarget3,
+/*  1282*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                      3/*#Ops*/, 5, 2, 6, 
                  // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 10
                  // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR:{ *:[i32] }:$v, GPR8:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*  1186*/      0, /*End of Scope*/
-/*  1187*/     /*Scope*/ 56, /*->1244*/
-/*  1188*/      OPC_CheckTypeI32,
-/*  1189*/      OPC_MoveParent,
-/*  1190*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1191*/      OPC_Scope, 17, /*->1210*/ // 2 children in Scope
-/*  1193*/       OPC_CheckPredicate5,  // Predicate_store
-/*  1194*/       OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1195*/       OPC_EmitMergeInputChains1_0,
-/*  1196*/       OPC_EmitInteger32, 0, 
-/*  1198*/       OPC_EmitInteger32, 0, 
-/*  1200*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1290*/      0, /*End of Scope*/
+/*  1291*/     /*Scope*/ 56, /*->1348*/
+/*  1292*/      OPC_CheckTypeI32,
+/*  1293*/      OPC_MoveParent,
+/*  1294*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1295*/      OPC_Scope, 17, /*->1314*/ // 2 children in Scope
+/*  1297*/       OPC_CheckPredicate4,  // Predicate_store
+/*  1298*/       OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1299*/       OPC_EmitMergeInputChains1_0,
+/*  1300*/       OPC_EmitInteger32, 0, 
+/*  1302*/       OPC_EmitInteger32, 0, 
+/*  1304*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                      5/*#Ops*/, 1, 2, 3, 4, 5, 
                  // Src: (st i32:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 7
                  // Dst: (ST_SHARED_IDX GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1210*/      /*Scope*/ 32, /*->1243*/
-/*  1211*/       OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1212*/       OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1214*/       OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1215*/       OPC_EmitMergeInputChains1_0,
-/*  1216*/       OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1218*/       OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1314*/      /*Scope*/ 32, /*->1347*/
+/*  1315*/       OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1316*/       OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1318*/       OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1319*/       OPC_EmitMergeInputChains1_0,
+/*  1320*/       OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1322*/       OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                      MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1225*/       OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
+/*  1329*/       OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
                      MVT::i32, 3/*#Ops*/, 2, 3, 2,  // Results = #6
-/*  1233*/       OPC_EmitInteger32, 0, 
-/*  1235*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1337*/       OPC_EmitInteger32, 0, 
+/*  1339*/       OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                      3/*#Ops*/, 5, 6, 7, 
                  // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 7
                  // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR:{ *:[i32] }:$v, GPR8:{ *:[i32] }), (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] })
-/*  1243*/      0, /*End of Scope*/
-/*  1244*/     0, /*End of Scope*/
-/*  1245*/    0, /*End of Scope*/
-/*  1246*/   /*Scope*/ 44, /*->1291*/
-/*  1247*/    OPC_RecordChild2, // #2 = $rbase
-/*  1248*/    OPC_CheckChild2TypeI32,
-/*  1249*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1250*/    OPC_Scope, 13, /*->1265*/ // 2 children in Scope
-/*  1252*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1253*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1254*/     OPC_EmitMergeInputChains1_0,
-/*  1255*/     OPC_EmitInteger32, 0, 
-/*  1257*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1347*/      0, /*End of Scope*/
+/*  1348*/     0, /*End of Scope*/
+/*  1349*/    0, /*End of Scope*/
+/*  1350*/   /*Scope*/ 44, /*->1395*/
+/*  1351*/    OPC_RecordChild2, // #2 = $rbase
+/*  1352*/    OPC_CheckChild2TypeI32,
+/*  1353*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1354*/    OPC_Scope, 13, /*->1369*/ // 2 children in Scope
+/*  1356*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1357*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1358*/     OPC_EmitMergeInputChains1_0,
+/*  1359*/     OPC_EmitInteger32, 0, 
+/*  1361*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                    3/*#Ops*/, 1, 2, 3, 
                // Src: (st i32:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 4
                // Dst: (ST_SHARED GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*  1265*/    /*Scope*/ 24, /*->1290*/
-/*  1266*/     OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1267*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1269*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1270*/     OPC_EmitMergeInputChains1_0,
-/*  1271*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1273*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1369*/    /*Scope*/ 24, /*->1394*/
+/*  1370*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1371*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1373*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1374*/     OPC_EmitMergeInputChains1_0,
+/*  1375*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1377*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
-/*  1280*/     OPC_EmitInteger32, 0, 
-/*  1282*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1384*/     OPC_EmitInteger32, 0, 
+/*  1386*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                    3/*#Ops*/, 4, 2, 5, 
                // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 4
                // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR:{ *:[i32] }:$v, GPR8:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*  1290*/    0, /*End of Scope*/
-/*  1291*/   0, /*End of Scope*/
-/*  1292*/  /*Scope*/ 32|128,2/*288*/, /*->1582*/
-/*  1294*/   OPC_CheckChild1Type, MVT::i16,
-/*  1296*/   OPC_Scope, 67, /*->1365*/ // 4 children in Scope
-/*  1298*/    OPC_MoveChild2,
-/*  1299*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*  1302*/    OPC_RecordChild0, // #2 = $rbase
-/*  1303*/    OPC_RecordChild1, // #3 = $ri
-/*  1304*/    OPC_CheckTypeI32,
-/*  1305*/    OPC_MoveParent,
-/*  1306*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1307*/    OPC_Scope, 28, /*->1337*/ // 2 children in Scope
-/*  1309*/     OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1310*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1312*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1313*/     OPC_EmitMergeInputChains1_0,
-/*  1314*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  1316*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1394*/    0, /*End of Scope*/
+/*  1395*/   0, /*End of Scope*/
+/*  1396*/  /*Scope*/ 32|128,2/*288*/, /*->1686*/
+/*  1398*/   OPC_CheckChild1Type, MVT::i16,
+/*  1400*/   OPC_Scope, 67, /*->1469*/ // 4 children in Scope
+/*  1402*/    OPC_MoveChild2,
+/*  1403*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*  1406*/    OPC_RecordChild0, // #2 = $rbase
+/*  1407*/    OPC_RecordChild1, // #3 = $ri
+/*  1408*/    OPC_CheckTypeI32,
+/*  1409*/    OPC_MoveParent,
+/*  1410*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1411*/    OPC_Scope, 28, /*->1441*/ // 2 children in Scope
+/*  1413*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1414*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1416*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1417*/     OPC_EmitMergeInputChains1_0,
+/*  1418*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  1420*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1323*/     OPC_EmitInteger32, 0, 
-/*  1325*/     OPC_EmitInteger32, 0, 
-/*  1327*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1427*/     OPC_EmitInteger32, 0, 
+/*  1429*/     OPC_EmitInteger32, 0, 
+/*  1431*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 5, 2, 3, 6, 7, 
                // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 107
                // Dst: (SZ_SHARED_ST_8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1337*/    /*Scope*/ 26, /*->1364*/
-/*  1338*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1339*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1340*/     OPC_EmitMergeInputChains1_0,
-/*  1341*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  1343*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1441*/    /*Scope*/ 26, /*->1468*/
+/*  1442*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1443*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1444*/     OPC_EmitMergeInputChains1_0,
+/*  1445*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  1447*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1350*/     OPC_EmitInteger32, 0, 
-/*  1352*/     OPC_EmitInteger32, 0, 
-/*  1354*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1454*/     OPC_EmitInteger32, 0, 
+/*  1456*/     OPC_EmitInteger32, 0, 
+/*  1458*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 5, 2, 3, 6, 7, 
                // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 107
                // Dst: (SZ_SHARED_ST_16 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1364*/    0, /*End of Scope*/
-/*  1365*/   /*Scope*/ 77, /*->1443*/
-/*  1366*/    OPC_RecordChild2, // #2 = $rbase
-/*  1367*/    OPC_CheckChild2TypeI32,
-/*  1368*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1369*/    OPC_Scope, 36, /*->1407*/ // 2 children in Scope
-/*  1371*/     OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1372*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1374*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1375*/     OPC_EmitMergeInputChains1_0,
-/*  1376*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  1378*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1468*/    0, /*End of Scope*/
+/*  1469*/   /*Scope*/ 77, /*->1547*/
+/*  1470*/    OPC_RecordChild2, // #2 = $rbase
+/*  1471*/    OPC_CheckChild2TypeI32,
+/*  1472*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1473*/    OPC_Scope, 36, /*->1511*/ // 2 children in Scope
+/*  1475*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1476*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1478*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1479*/     OPC_EmitMergeInputChains1_0,
+/*  1480*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  1482*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
-/*  1385*/     OPC_EmitInteger32, 0, 
-/*  1387*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*  1489*/     OPC_EmitInteger32, 0, 
+/*  1491*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                    MVT::i32, 1/*#Ops*/, 5,  // Results = #6
-/*  1393*/     OPC_EmitInteger32, 0, 
-/*  1395*/     OPC_EmitInteger32, 0, 
-/*  1397*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1497*/     OPC_EmitInteger32, 0, 
+/*  1499*/     OPC_EmitInteger32, 0, 
+/*  1501*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_8), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 4, 2, 6, 7, 8, 
                // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 104
                // Dst: (SZ_SHARED_ST_8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1407*/    /*Scope*/ 34, /*->1442*/
-/*  1408*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1409*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1410*/     OPC_EmitMergeInputChains1_0,
-/*  1411*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  1413*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1511*/    /*Scope*/ 34, /*->1546*/
+/*  1512*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1513*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1514*/     OPC_EmitMergeInputChains1_0,
+/*  1515*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  1517*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
-/*  1420*/     OPC_EmitInteger32, 0, 
-/*  1422*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*  1524*/     OPC_EmitInteger32, 0, 
+/*  1526*/     OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                    MVT::i32, 1/*#Ops*/, 5,  // Results = #6
-/*  1428*/     OPC_EmitInteger32, 0, 
-/*  1430*/     OPC_EmitInteger32, 0, 
-/*  1432*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1532*/     OPC_EmitInteger32, 0, 
+/*  1534*/     OPC_EmitInteger32, 0, 
+/*  1536*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 4, 2, 6, 7, 8, 
                // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 104
                // Dst: (SZ_SHARED_ST_16 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1442*/    0, /*End of Scope*/
-/*  1443*/   /*Scope*/ 92, /*->1536*/
-/*  1444*/    OPC_MoveChild2,
-/*  1445*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*  1448*/    OPC_RecordChild0, // #2 = $rbase
-/*  1449*/    OPC_RecordChild1, // #3 = $off
-/*  1450*/    OPC_Scope, 47, /*->1499*/ // 2 children in Scope
-/*  1452*/     OPC_MoveChild1,
-/*  1453*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  1456*/     OPC_MoveParent,
-/*  1457*/     OPC_CheckTypeI32,
-/*  1458*/     OPC_MoveParent,
-/*  1459*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1460*/     OPC_Scope, 12, /*->1474*/ // 2 children in Scope
-/*  1462*/      OPC_CheckPredicate5,  // Predicate_store
-/*  1463*/      OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1464*/      OPC_EmitMergeInputChains1_0,
-/*  1465*/      OPC_EmitConvertToTarget3,
-/*  1466*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1546*/    0, /*End of Scope*/
+/*  1547*/   /*Scope*/ 92, /*->1640*/
+/*  1548*/    OPC_MoveChild2,
+/*  1549*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*  1552*/    OPC_RecordChild0, // #2 = $rbase
+/*  1553*/    OPC_RecordChild1, // #3 = $off
+/*  1554*/    OPC_Scope, 47, /*->1603*/ // 2 children in Scope
+/*  1556*/     OPC_MoveChild1,
+/*  1557*/     OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1560*/     OPC_MoveParent,
+/*  1561*/     OPC_CheckTypeI32,
+/*  1562*/     OPC_MoveParent,
+/*  1563*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1564*/     OPC_Scope, 12, /*->1578*/ // 2 children in Scope
+/*  1566*/      OPC_CheckPredicate4,  // Predicate_store
+/*  1567*/      OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1568*/      OPC_EmitMergeInputChains1_0,
+/*  1569*/      OPC_EmitConvertToTarget3,
+/*  1570*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
                     3/*#Ops*/, 1, 2, 4, 
                 // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 10
                 // Dst: (ST_SHARED_W16 GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*  1474*/     /*Scope*/ 23, /*->1498*/
-/*  1475*/      OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1476*/      OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1478*/      OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1479*/      OPC_EmitMergeInputChains1_0,
-/*  1480*/      OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1482*/      OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  1578*/     /*Scope*/ 23, /*->1602*/
+/*  1579*/      OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1580*/      OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1582*/      OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1583*/      OPC_EmitMergeInputChains1_0,
+/*  1584*/      OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1586*/      OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                     MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1489*/      OPC_EmitConvertToTarget3,
-/*  1490*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1593*/      OPC_EmitConvertToTarget3,
+/*  1594*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
                     3/*#Ops*/, 5, 2, 6, 
                 // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 10
                 // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR8:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*  1498*/     0, /*End of Scope*/
-/*  1499*/    /*Scope*/ 35, /*->1535*/
-/*  1500*/     OPC_CheckTypeI32,
-/*  1501*/     OPC_MoveParent,
-/*  1502*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1503*/     OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1504*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1506*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1507*/     OPC_EmitMergeInputChains1_0,
-/*  1508*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1510*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
-                   MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
-/*  1517*/     OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
-                   MVT::i32, 3/*#Ops*/, 2, 3, 2,  // Results = #6
-/*  1525*/     OPC_EmitInteger32, 0, 
-/*  1527*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
-                   3/*#Ops*/, 5, 6, 7, 
-               // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 7
-               // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR8:{ *:[i32] }), (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] })
-/*  1535*/    0, /*End of Scope*/
-/*  1536*/   /*Scope*/ 44, /*->1581*/
-/*  1537*/    OPC_RecordChild2, // #2 = $rbase
-/*  1538*/    OPC_CheckChild2TypeI32,
-/*  1539*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1540*/    OPC_Scope, 13, /*->1555*/ // 2 children in Scope
-/*  1542*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1543*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1544*/     OPC_EmitMergeInputChains1_0,
-/*  1545*/     OPC_EmitInteger32, 0, 
-/*  1547*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
-                   3/*#Ops*/, 1, 2, 3, 
-               // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 4
-               // Dst: (ST_SHARED_W16 GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*  1555*/    /*Scope*/ 24, /*->1580*/
-/*  1556*/     OPC_CheckPredicate7,  // Predicate_truncstore
-/*  1557*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
-/*  1559*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
-/*  1560*/     OPC_EmitMergeInputChains1_0,
-/*  1561*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
-/*  1563*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
-                   MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
-/*  1570*/     OPC_EmitInteger32, 0, 
-/*  1572*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
-                   3/*#Ops*/, 4, 2, 5, 
-               // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 4
-               // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR8:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*  1580*/    0, /*End of Scope*/
-/*  1581*/   0, /*End of Scope*/
-/*  1582*/  /*Scope*/ 9|128,1/*137*/, /*->1721*/
-/*  1584*/   OPC_CheckChild1Type, MVT::f32,
-/*  1586*/   OPC_Scope, 115, /*->1703*/ // 2 children in Scope
-/*  1588*/    OPC_MoveChild2,
-/*  1589*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
-/*  1592*/    OPC_Scope, 30, /*->1624*/ // 3 children in Scope
-/*  1594*/     OPC_RecordChild0, // #2 = $rbase
-/*  1595*/     OPC_MoveChild1,
-/*  1596*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*  1599*/     OPC_RecordChild0, // #3 = $ri
-/*  1600*/     OPC_CheckChild1Integer, 4, 
-/*  1602*/     OPC_CheckChild1TypeI32,
-/*  1603*/     OPC_MoveParent,
+/*  1602*/     0, /*End of Scope*/
+/*  1603*/    /*Scope*/ 35, /*->1639*/
 /*  1604*/     OPC_CheckTypeI32,
 /*  1605*/     OPC_MoveParent,
 /*  1606*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1607*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1608*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1609*/     OPC_EmitMergeInputChains1_0,
-/*  1610*/     OPC_EmitInteger32, 2, 
-/*  1612*/     OPC_EmitInteger32, 0, 
-/*  1614*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1607*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1608*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1610*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1611*/     OPC_EmitMergeInputChains1_0,
+/*  1612*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1614*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+                   MVT::i32, 2/*#Ops*/, 1, 4,  // Results = #5
+/*  1621*/     OPC_EmitNode1None, TARGET_VAL(CCV::ADD),
+                   MVT::i32, 3/*#Ops*/, 2, 3, 2,  // Results = #6
+/*  1629*/     OPC_EmitInteger32, 0, 
+/*  1631*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+                   3/*#Ops*/, 5, 6, 7, 
+               // Src: (st GPR16:{ *:[i16] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 7
+               // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR8:{ *:[i32] }), (ADD:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, GPR:{ *:[i32] }:$rbase), 0:{ *:[i32] })
+/*  1639*/    0, /*End of Scope*/
+/*  1640*/   /*Scope*/ 44, /*->1685*/
+/*  1641*/    OPC_RecordChild2, // #2 = $rbase
+/*  1642*/    OPC_CheckChild2TypeI32,
+/*  1643*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1644*/    OPC_Scope, 13, /*->1659*/ // 2 children in Scope
+/*  1646*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1647*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1648*/     OPC_EmitMergeInputChains1_0,
+/*  1649*/     OPC_EmitInteger32, 0, 
+/*  1651*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W16), 0|OPFL_Chain|OPFL_MemRefs,
+                   3/*#Ops*/, 1, 2, 3, 
+               // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 4
+               // Dst: (ST_SHARED_W16 GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*  1659*/    /*Scope*/ 24, /*->1684*/
+/*  1660*/     OPC_CheckPredicate7,  // Predicate_truncstore
+/*  1661*/     OPC_CheckPredicate, 8, // Predicate_truncstorei8
+/*  1663*/     OPC_CheckPredicate1,  // Predicate_st_shared_8
+/*  1664*/     OPC_EmitMergeInputChains1_0,
+/*  1665*/     OPC_EmitStringInteger32, CCV::GPR8RegClassID,
+/*  1667*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+                   MVT::i32, 2/*#Ops*/, 1, 3,  // Results = #4
+/*  1674*/     OPC_EmitInteger32, 0, 
+/*  1676*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_W8), 0|OPFL_Chain|OPFL_MemRefs,
+                   3/*#Ops*/, 4, 2, 5, 
+               // Src: (st GPR16:{ *:[i16] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei8>><<P:Predicate_st_shared_8>> - Complexity = 4
+               // Dst: (ST_SHARED_W8 (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$v, GPR8:{ *:[i32] }), GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
+/*  1684*/    0, /*End of Scope*/
+/*  1685*/   0, /*End of Scope*/
+/*  1686*/  /*Scope*/ 40|128,1/*168*/, /*->1856*/
+/*  1688*/   OPC_CheckChild1Type, MVT::f32,
+/*  1690*/   OPC_Scope, 30, /*->1722*/ // 3 children in Scope
+/*  1692*/    OPC_RecordChild2, // #2 = $a
+/*  1693*/    OPC_MoveChild2,
+/*  1694*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1697*/    OPC_CheckPredicate, 14, // Predicate_shared_const_addr
+/*  1699*/    OPC_CheckTypeI32,
+/*  1700*/    OPC_MoveParent,
+/*  1701*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1702*/    OPC_CheckPredicate4,  // Predicate_store
+/*  1703*/    OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1704*/    OPC_EmitMergeInputChains1_0,
+/*  1705*/    OPC_EmitInteger32, 0, 
+/*  1707*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+                  MVT::i32, 1/*#Ops*/, 3,  // Results = #4
+/*  1713*/    OPC_EmitConvertToTarget2,
+/*  1714*/    OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+                  3/*#Ops*/, 1, 4, 5, 
+              // Src: (st f32:{ *:[f32] }:$v, (imm:{ *:[i32] })<<P:Predicate_shared_const_addr>>:$a)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 28
+              // Dst: (ST_SHARED GPR:{ *:[f32] }:$v, (MOVI:{ *:[i32] } 0:{ *:[i32] }), (imm:{ *:[i32] }):$a)
+/*  1722*/   /*Scope*/ 115, /*->1838*/
+/*  1723*/    OPC_MoveChild2,
+/*  1724*/    OPC_CheckOpcode, TARGET_VAL(ISD::ADD),
+/*  1727*/    OPC_Scope, 30, /*->1759*/ // 3 children in Scope
+/*  1729*/     OPC_RecordChild0, // #2 = $rbase
+/*  1730*/     OPC_MoveChild1,
+/*  1731*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*  1734*/     OPC_RecordChild0, // #3 = $ri
+/*  1735*/     OPC_CheckChild1Integer, 4, 
+/*  1737*/     OPC_CheckChild1TypeI32,
+/*  1738*/     OPC_MoveParent,
+/*  1739*/     OPC_CheckTypeI32,
+/*  1740*/     OPC_MoveParent,
+/*  1741*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1742*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1743*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1744*/     OPC_EmitMergeInputChains1_0,
+/*  1745*/     OPC_EmitInteger32, 2, 
+/*  1747*/     OPC_EmitInteger32, 0, 
+/*  1749*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 2, 3, 4, 5, 
                // Src: (st f32:{ *:[f32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] })))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 15
                // Dst: (ST_SHARED_IDX GPR:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*  1624*/    /*Scope*/ 30, /*->1655*/
-/*  1625*/     OPC_MoveChild0,
-/*  1626*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
-/*  1629*/     OPC_RecordChild0, // #2 = $ri
-/*  1630*/     OPC_CheckChild1Integer, 4, 
-/*  1632*/     OPC_CheckChild1TypeI32,
-/*  1633*/     OPC_MoveParent,
-/*  1634*/     OPC_RecordChild1, // #3 = $rbase
-/*  1635*/     OPC_CheckTypeI32,
-/*  1636*/     OPC_MoveParent,
-/*  1637*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1638*/     OPC_CheckPredicate5,  // Predicate_store
-/*  1639*/     OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1640*/     OPC_EmitMergeInputChains1_0,
-/*  1641*/     OPC_EmitInteger32, 2, 
-/*  1643*/     OPC_EmitInteger32, 0, 
-/*  1645*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1759*/    /*Scope*/ 30, /*->1790*/
+/*  1760*/     OPC_MoveChild0,
+/*  1761*/     OPC_CheckOpcode, TARGET_VAL(ISD::SHL),
+/*  1764*/     OPC_RecordChild0, // #2 = $ri
+/*  1765*/     OPC_CheckChild1Integer, 4, 
+/*  1767*/     OPC_CheckChild1TypeI32,
+/*  1768*/     OPC_MoveParent,
+/*  1769*/     OPC_RecordChild1, // #3 = $rbase
+/*  1770*/     OPC_CheckTypeI32,
+/*  1771*/     OPC_MoveParent,
+/*  1772*/     OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1773*/     OPC_CheckPredicate4,  // Predicate_store
+/*  1774*/     OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1775*/     OPC_EmitMergeInputChains1_0,
+/*  1776*/     OPC_EmitInteger32, 2, 
+/*  1778*/     OPC_EmitInteger32, 0, 
+/*  1780*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 3, 2, 4, 5, 
                // Src: (st f32:{ *:[f32] }:$v, (add:{ *:[i32] } (shl:{ *:[i32] } GPR:{ *:[i32] }:$ri, 2:{ *:[i32] }), GPR:{ *:[i32] }:$rbase))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 15
                // Dst: (ST_SHARED_IDX GPR:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 1:{ *:[i32] }, 0:{ *:[i32] })
-/*  1655*/    /*Scope*/ 46, /*->1702*/
-/*  1656*/     OPC_RecordChild0, // #2 = $rbase
-/*  1657*/     OPC_RecordChild1, // #3 = $off
-/*  1658*/     OPC_Scope, 20, /*->1680*/ // 2 children in Scope
-/*  1660*/      OPC_MoveChild1,
-/*  1661*/      OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  1664*/      OPC_MoveParent,
-/*  1665*/      OPC_CheckTypeI32,
-/*  1666*/      OPC_MoveParent,
-/*  1667*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1668*/      OPC_CheckPredicate5,  // Predicate_store
-/*  1669*/      OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1670*/      OPC_EmitMergeInputChains1_0,
-/*  1671*/      OPC_EmitConvertToTarget3,
-/*  1672*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1790*/    /*Scope*/ 46, /*->1837*/
+/*  1791*/     OPC_RecordChild0, // #2 = $rbase
+/*  1792*/     OPC_RecordChild1, // #3 = $off
+/*  1793*/     OPC_Scope, 20, /*->1815*/ // 2 children in Scope
+/*  1795*/      OPC_MoveChild1,
+/*  1796*/      OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1799*/      OPC_MoveParent,
+/*  1800*/      OPC_CheckTypeI32,
+/*  1801*/      OPC_MoveParent,
+/*  1802*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1803*/      OPC_CheckPredicate4,  // Predicate_store
+/*  1804*/      OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1805*/      OPC_EmitMergeInputChains1_0,
+/*  1806*/      OPC_EmitConvertToTarget3,
+/*  1807*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                     3/*#Ops*/, 1, 2, 4, 
                 // Src: (st f32:{ *:[f32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 10
                 // Dst: (ST_SHARED GPR:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase, (imm:{ *:[i32] }):$off)
-/*  1680*/     /*Scope*/ 20, /*->1701*/
-/*  1681*/      OPC_CheckTypeI32,
-/*  1682*/      OPC_MoveParent,
-/*  1683*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1684*/      OPC_CheckPredicate5,  // Predicate_store
-/*  1685*/      OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1686*/      OPC_EmitMergeInputChains1_0,
-/*  1687*/      OPC_EmitInteger32, 0, 
-/*  1689*/      OPC_EmitInteger32, 0, 
-/*  1691*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1815*/     /*Scope*/ 20, /*->1836*/
+/*  1816*/      OPC_CheckTypeI32,
+/*  1817*/      OPC_MoveParent,
+/*  1818*/      OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1819*/      OPC_CheckPredicate4,  // Predicate_store
+/*  1820*/      OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1821*/      OPC_EmitMergeInputChains1_0,
+/*  1822*/      OPC_EmitInteger32, 0, 
+/*  1824*/      OPC_EmitInteger32, 0, 
+/*  1826*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED_IDX), 0|OPFL_Chain|OPFL_MemRefs,
                     5/*#Ops*/, 1, 2, 3, 4, 5, 
                 // Src: (st f32:{ *:[f32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 7
                 // Dst: (ST_SHARED_IDX GPR:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
-/*  1701*/     0, /*End of Scope*/
-/*  1702*/    0, /*End of Scope*/
-/*  1703*/   /*Scope*/ 16, /*->1720*/
-/*  1704*/    OPC_RecordChild2, // #2 = $rbase
-/*  1705*/    OPC_CheckChild2TypeI32,
-/*  1706*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
-/*  1707*/    OPC_CheckPredicate5,  // Predicate_store
-/*  1708*/    OPC_CheckPredicate1,  // Predicate_st_shared
-/*  1709*/    OPC_EmitMergeInputChains1_0,
-/*  1710*/    OPC_EmitInteger32, 0, 
-/*  1712*/    OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
+/*  1836*/     0, /*End of Scope*/
+/*  1837*/    0, /*End of Scope*/
+/*  1838*/   /*Scope*/ 16, /*->1855*/
+/*  1839*/    OPC_RecordChild2, // #2 = $rbase
+/*  1840*/    OPC_CheckChild2TypeI32,
+/*  1841*/    OPC_CheckPredicate2,  // Predicate_unindexedstore
+/*  1842*/    OPC_CheckPredicate4,  // Predicate_store
+/*  1843*/    OPC_CheckPredicate1,  // Predicate_st_shared
+/*  1844*/    OPC_EmitMergeInputChains1_0,
+/*  1845*/    OPC_EmitInteger32, 0, 
+/*  1847*/    OPC_MorphNodeTo0, TARGET_VAL(CCV::ST_SHARED), 0|OPFL_Chain|OPFL_MemRefs,
                   3/*#Ops*/, 1, 2, 3, 
               // Src: (st f32:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_store>><<P:Predicate_st_shared>> - Complexity = 4
               // Dst: (ST_SHARED GPR:{ *:[f32] }:$v, GPR:{ *:[i32] }:$rbase, 0:{ *:[i32] })
-/*  1720*/   0, /*End of Scope*/
-/*  1721*/  0, /*End of Scope*/
-/*  1722*/ /*SwitchOpcode*/ 116, TARGET_VAL(ISD::ADD),// ->1841
-/*  1725*/  OPC_Scope, 50, /*->1777*/ // 3 children in Scope
-/*  1727*/   OPC_RecordChild0, // #0 = $a
-/*  1728*/   OPC_RecordChild1, // #1 = $i
-/*  1729*/   OPC_MoveChild1,
-/*  1730*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  1733*/   OPC_Scope, 12, /*->1747*/ // 3 children in Scope
-/*  1735*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  1737*/    OPC_MoveParent,
-/*  1738*/    OPC_CheckTypeI32,
-/*  1739*/    OPC_EmitConvertToTarget1,
-/*  1740*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI),
+/*  1855*/   0, /*End of Scope*/
+/*  1856*/  0, /*End of Scope*/
+/*  1857*/ /*SwitchOpcode*/ 116, TARGET_VAL(ISD::ADD),// ->1976
+/*  1860*/  OPC_Scope, 50, /*->1912*/ // 3 children in Scope
+/*  1862*/   OPC_RecordChild0, // #0 = $a
+/*  1863*/   OPC_RecordChild1, // #1 = $i
+/*  1864*/   OPC_MoveChild1,
+/*  1865*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  1868*/   OPC_Scope, 12, /*->1882*/ // 3 children in Scope
+/*  1870*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  1872*/    OPC_MoveParent,
+/*  1873*/    OPC_CheckTypeI32,
+/*  1874*/    OPC_EmitConvertToTarget1,
+/*  1875*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 17
               // Dst: (ADDI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  1747*/   /*Scope*/ 12, /*->1760*/
-/*  1748*/    OPC_CheckPredicate, 17, // Predicate_uimm29_imm
-/*  1750*/    OPC_MoveParent,
-/*  1751*/    OPC_CheckTypeI32,
-/*  1752*/    OPC_EmitConvertToTarget1,
-/*  1753*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI48),
+/*  1882*/   /*Scope*/ 12, /*->1895*/
+/*  1883*/    OPC_CheckPredicate, 18, // Predicate_uimm29_imm
+/*  1885*/    OPC_MoveParent,
+/*  1886*/    OPC_CheckTypeI32,
+/*  1887*/    OPC_EmitConvertToTarget1,
+/*  1888*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI48),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm29_imm>>:$i) - Complexity = 12
               // Dst: (ADDI48:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  1760*/   /*Scope*/ 15, /*->1776*/
-/*  1761*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm16
-/*  1763*/    OPC_MoveParent,
-/*  1764*/    OPC_CheckType, MVT::i16,
-/*  1766*/    OPC_EmitNodeXForm, 0, 1, // as_i32imm
-/*  1769*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI_W16),
+/*  1895*/   /*Scope*/ 15, /*->1911*/
+/*  1896*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm16
+/*  1898*/    OPC_MoveParent,
+/*  1899*/    OPC_CheckType, MVT::i16,
+/*  1901*/    OPC_EmitNodeXForm, 0, 1, // as_i32imm
+/*  1904*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI_W16),
                   MVT::i16, 2/*#Ops*/, 0, 2, 
               // Src: (add:{ *:[i16] } GPR16:{ *:[i16] }:$a, (imm:{ *:[i16] })<<P:Predicate_simm13_imm16>>:$i) - Complexity = 7
               // Dst: (ADDI_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, (as_i32imm:{ *:[i32] } ?:{ *:[i16] }:$i))
-/*  1776*/   0, /*End of Scope*/
-/*  1777*/  /*Scope*/ 17, /*->1795*/
-/*  1778*/   OPC_MoveChild0,
-/*  1779*/   OPC_CheckOpcode, TARGET_VAL(ISD::MUL),
-/*  1782*/   OPC_RecordChild0, // #0 = $a
-/*  1783*/   OPC_RecordChild1, // #1 = $b
-/*  1784*/   OPC_MoveParent,
-/*  1785*/   OPC_RecordChild1, // #2 = $c
-/*  1786*/   OPC_CheckTypeI32,
-/*  1787*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MADLO),
+/*  1911*/   0, /*End of Scope*/
+/*  1912*/  /*Scope*/ 17, /*->1930*/
+/*  1913*/   OPC_MoveChild0,
+/*  1914*/   OPC_CheckOpcode, TARGET_VAL(ISD::MUL),
+/*  1917*/   OPC_RecordChild0, // #0 = $a
+/*  1918*/   OPC_RecordChild1, // #1 = $b
+/*  1919*/   OPC_MoveParent,
+/*  1920*/   OPC_RecordChild1, // #2 = $c
+/*  1921*/   OPC_CheckTypeI32,
+/*  1922*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MADLO),
                  MVT::i32, 3/*#Ops*/, 0, 1, 2, 
              // Src: (add:{ *:[i32] } (mul:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b), GPR:{ *:[i32] }:$c) - Complexity = 6
              // Dst: (MADLO:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$c)
-/*  1795*/  /*Scope*/ 44, /*->1840*/
-/*  1796*/   OPC_RecordChild0, // #0 = $c
-/*  1797*/   OPC_Scope, 16, /*->1815*/ // 2 children in Scope
-/*  1799*/    OPC_MoveChild1,
-/*  1800*/    OPC_CheckOpcode, TARGET_VAL(ISD::MUL),
-/*  1803*/    OPC_RecordChild0, // #1 = $a
-/*  1804*/    OPC_RecordChild1, // #2 = $b
-/*  1805*/    OPC_MoveParent,
-/*  1806*/    OPC_CheckTypeI32,
-/*  1807*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::MADLO),
+/*  1930*/  /*Scope*/ 44, /*->1975*/
+/*  1931*/   OPC_RecordChild0, // #0 = $c
+/*  1932*/   OPC_Scope, 16, /*->1950*/ // 2 children in Scope
+/*  1934*/    OPC_MoveChild1,
+/*  1935*/    OPC_CheckOpcode, TARGET_VAL(ISD::MUL),
+/*  1938*/    OPC_RecordChild0, // #1 = $a
+/*  1939*/    OPC_RecordChild1, // #2 = $b
+/*  1940*/    OPC_MoveParent,
+/*  1941*/    OPC_CheckTypeI32,
+/*  1942*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::MADLO),
                   MVT::i32, 3/*#Ops*/, 1, 2, 0, 
               // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$c, (mul:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b)) - Complexity = 6
               // Dst: (MADLO:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$c)
-/*  1815*/   /*Scope*/ 23, /*->1839*/
-/*  1816*/    OPC_RecordChild1, // #1 = $b
-/*  1817*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->1828
-/*  1820*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADD),
+/*  1950*/   /*Scope*/ 23, /*->1974*/
+/*  1951*/    OPC_RecordChild1, // #1 = $b
+/*  1952*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->1963
+/*  1955*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADD),
                    MVT::i32, 3/*#Ops*/, 0, 1, 0, 
                // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
                // Dst: (ADD:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  1828*/    /*SwitchType*/ 8, MVT::i16,// ->1838
-/*  1830*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADD_W16),
+/*  1963*/    /*SwitchType*/ 8, MVT::i16,// ->1973
+/*  1965*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADD_W16),
                    MVT::i16, 3/*#Ops*/, 0, 1, 0, 
                // Src: (add:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
                // Dst: (ADD_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  1838*/    0, // EndSwitchType
-/*  1839*/   0, /*End of Scope*/
-/*  1840*/  0, /*End of Scope*/
-/*  1841*/ /*SwitchOpcode*/ 79, TARGET_VAL(ISD::Constant),// ->1923
-/*  1844*/  OPC_Scope, 11, /*->1857*/ // 4 children in Scope
-/*  1846*/   OPC_RecordNode, // #0 = $i
-/*  1847*/   OPC_CheckPredicate, 18, // Predicate_uimm17_imm
-/*  1849*/   OPC_CheckTypeI32,
-/*  1850*/   OPC_EmitConvertToTarget0,
-/*  1851*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI),
+/*  1973*/    0, // EndSwitchType
+/*  1974*/   0, /*End of Scope*/
+/*  1975*/  0, /*End of Scope*/
+/*  1976*/ /*SwitchOpcode*/ 79, TARGET_VAL(ISD::Constant),// ->2058
+/*  1979*/  OPC_Scope, 11, /*->1992*/ // 4 children in Scope
+/*  1981*/   OPC_RecordNode, // #0 = $i
+/*  1982*/   OPC_CheckPredicate, 19, // Predicate_uimm17_imm
+/*  1984*/   OPC_CheckTypeI32,
+/*  1985*/   OPC_EmitConvertToTarget0,
+/*  1986*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI),
                  MVT::i32, 1/*#Ops*/, 1, 
              // Src: (imm:{ *:[i32] })<<P:Predicate_uimm17_imm>>:$i - Complexity = 14
              // Dst: (MOVI:{ *:[i32] } (imm:{ *:[i32] }):$i)
-/*  1857*/  /*Scope*/ 16, /*->1874*/
-/*  1858*/   OPC_CheckInteger, 3, 
-/*  1860*/   OPC_CheckType, MVT::i1,
-/*  1862*/   OPC_EmitInteger32, 126|128,127|128,127|128,127|128,31/*8589934590*/, 
-/*  1868*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PMOV_IMM),
+/*  1992*/  /*Scope*/ 16, /*->2009*/
+/*  1993*/   OPC_CheckInteger, 3, 
+/*  1995*/   OPC_CheckType, MVT::i1,
+/*  1997*/   OPC_EmitInteger32, 126|128,127|128,127|128,127|128,31/*8589934590*/, 
+/*  2003*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PMOV_IMM),
                  MVT::i1, 1/*#Ops*/, 0, 
              // Src: -1:{ *:[i1] } - Complexity = 5
              // Dst: (PMOV_IMM:{ *:[i1] } 4294967295:{ *:[i32] })
-/*  1874*/  /*Scope*/ 12, /*->1887*/
-/*  1875*/   OPC_CheckInteger, 0, 
-/*  1877*/   OPC_CheckType, MVT::i1,
-/*  1879*/   OPC_EmitInteger32, 0, 
-/*  1881*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PMOV_IMM),
+/*  2009*/  /*Scope*/ 12, /*->2022*/
+/*  2010*/   OPC_CheckInteger, 0, 
+/*  2012*/   OPC_CheckType, MVT::i1,
+/*  2014*/   OPC_EmitInteger32, 0, 
+/*  2016*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PMOV_IMM),
                  MVT::i1, 1/*#Ops*/, 0, 
              // Src: 0:{ *:[i1] } - Complexity = 5
              // Dst: (PMOV_IMM:{ *:[i1] } 0:{ *:[i32] })
-/*  1887*/  /*Scope*/ 34, /*->1922*/
-/*  1888*/   OPC_RecordNode, // #0 = $i
-/*  1889*/   OPC_SwitchType /*2 cases */, 9, MVT::i32,// ->1901
-/*  1892*/    OPC_EmitNodeXForm, 1, 0, // imm_bits32
-/*  1895*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI48),
+/*  2022*/  /*Scope*/ 34, /*->2057*/
+/*  2023*/   OPC_RecordNode, // #0 = $i
+/*  2024*/   OPC_SwitchType /*2 cases */, 9, MVT::i32,// ->2036
+/*  2027*/    OPC_EmitNodeXForm, 1, 0, // imm_bits32
+/*  2030*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI48),
                   MVT::i32, 1/*#Ops*/, 1, 
               // Src: (imm:{ *:[i32] }):$i - Complexity = 3
               // Dst: (MOVI48:{ *:[i32] } (imm_bits32:{ *:[i32] } ?:{ *:[i32] }:$i))
-/*  1901*/   /*SwitchType*/ 18, MVT::i16,// ->1921
-/*  1903*/    OPC_EmitNodeXForm, 2, 0, // imm16_bits
-/*  1906*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
+/*  2036*/   /*SwitchType*/ 18, MVT::i16,// ->2056
+/*  2038*/    OPC_EmitNodeXForm, 2, 0, // imm16_bits
+/*  2041*/    OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
                   MVT::i32, 1/*#Ops*/, 1,  // Results = #2
-/*  1912*/    OPC_EmitInteger32, 0, 
-/*  1914*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  2047*/    OPC_EmitInteger32, 0, 
+/*  2049*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                   MVT::i16, 2/*#Ops*/, 2, 3, 
               // Src: (imm:{ *:[i16] }):$i - Complexity = 3
               // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (MOVI:{ *:[i32] } (imm16_bits:{ *:[i32] } ?:{ *:[i16] }:$i)), 0:{ *:[i32] })
-/*  1921*/   0, // EndSwitchType
-/*  1922*/  0, /*End of Scope*/
-/*  1923*/ /*SwitchOpcode*/ 111, TARGET_VAL(ISD::AND),// ->2037
-/*  1926*/  OPC_Scope, 18, /*->1946*/ // 3 children in Scope
-/*  1928*/   OPC_RecordChild0, // #0 = $a
-/*  1929*/   OPC_MoveChild1,
-/*  1930*/   OPC_CheckOpcode, TARGET_VAL(ISD::XOR),
-/*  1933*/   OPC_RecordChild0, // #1 = $b
-/*  1934*/   OPC_CheckChild1Integer, 3, 
-/*  1936*/   OPC_MoveParent,
-/*  1937*/   OPC_CheckTypeI32,
-/*  1938*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDN),
+/*  2056*/   0, // EndSwitchType
+/*  2057*/  0, /*End of Scope*/
+/*  2058*/ /*SwitchOpcode*/ 111, TARGET_VAL(ISD::AND),// ->2172
+/*  2061*/  OPC_Scope, 18, /*->2081*/ // 3 children in Scope
+/*  2063*/   OPC_RecordChild0, // #0 = $a
+/*  2064*/   OPC_MoveChild1,
+/*  2065*/   OPC_CheckOpcode, TARGET_VAL(ISD::XOR),
+/*  2068*/   OPC_RecordChild0, // #1 = $b
+/*  2069*/   OPC_CheckChild1Integer, 3, 
+/*  2071*/   OPC_MoveParent,
+/*  2072*/   OPC_CheckTypeI32,
+/*  2073*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDN),
                  MVT::i32, 3/*#Ops*/, 0, 1, 0, 
              // Src: (and:{ *:[i32] } GPR:{ *:[i32] }:$a, (xor:{ *:[i32] } GPR:{ *:[i32] }:$b, -1:{ *:[i32] })) - Complexity = 11
              // Dst: (ANDN:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  1946*/  /*Scope*/ 18, /*->1965*/
-/*  1947*/   OPC_MoveChild0,
-/*  1948*/   OPC_CheckOpcode, TARGET_VAL(ISD::XOR),
-/*  1951*/   OPC_RecordChild0, // #0 = $b
-/*  1952*/   OPC_CheckChild1Integer, 3, 
-/*  1954*/   OPC_MoveParent,
-/*  1955*/   OPC_RecordChild1, // #1 = $a
-/*  1956*/   OPC_CheckTypeI32,
-/*  1957*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDN),
+/*  2081*/  /*Scope*/ 18, /*->2100*/
+/*  2082*/   OPC_MoveChild0,
+/*  2083*/   OPC_CheckOpcode, TARGET_VAL(ISD::XOR),
+/*  2086*/   OPC_RecordChild0, // #0 = $b
+/*  2087*/   OPC_CheckChild1Integer, 3, 
+/*  2089*/   OPC_MoveParent,
+/*  2090*/   OPC_RecordChild1, // #1 = $a
+/*  2091*/   OPC_CheckTypeI32,
+/*  2092*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDN),
                  MVT::i32, 3/*#Ops*/, 1, 0, 1, 
              // Src: (and:{ *:[i32] } (xor:{ *:[i32] } GPR:{ *:[i32] }:$b, -1:{ *:[i32] }), GPR:{ *:[i32] }:$a) - Complexity = 11
              // Dst: (ANDN:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  1965*/  /*Scope*/ 70, /*->2036*/
-/*  1966*/   OPC_RecordChild0, // #0 = $a
-/*  1967*/   OPC_RecordChild1, // #1 = $i
-/*  1968*/   OPC_Scope, 34, /*->2004*/ // 4 children in Scope
-/*  1970*/    OPC_MoveChild1,
-/*  1971*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  1974*/    OPC_Scope, 14, /*->1990*/ // 2 children in Scope
-/*  1976*/     OPC_CheckPredicate, 19, // Predicate_simm13_not_imm
-/*  1978*/     OPC_MoveParent,
-/*  1979*/     OPC_CheckTypeI32,
-/*  1980*/     OPC_EmitNodeXForm, 3, 1, // imm_not
-/*  1983*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDNI),
+/*  2100*/  /*Scope*/ 70, /*->2171*/
+/*  2101*/   OPC_RecordChild0, // #0 = $a
+/*  2102*/   OPC_RecordChild1, // #1 = $i
+/*  2103*/   OPC_Scope, 34, /*->2139*/ // 4 children in Scope
+/*  2105*/    OPC_MoveChild1,
+/*  2106*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2109*/    OPC_Scope, 14, /*->2125*/ // 2 children in Scope
+/*  2111*/     OPC_CheckPredicate, 20, // Predicate_simm13_not_imm
+/*  2113*/     OPC_MoveParent,
+/*  2114*/     OPC_CheckTypeI32,
+/*  2115*/     OPC_EmitNodeXForm, 3, 1, // imm_not
+/*  2118*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDNI),
                    MVT::i32, 2/*#Ops*/, 0, 2, 
                // Src: (and:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_not_imm>>:$i) - Complexity = 7
                // Dst: (ANDNI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm_not:{ *:[i32] } ?:{ *:[i32] }:$i))
-/*  1990*/    /*Scope*/ 12, /*->2003*/
-/*  1991*/     OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  1993*/     OPC_MoveParent,
-/*  1994*/     OPC_CheckTypeI32,
-/*  1995*/     OPC_EmitConvertToTarget1,
-/*  1996*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDI),
+/*  2125*/    /*Scope*/ 12, /*->2138*/
+/*  2126*/     OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  2128*/     OPC_MoveParent,
+/*  2129*/     OPC_CheckTypeI32,
+/*  2130*/     OPC_EmitConvertToTarget1,
+/*  2131*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::ANDI),
                    MVT::i32, 2/*#Ops*/, 0, 2, 
                // Src: (and:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 7
                // Dst: (ANDI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2003*/    0, /*End of Scope*/
-/*  2004*/   /*Scope*/ 9, /*->2014*/
-/*  2005*/    OPC_CheckTypeI32,
-/*  2006*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::AND),
+/*  2138*/    0, /*End of Scope*/
+/*  2139*/   /*Scope*/ 9, /*->2149*/
+/*  2140*/    OPC_CheckTypeI32,
+/*  2141*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::AND),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (and:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (AND:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2014*/   /*Scope*/ 9, /*->2024*/
-/*  2015*/    OPC_CheckType, MVT::i1,
-/*  2017*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_PAND),
+/*  2149*/   /*Scope*/ 9, /*->2159*/
+/*  2150*/    OPC_CheckType, MVT::i1,
+/*  2152*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_PAND),
                   MVT::i1, 2/*#Ops*/, 0, 1, 
               // Src: (and:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b) - Complexity = 3
               // Dst: (PSEUDO_PAND:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b)
-/*  2024*/   /*Scope*/ 10, /*->2035*/
-/*  2025*/    OPC_CheckType, MVT::i16,
-/*  2027*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::AND_W16),
+/*  2159*/   /*Scope*/ 10, /*->2170*/
+/*  2160*/    OPC_CheckType, MVT::i16,
+/*  2162*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::AND_W16),
                   MVT::i16, 3/*#Ops*/, 0, 1, 0, 
               // Src: (and:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
               // Dst: (AND_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2035*/   0, /*End of Scope*/
-/*  2036*/  0, /*End of Scope*/
-/*  2037*/ /*SwitchOpcode*/ 20, TARGET_VAL(ISD::CALLSEQ_START),// ->2060
-/*  2040*/  OPC_RecordNode, // #0 = 'callseq_start' chained node
-/*  2041*/  OPC_RecordChild1, // #1 = $a
-/*  2042*/  OPC_MoveChild1,
-/*  2043*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
-/*  2046*/  OPC_MoveSibling2,
-/*  2047*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
-/*  2050*/  OPC_RecordNode, // #2 = $b
-/*  2051*/  OPC_MoveParent,
-/*  2052*/  OPC_EmitMergeInputChains1_0,
-/*  2053*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::ADJCALLSTACKDOWN), 0|OPFL_Chain|OPFL_GlueOutput,
+/*  2170*/   0, /*End of Scope*/
+/*  2171*/  0, /*End of Scope*/
+/*  2172*/ /*SwitchOpcode*/ 20, TARGET_VAL(ISD::CALLSEQ_START),// ->2195
+/*  2175*/  OPC_RecordNode, // #0 = 'callseq_start' chained node
+/*  2176*/  OPC_RecordChild1, // #1 = $a
+/*  2177*/  OPC_MoveChild1,
+/*  2178*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
+/*  2181*/  OPC_MoveSibling2,
+/*  2182*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
+/*  2185*/  OPC_RecordNode, // #2 = $b
+/*  2186*/  OPC_MoveParent,
+/*  2187*/  OPC_EmitMergeInputChains1_0,
+/*  2188*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::ADJCALLSTACKDOWN), 0|OPFL_Chain|OPFL_GlueOutput,
                 2/*#Ops*/, 1, 2, 
             // Src: (callseq_start (timm:{ *:[i32] }):$a, (timm:{ *:[i32] }):$b) - Complexity = 9
             // Dst: (ADJCALLSTACKDOWN (timm:{ *:[i32] }):$a, (timm:{ *:[i32] }):$b)
-/*  2060*/ /*SwitchOpcode*/ 21, TARGET_VAL(ISD::CALLSEQ_END),// ->2084
-/*  2063*/  OPC_RecordNode, // #0 = 'callseq_end' chained node
-/*  2064*/  OPC_CaptureGlueInput,
-/*  2065*/  OPC_RecordChild1, // #1 = $a
-/*  2066*/  OPC_MoveChild1,
-/*  2067*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
-/*  2070*/  OPC_MoveSibling2,
-/*  2071*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
-/*  2074*/  OPC_RecordNode, // #2 = $b
-/*  2075*/  OPC_MoveParent,
-/*  2076*/  OPC_EmitMergeInputChains1_0,
-/*  2077*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::ADJCALLSTACKUP), 0|OPFL_Chain|OPFL_GlueInput|OPFL_GlueOutput,
+/*  2195*/ /*SwitchOpcode*/ 21, TARGET_VAL(ISD::CALLSEQ_END),// ->2219
+/*  2198*/  OPC_RecordNode, // #0 = 'callseq_end' chained node
+/*  2199*/  OPC_CaptureGlueInput,
+/*  2200*/  OPC_RecordChild1, // #1 = $a
+/*  2201*/  OPC_MoveChild1,
+/*  2202*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
+/*  2205*/  OPC_MoveSibling2,
+/*  2206*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetConstant),
+/*  2209*/  OPC_RecordNode, // #2 = $b
+/*  2210*/  OPC_MoveParent,
+/*  2211*/  OPC_EmitMergeInputChains1_0,
+/*  2212*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::ADJCALLSTACKUP), 0|OPFL_Chain|OPFL_GlueInput|OPFL_GlueOutput,
                 2/*#Ops*/, 1, 2, 
             // Src: (callseq_end (timm:{ *:[i32] }):$a, (timm:{ *:[i32] }):$b) - Complexity = 9
             // Dst: (ADJCALLSTACKUP (timm:{ *:[i32] }):$a, (timm:{ *:[i32] }):$b)
-/*  2084*/ /*SwitchOpcode*/ 58, TARGET_VAL(ISD::SUB),// ->2145
-/*  2087*/  OPC_Scope, 12, /*->2101*/ // 2 children in Scope
-/*  2089*/   OPC_CheckChild0Integer, 0, 
-/*  2091*/   OPC_RecordChild1, // #0 = $a
-/*  2092*/   OPC_CheckTypeI32,
-/*  2093*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::NEG),
+/*  2219*/ /*SwitchOpcode*/ 58, TARGET_VAL(ISD::SUB),// ->2280
+/*  2222*/  OPC_Scope, 12, /*->2236*/ // 2 children in Scope
+/*  2224*/   OPC_CheckChild0Integer, 0, 
+/*  2226*/   OPC_RecordChild1, // #0 = $a
+/*  2227*/   OPC_CheckTypeI32,
+/*  2228*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::NEG),
                  MVT::i32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (sub:{ *:[i32] } 0:{ *:[i32] }, GPR:{ *:[i32] }:$a) - Complexity = 8
              // Dst: (NEG:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  2101*/  /*Scope*/ 42, /*->2144*/
-/*  2102*/   OPC_RecordChild0, // #0 = $a
-/*  2103*/   OPC_RecordChild1, // #1 = $i
-/*  2104*/   OPC_Scope, 16, /*->2122*/ // 3 children in Scope
-/*  2106*/    OPC_MoveChild1,
-/*  2107*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2110*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  2112*/    OPC_MoveParent,
-/*  2113*/    OPC_CheckTypeI32,
-/*  2114*/    OPC_EmitConvertToTarget1,
-/*  2115*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUBI),
+/*  2236*/  /*Scope*/ 42, /*->2279*/
+/*  2237*/   OPC_RecordChild0, // #0 = $a
+/*  2238*/   OPC_RecordChild1, // #1 = $i
+/*  2239*/   OPC_Scope, 16, /*->2257*/ // 3 children in Scope
+/*  2241*/    OPC_MoveChild1,
+/*  2242*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2245*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  2247*/    OPC_MoveParent,
+/*  2248*/    OPC_CheckTypeI32,
+/*  2249*/    OPC_EmitConvertToTarget1,
+/*  2250*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUBI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (sub:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 7
               // Dst: (SUBI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2122*/   /*Scope*/ 9, /*->2132*/
-/*  2123*/    OPC_CheckTypeI32,
-/*  2124*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUB),
+/*  2257*/   /*Scope*/ 9, /*->2267*/
+/*  2258*/    OPC_CheckTypeI32,
+/*  2259*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUB),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (sub:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (SUB:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2132*/   /*Scope*/ 10, /*->2143*/
-/*  2133*/    OPC_CheckType, MVT::i16,
-/*  2135*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUB_W16),
+/*  2267*/   /*Scope*/ 10, /*->2278*/
+/*  2268*/    OPC_CheckType, MVT::i16,
+/*  2270*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SUB_W16),
                   MVT::i16, 3/*#Ops*/, 0, 1, 0, 
               // Src: (sub:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
               // Dst: (SUB_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2143*/   0, /*End of Scope*/
-/*  2144*/  0, /*End of Scope*/
-/*  2145*/ /*SwitchOpcode*/ 65, TARGET_VAL(ISD::XOR),// ->2213
-/*  2148*/  OPC_RecordChild0, // #0 = $a
-/*  2149*/  OPC_Scope, 9, /*->2160*/ // 2 children in Scope
-/*  2151*/   OPC_CheckChild1Integer, 3, 
-/*  2153*/   OPC_CheckTypeI32,
-/*  2154*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_NOT),
+/*  2278*/   0, /*End of Scope*/
+/*  2279*/  0, /*End of Scope*/
+/*  2280*/ /*SwitchOpcode*/ 65, TARGET_VAL(ISD::XOR),// ->2348
+/*  2283*/  OPC_RecordChild0, // #0 = $a
+/*  2284*/  OPC_Scope, 9, /*->2295*/ // 2 children in Scope
+/*  2286*/   OPC_CheckChild1Integer, 3, 
+/*  2288*/   OPC_CheckTypeI32,
+/*  2289*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_NOT),
                  MVT::i32, 1/*#Ops*/, 0, 
              // Src: (xor:{ *:[i32] } GPR:{ *:[i32] }:$a, -1:{ *:[i32] }) - Complexity = 8
              // Dst: (C_NOT:{ *:[i32] } GPR:{ *:[i32] }:$a)
-/*  2160*/  /*Scope*/ 51, /*->2212*/
-/*  2161*/   OPC_RecordChild1, // #1 = $i
-/*  2162*/   OPC_Scope, 16, /*->2180*/ // 4 children in Scope
-/*  2164*/    OPC_MoveChild1,
-/*  2165*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2168*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  2170*/    OPC_MoveParent,
-/*  2171*/    OPC_CheckTypeI32,
-/*  2172*/    OPC_EmitConvertToTarget1,
-/*  2173*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XORI),
+/*  2295*/  /*Scope*/ 51, /*->2347*/
+/*  2296*/   OPC_RecordChild1, // #1 = $i
+/*  2297*/   OPC_Scope, 16, /*->2315*/ // 4 children in Scope
+/*  2299*/    OPC_MoveChild1,
+/*  2300*/    OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2303*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  2305*/    OPC_MoveParent,
+/*  2306*/    OPC_CheckTypeI32,
+/*  2307*/    OPC_EmitConvertToTarget1,
+/*  2308*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XORI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (xor:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 7
               // Dst: (XORI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2180*/   /*Scope*/ 9, /*->2190*/
-/*  2181*/    OPC_CheckTypeI32,
-/*  2182*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XOR),
+/*  2315*/   /*Scope*/ 9, /*->2325*/
+/*  2316*/    OPC_CheckTypeI32,
+/*  2317*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XOR),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (xor:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (XOR:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2190*/   /*Scope*/ 9, /*->2200*/
-/*  2191*/    OPC_CheckType, MVT::i1,
-/*  2193*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_PXOR),
+/*  2325*/   /*Scope*/ 9, /*->2335*/
+/*  2326*/    OPC_CheckType, MVT::i1,
+/*  2328*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_PXOR),
                   MVT::i1, 2/*#Ops*/, 0, 1, 
               // Src: (xor:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b) - Complexity = 3
               // Dst: (PSEUDO_PXOR:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b)
-/*  2200*/   /*Scope*/ 10, /*->2211*/
-/*  2201*/    OPC_CheckType, MVT::i16,
-/*  2203*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XOR_W16),
+/*  2335*/   /*Scope*/ 10, /*->2346*/
+/*  2336*/    OPC_CheckType, MVT::i16,
+/*  2338*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::XOR_W16),
                   MVT::i16, 3/*#Ops*/, 0, 1, 0, 
               // Src: (xor:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
               // Dst: (XOR_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2211*/   0, /*End of Scope*/
-/*  2212*/  0, /*End of Scope*/
-/*  2213*/ /*SwitchOpcode*/ 120, TARGET_VAL(ISD::SHL),// ->2336
-/*  2216*/  OPC_RecordChild0, // #0 = $a
-/*  2217*/  OPC_RecordChild1, // #1 = $i
-/*  2218*/  OPC_Scope, 64, /*->2284*/ // 2 children in Scope
-/*  2220*/   OPC_MoveChild1,
-/*  2221*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2224*/   OPC_CheckTypeI32,
-/*  2225*/   OPC_Scope, 12, /*->2239*/ // 2 children in Scope
-/*  2227*/    OPC_CheckPredicate, 14, // Predicate_uimm4_imm
-/*  2229*/    OPC_MoveParent,
-/*  2230*/    OPC_CheckTypeI32,
-/*  2231*/    OPC_EmitConvertToTarget1,
-/*  2232*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SHLI),
+/*  2346*/   0, /*End of Scope*/
+/*  2347*/  0, /*End of Scope*/
+/*  2348*/ /*SwitchOpcode*/ 120, TARGET_VAL(ISD::SHL),// ->2471
+/*  2351*/  OPC_RecordChild0, // #0 = $a
+/*  2352*/  OPC_RecordChild1, // #1 = $i
+/*  2353*/  OPC_Scope, 64, /*->2419*/ // 2 children in Scope
+/*  2355*/   OPC_MoveChild1,
+/*  2356*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2359*/   OPC_CheckTypeI32,
+/*  2360*/   OPC_Scope, 12, /*->2374*/ // 2 children in Scope
+/*  2362*/    OPC_CheckPredicate, 15, // Predicate_uimm4_imm
+/*  2364*/    OPC_MoveParent,
+/*  2365*/    OPC_CheckTypeI32,
+/*  2366*/    OPC_EmitConvertToTarget1,
+/*  2367*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SHLI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (shl:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm4_imm>>:$i) - Complexity = 7
               // Dst: (C_SHLI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2239*/   /*Scope*/ 43, /*->2283*/
-/*  2240*/    OPC_CheckPredicate, 15, // Predicate_uimm5_imm
-/*  2242*/    OPC_MoveParent,
-/*  2243*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2254
-/*  2246*/     OPC_EmitConvertToTarget1,
-/*  2247*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHLI),
+/*  2374*/   /*Scope*/ 43, /*->2418*/
+/*  2375*/    OPC_CheckPredicate, 16, // Predicate_uimm5_imm
+/*  2377*/    OPC_MoveParent,
+/*  2378*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2389
+/*  2381*/     OPC_EmitConvertToTarget1,
+/*  2382*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHLI),
                    MVT::i32, 2/*#Ops*/, 0, 2, 
                // Src: (shl:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (SHLI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2254*/    /*SwitchType*/ 26, MVT::i16,// ->2282
-/*  2256*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2258*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2389*/    /*SwitchType*/ 26, MVT::i16,// ->2417
+/*  2391*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2393*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 0, 2,  // Results = #3
-/*  2265*/     OPC_EmitConvertToTarget1,
-/*  2266*/     OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
+/*  2400*/     OPC_EmitConvertToTarget1,
+/*  2401*/     OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
                    MVT::i32, 2/*#Ops*/, 3, 4,  // Results = #5
-/*  2273*/     OPC_EmitInteger32, 2, 
-/*  2275*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  2408*/     OPC_EmitInteger32, 2, 
+/*  2410*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                    MVT::i16, 2/*#Ops*/, 5, 6, 
                // Src: (shl:{ *:[i16] } GPR16:{ *:[i16] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SHLI:{ *:[i32] } (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }), (imm:{ *:[i32] }):$i), 1:{ *:[i32] })
-/*  2282*/    0, // EndSwitchType
-/*  2283*/   0, /*End of Scope*/
-/*  2284*/  /*Scope*/ 50, /*->2335*/
-/*  2285*/   OPC_CheckChild1TypeI32,
-/*  2286*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2297
-/*  2289*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHL),
+/*  2417*/    0, // EndSwitchType
+/*  2418*/   0, /*End of Scope*/
+/*  2419*/  /*Scope*/ 50, /*->2470*/
+/*  2420*/   OPC_CheckChild1TypeI32,
+/*  2421*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2432
+/*  2424*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHL),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (shl:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (SHL:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2297*/   /*SwitchType*/ 35, MVT::i16,// ->2334
-/*  2299*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2301*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2432*/   /*SwitchType*/ 35, MVT::i16,// ->2469
+/*  2434*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2436*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                   MVT::i32, 2/*#Ops*/, 0, 2,  // Results = #3
-/*  2308*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2310*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2443*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2445*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                   MVT::i32, 2/*#Ops*/, 0, 4,  // Results = #5
-/*  2317*/    OPC_EmitNode1None, TARGET_VAL(CCV::SHL),
+/*  2452*/    OPC_EmitNode1None, TARGET_VAL(CCV::SHL),
                   MVT::i32, 3/*#Ops*/, 3, 1, 5,  // Results = #6
-/*  2325*/    OPC_EmitInteger32, 2, 
-/*  2327*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  2460*/    OPC_EmitInteger32, 2, 
+/*  2462*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                   MVT::i16, 2/*#Ops*/, 6, 7, 
               // Src: (shl:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SHL:{ *:[i32] } (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$b, (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] })), 1:{ *:[i32] })
-/*  2334*/   0, // EndSwitchType
-/*  2335*/  0, /*End of Scope*/
-/*  2336*/ /*SwitchOpcode*/ 120, TARGET_VAL(ISD::SRL),// ->2459
-/*  2339*/  OPC_RecordChild0, // #0 = $a
-/*  2340*/  OPC_RecordChild1, // #1 = $i
-/*  2341*/  OPC_Scope, 64, /*->2407*/ // 2 children in Scope
-/*  2343*/   OPC_MoveChild1,
-/*  2344*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2347*/   OPC_CheckTypeI32,
-/*  2348*/   OPC_Scope, 12, /*->2362*/ // 2 children in Scope
-/*  2350*/    OPC_CheckPredicate, 14, // Predicate_uimm4_imm
-/*  2352*/    OPC_MoveParent,
-/*  2353*/    OPC_CheckTypeI32,
-/*  2354*/    OPC_EmitConvertToTarget1,
-/*  2355*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SHRI),
+/*  2469*/   0, // EndSwitchType
+/*  2470*/  0, /*End of Scope*/
+/*  2471*/ /*SwitchOpcode*/ 120, TARGET_VAL(ISD::SRL),// ->2594
+/*  2474*/  OPC_RecordChild0, // #0 = $a
+/*  2475*/  OPC_RecordChild1, // #1 = $i
+/*  2476*/  OPC_Scope, 64, /*->2542*/ // 2 children in Scope
+/*  2478*/   OPC_MoveChild1,
+/*  2479*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2482*/   OPC_CheckTypeI32,
+/*  2483*/   OPC_Scope, 12, /*->2497*/ // 2 children in Scope
+/*  2485*/    OPC_CheckPredicate, 15, // Predicate_uimm4_imm
+/*  2487*/    OPC_MoveParent,
+/*  2488*/    OPC_CheckTypeI32,
+/*  2489*/    OPC_EmitConvertToTarget1,
+/*  2490*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SHRI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (srl:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm4_imm>>:$i) - Complexity = 7
               // Dst: (C_SHRI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2362*/   /*Scope*/ 43, /*->2406*/
-/*  2363*/    OPC_CheckPredicate, 15, // Predicate_uimm5_imm
-/*  2365*/    OPC_MoveParent,
-/*  2366*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2377
-/*  2369*/     OPC_EmitConvertToTarget1,
-/*  2370*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHRI),
+/*  2497*/   /*Scope*/ 43, /*->2541*/
+/*  2498*/    OPC_CheckPredicate, 16, // Predicate_uimm5_imm
+/*  2500*/    OPC_MoveParent,
+/*  2501*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2512
+/*  2504*/     OPC_EmitConvertToTarget1,
+/*  2505*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHRI),
                    MVT::i32, 2/*#Ops*/, 0, 2, 
                // Src: (srl:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (SHRI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2377*/    /*SwitchType*/ 26, MVT::i16,// ->2405
-/*  2379*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2381*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2512*/    /*SwitchType*/ 26, MVT::i16,// ->2540
+/*  2514*/     OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2516*/     OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i32, 2/*#Ops*/, 0, 2,  // Results = #3
-/*  2388*/     OPC_EmitConvertToTarget1,
-/*  2389*/     OPC_EmitNode1None, TARGET_VAL(CCV::SHRI),
+/*  2523*/     OPC_EmitConvertToTarget1,
+/*  2524*/     OPC_EmitNode1None, TARGET_VAL(CCV::SHRI),
                    MVT::i32, 2/*#Ops*/, 3, 4,  // Results = #5
-/*  2396*/     OPC_EmitInteger32, 0, 
-/*  2398*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  2531*/     OPC_EmitInteger32, 0, 
+/*  2533*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                    MVT::i16, 2/*#Ops*/, 5, 6, 
                // Src: (srl:{ *:[i16] } GPR16:{ *:[i16] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SHRI:{ *:[i32] } (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }), (imm:{ *:[i32] }):$i), 0:{ *:[i32] })
-/*  2405*/    0, // EndSwitchType
-/*  2406*/   0, /*End of Scope*/
-/*  2407*/  /*Scope*/ 50, /*->2458*/
-/*  2408*/   OPC_CheckChild1TypeI32,
-/*  2409*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2420
-/*  2412*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHR),
+/*  2540*/    0, // EndSwitchType
+/*  2541*/   0, /*End of Scope*/
+/*  2542*/  /*Scope*/ 50, /*->2593*/
+/*  2543*/   OPC_CheckChild1TypeI32,
+/*  2544*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2555
+/*  2547*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SHR),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (srl:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (SHR:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2420*/   /*SwitchType*/ 35, MVT::i16,// ->2457
-/*  2422*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2424*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2555*/   /*SwitchType*/ 35, MVT::i16,// ->2592
+/*  2557*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2559*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                   MVT::i32, 2/*#Ops*/, 0, 2,  // Results = #3
-/*  2431*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
-/*  2433*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2566*/    OPC_EmitStringInteger32, CCV::GPRRegClassID,
+/*  2568*/    OPC_EmitNode1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                   MVT::i32, 2/*#Ops*/, 0, 4,  // Results = #5
-/*  2440*/    OPC_EmitNode1None, TARGET_VAL(CCV::SHR),
+/*  2575*/    OPC_EmitNode1None, TARGET_VAL(CCV::SHR),
                   MVT::i32, 3/*#Ops*/, 3, 1, 5,  // Results = #6
-/*  2448*/    OPC_EmitInteger32, 0, 
-/*  2450*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  2583*/    OPC_EmitInteger32, 0, 
+/*  2585*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                   MVT::i16, 2/*#Ops*/, 6, 7, 
               // Src: (srl:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (PSEUDO_TRUNC16:{ *:[i16] } (SHR:{ *:[i32] } (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }), GPR:{ *:[i32] }:$b, (COPY_TO_REGCLASS:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] })), 0:{ *:[i32] })
-/*  2457*/   0, // EndSwitchType
-/*  2458*/  0, /*End of Scope*/
-/*  2459*/ /*SwitchOpcode*/ 117, TARGET_VAL(ISD::SRA),// ->2579
-/*  2462*/  OPC_RecordChild0, // #0 = $a
-/*  2463*/  OPC_RecordChild1, // #1 = $i
-/*  2464*/  OPC_Scope, 63, /*->2529*/ // 2 children in Scope
-/*  2466*/   OPC_MoveChild1,
-/*  2467*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2470*/   OPC_CheckTypeI32,
-/*  2471*/   OPC_Scope, 12, /*->2485*/ // 2 children in Scope
-/*  2473*/    OPC_CheckPredicate, 14, // Predicate_uimm4_imm
-/*  2475*/    OPC_MoveParent,
-/*  2476*/    OPC_CheckTypeI32,
-/*  2477*/    OPC_EmitConvertToTarget1,
-/*  2478*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SRAI),
+/*  2592*/   0, // EndSwitchType
+/*  2593*/  0, /*End of Scope*/
+/*  2594*/ /*SwitchOpcode*/ 117, TARGET_VAL(ISD::SRA),// ->2714
+/*  2597*/  OPC_RecordChild0, // #0 = $a
+/*  2598*/  OPC_RecordChild1, // #1 = $i
+/*  2599*/  OPC_Scope, 63, /*->2664*/ // 2 children in Scope
+/*  2601*/   OPC_MoveChild1,
+/*  2602*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2605*/   OPC_CheckTypeI32,
+/*  2606*/   OPC_Scope, 12, /*->2620*/ // 2 children in Scope
+/*  2608*/    OPC_CheckPredicate, 15, // Predicate_uimm4_imm
+/*  2610*/    OPC_MoveParent,
+/*  2611*/    OPC_CheckTypeI32,
+/*  2612*/    OPC_EmitConvertToTarget1,
+/*  2613*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_SRAI),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
               // Src: (sra:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm4_imm>>:$i) - Complexity = 7
               // Dst: (C_SRAI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2485*/   /*Scope*/ 42, /*->2528*/
-/*  2486*/    OPC_CheckPredicate, 15, // Predicate_uimm5_imm
-/*  2488*/    OPC_MoveParent,
-/*  2489*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2500
-/*  2492*/     OPC_EmitConvertToTarget1,
-/*  2493*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRAI),
+/*  2620*/   /*Scope*/ 42, /*->2663*/
+/*  2621*/    OPC_CheckPredicate, 16, // Predicate_uimm5_imm
+/*  2623*/    OPC_MoveParent,
+/*  2624*/    OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2635
+/*  2627*/     OPC_EmitConvertToTarget1,
+/*  2628*/     OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRAI),
                    MVT::i32, 2/*#Ops*/, 0, 2, 
                // Src: (sra:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (SRAI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2500*/    /*SwitchType*/ 25, MVT::i16,// ->2527
-/*  2502*/     OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
+/*  2635*/    /*SwitchType*/ 25, MVT::i16,// ->2662
+/*  2637*/     OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
                    MVT::i32, 3/*#Ops*/, 0, 0, 0,  // Results = #2
-/*  2510*/     OPC_EmitConvertToTarget1,
-/*  2511*/     OPC_EmitNode1None, TARGET_VAL(CCV::SRAI),
+/*  2645*/     OPC_EmitConvertToTarget1,
+/*  2646*/     OPC_EmitNode1None, TARGET_VAL(CCV::SRAI),
                    MVT::i32, 2/*#Ops*/, 2, 3,  // Results = #4
-/*  2518*/     OPC_EmitStringInteger32, CCV::GPR16RegClassID,
-/*  2520*/     OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2653*/     OPC_EmitStringInteger32, CCV::GPR16RegClassID,
+/*  2655*/     OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                    MVT::i16, 2/*#Ops*/, 4, 5, 
                // Src: (sra:{ *:[i16] } GPR16:{ *:[i16] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm5_imm>>:$i) - Complexity = 7
                // Dst: (COPY_TO_REGCLASS:{ *:[i16] } (SRAI:{ *:[i32] } (CVT_SEXT:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a), (imm:{ *:[i32] }):$i), GPR16:{ *:[i32] })
-/*  2527*/    0, // EndSwitchType
-/*  2528*/   0, /*End of Scope*/
-/*  2529*/  /*Scope*/ 48, /*->2578*/
-/*  2530*/   OPC_CheckChild1TypeI32,
-/*  2531*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2542
-/*  2534*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRA),
+/*  2662*/    0, // EndSwitchType
+/*  2663*/   0, /*End of Scope*/
+/*  2664*/  /*Scope*/ 48, /*->2713*/
+/*  2665*/   OPC_CheckChild1TypeI32,
+/*  2666*/   OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2677
+/*  2669*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRA),
                   MVT::i32, 3/*#Ops*/, 0, 1, 0, 
               // Src: (sra:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (SRA:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2542*/   /*SwitchType*/ 33, MVT::i16,// ->2577
-/*  2544*/    OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
+/*  2677*/   /*SwitchType*/ 33, MVT::i16,// ->2712
+/*  2679*/    OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
                   MVT::i32, 3/*#Ops*/, 0, 0, 0,  // Results = #2
-/*  2552*/    OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
+/*  2687*/    OPC_EmitNode1None, TARGET_VAL(CCV::CVT_SEXT),
                   MVT::i32, 3/*#Ops*/, 0, 0, 0,  // Results = #3
-/*  2560*/    OPC_EmitNode1None, TARGET_VAL(CCV::SRA),
+/*  2695*/    OPC_EmitNode1None, TARGET_VAL(CCV::SRA),
                   MVT::i32, 3/*#Ops*/, 2, 1, 3,  // Results = #4
-/*  2568*/    OPC_EmitStringInteger32, CCV::GPR16RegClassID,
-/*  2570*/    OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
+/*  2703*/    OPC_EmitStringInteger32, CCV::GPR16RegClassID,
+/*  2705*/    OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY_TO_REGCLASS),
                   MVT::i16, 2/*#Ops*/, 4, 5, 
               // Src: (sra:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
               // Dst: (COPY_TO_REGCLASS:{ *:[i16] } (SRA:{ *:[i32] } (CVT_SEXT:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a), GPR:{ *:[i32] }:$b, (CVT_SEXT:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a)), GPR16:{ *:[i32] })
-/*  2577*/   0, // EndSwitchType
-/*  2578*/  0, /*End of Scope*/
-/*  2579*/ /*SwitchOpcode*/ 31, TARGET_VAL(ISD::MUL),// ->2613
-/*  2582*/  OPC_RecordChild0, // #0 = $a
-/*  2583*/  OPC_RecordChild1, // #1 = $i
-/*  2584*/  OPC_Scope, 16, /*->2602*/ // 2 children in Scope
-/*  2586*/   OPC_MoveChild1,
-/*  2587*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2590*/   OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  2592*/   OPC_MoveParent,
-/*  2593*/   OPC_CheckTypeI32,
-/*  2594*/   OPC_EmitConvertToTarget1,
-/*  2595*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MULI),
+/*  2712*/   0, // EndSwitchType
+/*  2713*/  0, /*End of Scope*/
+/*  2714*/ /*SwitchOpcode*/ 31, TARGET_VAL(ISD::MUL),// ->2748
+/*  2717*/  OPC_RecordChild0, // #0 = $a
+/*  2718*/  OPC_RecordChild1, // #1 = $i
+/*  2719*/  OPC_Scope, 16, /*->2737*/ // 2 children in Scope
+/*  2721*/   OPC_MoveChild1,
+/*  2722*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2725*/   OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  2727*/   OPC_MoveParent,
+/*  2728*/   OPC_CheckTypeI32,
+/*  2729*/   OPC_EmitConvertToTarget1,
+/*  2730*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MULI),
                  MVT::i32, 2/*#Ops*/, 0, 2, 
              // Src: (mul:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 7
              // Dst: (MULI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2602*/  /*Scope*/ 9, /*->2612*/
-/*  2603*/   OPC_CheckTypeI32,
-/*  2604*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_LO),
+/*  2737*/  /*Scope*/ 9, /*->2747*/
+/*  2738*/   OPC_CheckTypeI32,
+/*  2739*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_LO),
                  MVT::i32, 3/*#Ops*/, 0, 1, 1, 
              // Src: (mul:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
              // Dst: (MUL_LO:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$b)
-/*  2612*/  0, /*End of Scope*/
-/*  2613*/ /*SwitchOpcode*/ 52, TARGET_VAL(ISD::OR),// ->2668
-/*  2616*/  OPC_RecordChild0, // #0 = $a
-/*  2617*/  OPC_RecordChild1, // #1 = $i
-/*  2618*/  OPC_Scope, 16, /*->2636*/ // 4 children in Scope
-/*  2620*/   OPC_MoveChild1,
-/*  2621*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
-/*  2624*/   OPC_CheckPredicate, 12, // Predicate_simm13_imm
-/*  2626*/   OPC_MoveParent,
-/*  2627*/   OPC_CheckTypeI32,
-/*  2628*/   OPC_EmitConvertToTarget1,
-/*  2629*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ORI),
+/*  2747*/  0, /*End of Scope*/
+/*  2748*/ /*SwitchOpcode*/ 52, TARGET_VAL(ISD::OR),// ->2803
+/*  2751*/  OPC_RecordChild0, // #0 = $a
+/*  2752*/  OPC_RecordChild1, // #1 = $i
+/*  2753*/  OPC_Scope, 16, /*->2771*/ // 4 children in Scope
+/*  2755*/   OPC_MoveChild1,
+/*  2756*/   OPC_CheckOpcode, TARGET_VAL(ISD::Constant),
+/*  2759*/   OPC_CheckPredicate, 12, // Predicate_simm13_imm
+/*  2761*/   OPC_MoveParent,
+/*  2762*/   OPC_CheckTypeI32,
+/*  2763*/   OPC_EmitConvertToTarget1,
+/*  2764*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::ORI),
                  MVT::i32, 2/*#Ops*/, 0, 2, 
              // Src: (or:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 7
              // Dst: (ORI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
-/*  2636*/  /*Scope*/ 9, /*->2646*/
-/*  2637*/   OPC_CheckTypeI32,
-/*  2638*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::OR),
+/*  2771*/  /*Scope*/ 9, /*->2781*/
+/*  2772*/   OPC_CheckTypeI32,
+/*  2773*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::OR),
                  MVT::i32, 3/*#Ops*/, 0, 1, 0, 
              // Src: (or:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
              // Dst: (OR:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2646*/  /*Scope*/ 9, /*->2656*/
-/*  2647*/   OPC_CheckType, MVT::i1,
-/*  2649*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_POR),
+/*  2781*/  /*Scope*/ 9, /*->2791*/
+/*  2782*/   OPC_CheckType, MVT::i1,
+/*  2784*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_POR),
                  MVT::i1, 2/*#Ops*/, 0, 1, 
              // Src: (or:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b) - Complexity = 3
              // Dst: (PSEUDO_POR:{ *:[i1] } PR:{ *:[i1] }:$a, PR:{ *:[i1] }:$b)
-/*  2656*/  /*Scope*/ 10, /*->2667*/
-/*  2657*/   OPC_CheckType, MVT::i16,
-/*  2659*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::OR_W16),
+/*  2791*/  /*Scope*/ 10, /*->2802*/
+/*  2792*/   OPC_CheckType, MVT::i16,
+/*  2794*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::OR_W16),
                  MVT::i16, 3/*#Ops*/, 0, 1, 0, 
              // Src: (or:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
              // Dst: (OR_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2667*/  0, /*End of Scope*/
-/*  2668*/ /*SwitchOpcode*/ 15, TARGET_VAL(CCVISD::CALL),// ->2686
-/*  2671*/  OPC_RecordNode, // #0 = 'ccv_call' chained node
-/*  2672*/  OPC_CaptureGlueInput,
-/*  2673*/  OPC_RecordChild1, // #1 = $f
-/*  2674*/  OPC_MoveChild1,
-/*  2675*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetGlobalAddress),
-/*  2678*/  OPC_MoveParent,
-/*  2679*/  OPC_EmitMergeInputChains1_0,
-/*  2680*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::PSEUDO_CALL), 0|OPFL_Chain|OPFL_GlueInput|OPFL_GlueOutput|OPFL_Variadic1,
+/*  2802*/  0, /*End of Scope*/
+/*  2803*/ /*SwitchOpcode*/ 15, TARGET_VAL(CCVISD::CALL),// ->2821
+/*  2806*/  OPC_RecordNode, // #0 = 'ccv_call' chained node
+/*  2807*/  OPC_CaptureGlueInput,
+/*  2808*/  OPC_RecordChild1, // #1 = $f
+/*  2809*/  OPC_MoveChild1,
+/*  2810*/  OPC_CheckOpcode, TARGET_VAL(ISD::TargetGlobalAddress),
+/*  2813*/  OPC_MoveParent,
+/*  2814*/  OPC_EmitMergeInputChains1_0,
+/*  2815*/  OPC_MorphNodeTo0, TARGET_VAL(CCV::PSEUDO_CALL), 0|OPFL_Chain|OPFL_GlueInput|OPFL_GlueOutput|OPFL_Variadic1,
                 1/*#Ops*/, 1, 
             // Src: (ccv_call (tglobaladdr:{ *:[i32] }):$f) - Complexity = 6
             // Dst: (PSEUDO_CALL (tglobaladdr:{ *:[i32] }):$f)
-/*  2686*/ /*SwitchOpcode*/ 16, TARGET_VAL(ISD::BITCAST),// ->2705
-/*  2689*/  OPC_RecordChild0, // #0 = $a
-/*  2690*/  OPC_SwitchType /*2 cases */, 5, MVT::i32,// ->2698
-/*  2693*/   OPC_CheckChild0Type, MVT::f32,
-/*  2695*/   OPC_CompleteMatch, 1, 0, 
+/*  2821*/ /*SwitchOpcode*/ 16, TARGET_VAL(ISD::BITCAST),// ->2840
+/*  2824*/  OPC_RecordChild0, // #0 = $a
+/*  2825*/  OPC_SwitchType /*2 cases */, 5, MVT::i32,// ->2833
+/*  2828*/   OPC_CheckChild0Type, MVT::f32,
+/*  2830*/   OPC_CompleteMatch, 1, 0, 
               // Src: (bitconvert:{ *:[i32] } GPR:{ *:[f32] }:$a) - Complexity = 3
               // Dst: GPR:{ *:[i32] }:$a
-/*  2698*/  /*SwitchType*/ 4, MVT::f32,// ->2704
-/*  2700*/   OPC_CheckChild0TypeI32,
-/*  2701*/   OPC_CompleteMatch, 1, 0, 
+/*  2833*/  /*SwitchType*/ 4, MVT::f32,// ->2839
+/*  2835*/   OPC_CheckChild0TypeI32,
+/*  2836*/   OPC_CompleteMatch, 1, 0, 
               // Src: (bitconvert:{ *:[f32] } GPR:{ *:[i32] }:$a) - Complexity = 3
               // Dst: GPR:{ *:[f32] }:$a
-/*  2704*/  0, // EndSwitchType
-/*  2705*/ /*SwitchOpcode*/ 13, TARGET_VAL(ISD::BR),// ->2721
-/*  2708*/  OPC_RecordNode, // #0 = 'br' chained node
-/*  2709*/  OPC_RecordChild1, // #1 = $t
-/*  2710*/  OPC_MoveChild1,
-/*  2711*/  OPC_CheckOpcode, TARGET_VAL(ISD::BasicBlock),
-/*  2714*/  OPC_MoveParent,
-/*  2715*/  OPC_EmitMergeInputChains1_0,
-/*  2716*/  OPC_MorphNodeTo0Chain, TARGET_VAL(CCV::C_BRA),
+/*  2839*/  0, // EndSwitchType
+/*  2840*/ /*SwitchOpcode*/ 13, TARGET_VAL(ISD::BR),// ->2856
+/*  2843*/  OPC_RecordNode, // #0 = 'br' chained node
+/*  2844*/  OPC_RecordChild1, // #1 = $t
+/*  2845*/  OPC_MoveChild1,
+/*  2846*/  OPC_CheckOpcode, TARGET_VAL(ISD::BasicBlock),
+/*  2849*/  OPC_MoveParent,
+/*  2850*/  OPC_EmitMergeInputChains1_0,
+/*  2851*/  OPC_MorphNodeTo0Chain, TARGET_VAL(CCV::C_BRA),
                 1/*#Ops*/, 1, 
             // Src: (br (bb:{ *:[Other] }):$t) - Complexity = 3
             // Dst: (C_BRA (bb:{ *:[Other] }):$t)
-/*  2721*/ /*SwitchOpcode*/ 24, TARGET_VAL(ISD::SMIN),// ->2748
-/*  2724*/  OPC_RecordChild0, // #0 = $a
-/*  2725*/  OPC_RecordChild1, // #1 = $b
-/*  2726*/  OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2737
-/*  2729*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_S),
+/*  2856*/ /*SwitchOpcode*/ 24, TARGET_VAL(ISD::SMIN),// ->2883
+/*  2859*/  OPC_RecordChild0, // #0 = $a
+/*  2860*/  OPC_RecordChild1, // #1 = $b
+/*  2861*/  OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2872
+/*  2864*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_S),
                  MVT::i32, 3/*#Ops*/, 0, 1, 0, 
              // Src: (smin:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
              // Dst: (MIN_S:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2737*/  /*SwitchType*/ 8, MVT::i16,// ->2747
-/*  2739*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_S_W16),
+/*  2872*/  /*SwitchType*/ 8, MVT::i16,// ->2882
+/*  2874*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_S_W16),
                  MVT::i16, 3/*#Ops*/, 0, 1, 0, 
              // Src: (smin:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
              // Dst: (MIN_S_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2747*/  0, // EndSwitchType
-/*  2748*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::UMIN),// ->2762
-/*  2751*/  OPC_RecordChild0, // #0 = $a
-/*  2752*/  OPC_RecordChild1, // #1 = $b
-/*  2753*/  OPC_CheckTypeI32,
-/*  2754*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_U),
+/*  2882*/  0, // EndSwitchType
+/*  2883*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::UMIN),// ->2897
+/*  2886*/  OPC_RecordChild0, // #0 = $a
+/*  2887*/  OPC_RecordChild1, // #1 = $b
+/*  2888*/  OPC_CheckTypeI32,
+/*  2889*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MIN_U),
                 MVT::i32, 3/*#Ops*/, 0, 1, 0, 
             // Src: (umin:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
             // Dst: (MIN_U:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2762*/ /*SwitchOpcode*/ 24, TARGET_VAL(ISD::SMAX),// ->2789
-/*  2765*/  OPC_RecordChild0, // #0 = $a
-/*  2766*/  OPC_RecordChild1, // #1 = $b
-/*  2767*/  OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2778
-/*  2770*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_S),
+/*  2897*/ /*SwitchOpcode*/ 24, TARGET_VAL(ISD::SMAX),// ->2924
+/*  2900*/  OPC_RecordChild0, // #0 = $a
+/*  2901*/  OPC_RecordChild1, // #1 = $b
+/*  2902*/  OPC_SwitchType /*2 cases */, 8, MVT::i32,// ->2913
+/*  2905*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_S),
                  MVT::i32, 3/*#Ops*/, 0, 1, 0, 
              // Src: (smax:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
              // Dst: (MAX_S:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2778*/  /*SwitchType*/ 8, MVT::i16,// ->2788
-/*  2780*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_S_W16),
+/*  2913*/  /*SwitchType*/ 8, MVT::i16,// ->2923
+/*  2915*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_S_W16),
                  MVT::i16, 3/*#Ops*/, 0, 1, 0, 
              // Src: (smax:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b) - Complexity = 3
              // Dst: (MAX_S_W16:{ *:[i16] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$b, GPR16:{ *:[i16] }:$a)
-/*  2788*/  0, // EndSwitchType
-/*  2789*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::UMAX),// ->2803
-/*  2792*/  OPC_RecordChild0, // #0 = $a
-/*  2793*/  OPC_RecordChild1, // #1 = $b
-/*  2794*/  OPC_CheckTypeI32,
-/*  2795*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_U),
+/*  2923*/  0, // EndSwitchType
+/*  2924*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::UMAX),// ->2938
+/*  2927*/  OPC_RecordChild0, // #0 = $a
+/*  2928*/  OPC_RecordChild1, // #1 = $b
+/*  2929*/  OPC_CheckTypeI32,
+/*  2930*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MAX_U),
                 MVT::i32, 3/*#Ops*/, 0, 1, 0, 
             // Src: (umax:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
             // Dst: (MAX_U:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2803*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::MULHS),// ->2817
-/*  2806*/  OPC_RecordChild0, // #0 = $a
-/*  2807*/  OPC_RecordChild1, // #1 = $b
-/*  2808*/  OPC_CheckTypeI32,
-/*  2809*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_HI_S),
+/*  2938*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::MULHS),// ->2952
+/*  2941*/  OPC_RecordChild0, // #0 = $a
+/*  2942*/  OPC_RecordChild1, // #1 = $b
+/*  2943*/  OPC_CheckTypeI32,
+/*  2944*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_HI_S),
                 MVT::i32, 3/*#Ops*/, 0, 1, 0, 
             // Src: (mulhs:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
             // Dst: (MUL_HI_S:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2817*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::MULHU),// ->2831
-/*  2820*/  OPC_RecordChild0, // #0 = $a
-/*  2821*/  OPC_RecordChild1, // #1 = $b
-/*  2822*/  OPC_CheckTypeI32,
-/*  2823*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_HI_U),
+/*  2952*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::MULHU),// ->2966
+/*  2955*/  OPC_RecordChild0, // #0 = $a
+/*  2956*/  OPC_RecordChild1, // #1 = $b
+/*  2957*/  OPC_CheckTypeI32,
+/*  2958*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::MUL_HI_U),
                 MVT::i32, 3/*#Ops*/, 0, 1, 0, 
             // Src: (mulhu:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b) - Complexity = 3
             // Dst: (MUL_HI_U:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$b, GPR:{ *:[i32] }:$a)
-/*  2831*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::CTPOP),// ->2845
-/*  2834*/  OPC_RecordChild0, // #0 = $a
-/*  2835*/  OPC_CheckChild0TypeI32,
-/*  2836*/  OPC_CheckTypeI32,
-/*  2837*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::POPC),
+/*  2966*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::CTPOP),// ->2980
+/*  2969*/  OPC_RecordChild0, // #0 = $a
+/*  2970*/  OPC_CheckChild0TypeI32,
+/*  2971*/  OPC_CheckTypeI32,
+/*  2972*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::POPC),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (ctpop:{ *:[i32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (POPC:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  2845*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::CTLZ),// ->2859
-/*  2848*/  OPC_RecordChild0, // #0 = $a
-/*  2849*/  OPC_CheckChild0TypeI32,
-/*  2850*/  OPC_CheckTypeI32,
-/*  2851*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CLZ),
+/*  2980*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::CTLZ),// ->2994
+/*  2983*/  OPC_RecordChild0, // #0 = $a
+/*  2984*/  OPC_CheckChild0TypeI32,
+/*  2985*/  OPC_CheckTypeI32,
+/*  2986*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CLZ),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (ctlz:{ *:[i32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (CLZ:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  2859*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::BITREVERSE),// ->2872
-/*  2862*/  OPC_RecordChild0, // #0 = $a
-/*  2863*/  OPC_CheckTypeI32,
-/*  2864*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::BREV),
+/*  2994*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::BITREVERSE),// ->3007
+/*  2997*/  OPC_RecordChild0, // #0 = $a
+/*  2998*/  OPC_CheckTypeI32,
+/*  2999*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::BREV),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (bitreverse:{ *:[i32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (BREV:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  2872*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ABS),// ->2885
-/*  2875*/  OPC_RecordChild0, // #0 = $a
-/*  2876*/  OPC_CheckTypeI32,
-/*  2877*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::ABS),
+/*  3007*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ABS),// ->3020
+/*  3010*/  OPC_RecordChild0, // #0 = $a
+/*  3011*/  OPC_CheckTypeI32,
+/*  3012*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::ABS),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (abs:{ *:[i32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (ABS:{ *:[i32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  2885*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FP_TO_SINT),// ->2898
-/*  2888*/  OPC_RecordChild0, // #0 = $a
-/*  2889*/  OPC_CheckTypeI32,
-/*  2890*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_S32_F32),
+/*  3020*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FP_TO_SINT),// ->3033
+/*  3023*/  OPC_RecordChild0, // #0 = $a
+/*  3024*/  OPC_CheckTypeI32,
+/*  3025*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_S32_F32),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (fp_to_sint:{ *:[i32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (CVT_S32_F32:{ *:[i32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  2898*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FP_TO_UINT),// ->2911
-/*  2901*/  OPC_RecordChild0, // #0 = $a
-/*  2902*/  OPC_CheckTypeI32,
-/*  2903*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_U32_F32),
+/*  3033*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FP_TO_UINT),// ->3046
+/*  3036*/  OPC_RecordChild0, // #0 = $a
+/*  3037*/  OPC_CheckTypeI32,
+/*  3038*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_U32_F32),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (fp_to_uint:{ *:[i32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (CVT_U32_F32:{ *:[i32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  2911*/ /*SwitchOpcode*/ 12, TARGET_VAL(ISD::TRUNCATE),// ->2926
-/*  2914*/  OPC_RecordChild0, // #0 = $a
-/*  2915*/  OPC_CheckType, MVT::i16,
-/*  2917*/  OPC_EmitInteger32, 2, 
-/*  2919*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
+/*  3046*/ /*SwitchOpcode*/ 12, TARGET_VAL(ISD::TRUNCATE),// ->3061
+/*  3049*/  OPC_RecordChild0, // #0 = $a
+/*  3050*/  OPC_CheckType, MVT::i16,
+/*  3052*/  OPC_EmitInteger32, 2, 
+/*  3054*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::PSEUDO_TRUNC16),
                 MVT::i16, 2/*#Ops*/, 0, 1, 
             // Src: (trunc:{ *:[i16] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (PSEUDO_TRUNC16:{ *:[i16] } GPR:{ *:[i32] }:$a, 1:{ *:[i32] })
-/*  2926*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ZERO_EXTEND),// ->2939
-/*  2929*/  OPC_RecordChild0, // #0 = $a
-/*  2930*/  OPC_CheckChild0Type, MVT::i16,
-/*  2932*/  OPC_CheckTypeI32,
-/*  2933*/  OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY),
+/*  3061*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ZERO_EXTEND),// ->3074
+/*  3064*/  OPC_RecordChild0, // #0 = $a
+/*  3065*/  OPC_CheckChild0Type, MVT::i16,
+/*  3067*/  OPC_CheckTypeI32,
+/*  3068*/  OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY),
                 MVT::i32, 1/*#Ops*/, 0, 
             // Src: (zext:{ *:[i32] } GPR16:{ *:[i16] }:$a) - Complexity = 3
             // Dst: (COPY:{ *:[i32] } GPR16:{ *:[i16] }:$a)
-/*  2939*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ANY_EXTEND),// ->2952
-/*  2942*/  OPC_RecordChild0, // #0 = $a
-/*  2943*/  OPC_CheckChild0Type, MVT::i16,
-/*  2945*/  OPC_CheckTypeI32,
-/*  2946*/  OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY),
+/*  3074*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::ANY_EXTEND),// ->3087
+/*  3077*/  OPC_RecordChild0, // #0 = $a
+/*  3078*/  OPC_CheckChild0Type, MVT::i16,
+/*  3080*/  OPC_CheckTypeI32,
+/*  3081*/  OPC_MorphNodeTo1None, TARGET_VAL(TargetOpcode::COPY),
                 MVT::i32, 1/*#Ops*/, 0, 
             // Src: (anyext:{ *:[i32] } GPR16:{ *:[i16] }:$a) - Complexity = 3
             // Dst: (COPY:{ *:[i32] } GPR16:{ *:[i16] }:$a)
-/*  2952*/ /*SwitchOpcode*/ 12, TARGET_VAL(ISD::SIGN_EXTEND),// ->2967
-/*  2955*/  OPC_RecordChild0, // #0 = $a
-/*  2956*/  OPC_CheckChild0Type, MVT::i16,
-/*  2958*/  OPC_CheckTypeI32,
-/*  2959*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_SEXT),
+/*  3087*/ /*SwitchOpcode*/ 12, TARGET_VAL(ISD::SIGN_EXTEND),// ->3102
+/*  3090*/  OPC_RecordChild0, // #0 = $a
+/*  3091*/  OPC_CheckChild0Type, MVT::i16,
+/*  3093*/  OPC_CheckTypeI32,
+/*  3094*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_SEXT),
                 MVT::i32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (sext:{ *:[i32] } GPR16:{ *:[i16] }:$a) - Complexity = 3
             // Dst: (CVT_SEXT:{ *:[i32] } GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a, GPR16:{ *:[i16] }:$a)
-/*  2967*/ /*SwitchOpcode*/ 23, TARGET_VAL(ISD::SIGN_EXTEND_INREG),// ->2993
-/*  2970*/  OPC_RecordChild0, // #0 = $a
-/*  2971*/  OPC_MoveChild1,
-/*  2972*/  OPC_CheckValueType, MVT::i16,
-/*  2974*/  OPC_MoveParent,
-/*  2975*/  OPC_EmitInteger32, 32, 
-/*  2977*/  OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
+/*  3102*/ /*SwitchOpcode*/ 23, TARGET_VAL(ISD::SIGN_EXTEND_INREG),// ->3128
+/*  3105*/  OPC_RecordChild0, // #0 = $a
+/*  3106*/  OPC_MoveChild1,
+/*  3107*/  OPC_CheckValueType, MVT::i16,
+/*  3109*/  OPC_MoveParent,
+/*  3110*/  OPC_EmitInteger32, 32, 
+/*  3112*/  OPC_EmitNode1None, TARGET_VAL(CCV::SHLI),
                 MVT::i32, 2/*#Ops*/, 0, 1,  // Results = #2
-/*  2984*/  OPC_EmitInteger32, 32, 
-/*  2986*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRAI),
+/*  3119*/  OPC_EmitInteger32, 32, 
+/*  3121*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::SRAI),
                 MVT::i32, 2/*#Ops*/, 2, 3, 
             // Src: (sext_inreg:{ *:[i32] } GPR:{ *:[i32] }:$a, i16:{ *:[Other] }) - Complexity = 3
             // Dst: (SRAI:{ *:[i32] } (SHLI:{ *:[i32] } GPR:{ *:[i32] }:$a, 16:{ *:[i32] }), 16:{ *:[i32] })
-/*  2993*/ /*SwitchOpcode*/ 25, TARGET_VAL(ISD::ConstantFP),// ->3021
-/*  2996*/  OPC_RecordNode, // #0 = $i
-/*  2997*/  OPC_Scope, 11, /*->3010*/ // 2 children in Scope
-/*  2999*/   OPC_CheckPredicate, 20, // Predicate_fpimm_small
-/*  3001*/   OPC_EmitNodeXForm, 4, 0, // fpimm_bits
-/*  3004*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI),
+/*  3128*/ /*SwitchOpcode*/ 25, TARGET_VAL(ISD::ConstantFP),// ->3156
+/*  3131*/  OPC_RecordNode, // #0 = $i
+/*  3132*/  OPC_Scope, 11, /*->3145*/ // 2 children in Scope
+/*  3134*/   OPC_CheckPredicate, 21, // Predicate_fpimm_small
+/*  3136*/   OPC_EmitNodeXForm, 4, 0, // fpimm_bits
+/*  3139*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI),
                  MVT::f32, 1/*#Ops*/, 1, 
              // Src: (fpimm:{ *:[f32] })<<P:Predicate_fpimm_small>>:$i - Complexity = 14
              // Dst: (MOVI:{ *:[f32] } (fpimm_bits:{ *:[i32] } ?:{ *:[f32] }:$i))
-/*  3010*/  /*Scope*/ 9, /*->3020*/
-/*  3011*/   OPC_EmitNodeXForm, 4, 0, // fpimm_bits
-/*  3014*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI48),
+/*  3145*/  /*Scope*/ 9, /*->3155*/
+/*  3146*/   OPC_EmitNodeXForm, 4, 0, // fpimm_bits
+/*  3149*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::MOVI48),
                  MVT::f32, 1/*#Ops*/, 1, 
              // Src: (fpimm:{ *:[f32] }):$i - Complexity = 3
              // Dst: (MOVI48:{ *:[f32] } (fpimm_bits:{ *:[i32] } ?:{ *:[f32] }:$i))
-/*  3020*/  0, /*End of Scope*/
-/*  3021*/ /*SwitchOpcode*/ 67, TARGET_VAL(ISD::INTRINSIC_WO_CHAIN),// ->3091
-/*  3024*/  OPC_Scope, 12, /*->3038*/ // 5 children in Scope
-/*  3026*/   OPC_CheckChild0Integer, 42|128,125/*16042*/, 
-/*  3029*/   OPC_RecordChild1, // #0 = $a
-/*  3030*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::RCP_F32),
+/*  3155*/  0, /*End of Scope*/
+/*  3156*/ /*SwitchOpcode*/ 67, TARGET_VAL(ISD::INTRINSIC_WO_CHAIN),// ->3226
+/*  3159*/  OPC_Scope, 12, /*->3173*/ // 5 children in Scope
+/*  3161*/   OPC_CheckChild0Integer, 42|128,125/*16042*/, 
+/*  3164*/   OPC_RecordChild1, // #0 = $a
+/*  3165*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::RCP_F32),
                  MVT::f32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (intrinsic_wo_chain:{ *:[f32] } 8021:{ *:[iPTR] }, GPR:{ *:[f32] }:$a) - Complexity = 8
              // Dst: (RCP_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3038*/  /*Scope*/ 12, /*->3051*/
-/*  3039*/   OPC_CheckChild0Integer, 106|128,127/*16362*/, 
-/*  3042*/   OPC_RecordChild1, // #0 = $a
-/*  3043*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::SQRT_F32),
+/*  3173*/  /*Scope*/ 12, /*->3186*/
+/*  3174*/   OPC_CheckChild0Integer, 106|128,127/*16362*/, 
+/*  3177*/   OPC_RecordChild1, // #0 = $a
+/*  3178*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::SQRT_F32),
                  MVT::f32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (intrinsic_wo_chain:{ *:[f32] } 8181:{ *:[iPTR] }, GPR:{ *:[f32] }:$a) - Complexity = 8
              // Dst: (SQRT_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3051*/  /*Scope*/ 12, /*->3064*/
-/*  3052*/   OPC_CheckChild0Integer, 12|128,127/*16268*/, 
-/*  3055*/   OPC_RecordChild1, // #0 = $a
-/*  3056*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::RSQRT_F32),
+/*  3186*/  /*Scope*/ 12, /*->3199*/
+/*  3187*/   OPC_CheckChild0Integer, 12|128,127/*16268*/, 
+/*  3190*/   OPC_RecordChild1, // #0 = $a
+/*  3191*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::RSQRT_F32),
                  MVT::f32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (intrinsic_wo_chain:{ *:[f32] } 8134:{ *:[iPTR] }, GPR:{ *:[f32] }:$a) - Complexity = 8
              // Dst: (RSQRT_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3064*/  /*Scope*/ 12, /*->3077*/
-/*  3065*/   OPC_CheckChild0Integer, 102|128,127/*16358*/, 
-/*  3068*/   OPC_RecordChild1, // #0 = $a
-/*  3069*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::SIN_F32),
+/*  3199*/  /*Scope*/ 12, /*->3212*/
+/*  3200*/   OPC_CheckChild0Integer, 102|128,127/*16358*/, 
+/*  3203*/   OPC_RecordChild1, // #0 = $a
+/*  3204*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::SIN_F32),
                  MVT::f32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (intrinsic_wo_chain:{ *:[f32] } 8179:{ *:[iPTR] }, GPR:{ *:[f32] }:$a) - Complexity = 8
              // Dst: (SIN_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3077*/  /*Scope*/ 12, /*->3090*/
-/*  3078*/   OPC_CheckChild0Integer, 96|128,118/*15200*/, 
-/*  3081*/   OPC_RecordChild1, // #0 = $a
-/*  3082*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::COS_F32),
+/*  3212*/  /*Scope*/ 12, /*->3225*/
+/*  3213*/   OPC_CheckChild0Integer, 96|128,118/*15200*/, 
+/*  3216*/   OPC_RecordChild1, // #0 = $a
+/*  3217*/   OPC_MorphNodeTo1None, TARGET_VAL(CCV::COS_F32),
                  MVT::f32, 3/*#Ops*/, 0, 0, 0, 
              // Src: (intrinsic_wo_chain:{ *:[f32] } 7600:{ *:[iPTR] }, GPR:{ *:[f32] }:$a) - Complexity = 8
              // Dst: (COS_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3090*/  0, /*End of Scope*/
-/*  3091*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FADD),// ->3103
-/*  3094*/  OPC_RecordChild0, // #0 = $a
-/*  3095*/  OPC_RecordChild1, // #1 = $b
-/*  3096*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FADD),
+/*  3225*/  0, /*End of Scope*/
+/*  3226*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FADD),// ->3238
+/*  3229*/  OPC_RecordChild0, // #0 = $a
+/*  3230*/  OPC_RecordChild1, // #1 = $b
+/*  3231*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FADD),
                 MVT::f32, 2/*#Ops*/, 0, 1, 
             // Src: (fadd:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b) - Complexity = 3
             // Dst: (C_FADD:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b)
-/*  3103*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMUL),// ->3115
-/*  3106*/  OPC_RecordChild0, // #0 = $a
-/*  3107*/  OPC_RecordChild1, // #1 = $b
-/*  3108*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMUL),
+/*  3238*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMUL),// ->3250
+/*  3241*/  OPC_RecordChild0, // #0 = $a
+/*  3242*/  OPC_RecordChild1, // #1 = $b
+/*  3243*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMUL),
                 MVT::f32, 2/*#Ops*/, 0, 1, 
             // Src: (fmul:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b) - Complexity = 3
             // Dst: (C_FMUL:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b)
-/*  3115*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FSUB),// ->3128
-/*  3118*/  OPC_RecordChild0, // #0 = $a
-/*  3119*/  OPC_RecordChild1, // #1 = $b
-/*  3120*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FSUB),
+/*  3250*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::FSUB),// ->3263
+/*  3253*/  OPC_RecordChild0, // #0 = $a
+/*  3254*/  OPC_RecordChild1, // #1 = $b
+/*  3255*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FSUB),
                 MVT::f32, 3/*#Ops*/, 0, 1, 0, 
             // Src: (fsub:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b) - Complexity = 3
             // Dst: (FSUB:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b, GPR:{ *:[f32] }:$a)
-/*  3128*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMINNUM),// ->3140
-/*  3131*/  OPC_RecordChild0, // #0 = $a
-/*  3132*/  OPC_RecordChild1, // #1 = $b
-/*  3133*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMIN),
+/*  3263*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMINNUM),// ->3275
+/*  3266*/  OPC_RecordChild0, // #0 = $a
+/*  3267*/  OPC_RecordChild1, // #1 = $b
+/*  3268*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMIN),
                 MVT::f32, 2/*#Ops*/, 0, 1, 
             // Src: (fminnum:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b) - Complexity = 3
             // Dst: (C_FMIN:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b)
-/*  3140*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMAXNUM),// ->3152
-/*  3143*/  OPC_RecordChild0, // #0 = $a
-/*  3144*/  OPC_RecordChild1, // #1 = $b
-/*  3145*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMAX),
+/*  3275*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FMAXNUM),// ->3287
+/*  3278*/  OPC_RecordChild0, // #0 = $a
+/*  3279*/  OPC_RecordChild1, // #1 = $b
+/*  3280*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::C_FMAX),
                 MVT::f32, 2/*#Ops*/, 0, 1, 
             // Src: (fmaxnum:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b) - Complexity = 3
             // Dst: (C_FMAX:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b)
-/*  3152*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FNEG),// ->3164
-/*  3155*/  OPC_RecordChild0, // #0 = $a
-/*  3156*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FNEG_F0),
+/*  3287*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FNEG),// ->3299
+/*  3290*/  OPC_RecordChild0, // #0 = $a
+/*  3291*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FNEG_F0),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (fneg:{ *:[f32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (FNEG_F0:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3164*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FABS),// ->3176
-/*  3167*/  OPC_RecordChild0, // #0 = $a
-/*  3168*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FABS_F0),
+/*  3299*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FABS),// ->3311
+/*  3302*/  OPC_RecordChild0, // #0 = $a
+/*  3303*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FABS_F0),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (fabs:{ *:[f32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (FABS_F0:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3176*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::FMA),// ->3190
-/*  3179*/  OPC_RecordChild0, // #0 = $a
-/*  3180*/  OPC_RecordChild1, // #1 = $b
-/*  3181*/  OPC_RecordChild2, // #2 = $c
-/*  3182*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FFMA_F0),
+/*  3311*/ /*SwitchOpcode*/ 11, TARGET_VAL(ISD::FMA),// ->3325
+/*  3314*/  OPC_RecordChild0, // #0 = $a
+/*  3315*/  OPC_RecordChild1, // #1 = $b
+/*  3316*/  OPC_RecordChild2, // #2 = $c
+/*  3317*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::FFMA_F0),
                 MVT::f32, 3/*#Ops*/, 0, 1, 2, 
             // Src: (fma:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b, GPR:{ *:[f32] }:$c) - Complexity = 3
             // Dst: (FFMA_F0:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$b, GPR:{ *:[f32] }:$c)
-/*  3190*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::SINT_TO_FP),// ->3203
-/*  3193*/  OPC_RecordChild0, // #0 = $a
-/*  3194*/  OPC_CheckChild0TypeI32,
-/*  3195*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_F32_S32),
+/*  3325*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::SINT_TO_FP),// ->3338
+/*  3328*/  OPC_RecordChild0, // #0 = $a
+/*  3329*/  OPC_CheckChild0TypeI32,
+/*  3330*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_F32_S32),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (sint_to_fp:{ *:[f32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (CVT_F32_S32:{ *:[f32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  3203*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::UINT_TO_FP),// ->3216
-/*  3206*/  OPC_RecordChild0, // #0 = $a
-/*  3207*/  OPC_CheckChild0TypeI32,
-/*  3208*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_F32_U32),
+/*  3338*/ /*SwitchOpcode*/ 10, TARGET_VAL(ISD::UINT_TO_FP),// ->3351
+/*  3341*/  OPC_RecordChild0, // #0 = $a
+/*  3342*/  OPC_CheckChild0TypeI32,
+/*  3343*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::CVT_F32_U32),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (uint_to_fp:{ *:[f32] } GPR:{ *:[i32] }:$a) - Complexity = 3
             // Dst: (CVT_F32_U32:{ *:[f32] } GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a, GPR:{ *:[i32] }:$a)
-/*  3216*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FEXP2),// ->3228
-/*  3219*/  OPC_RecordChild0, // #0 = $a
-/*  3220*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::EX2_F32),
+/*  3351*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FEXP2),// ->3363
+/*  3354*/  OPC_RecordChild0, // #0 = $a
+/*  3355*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::EX2_F32),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (fexp2:{ *:[f32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (EX2_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3228*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FLOG2),// ->3240
-/*  3231*/  OPC_RecordChild0, // #0 = $a
-/*  3232*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::LG2_F32),
+/*  3363*/ /*SwitchOpcode*/ 9, TARGET_VAL(ISD::FLOG2),// ->3375
+/*  3366*/  OPC_RecordChild0, // #0 = $a
+/*  3367*/  OPC_MorphNodeTo1None, TARGET_VAL(CCV::LG2_F32),
                 MVT::f32, 3/*#Ops*/, 0, 0, 0, 
             // Src: (flog2:{ *:[f32] } GPR:{ *:[f32] }:$a) - Complexity = 3
             // Dst: (LG2_F32:{ *:[f32] } GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a, GPR:{ *:[f32] }:$a)
-/*  3240*/ 0, // EndSwitchOpcode
+/*  3375*/ 0, // EndSwitchOpcode
     0
-  }; // Total Array size is 3242 bytes
+  }; // Total Array size is 3377 bytes
 
   // Opcode Histogram:
-  // #OPC_Scope                                = 49
+  // #OPC_Scope                                = 52
   // #OPC_RecordNode                           = 11
-  // #OPC_RecordChild                          = 123
+  // #OPC_RecordChild                          = 124
   // #OPC_RecordMemRef                         = 2
   // #OPC_CaptureGlueInput                     = 2
-  // #OPC_MoveChild                            = 39
+  // #OPC_MoveChild                            = 43
   // #OPC_MoveSibling                          = 2
-  // #OPC_MoveParent                           = 58
+  // #OPC_MoveParent                           = 62
   // #OPC_CheckSame                            = 0
   // #OPC_CheckChildSame                       = 0
   // #OPC_CheckPatternPredicate                = 0
-  // #OPC_CheckPredicate                       = 199
-  // #OPC_CheckOpcode                          = 40
+  // #OPC_CheckPredicate                       = 215
+  // #OPC_CheckOpcode                          = 44
   // #OPC_SwitchOpcode                         = 1
-  // #OPC_CheckType                            = 79
+  // #OPC_CheckType                            = 85
   // #OPC_SwitchType                           = 15
   // #OPC_CheckChildType                       = 31
   // #OPC_CheckInteger                         = 2
@@ -1921,16 +2002,16 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
   // #OPC_CheckImmAllOnesV                     = 0
   // #OPC_CheckImmAllZerosV                    = 0
   // #OPC_CheckFoldableChainNode               = 0
-  // #OPC_EmitInteger                          = 113
+  // #OPC_EmitInteger                          = 117
   // #OPC_EmitStringInteger                    = 18
   // #OPC_EmitRegister                         = 0
-  // #OPC_EmitConvertToTarget                  = 28
-  // #OPC_EmitMergeInputChains                 = 65
+  // #OPC_EmitConvertToTarget                  = 32
+  // #OPC_EmitMergeInputChains                 = 69
   // #OPC_EmitCopyToReg                        = 0
-  // #OPC_EmitNode                             = 51
+  // #OPC_EmitNode                             = 55
   // #OPC_EmitNodeXForm                        = 6
   // #OPC_CompleteMatch                        = 2
-  // #OPC_MorphNodeTo                          = 152
+  // #OPC_MorphNodeTo                          = 156
 
   #undef TARGET_VAL
   SelectCodeCommon(N, MatcherTable,sizeof(MatcherTable));
@@ -1949,9 +2030,9 @@ bool DAGISEL_CLASS_COLONCOLON CheckNodePredicate(SDNode *Node, unsigned PredNo) 
   switch (PredNo) {
   default: llvm_unreachable("Invalid predicate in table?");
   case 0: {
-    // Predicate_anonymous_7398
-    // Predicate_anonymous_7399
-    // Predicate_anonymous_7405
+    // Predicate_anonymous_7402
+    // Predicate_anonymous_7403
+    // Predicate_anonymous_7409
     // Predicate_ld_shared
     // Predicate_ld_shared_s8
     // Predicate_ld_shared_u8
@@ -1963,7 +2044,7 @@ bool DAGISEL_CLASS_COLONCOLON CheckNodePredicate(SDNode *Node, unsigned PredNo) 
 
   }
   case 1: {
-    // Predicate_anonymous_7408
+    // Predicate_anonymous_7412
     // Predicate_st_shared
     // Predicate_st_shared_8
     SDNode *N = Node;
@@ -1981,16 +2062,6 @@ return true;
 
   }
   case 3: {
-    // Predicate_extloadi8
-    // Predicate_sextloadi8
-    // Predicate_zextloadi8
-    SDNode *N = Node;
-    (void)N;
-if (cast<MemSDNode>(N)->getMemoryVT() != MVT::i8) return false;
-return true;
-
-  }
-  case 4: {
     // Predicate_load
     SDNode *N = Node;
     (void)N;
@@ -1998,11 +2069,21 @@ if (cast<LoadSDNode>(N)->getExtensionType() != ISD::NON_EXTLOAD) return false;
 return true;
 
   }
-  case 5: {
+  case 4: {
     // Predicate_store
     SDNode *N = Node;
     (void)N;
  if (cast<StoreSDNode>(N)->isTruncatingStore()) return false;
+return true;
+
+  }
+  case 5: {
+    // Predicate_extloadi8
+    // Predicate_sextloadi8
+    // Predicate_zextloadi8
+    SDNode *N = Node;
+    (void)N;
+if (cast<MemSDNode>(N)->getMemoryVT() != MVT::i8) return false;
 return true;
 
   }
@@ -2072,16 +2153,23 @@ return true;
 
   }
   case 14: {
+    // Predicate_shared_const_addr
+    int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
+
+  return ccvOptOn(CCVSharedZeroBase) && isInt<13>(Imm);
+
+  }
+  case 15: {
     // Predicate_uimm4_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
  return Imm >= 0 && Imm < 16; 
   }
-  case 15: {
+  case 16: {
     // Predicate_uimm5_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
  return Imm >= 0 && Imm < 32; 
   }
-  case 16: {
+  case 17: {
     // Predicate_truncstorei16
     SDNode *N = Node;
     (void)N;
@@ -2090,24 +2178,24 @@ if (cast<MemSDNode>(N)->getMemoryVT() != MVT::i16) return false;
 return true;
 
   }
-  case 17: {
+  case 18: {
     // Predicate_uimm29_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
  return Imm >= 0 && isUInt<29>(Imm); 
   }
-  case 18: {
+  case 19: {
     // Predicate_uimm17_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
  return Imm >= 0 && Imm < (1 << 17); 
   }
-  case 19: {
+  case 20: {
     // Predicate_simm13_not_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
 
   return !isInt<13>(Imm) && isInt<13>(~Imm);
 
   }
-  case 20: {
+  case 21: {
     // Predicate_fpimm_small
     auto *N = cast<ConstantFPSDNode>(Node);
     (void)N;

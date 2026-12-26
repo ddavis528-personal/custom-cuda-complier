@@ -18,6 +18,12 @@ namespace llvm {
 extern cl::opt<bool> CCVOptBase;
 /// True when the PF-73 optimization behind \p Flag is on.
 inline bool ccvOptOn(const cl::opt<bool> &Flag) { return Flag && !CCVOptBase; }
+/// PF-73 (2): a constant .shared address is a displacement from one zero
+/// register (CCVInstrPatterns.td), rather than a movi of its own.
+extern cl::opt<bool> CCVSharedZeroBase;
+/// PF-73 (2): a branch on an inverted predicate sets the qualifier's negate
+/// bit rather than inverting the predicate first (CCVISelDAGToDAG.cpp).
+extern cl::opt<bool> CCVBranchNegate;
 
 
 class CCVInstrInfo : public CCVGenInstrInfo {

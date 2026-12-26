@@ -3,7 +3,7 @@
   gen-emitter          ok (3231 lines)
   gen-disassembler     ok (1868 lines)
   gen-asm-writer       ok (2273 lines)
-  gen-dag-isel         ok (2190 lines)
+  gen-dag-isel         ok (2278 lines)
   gen-callingconv      ok (92 lines)
 
 checked 460 instructions
@@ -198,15 +198,15 @@ checked 460 instructions
   PASS  coremark-derived-pl-fault: FAULT F-WIDTH  pc=0x17be  lanes=000000f0  addr=0  cta=0 warp=0, at C_CHWIDTH (issue 7440, mask 0x000000f0); launch.txt alone raises the same; coremark-derived-pl, built as released, does not fault
   PASS  rope-diverged-128: 2 CTA(s) of 128 threads, four warps, match the reference; 33 opcodes, 848 issue groups; without its input data each fails
   PASS  layernorm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 38 opcodes, 2012 issue groups; without its input data each fails
-  PASS  gemv-128: 2 CTA(s) of 128 threads, four warps, match the reference; 26 opcodes, 2920 issue groups; without its input data each fails
+  PASS  gemv-128: 2 CTA(s) of 128 threads, four warps, match the reference; 24 opcodes, 2436 issue groups; without its input data each fails
   PASS  sgemm-128: 2 CTA(s) of 128 threads, four warps, match the reference; 52 opcodes, 5848 issue groups; without its input data each fails
   PASS  cta-reduce-128: 1 CTA(s) of 128 threads, four warps, match the reference; 24 opcodes, 5416 issue groups; without its input data each fails
   PASS  transpose-128: 4 CTA(s) of 128 threads, four warps, match the reference; 37 opcodes, 3584 issue groups; without its input data each fails
   PASS  vadd16-128: 1 CTA(s) of 128 threads, four warps, match the reference; 14 opcodes, 96 issue groups; without its input data each fails
   PASS  vadd16_loop-128: 1 CTA(s) of 128 threads, four warps, match the reference; 15 opcodes, 4288 issue groups; without its input data each fails
-  PASS  gemv-k128: 8 one-warp CTAs exact; 5776 issue groups; without the loaded inputs each fails
-  PASS  gemv-k512: 8 one-warp CTAs exact; 22480 issue groups; without the loaded inputs each fails
-  PASS  gemv-k2048: 8 one-warp CTAs exact; 89296 issue groups; without the loaded inputs each fails
+  PASS  gemv-k128: 8 one-warp CTAs exact; 4848 issue groups; without the loaded inputs each fails
+  PASS  gemv-k512: 8 one-warp CTAs exact; 18960 issue groups; without the loaded inputs each fails
+  PASS  gemv-k2048: 8 one-warp CTAs exact; 75408 issue groups; without the loaded inputs each fails
   PASS  sgemm-n256: 16 one-warp CTAs exact; 94160 issue groups; without the loaded inputs each fails
   PASS  sgemm-n512: 16 one-warp CTAs exact; 185296 issue groups; without the loaded inputs each fails
   PASS  transpose-n128: 16 one-warp CTAs exact; 10368 issue groups; without the loaded inputs each fails
@@ -225,12 +225,12 @@ checked 460 instructions
   PASS  syu_barcount1: one CTA of 4 warps, 128 words and 3 final epochs exact; 11 opcodes, 60 issue groups; the control (drops an arrive's lanes past the nth) ends with epochs [0, 4, 1]
   PASS  syu_initover: one CTA of 2 warps, 64 words and 5 final epochs exact; 13 opcodes, 33 issue groups; the control (lets a met bar.init carry arrivals past the nth) deadlocks
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
-  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 86 opcodes, 1988657 issue groups, warm from 0x493c (58337 control records); launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 482603 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1741156 issue groups, warm from 0x4b4a (48305 control records); launch.txt alone reproduces it; without the image it fails
-  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6692188 issue groups, warm from 0x4b4a (187742 control records, fewest in a warp 42893); launch.txt alone reproduces it; without the image it fails
-  PASS  pathtrace-prod-pred: 16x16 at 4 spp on 1 warp, bit-exact with the host; 95 opcodes, 1723797 issue groups, warm from 0x492a (28118 control records); launch.txt alone reproduces it; without the image it fails
-  PASS  pathtrace-prod-pred-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 95 opcodes, 6660750 issue groups, warm from 0x492a (109695 control records, fewest in a warp 25791); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 1965377 issue groups, warm from 0x4862 (58479 control records); launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 82 opcodes, 472500 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
+  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1703883 issue groups, warm from 0x48de (48175 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6569060 issue groups, warm from 0x48de (187971 control records, fewest in a warp 42862); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-pred: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1710922 issue groups, warm from 0x486c (27794 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-pred-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6602264 issue groups, warm from 0x486c (108210 control records, fewest in a warp 25143); launch.txt alone reproduces it; without the image it fails
   PASS  frontend: 4 files on 1 thread, bit-exact with the host; 70 opcodes, 582724 issue groups, warm from 0x4aa6 (90281 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
@@ -245,7 +245,7 @@ checked 460 instructions
   base twins (PF-73)
   ok    49 base twins, each the image before PF-73 byte for byte
   reconvergence layout (PF-73, AR 623)
-  PASS  96 functions in 40 compiles: every one of 1824 branches' post-dominators and 422 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
+  PASS  96 functions in 40 compiles: every one of 1806 branches' post-dominators and 422 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
   PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
   PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
   narrow FP (CP-6)
@@ -291,13 +291,13 @@ checked 460 instructions
   PASS  control -ccv-test-no-sized is caught on the per-lane-seed module: did not run: FAULT F-WIDTH  pc=0x167c  lanes=000000f8  addr=0  cta=0 warp=0
   PASS  no narrow access shares its data register with its address (control -ccv-test-narrow-data-shared: 14 sites)
   BVH path tracer (AR 608, F-227, F-228)
-  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (982658 issue groups, SIMT efficiency 24.1%, 8302 divergent controls)
-  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (2561061 issue groups, SIMT efficiency 37.0%, 13776 divergent controls)
-  PASS  control -ccv-test-pred-slot-sharing is caught: 17 of 288 words wrong; first line 128: 00040000 00000000 00000000, want 00000000 00000000 00000000
+  PASS  path tracer, 16x16 at 2 spp on 32 threads: every pixel and visit count bit-exact with the host (971921 issue groups, SIMT efficiency 24.1%, 8119 divergent controls)
+  PASS  path tracer, 16x16 at 2 spp on 8 threads: every pixel and visit count bit-exact with the host (2519694 issue groups, SIMT efficiency 37.1%, 13439 divergent controls)
+  PASS  control -ccv-test-pred-slot-sharing is caught: 7 of 288 words wrong; first line 256: v 596, want v 678
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
-  PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 21
-  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (853142 issue groups, SIMT efficiency 24.9%, 9914 divergent controls)
-  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (862484 issue groups, SIMT efficiency 24.7%, 9632 divergent controls)
+  PASS  no predicate spill shares a GPR spill's cell (4 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 21
+  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (838075 issue groups, SIMT efficiency 24.6%, 9674 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (836041 issue groups, SIMT efficiency 24.7%, 9401 divergent controls)
   PASS  the production slab test is 48 fmin/fmax; control -ccv-test-fminmax-libcall is caught: compile failed: LLVM ERROR: CCV: a call to the library function fmaxf, which this module does not define (F-21)
   compiler front end (AR 609, F-231)
   PASS  front end: host and independent reference agree on all 8 files' code and results (256 compiles, none rejected)

@@ -73,15 +73,14 @@
   vadd16                    17        8       0          0       0     0.0%
   vadd_loop                 65       26       0          0       0     0.0%
   vadd16_loop               69       29       0          0       0     0.0%
-  gemv                     191       77       3          1       0     0.0%
+  gemv                     156       73       0          0       0     0.0%
   sgemm                    496      243       0          0       0     0.0%
   rope                     169       53       5          2       0     0.0%
   layernorm                237       83       0          0       1     1.2%
   coremark-derived      656967   102215    5414       3628   15815    15.5%
-  total                 658481   102819    5422       3631   15817    15.4%
+  total                 658446   102815    5419       3630   15817    15.4%
 
   frame traffic by kind, issued (IS-19)
   kernel               spill   args  object  via ptr
-  gemv                     3      0       0        0
   rope                     5      0       0        0
   coremark-derived      5376      9      21        0
