@@ -272,6 +272,23 @@ static cl::opt<bool> ThreeAddrSel(
     "ccv-three-addr-sel", cl::init(true), cl::Hidden,
     cl::desc("PF-73 (1): a select whose false arm stays live becomes sel"));
 
+//===----------------------------------------------------------------------===//
+// PF-73 (2): constants.
+//===----------------------------------------------------------------------===//
+
+// A .shared object's address is its offset (CCVLowerShared), so an access at
+// a constant index has a constant address, and an unrolled loop over a
+// .shared array (gemv's xs[k]) gave each access a movi of its own, which
+// LICM then hoisted into a register apiece. Off, as before PF-73.
+cl::opt<bool> llvm::CCVSharedZeroBase(
+    "ccv-shared-zero-base", cl::init(true), cl::Hidden,
+    cl::desc("PF-73 (2): a constant .shared address is a displacement from "
+             "one zero register"));
+cl::opt<bool> llvm::CCVBranchNegate(
+    "ccv-branch-negate", cl::init(true), cl::Hidden,
+    cl::desc("PF-73 (2): a branch on an inverted predicate is the predicate "
+             "with the negate bit, not a pxor and the branch"));
+
 static unsigned threeAddrTwin(unsigned Opc) {
   switch (Opc) {
   case CCV::C_FADD: return CCV::FADD;
