@@ -227,8 +227,8 @@ checked 460 instructions
   PASS  syu_partexit: one CTA of 2 warps, 64 words and 2 final epochs exact; 12 opcodes, 36 issue groups; the control (re-checks no barrier at an exit) deadlocks
   PASS  pathtrace: 16x16 at 4 spp on 32 diverging lanes, bit-exact with the host; 86 opcodes, 1988657 issue groups, warm from 0x493c (58337 control records); launch.txt alone reproduces it, scene image included; without the image it fails
   PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 482603 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
-  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1767644 issue groups, warm from 0x4b4e (56328 control records); launch.txt alone reproduces it; without the image it fails
-  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6821421 issue groups, warm from 0x4b4e (217511 control records, fewest in a warp 49044); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1741156 issue groups, warm from 0x4b4a (48305 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6692188 issue groups, warm from 0x4b4a (187742 control records, fewest in a warp 42893); launch.txt alone reproduces it; without the image it fails
   PASS  frontend: 4 files on 1 thread, bit-exact with the host; 70 opcodes, 582724 issue groups, warm from 0x4aa6 (90281 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
@@ -243,8 +243,9 @@ checked 460 instructions
   base twins (PF-73)
   ok    49 base twins, each the image before PF-73 byte for byte
   reconvergence layout (PF-73, AR 623)
-  PASS  95 functions in 40 compiles: every one of 1740 branches' post-dominators and 405 loops' exits sits above its region, and each loop has one latch at its top
+  PASS  95 functions in 40 compiles: every one of 1740 branches' post-dominators and 407 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
   PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
+  PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
   narrow FP (CP-6)
   PASS  narrow FP: 495590 cases agree with the reference bit for bit (every 8- and 4-bit pair, every conversion point, every compare, F-FORMAT)
   PASS  control -ccv-test-fp-ftz is caught: 10070 cases differ
@@ -293,8 +294,8 @@ checked 460 instructions
   PASS  control -ccv-test-pred-slot-sharing is caught: 17 of 288 words wrong; first line 128: 00040000 00000000 00000000, want 00000000 00000000 00000000
   PASS  control -ccv-test-fp-unsigned-cc is caught: 217 of 288 words wrong; first line 0: 7fffffff 7fffffff 7fffffff, want 00000000 00000000 00000000
   PASS  no predicate spill shares a GPR spill's cell (5 pred cells, 45 GPR cells); control -ccv-test-pred-slot-sharing shares 21
-  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (875602 issue groups, SIMT efficiency 24.3%, 10192 divergent controls)
-  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (875189 issue groups, SIMT efficiency 24.4%, 10010 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 32 threads (1 warps): every pixel and visit count bit-exact with the host (853142 issue groups, SIMT efficiency 24.9%, 9914 divergent controls)
+  PASS  production tracer, 16x16 at 2 spp on 64 threads (2 warps): every pixel and visit count bit-exact with the host (862484 issue groups, SIMT efficiency 24.7%, 9632 divergent controls)
   PASS  the production slab test is 48 fmin/fmax; control -ccv-test-fminmax-libcall is caught: compile failed: LLVM ERROR: CCV: a call to the library function fmaxf, which this module does not define (F-21)
   compiler front end (AR 609, F-231)
   PASS  front end: host and independent reference agree on all 8 files' code and results (256 compiles, none rejected)
