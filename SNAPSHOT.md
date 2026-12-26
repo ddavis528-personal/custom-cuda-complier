@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-26-863e99c
+# Snapshot snapshot-2026-12-26-f61e5d6
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `863e99cfa2d26ad2ea7a78c5220e02b1cf3db95f`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `f61e5d6e5661b8aa6cfc536bae5c57f6bf9c2998`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -27,7 +27,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `863e99cfa2d26ad2ea7a78c5220e02b1cf3db95f` |
+| Source | `ccr-ea1c4e17-tem30u` @ `f61e5d6e5661b8aa6cfc536bae5c57f6bf9c2998` |
 | Built | 2026-12-26 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -83,7 +83,7 @@ fbe2d4fff6222ca9a081338ac3a6829a3d9a225b81e5f403b4e8e7d6e72edd90  release/asm/cu
 183eae664506ac3c927062cf23c01ecea5bf359726ec129debbfb5265b8715ec  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
 4cef0942c591a59a4b6fcf8d57fc0279feda4a23c4a8bbe72f501dc4bfa5a4ee  release/bin/ccv-sim
-1fd885a45b6345735d25b4742974a5001ae2bb556a4d659578ecbad62b66d823  release/bin/ccv-sim.txt
+c962bc7ac58dafc00568c43a3e30b6f3191fba2399a2c7d23fbb6226ee905657  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
@@ -428,6 +428,14 @@ d954a065fe8922fbca4d8b3db1a927fc7c13e498e01fe729f1158e2be10d1092  release/kernel
 9dbd1d57a25f4511ac25a6bd4759c6a5c99669f5a9aa46bea43b4c1d1ab15994  release/kernels/pathtrace-prod-mw/kernel.s
 54380a3810f8c3d4f0e53fe62f9bcec5ef41127bff980b2820e49ca363efbe33  release/kernels/pathtrace-prod-mw/launch.txt
 31cff2980a79c13a006465032770f8571e3af9676f0da19b69c22e484662ab8f  release/kernels/pathtrace-prod-mw/ops.txt
+e53047161ffafdb27b1c1b06835f5165426a4a209618593a22f9a2c38fbd00d4  release/kernels/pathtrace-prod-pred-mw/kernel.bin
+054c1f29643ca248faf821a28a60caa91be7f5794e4bae7b5c816470883a6e5d  release/kernels/pathtrace-prod-pred-mw/kernel.s
+0d53ec4d5eb06d7df1116cbfaf662909c590826c18fbebc5f6047f8fe11a42a6  release/kernels/pathtrace-prod-pred-mw/launch.txt
+78ee164c95fa8795e54c97099c23454f6d250836467a054b2a590fa419d24531  release/kernels/pathtrace-prod-pred-mw/ops.txt
+e53047161ffafdb27b1c1b06835f5165426a4a209618593a22f9a2c38fbd00d4  release/kernels/pathtrace-prod-pred/kernel.bin
+494ff4bbca6c7eb04221d47434dbe523fd6236c44b990e62567430e731af973d  release/kernels/pathtrace-prod-pred/kernel.s
+b2dcdcbb8c2c543ce25798bf20ec9ebb02e893d61fd126aad0ac7d0a8d52f949  release/kernels/pathtrace-prod-pred/launch.txt
+9b78202ce3db54c1d419dff0ee7cde6c2c9b726b5f8cecca9f817feac206cfca  release/kernels/pathtrace-prod-pred/ops.txt
 93bf1da2286bf27736ee03852ae3ab71b9d244554bb807d35e52502a94b2f94f  release/kernels/pathtrace-prod/kernel.bin
 0e7db314bf6c7399a42a4a27cc7c5c754cba624b51a423cdcd3ebce53ec32cc7  release/kernels/pathtrace-prod/kernel.s
 c2fd6839903f80d084937577352130ca348d2ad43c1fa9f127a8eeb17f2446de  release/kernels/pathtrace-prod/launch.txt
@@ -511,5 +519,5 @@ c8d8090adf764c21827d11f7303633e760250cac0003dfd387b6b6e802d1a156  release/kernel
 12c2195af34661eabcd050c6caa7216565cc3b04132a4ba43ef709adb46384b1  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 b0448db479d4bd92734cf69ccf63ad05f9e289f9610d0b03c2363a5e42bdf09d  release/kernels/vadd16_loop-128/ops.txt
-187bad97466c096e27d117eca02a65c597d8101a426d15c4d7338569335187f9  release/verify.log
+384708c997461b022ebcbf54be46f24add140a93f330a4011d98012d7804ec8b  release/verify.log
 ```

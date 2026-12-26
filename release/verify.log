@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -229,6 +229,8 @@ checked 460 instructions
   PASS  pathtrace-spp1: 16x16 at 1 spp on 32 diverging lanes, bit-exact with the host; 84 opcodes, 482603 issue groups; launch.txt alone reproduces it, scene image included; without the image it fails
   PASS  pathtrace-prod: 16x16 at 4 spp on 1 warp, bit-exact with the host; 94 opcodes, 1741156 issue groups, warm from 0x4b4a (48305 control records); launch.txt alone reproduces it; without the image it fails
   PASS  pathtrace-prod-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 94 opcodes, 6692188 issue groups, warm from 0x4b4a (187742 control records, fewest in a warp 42893); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-pred: 16x16 at 4 spp on 1 warp, bit-exact with the host; 95 opcodes, 1723797 issue groups, warm from 0x492a (28118 control records); launch.txt alone reproduces it; without the image it fails
+  PASS  pathtrace-prod-pred-mw: 32x32 at 4 spp on 4 warps, bit-exact with the host; 95 opcodes, 6660750 issue groups, warm from 0x492a (109695 control records, fewest in a warp 25791); launch.txt alone reproduces it; without the image it fails
   PASS  frontend: 4 files on 1 thread, bit-exact with the host; 70 opcodes, 582724 issue groups, warm from 0x4aa6 (90281 control records); launch.txt alone reproduces it, source image included; without the image it fails
   PASS  m0spm: 9 CTAs of 128 threads, 16384 B of .shared and 1 barrier by .ccv_kinfo; every word exact
   PASS  m0spm128: 2 CTAs of 256 threads, 131072 B of .shared and 1 barrier by .ccv_kinfo; every word exact
@@ -243,7 +245,7 @@ checked 460 instructions
   base twins (PF-73)
   ok    49 base twins, each the image before PF-73 byte for byte
   reconvergence layout (PF-73, AR 623)
-  PASS  95 functions in 40 compiles: every one of 1740 branches' post-dominators and 407 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
+  PASS  96 functions in 40 compiles: every one of 1824 branches' post-dominators and 422 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
   PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
   PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
   narrow FP (CP-6)

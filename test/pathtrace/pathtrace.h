@@ -124,7 +124,11 @@ static CCV_HD inline int box_t(const float *b, V oi, V inv, float tmax, float *t
 // nodes the loops hold.
 #define SENTINEL (-1)
 static CCV_HD inline int trace_bvh_prod(V o, V d, float *t, int *visits) {
+#ifdef PT_PRED
+  int stack[STACK + 1], sp = 1, n = 0, best = -1;   // + 1: the free slot read
+#else
   int stack[STACK], sp = 1, n = 0, best = -1;
+#endif
   stack[0] = SENTINEL;
   V inv = vec(1.0f / d.x, 1.0f / d.y, 1.0f / d.z);
   V oi = mul(o, inv);
@@ -135,6 +139,23 @@ static CCV_HD inline int trace_bvh_prod(V o, V d, float *t, int *visits) {
       float tl, tr;
       int hl = box_t(node_f[l], oi, inv, *t, &tl);
       int hr = box_t(node_f[r], oi, inv, *t, &tr);
+#ifdef PT_PRED
+      // The predicated form (AR 621, FA rev 227): no branch but the loop's.
+      // The farther child is stored at sp, the first free slot, every time,
+      // and kept only when both children are hit; a miss of both pops. The
+      // slot read is then the one below sp after the pop, and otherwise a
+      // free slot, read and discarded (stack has one slot spare for it).
+      // The descent's choice is one flag, so each pick is a single select
+      // (a nested ?: comes out of clang as branches, the pop's load sunk
+      // into one): right when only it is hit, or both are and it is nearer.
+      int both = hl & hr, any = hl | hr, rnear = tr < tl;
+      int to_r = (hl ^ 1) | (both & rnear);
+      stack[sp] = rnear ? l : r;
+      sp += both - (any ^ 1);
+      int top = stack[sp];
+      int pick = to_r ? r : l;
+      n = any ? pick : top;
+#else
       if (hl && hr) {
         int near = tr < tl ? r : l;
         stack[sp++] = tr < tl ? l : r;
@@ -144,6 +165,7 @@ static CCV_HD inline int trace_bvh_prod(V o, V d, float *t, int *visits) {
       } else {
         n = stack[--sp];
       }
+#endif
     }
     while (n != SENTINEL && node_i[n][1] != 0) {         // a leaf
       ++*visits;
