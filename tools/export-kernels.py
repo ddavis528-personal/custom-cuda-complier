@@ -26,7 +26,8 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py [--base | --ifcvt] [--layout-log FILE] <out-dir>
+Usage: export-kernels.py [--base | --ifcvt | --sched-post | --sched-tdpost]
+                         [--layout-log FILE] <out-dir>
        (exit 1 if any kernel's results are wrong)
 
 --base compiles with every PF-73 optimization off (-ccv-opt-base), the code
@@ -36,6 +37,13 @@ before AR 619 (c), for the base twins (tools/check-base-twins.py).
 default), for the release's kernels-ifcvt/ set (AR 647; FA rev 273), each
 launch checked against its reference as in the default set
 (tools/strip-twins.py keeps the exports it changes).
+
+--sched-post and --sched-tdpost compile with a PF-73 (4) schedule (both off
+by default): -ccv-sched-post, the machine scheduler after allocation; and
+-ccv-sched -misched-topdown -ccv-sched-post -misched-postra, top-down before
+and after it. Each exports only the five heavy benches (coremark-derived,
+coremark-derived-pl, pathtrace, pathtrace-prod, frontend) for FI to price
+(FA rev 280, CP-138), each launch checked against its reference.
 
 --layout-log FILE appends each compile's reconvergence-layout report
 (-ccv-layout-report, AR 623) to FILE, one line a function, for
@@ -2077,6 +2085,14 @@ def export_frontend(out, tmp):
     return bad
 
 
+# PF-73 (4)'s schedules, FA rev 280 (CP-138): ccv-llc's flags for each set.
+SCHED_MODES = {
+    "--sched-post": ["-ccv-sched-post"],
+    "--sched-tdpost": ["-ccv-sched", "-misched-topdown", "-ccv-sched-post",
+                       "-misched-postra"],
+}
+
+
 def main():
     args = sys.argv[1:]
     if args and args[0] == "--base":
@@ -2085,12 +2101,24 @@ def main():
     elif args and args[0] == "--ifcvt":
         LLC_EXTRA.append("-ccv-if-convert")
         args = args[1:]
+    heavy = False
+    if args and args[0] in SCHED_MODES:
+        LLC_EXTRA.extend(SCHED_MODES[args[0]])
+        heavy = True
+        args = args[1:]
     if args and args[0] == "--layout-log":
         LAYOUT_LOG[0] = os.path.abspath(args[1])
         args = args[2:]
     out = args[0]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
+        if heavy:
+            bad |= export_coremark(out, tmp)
+            bad |= export_coremark(out, tmp, per_lane=True)
+            bad |= export_pathtrace(out, tmp)
+            bad |= export_pathtrace_prod(out, tmp)
+            bad |= export_frontend(out, tmp)
+            sys.exit(bad)
         bad |= export_coremark(out, tmp)
         bad |= export_coremark(out, tmp, per_lane=True)
         bad |= export_coremark(out, tmp, priv=True)
