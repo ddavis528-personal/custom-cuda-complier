@@ -91,12 +91,12 @@ def srdsel  : Operand<i32>;   // srd selector
 // decoder and the simulator, so it is spec, not a backend detail.
 class AluOpc {
   int ADD = 0;      int SUB = 1;      int MUL_LO = 2;   int MUL_HI_S = 3;
-  int MUL_HI_U = 4; int MAD_LO = 5;   int MAD_HI = 6;   int AND = 7;
+  int MUL_HI_U = 4; int MAD_LO = 5;   int MAD_HI_S = 6; int AND = 7;
   int OR = 8;       int XOR = 9;      int ANDN = 10;    int SHL = 11;
   int SHR = 12;     int SRA = 13;     int MIN_S = 14;   int MIN_U = 15;
   int MAX_S = 16;   int MAX_U = 17;   int MOV = 18;     int SEL = 19;
   int ABS = 20;     int NEG = 21;     int POPC = 22;    int CLZ = 23;
-  int BREV = 24;    int PRMT = 25;
+  int BREV = 24;    int PRMT = 25;    int MAD_HI_U = 26;   // O-105
 }
 def aluOpc : AluOpc;
 
@@ -174,6 +174,16 @@ let isCodeGenOnly = 1 in {
 def MADLO : FormatA<aluOpc.MAD_LO, (outs GPR:$rd),
                     (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
                     "mad.lo $rd, $rs0, $rs1, $rs2">;
+
+// O-105 (IS-35): rd = hi(rs0 * rs1) + rs2 modulo 2^w, the product signed or
+// unsigned per suffix, every operand at the operating width (O-104's high
+// half, bits 2w-1:w). Assembler and simulator only; nothing selects them yet.
+def MADHI_S : FormatA<aluOpc.MAD_HI_S, (outs GPR:$rd),
+                      (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
+                      "mad.hi.s $rd, $rs0, $rs1, $rs2">;
+def MADHI_U : FormatA<aluOpc.MAD_HI_U, (outs GPR:$rd),
+                      (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
+                      "mad.hi.u $rd, $rs0, $rs1, $rs2">;
 
 // One-source integer. rs1 and rs2 go unread.
 multiclass AluR<int opc, string mnem> {
