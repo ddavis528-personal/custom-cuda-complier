@@ -326,6 +326,12 @@ signalling NaN operand gives the other operand as a quiet one does: IEEE 754-201
 minimumNumber and maximumNumber, cited in place of 2008 minNum and maxNum (§4). No encoding
 changes.
 
+### `mul.hi` and `mad.hi` return the w-bit high half at every width (O-104; LI-8, IS-34, AR 652)
+
+At an operating width w of 16, 8 or 4, `mul.hi.s`, `mul.hi.u` and `mad.hi` take the high half as
+bits 2w−1:w of the 2w-bit product of their w-bit sources, not bits 63:32 of a 32-bit product (§3,
+integer points). No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -2308,6 +2314,12 @@ ordering above is a constraint on the map rather than a description of it.
 | 5 | `mad.lo` | 12 | `shr` | 19 | `sel` | 26–31 | free |
 | 6 | `mad.hi` | 13 | `sra` | 20 | `abs` | | |
 
+**The high half at a narrow width — normative (O-104).** At operating width w (O-67), `mul.hi.s`
+and `mul.hi.u` return bits 2w−1:w of the exact 2w-bit product of their two w-bit sources,
+read signed or unsigned as the operation says; `mad.hi` adds its w-bit third source to that
+high half, modulo 2^w. At w = 32 this is the existing definition; at 16 it is PTX's
+`mul.hi.s16`/`.u16` and `mad.hi` at 16 bits.
+
 ### Floating point — points 32–47
 
 8 operations × format codes `00` and `01`:
@@ -3813,6 +3825,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-104 — `mul.hi` and `mad.hi` return the w-bit high half at every width — decided in 1.9.** LI-8, from LI for the lane: O-67 says an operation works at its operating width but never said which bits are `mul.hi`'s high half at 16, 8 or 4 bits. ccv-sim widened both sources to 32 and returned product bits 63:32, so a narrow `mul.hi.u` was always 0 and a narrow `mul.hi.s` only the product's sign, a result no program can use. IS put it to AR first (IS-34); AR 652 supported bits 2w−1:w of the 2w-bit product: on paper a per-width select of the w-bit slice, about 2 NGD and under 100 cells, inside the integer multiply's E2 (17.0/20.2 against 25), which LI confirms in synthesis. Daniel decided it in IS's session on 2026-12-27, answering IS's question: "Bits 2w−1:w (Recommended)". Adopted (§3, integer points): at width w, `mul.hi.s`/`.u` return bits 2w−1:w of the exact 2w-bit product of their w-bit sources, signed or unsigned per op, and `mad.hi` adds its w-bit third source to that half modulo 2^w; this is PTX's 16-bit `mul.hi` and `mad.hi`. ccv-sim follows it (CP). What lost: bits 63:32 of a 32-bit product, which costs nothing but is useless at a narrow width. No encoding changes; the compiler emits no narrow `mul.hi` today.
 
 **O-103 — `fmin` and `fmax` order −0 below +0 — decided in 1.9.** LI-1 (1), from LI for the lane: O-56 made `fmin` and `fmax` IEEE 754-2008 minNum and maxNum, which leave the result unspecified for zeros of opposite sign, and ccv-sim answered two ways: its narrow path ordered −0 below +0, its FP32 path returned the second operand. LI-1 also found the 2008 citation at odds with the stated NaN rule for a signalling NaN (2008 minNum gives NaN there; the ISA said the other operand), and ccv-sim's FP32 path followed the citation. IS put the zero rule to AR first (IS-33); AR 644 supported −0 below +0 at every width: in a sign-magnitude compare it costs LANE nothing, the equal-zeros rule being the one that needs a zero detect, and FP32 should not differ from narrow. Daniel decided it in IS's session on 2026-12-26, answering IS's question: "−0 below +0 (Recommended)". Adopted (§4): `fmin(+0, −0)` is −0 and `fmax(+0, −0)` is +0 at every width, whatever the operand order; the citation moves to IEEE 754-2019 minimumNumber and maximumNumber, which give the other operand for a signalling NaN as for a quiet one, the rule the ISA already stated. ccv-sim's FP32 path follows both (CP). What lost: leaving the zero case unspecified, which builds nothing but lets the result depend on operand order and cannot be checked bit for bit. No encoding changes.
 
