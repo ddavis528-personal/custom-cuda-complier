@@ -102,6 +102,10 @@ python3 tools/export-kernels.py "$A/kernels" >/dev/null || die "export-kernels f
 # byte for byte against the images it shipped, each shared input kept once.
 python3 tools/export-kernels.py --base "$A/kernels-base" >/dev/null || die "export-kernels --base failed"
 python3 tools/check-base-twins.py "$A/kernels-base" --strip "$A/kernels" || die "base twins moved"
+# PF-73 (5) (AR 647; FA rev 273): the kernels -ccv-if-convert changes, each
+# checked against its reference, beside the default set, for FI to price.
+python3 tools/export-kernels.py --ifcvt "$A/kernels-ifcvt" >/dev/null || die "export-kernels --ifcvt failed"
+python3 tools/strip-twins.py "$A/kernels-ifcvt" "$A/kernels" -ccv-if-convert "If-converted kernels (PF-73 (5))" || die "if-converted set failed"
 
 big=$(find "$A" -type f -size +"$MAXFILE"c)
 [ -z "$big" ] || die "artifact over the $((MAXFILE / 1024 / 1024)) MB cap: $big"
@@ -135,6 +139,9 @@ ver() { "$@" 2>&1 | head -1; }
   echo "- **\`release/kernels-base/\`:** the same kernels compiled with every"
   echo "  PF-73 optimization off (\`-ccv-opt-base\`), byte for byte the images"
   echo "  before PF-73, to compare against \`kernels/\` (AR 619 (c))."
+  echo "- **\`release/kernels-ifcvt/\`:** the kernels PF-73 (5)'s if-conversion"
+  echo "  (\`-ccv-if-convert\`, off by default) changes, compiled with it and each"
+  echo "  checked against its reference, to compare against \`kernels/\` (AR 647)."
   echo "- **\`release/verify.log\`:** the gate."
   echo
   echo "| | |"
