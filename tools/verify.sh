@@ -300,6 +300,14 @@ if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   ./tools/check-three-addr.sh || fail=1
 fi
 
+# PF-73 (5): short divergent arms become selects, a private stack's stores
+# through its spare element; -ccv-opt-base is the control, and the unguarded
+# form must be caught.
+if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
+  echo "  if-conversion (PF-73 (5))"
+  ./tools/check-if-convert.sh || fail=1
+fi
+
 # O-60: forward progress between diverged lanes. A spin-wait on a lane at a
 # higher PC must hang under strict min-PC (the control) and finish under the
 # oracle's fairness rule.

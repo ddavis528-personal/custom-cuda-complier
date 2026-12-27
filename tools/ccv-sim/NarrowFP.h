@@ -44,9 +44,11 @@ enum class Round { RN = 0, RZ = 1, RM = 2, RP = 3 };
 /// -ccv-test-mixed-by-value (integer sources extended at their own width, the
 /// reading O-67 replaced), and for check-dp-fp.sh, -ccv-test-dp-chained (an FP
 /// dot product summed by a chain of add()s, which IS-30 found jams a term more
-/// than 127 bits down into a sticky that survives cancellation).
+/// than 127 bits down into a sticky that survives cancellation), and
+/// -ccv-test-fminmax-std (FP32 fmin/fmax by std::fmin/std::fmax and narrow
+/// ones re-encoded, the rules O-103 replaced).
 inline bool TestFtz = false, TestNoSaturate = false, TestHostNaN = false,
-            TestByValue = false, TestDpChained = false;
+            TestByValue = false, TestDpChained = false, TestMinMaxStd = false;
 /// ccv-sim -sfu-error-ulps: how far, in O-70's units, the FP SFU's results may
 /// be from exact (sfu::evalWithin); 0 is correctly rounded.
 inline unsigned SfuErrorUlps = 0;

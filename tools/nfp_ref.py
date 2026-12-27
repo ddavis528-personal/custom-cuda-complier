@@ -319,11 +319,14 @@ def op(name, code, wd, wa, wb, wc, x, y, z):
     if name in ("fmin", "fmax"):
         if a.k == NAN and b.k == NAN:
             return FORMATS[fd][6]
+        # O-56, O-103: minimumNumber/maximumNumber, -0 below +0, and the
+        # operand chosen returned with its bits kept (O-66), never re-encoded.
+        yr = raw(y, wb, wd)
         if a.k == NAN:
-            return encode(fd, b)
+            return yr
         if b.k == NAN:
-            return encode(fd, a)
+            return x
         take_a = (not less(b, a)) if name == "fmin" else (not less(a, b))
-        return encode(fd, a if take_a else b)
+        return x if take_a else yr
     c = decode(fd, raw(z, wc, wd))
     return encode(fd, add(mul(a, b), c))

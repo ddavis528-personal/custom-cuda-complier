@@ -26,11 +26,16 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py [--base] [--layout-log FILE] <out-dir>
+Usage: export-kernels.py [--base | --ifcvt] [--layout-log FILE] <out-dir>
        (exit 1 if any kernel's results are wrong)
 
 --base compiles with every PF-73 optimization off (-ccv-opt-base), the code
 before AR 619 (c), for the base twins (tools/check-base-twins.py).
+
+--ifcvt compiles with PF-73 (5)'s if-conversion on (-ccv-if-convert, off by
+default), for the release's kernels-ifcvt/ set (AR 647; FA rev 273), each
+launch checked against its reference as in the default set
+(tools/strip-twins.py keeps the exports it changes).
 
 --layout-log FILE appends each compile's reconvergence-layout report
 (-ccv-layout-report, AR 623) to FILE, one line a function, for
@@ -2076,6 +2081,9 @@ def main():
     args = sys.argv[1:]
     if args and args[0] == "--base":
         LLC_EXTRA.append("-ccv-opt-base")
+        args = args[1:]
+    elif args and args[0] == "--ifcvt":
+        LLC_EXTRA.append("-ccv-if-convert")
         args = args[1:]
     if args and args[0] == "--layout-log":
         LAYOUT_LOG[0] = os.path.abspath(args[1])
