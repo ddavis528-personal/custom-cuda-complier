@@ -597,20 +597,31 @@ static uint32_t fpLane(const FpInfo &I, uint8_t WD, uint8_t WA, uint8_t WB,
     uint32_t S = 1u << (FD.Bits - 1);
     return I.Base == CCV::FNEG_F0 ? (X ^ S) : (X & ~S);
   }
+  uint32_t YR = opnd(Y, WB, WD);
   Value A = decode(FD, X);
-  Value B = decode(FD, opnd(Y, WB, WD));
+  Value B = decode(FD, YR);
   switch (I.K == FpInfo::Fma ? CCV::FFMA_F0 : I.Base) {
   case CCV::FADD: return encode(FD, add(A, B, Round::RN), Round::RN);
   case CCV::FSUB: return encode(FD, add(A, neg(B), Round::RN), Round::RN);
   case CCV::FMUL: return encode(FD, mul(A, B), Round::RN);
   case CCV::FMIN: case CCV::FMAX: {
-    // minNum and maxNum (O-56): a NaN operand gives the other operand.
+    // minimumNumber and maximumNumber (O-56, O-103): a NaN operand gives
+    // the other operand, two give the canonical NaN, -0 orders below +0, and
+    // the operand chosen comes back with its bits kept (O-66): an E5M2
+    // infinity is not saturated (LI-1 (3)).
     if (A.K == Value::NaN && B.K == Value::NaN) return FD.NaN;
-    if (A.K == Value::NaN) return encode(FD, B, Round::RN);
-    if (B.K == Value::NaN) return encode(FD, A, Round::RN);
+    if (TestMinMaxStd) {                // the rule O-103 replaced
+      if (A.K == Value::NaN || B.K == Value::NaN)
+        return encode(FD, A.K == Value::NaN ? B : A, Round::RN);
+      int C = compare(A, B);
+      bool TakeA = I.Base == CCV::FMIN ? C <= 0 : C >= 0;
+      return encode(FD, TakeA ? A : B, Round::RN);
+    }
+    if (A.K == Value::NaN) return YR;
+    if (B.K == Value::NaN) return X;
     int C = compare(A, B);
     bool TakeA = I.Base == CCV::FMIN ? C <= 0 : C >= 0;
-    return encode(FD, TakeA ? A : B, Round::RN);
+    return TakeA ? X : YR;
   }
   default: {                            // ffma: one rounding of a*b + c
     Value C = decode(FD, opnd(Z, WC, WD));
@@ -746,6 +757,8 @@ static unsigned fpRelation(unsigned Op, unsigned &Code);
 static bool fpCompareElem(unsigned Rel, unsigned Code, uint8_t WA, uint32_t X,
                           uint32_t Y);
 
+static uint32_t fpRR(unsigned Op, uint32_t XB, uint32_t YB);
+
 bool Interp::evalFp(unsigned Op, const uint8_t Widths[4], uint32_t X,
                     uint32_t Y, uint32_t Z, uint32_t &Out) {
   // An FP compare (O-65): Widths[1] and [2] are rs0's and rs1's, Out is 0 or 1.
@@ -773,6 +786,13 @@ bool Interp::evalFp(unsigned Op, const uint8_t Widths[4], uint32_t X,
   if (formatReserved(I, W))
     return false;
   auto Elem = [](uint32_t V, uint8_t C) { return C == 0xff ? 0 : narrow(V, C); };
+  // FP32 fmin/fmax run the host path in a kernel; -fp-cases holds that path
+  // to the reference too (O-103, AR 645).
+  if (I.HostForm && (I.Base == CCV::FMIN || I.Base == CCV::FMAX) && !W[0] &&
+      !W[1] && !W[2]) {
+    Out = fpRR(I.Base, X, Y);
+    return true;
+  }
   Out = fpLane(I, W[0], W[1], I.B >= 0 ? W[2] : 0, I.C >= 0 ? W[3] : 0,
                Elem(X, W[1]), Elem(Y, W[2]), Elem(Z, W[3]));
   return true;
@@ -869,14 +889,33 @@ static uint32_t aluR(unsigned Op, uint32_t X) {
   llvm_unreachable("not a one-source integer ALU opcode");
 }
 
+/// FP32 fmin/fmax, the narrow formats' rule (O-56, O-103; AR 645): IEEE
+/// 754-2019 minimumNumber/maximumNumber. A NaN operand, quiet or signalling,
+/// gives the other operand (LI-1 (2): std::fmin quiets an sNaN instead); two
+/// NaNs give the canonical NaN; -0 orders below +0 whatever the operand order
+/// (std::fmin may return either zero); the operand chosen keeps its bits.
+static uint32_t fpMinMax(bool Min, float X, float Y, uint32_t XB,
+                         uint32_t YB) {
+  if (nfp::TestMinMaxStd)
+    return fpBits(Min ? std::fmin(X, Y) : std::fmax(X, Y));
+  if (std::isnan(X) && std::isnan(Y)) return fpBits(X);
+  if (std::isnan(X)) return YB;
+  if (std::isnan(Y)) return XB;
+  if (X == Y) {                         // the same value, or +0 against -0
+    bool XNeg = XB >> 31;
+    return Min == XNeg ? XB : YB;
+  }
+  return (Min ? X < Y : X > Y) ? XB : YB;
+}
+
 static uint32_t fpRR(unsigned Op, uint32_t XB, uint32_t YB) {
   float X = bitsToFloat(XB), Y = bitsToFloat(YB);
   switch (Op) {
   case CCV::FADD: case CCV::C_FADD: return fpBits(X + Y);
   case CCV::FSUB:                   return fpBits(X - Y);
   case CCV::FMUL: case CCV::C_FMUL: return fpBits(X * Y);
-  case CCV::FMIN: case CCV::C_FMIN: return fpBits(std::fmin(X, Y));
-  case CCV::FMAX: case CCV::C_FMAX: return fpBits(std::fmax(X, Y));
+  case CCV::FMIN: case CCV::C_FMIN: return fpMinMax(true, X, Y, XB, YB);
+  case CCV::FMAX: case CCV::C_FMAX: return fpMinMax(false, X, Y, XB, YB);
   }
   llvm_unreachable("not a floating-point ALU opcode");
 }
