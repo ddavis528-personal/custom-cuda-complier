@@ -27,6 +27,7 @@ FunctionPass *createCCVReconvLayout();
 FunctionPass *createCCVExpandDivision();
 FunctionPass *createCCVUniformity();
 FunctionPass *createCCVNarrowKernels();
+FunctionPass *createCCVIfConvert();
 ModulePass *createCCVLowerShared();
 ModulePass *createCCVInternalize();
 }
@@ -92,6 +93,10 @@ public:
     addPass(createCCVFormFP8());
     // Reporting only, behind -ccv-uniformity-stats; changes nothing.
     addPass(createCCVUniformity());
+    // PF-73 (5): short divergent arms in innermost loops become selects.
+    // Before the default passes, so LSR and CodeGenPrepare see the loop as it
+    // will be selected.
+    addPass(createCCVIfConvert());
     // F-200: a call-free kernel with 16-bit integer work gets the subtarget
     // that keeps them at width 16, in registers set once at the entry. Before
     // CodeGenPrepare, the first pass that asks for the function's subtarget.

@@ -250,7 +250,8 @@ checked 460 instructions
   PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
   narrow FP (CP-6)
   PASS  narrow FP: 495590 cases agree with the reference bit for bit (every 8- and 4-bit pair, every conversion point, every compare, F-FORMAT)
-  PASS  control -ccv-test-fp-ftz is caught: 10070 cases differ
+  PASS  control -ccv-test-fminmax-std is caught: 105 FP32 and 151 8-bit fmin/fmax cases differ
+  PASS  control -ccv-test-fp-ftz is caught: 7884 cases differ
   PASS  control -ccv-test-fp-no-saturate is caught: 21064 cases differ
   FP8 conversions from cuda_fp8.h (CP-6)
   PASS  inline PTX outside the conversions is refused by name
@@ -311,6 +312,8 @@ checked 460 instructions
   PASS  control -ccv-test-fp-unsigned-cc is caught: 550 pairs wrong
   two-address copies (PF-73 (1))
   ok    three-address: 18 instructions against 22, 19 without sel; 361 operand pairs agree with -ccv-opt-base
+  if-conversion (PF-73 (5))
+  ok    if-convert: 3 branches against the control's 11; 96 lanes agree with -ccv-opt-base; unguarded, 68 words differ
   forward progress between diverged lanes (O-60)
   PASS  spinwait hangs under strict lowest-PC-first (the control)
   PASS  test/spinwait.s assembles to the compiled kernel's bytes
@@ -404,7 +407,7 @@ checked 460 instructions
   PASS  ld.local/st.local and the .pred forms at O-69's interleaved addresses, a narrow store included
 
   --- frame objects disjoint (F-179) ---
-  PASS  15 frame objects across test/accept are non-empty and disjoint (4 predicate spills in fdiv-all), and an overlap is caught
+  PASS  16 frame objects across test/accept are non-empty and disjoint (4 predicate spills in fdiv-all), and an overlap is caught
 
   --- canonical NaN, compare format (O-66, O-65) ---
   PASS  canonical NaN at FP32 and FP16 (O-66), the compare's format bit (O-65), F-FORMAT at 32 bits
@@ -473,6 +476,7 @@ checked 460 instructions
   PASS  accepts fcmp-all.ll
   PASS  accepts fdiv-all.ll
   PASS  accepts fp-constant.ll
+  PASS  accepts if-convert.ll
   PASS  accepts integer-divide.ll
   PASS  accepts local-array.ll
   PASS  accepts mask-uniform.ll

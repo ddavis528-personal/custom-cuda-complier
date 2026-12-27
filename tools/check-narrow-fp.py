@@ -23,9 +23,15 @@ exact rationals. Every case must agree bit for bit, F-FORMAT included:
     extreme words and accumulators;
   - F-FORMAT for format code 1 at 32 and 4 bits, compares included.
 
+fmin and fmax follow IS-33 (AR 645; DA rev 177): minimumNumber/maximumNumber, -0 below +0
+at every width, a NaN operand (quiet or signalling) giving the other operand
+with its bits kept, an E5M2 infinity unsaturated. FP32's cases run ccv-sim's
+host path, the one a kernel takes.
+
 Controls, which must fail: ccv-sim -fp-cases with -ccv-test-fp-ftz (subnormal
-results flushed) and with -ccv-test-fp-no-saturate (narrow overflow wrapping
-to NaN, the rule O-56 rejected).
+results flushed), with -ccv-test-fp-no-saturate (narrow overflow wrapping
+to NaN, the rule O-56 rejected), and with -ccv-test-fminmax-std (the fmin/fmax
+IS-33 replaced), which must differ at FP32 and at 8 bits.
 
 Usage: check-narrow-fp.py [--quick]
 """
@@ -301,6 +307,25 @@ def main():
         print(f"  PASS  narrow FP: {len(cases)} cases agree with the reference bit for bit "
               "(every 8- and 4-bit pair, every conversion point, every compare, F-FORMAT)")
         fail = 0
+        # IS-33 (AR 645): the old fmin/fmax must be caught at FP32 (the host
+        # path: +0 against -0, sNaN) and in the narrow formats (E5M2 Inf).
+        g2 = sim("-ccv-test-fminmax-std")
+        if g2 is None:
+            print("  FAIL  control -ccv-test-fminmax-std did not run"); fail = 1
+        else:
+            mm = [c.split()[:4] for c, _ in cases]
+            def hit(sel):
+                return sum(1 for i, (a, b) in enumerate(zip(g2, want))
+                           if a != b and mm[i][0] in ("FMIN", "FMAX", "FMIN_F1", "FMAX_F1")
+                           and sel(mm[i]))
+            n32 = hit(lambda m: m[0] in ("FMIN", "FMAX") and m[1:4] == ["0", "0", "0"])
+            n8 = hit(lambda m: m[1:4] == ["2", "2", "2"])
+            if n32 and n8:
+                print(f"  PASS  control -ccv-test-fminmax-std is caught: {n32} FP32 and "
+                      f"{n8} 8-bit fmin/fmax cases differ")
+            else:
+                print(f"  FAIL  control -ccv-test-fminmax-std: {n32} FP32 and {n8} 8-bit "
+                      "cases differ, both must"); fail = 1
         for ctl in ("-ccv-test-fp-ftz", "-ccv-test-fp-no-saturate"):
             g2 = sim(ctl)
             if g2 is None:
