@@ -8,6 +8,7 @@
 include "llvm/Target/Target.td"
 
 include "CCVRegisterInfo.td"
+include "CCVSchedule.td"
 include "CCVInstrFormats.td"
 include "CCVInstrInfo.td"
 include "CCVCallingConv.td"
@@ -19,7 +20,7 @@ def CCVInstrInfo : InstrInfo;
 // per §1 and roadmap F-12, a 32-register file is a second encoding rather than
 // a feature flip -- Format J overruns 16 bits at 5-bit register fields. A
 // SubtargetFeature here would misrepresent that.
-def : ProcessorModel<"generic", NoSchedModel, []>;
+def : ProcessorModel<"generic", CCVModel, []>;
 
 def CCVAsmParser : AsmParser { let ShouldEmitMatchRegisterName = 1; }
 

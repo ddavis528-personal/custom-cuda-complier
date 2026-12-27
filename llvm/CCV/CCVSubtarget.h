@@ -42,6 +42,11 @@ public:
   const CCVTargetLowering *getTargetLowering() const override {
     return &TLInfo;
   }
+  /// PF-73 (4): the machine scheduler, on CCVModel (CCVSchedule.td), under
+  /// -ccv-sched; -ccv-opt-base turns it off.
+  bool enableMachineScheduler() const override;
+  bool enablePostRAScheduler() const override;
+  bool enablePostRAMachineScheduler() const override;
   void ParseSubtargetFeatures(StringRef CPU, StringRef TuneCPU, StringRef FS);
 };
 } // namespace llvm

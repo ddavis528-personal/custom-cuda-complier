@@ -124,12 +124,20 @@ bool CCVRegisterInfo::eliminateFrameIndex(MachineBasicBlock::iterator MI,
     case CCV::PSEUDO_LD_PRED: {
       // Positional, as ld.pred/st.pred are: Pi's word is at b + 4i, so a
       // slot at b is addressed as b - 4i. Slots start at 12 (CCVFrameLowering).
-      const unsigned P = I.getOperand(0).getReg() - CCV::P0;
-      BuildMI(MBB, MI, I.getDebugLoc(),
-              TII.get(I.getOpcode() == CCV::PSEUDO_ST_PRED ? CCV::ST_PRED_LOCAL
-                                                           : CCV::LD_PRED_LOCAL))
-          .addImm(1u << P)
-          .addImm(Local + Disp - 4 * int64_t(P));
+      // The mask names the predicate, so the register goes on as an implicit
+      // operand: without it nothing after this (the post-RA scheduler, PF-73
+      // (4)) sees the spill read Pi or the reload write it, and a later write
+      // of Pi moved above its spill (frontend, CP-138).
+      const MachineOperand &PO = I.getOperand(0);
+      const unsigned P = PO.getReg() - CCV::P0;
+      const bool St = I.getOpcode() == CCV::PSEUDO_ST_PRED;
+      auto B = BuildMI(MBB, MI, I.getDebugLoc(),
+                       TII.get(St ? CCV::ST_PRED_LOCAL : CCV::LD_PRED_LOCAL))
+                   .addImm(1u << P)
+                   .addImm(Local + Disp - 4 * int64_t(P));
+      if (!CCVPredBare)
+        B.addReg(PO.getReg(), St ? RegState::Implicit | getKillRegState(PO.isKill())
+                                 : RegState::ImplicitDefine);
       break;
     }
     default:
