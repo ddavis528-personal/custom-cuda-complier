@@ -106,6 +106,10 @@ static cl::opt<bool> TestPredAluRaw(
     "ccv-test-pred-alu-raw", cl::Hidden,
     cl::desc("Format A' two-source integer ops read and write all 32 bits, as "
              "before LI-8, rather than at O-67's widths"));
+static cl::opt<bool> TestMulHiWide(
+    "ccv-test-mulhi-wide", cl::Hidden,
+    cl::desc("mul.hi takes bits 63:32 of the product at every width, as before "
+             "O-104, rather than bits 2w-1:w"));
 static cl::opt<bool> TestPmovAllLanes(
     "ccv-test-pmov-all-lanes", cl::Hidden,
     cl::desc("pmov #lanemask writes all 32 lanes, as before RA-19, rather "
@@ -388,6 +392,7 @@ int main(int argc, char **argv) {
   nfp::TestAddrFull = TestAddrFull;
   nfp::TestMovRaw = TestMovRaw;
   nfp::TestPredAluRaw = TestPredAluRaw;
+  nfp::TestMulHiWide = TestMulHiWide;
   nfp::TestPmovAllLanes = TestPmovAllLanes;
   nfp::TestShflWrap = TestShflWrap;
   nfp::TestCollectiveIssue = TestCollectiveIssue;

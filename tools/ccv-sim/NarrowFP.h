@@ -63,6 +63,7 @@ inline bool TestMovRaw = false;
 // -ccv-test-pred-alu-raw: Format A' two-source integer ops (add.p .. mul.hi.u.p)
 // read and write all 32 bits, as ccv-sim did before LI-8 (b), not O-67's widths.
 inline bool TestPredAluRaw = false;
+inline bool TestMulHiWide = false;
 // -ccv-test-pmov-all-lanes: pmov #lanemask writes all 32 lanes, as ccv-sim did
 // before RA-19, rather than only the issuing group's (invariant 10).
 inline bool TestPmovAllLanes = false;

@@ -765,6 +765,19 @@ run_pred_alu_width() {
     echo "  FAIL  pred-alu-width: got '$got', want '122 32768' (control '$ctl', want '63098 1')"; return 1
   fi
 }
+# --- mul.hi's high half at width (O-104; LI-8 (a)) --------------------------
+run_mulhi_width() {
+  python3 "$AS" "$JSON" test/mulhi-width.s "$TMP/mhw.bin" >/dev/null || return 1
+  local got ctl
+  got=$("$SIM" "$TMP/mhw.bin" -peek 0x90000 -peek 0x90004 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: bits 63:32 of the product at every width, as before O-104.
+  ctl=$("$SIM" "$TMP/mhw.bin" -peek 0x90000 -peek 0x90004 -ccv-test-mulhi-wide 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "65534 254" ] && [ "$ctl" = "0 255" ]; then
+    echo "  PASS  mul.hi.u and mul.hi.s.p at 16 and 8 bits return bits 2w-1:w of the product (O-104; control takes 63:32)"
+  else
+    echo "  FAIL  mulhi-width: got '$got', want '65534 254' (control '$ctl', want '0 255')"; return 1
+  fi
+}
 # --- a chwidth from a diverged warp (O-81) ----------------------------------
 run_diverged_chwidth() {
   python3 "$AS" "$JSON" test/faults/diverged-chwidth.s "$TMP/dc.bin" >/dev/null || return 1
@@ -873,6 +886,7 @@ run_sized || fail=1
 run_diverged_chwidth || fail=1
 run_mov_width || fail=1
 run_pred_alu_width || fail=1
+run_mulhi_width || fail=1
 run_priv || fail=1
 run_load_dump || fail=1
 

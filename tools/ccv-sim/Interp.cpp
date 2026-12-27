@@ -364,10 +364,13 @@ static bool isWidthAware(unsigned Op) {
   case CCV::XORI: case CCV::ANDNI: case CCV::SHLI: case CCV::SHRI:
   case CCV::SRAI:
   // Format A' twins of the width-aware two-source ops above (LI-8 (b)). Their
-  // shifts and mul.hi stay out with their unpredicated forms.
+  // shifts stay out with their unpredicated forms.
   case CCV::ADD_P: case CCV::SUB_P: case CCV::AND_P: case CCV::OR_P:
   case CCV::XOR_P: case CCV::MIN_S_P: case CCV::MIN_U_P: case CCV::MAX_S_P:
   case CCV::MAX_U_P:
+  // mul.hi at width w is bits 2w-1:w of the 2w-bit product (O-104; LI-8 (a)).
+  case CCV::MUL_HI_S: case CCV::MUL_HI_U:
+  case CCV::MUL_HI_S_P: case CCV::MUL_HI_U_P:
   case CCV::LD_GLOBAL: case CCV::ST_GLOBAL:
   case CCV::LD_LOCAL: case CCV::ST_LOCAL:
   // Predicate transfers (MI-240): a predicate is 32 bits at every width
@@ -857,7 +860,14 @@ static uint32_t cvtSfuLane(unsigned Op, uint32_t X) {
 
 /// Two-source integer ALU, shared by Format A (points 0-17) and Format K's
 /// compressed forms, which are the same operations at a different length.
-static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y) {
+/// HiW is the operating width in bits, which only mul.hi reads: O-104 takes
+/// bits 2w-1:w of the exact 2w-bit product of the w-bit sources, which reach
+/// here zero- or sign-extended to 32, so a 64-bit product is exact at every w.
+/// writeElem keeps the w bits. -ccv-test-mulhi-wide shifts by 32 at every
+/// width, as before O-104, the control.
+static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned HiW = 32) {
+  if (nfp::TestMulHiWide)
+    HiW = 32;
   switch (Op) {
   case CCV::ADD:   case CCV::C_ADD:    return X + Y;
   case CCV::SUB:   case CCV::C_SUB:    return X - Y;
@@ -874,9 +884,9 @@ static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y) {
   case CCV::MAX_U: case CCV::C_MAX_U:  return std::max(X, Y);
   case CCV::MUL_LO: case CCV::C_MUL_LO: return X * Y;
   case CCV::MUL_HI_S:
-    return uint32_t((int64_t(int32_t(X)) * int64_t(int32_t(Y))) >> 32);
+    return uint32_t((int64_t(int32_t(X)) * int64_t(int32_t(Y))) >> HiW);
   case CCV::MUL_HI_U:
-    return uint32_t((uint64_t(X) * uint64_t(Y)) >> 32);
+    return uint32_t((uint64_t(X) * uint64_t(Y)) >> HiW);
   }
   llvm_unreachable("not a two-source integer ALU opcode");
 }
@@ -1359,7 +1369,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     forEachLane([&](unsigned L) {
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
       uint32_t Y = Signed ? opndS(W.GPR[B][L], WB, WD) : opnd(W.GPR[B][L], WB, WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y), WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y, widthBits(WD)), WD);
     });
     break;
   }
@@ -2349,7 +2359,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       }
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
       uint32_t Y = Signed ? opndS(W.GPR[Bx][L], WB, WD) : opnd(W.GPR[Bx][L], WB, WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Base, X, Y), WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Base, X, Y, widthBits(WD)), WD);
     });
     break;
   }
