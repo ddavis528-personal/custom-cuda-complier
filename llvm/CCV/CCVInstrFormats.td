@@ -25,6 +25,7 @@ class CCVInst<int sz, dag outs, dag ins, string asm> : Instruction {
   let InOperandList  = ins;
   let AsmString      = asm;
   let Pattern        = [];
+  let SchedRW        = [WriteCCVLane];   // CCVSchedule.td
 }
 
 // ---------------------------------------------------------------------------

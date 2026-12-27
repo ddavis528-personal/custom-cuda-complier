@@ -24,6 +24,13 @@ extern cl::opt<bool> CCVSharedZeroBase;
 /// PF-73 (2): a branch on an inverted predicate sets the qualifier's negate
 /// bit rather than inverting the predicate first (CCVISelDAGToDAG.cpp).
 extern cl::opt<bool> CCVBranchNegate;
+/// CP-138's negative control only: build a predicate spill, reload and copy
+/// without the implicit operand that names the predicate its mask encodes
+/// (tools/check-sched.sh holds the verifier to rejecting it).
+extern cl::opt<bool> CCVPredBare;
+/// CP-138's negative control only: the lane-0 mask's write of p3 is no
+/// scheduling boundary (tools/check-sched.sh must see a masked op cross it).
+extern cl::opt<bool> CCVP3Unbounded;
 
 
 class CCVInstrInfo : public CCVGenInstrInfo {
@@ -51,6 +58,11 @@ public:
                             int FrameIndex, const TargetRegisterClass *RC,
                             const TargetRegisterInfo *TRI,
                             Register VReg) const override;
+
+  /// PF-73 (4) (CP-138): the lane-0 mask's `pmov p3, 1` bounds a schedule.
+  bool isSchedulingBoundary(const MachineInstr &MI,
+                            const MachineBasicBlock *MBB,
+                            const MachineFunction &MF) const override;
 
   void copyPhysReg(MachineBasicBlock &MBB, MachineBasicBlock::iterator MI,
                    const DebugLoc &DL, MCRegister DestReg, MCRegister SrcReg,

@@ -41,17 +41,40 @@ namespace llvm {
 // {ProcResourceIdx, ReleaseAtCycle, AcquireAtCycle}
 extern const llvm::MCWriteProcResEntry CCVWriteProcResTable[] = {
   { 0,  0,  0 }, // Invalid
+  { 1,  1,   0}, // #1
+  { 4,  1,   0}, // #2
+  { 3,  1,   0}, // #3
+  { 2,  1,   0} // #4
 }; // CCVWriteProcResTable
 
 // {Cycles, WriteResourceID}
 extern const llvm::MCWriteLatencyEntry CCVWriteLatencyTable[] = {
   { 0,  0}, // Invalid
+  { 4,  0}, // #1 WriteCCVLane
+  {12,  0}, // #2 CCVWrSfu
+  { 3,  0}, // #3 CCVWrRcu
+  { 5,  0}, // #4 CCVWrColl
+  {14,  0}, // #5 CCVWrLoad
+  { 1,  0}, // #6 CCVWrStore
+  {16,  0} // #7 CCVWrAtom
 }; // CCVWriteLatencyTable
 
 // {UseIdx, WriteResourceID, Cycles}
 extern const llvm::MCReadAdvanceEntry CCVReadAdvanceTable[] = {
   {0,  0,  0}, // Invalid
 }; // CCVReadAdvanceTable
+
+// {Name, NumMicroOps, BeginGroup, EndGroup, RetireOOO, WriteProcResIdx,#, WriteLatencyIdx,#, ReadAdvanceIdx,#}
+static const llvm::MCSchedClassDesc CCVModelSchedClasses[] = {
+  {DBGFIELD("InvalidSchedClass")  8191, false, false, false, 0, 0,  0, 0,  0, 0},
+  {DBGFIELD("WriteCCVLane")       1, false, false, false,  1, 1,  1, 1,  0, 0}, // #1
+  {DBGFIELD("RCP_F32_RCP_F32_P_RCP_U32_RSQRT_F32_SQRT_F32_SIN_F32_COS_F32_EX2_F32_LG2_F32") 1, false, false, false,  2, 1,  2, 1,  0, 0}, // #2
+  {DBGFIELD("POR_PAND_PXOR_PMOV_PMOV_IMM_PSEUDO_PAND_PSEUDO_PMOV_PSEUDO_POR_PSEUDO_PXOR_MOVI_MOVI48_C_MOVI_BRA_BRA_PRED_C_BRA_PSEUDO_BRA_PRED") 1, false, false, false,  3, 1,  3, 1,  0, 0}, // #3
+  {DBGFIELD("SHFL_BFLY_SHFL_BFLY_R_SHFL_DOWN_SHFL_DOWN_R_SHFL_IDX_SHFL_IDX_R_SHFL_UP_SHFL_UP_R_VOTE_ALL_VOTE_ANY_C_VOTE_ALL_C_VOTE_ANY_BALLOT_C_BALLOT_UNBALLOT") 1, false, false, false,  3, 1,  4, 1,  0, 0}, // #4
+  {DBGFIELD("LD_GLOBAL_LD_GLOBAL_IDX_LD_GLOBAL_IDX_W16_LD_GLOBAL_IDX_W8_LD_GLOBAL_P_LD_GLOBAL_SLOT_LD_GLOBAL_SLOT_W16_LD_GLOBAL_SLOT_W8_LD_GLOBAL_W16_LD_GLOBAL_W8_LD_LOCAL_LD_PRED_G_LD_PRED_LOCAL_LD_PRED_S_LD_SHARED_LD_SHARED_IDX_LD_SHARED_W16_LD_SHARED_W8_C_LD_GLOBAL_C_LD_SHARED_SZ_GLOBAL_LD_S16_SZ_GLOBAL_LD_S16_W16_SZ_GLOBAL_LD_S8_SZ_GLOBAL_LD_S8_W16_SZ_GLOBAL_LD_U16_SZ_GLOBAL_LD_U16_W16_SZ_GLOBAL_LD_U8_SZ_GLOBAL_LD_U8_W16_SZ_SHARED_LD_S16_SZ_SHARED_LD_S8_SZ_SHARED_LD_U16_SZ_SHARED_LD_U8_PSEUDO_LD_PRED") 1, false, false, false,  4, 1,  5, 1,  0, 0}, // #5
+  {DBGFIELD("ST_GLOBAL_ST_GLOBAL_IDX_ST_GLOBAL_IDX_W16_ST_GLOBAL_IDX_W8_ST_GLOBAL_SLOT_ST_GLOBAL_SLOT_W16_ST_GLOBAL_SLOT_W8_ST_GLOBAL_W16_ST_GLOBAL_W8_ST_LOCAL_ST_PRED_G_ST_PRED_LOCAL_ST_PRED_S_ST_SHARED_ST_SHARED_IDX_ST_SHARED_W16_ST_SHARED_W8_C_ST_GLOBAL_C_ST_SHARED_SZ_GLOBAL_ST_16_SZ_GLOBAL_ST_16_W16_SZ_GLOBAL_ST_8_SZ_GLOBAL_ST_8_W16_SZ_SHARED_ST_16_SZ_SHARED_ST_8_PSEUDO_ST_PRED") 1, false, false, false,  4, 1,  6, 1,  0, 0}, // #6
+  {DBGFIELD("ATOM_ADD_F_G_ATOM_ADD_F_S_ATOM_ADD_G_ATOM_ADD_S_ATOM_AND_G_ATOM_AND_S_ATOM_EXCH_G_ATOM_EXCH_S_ATOM_MAX_S_G_ATOM_MAX_S_S_ATOM_MAX_U_G_ATOM_MAX_U_S_ATOM_MIN_S_G_ATOM_MIN_S_S_ATOM_MIN_U_G_ATOM_MIN_U_S_ATOM_OR_G_ATOM_OR_S_ATOM_XOR_G_ATOM_XOR_S_CAS_G_CAS_S_PSEUDO_CAS_G_PSEUDO_CAS_S") 1, false, false, false,  4, 1,  7, 1,  0, 0}, // #7
+}; // CCVModelSchedClasses
 
 #undef DBGFIELD
 
@@ -71,9 +94,41 @@ static const llvm::MCSchedModel NoSchedModel = {
   nullptr // No extra processor descriptor
 };
 
+static const unsigned CCVModelProcResourceSubUnits[] = {
+  0,  // Invalid
+};
+
+// {Name, NumUnits, SuperIdx, BufferSize, SubUnitsIdxBegin}
+static const llvm::MCProcResourceDesc CCVModelProcResources[] = {
+  {"InvalidUnit", 0, 0, 0, 0},
+  {"CCVLaneUnit",     1, 0, -1, nullptr}, // #1
+  {"CCVMiuUnit",      4, 0, -1, nullptr}, // #2
+  {"CCVRcuUnit",      1, 0, -1, nullptr}, // #3
+  {"CCVSfuUnit",      1, 0, -1, nullptr}, // #4
+};
+
+static const llvm::MCSchedModel CCVModel = {
+  4, // IssueWidth
+  36, // MicroOpBufferSize
+  MCSchedModel::DefaultLoopMicroOpBufferSize,
+  14, // LoadLatency
+  MCSchedModel::DefaultHighLatency,
+  15, // MispredictPenalty
+  false, // PostRAScheduler
+  false, // CompleteModel
+  false, // EnableIntervals
+  1, // Processor ID
+  CCVModelProcResources,
+  CCVModelSchedClasses,
+  5,
+  8,
+  nullptr, // No Itinerary
+  nullptr // No extra processor descriptor
+};
+
 // Sorted (by key) array of values for CPU subtype.
 extern const llvm::SubtargetSubTypeKV CCVSubTypeKV[] = {
- { "generic", { { { 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, } } }, { { { 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, } } }, &NoSchedModel },
+ { "generic", { { { 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, } } }, { { { 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, 0x0ULL, } } }, &CCVModel },
 };
 
 namespace CCV_MC {

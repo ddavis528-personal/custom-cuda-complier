@@ -308,6 +308,14 @@ if [ -x build/ccv-llc ] && [ -x build/ccv-sim ]; then
   ./tools/check-if-convert.sh || fail=1
 fi
 
+# PF-73 (4): the two schedules on the core's latencies, off by default; the
+# machine verifier under both, and the predicate spills' implicit operands,
+# whose bare form (-ccv-pred-bare) the verifier must reject.
+if [ -x build/ccv-llc ]; then
+  echo "  scheduling on CCVModel (PF-73 (4))"
+  ./tools/check-sched.sh || fail=1
+fi
+
 # O-60: forward progress between diverged lanes. A spin-wait on a lane at a
 # higher PC must hang under strict min-PC (the control) and finish under the
 # oracle's fairness rule.

@@ -96,6 +96,23 @@ void CCVInstrInfo::loadRegFromStackSlot(MachineBasicBlock &MBB,
 /// assembles, disassembles and executes, and silently clobbers R0-R3.
 static bool isPred(MCRegister R) { return R >= CCV::P0 && R <= CCV::P3; }
 
+// MaskUniform's lane-0 forms (O-33) name p3 in a qualifier immediate, as
+// the hardware encodes it, and carry no use of it: P3 is reserved and written
+// once, by the `pmov p3, 1` MaskUniform puts at the top of the entry block. An
+// implicit use on each would change what the default pipeline's passes may
+// move (MachineLICM, sinking), so the write is a scheduling boundary instead:
+// it bounds only the schedulers, both off by default (PF-73 (4)). Without it
+// the post-RA scheduler hoisted `@p3 ld.global` above the write
+// (pathtrace-prod, CP-138).
+bool CCVInstrInfo::isSchedulingBoundary(const MachineInstr &MI,
+                                        const MachineBasicBlock *MBB,
+                                        const MachineFunction &MF) const {
+  if (MI.getOpcode() == CCV::PMOV_IMM && MI.getOperand(0).isReg() &&
+      MI.getOperand(0).getReg() == CCV::P3 && !CCVP3Unbounded)
+    return true;
+  return TargetInstrInfo::isSchedulingBoundary(MI, MBB, MF);
+}
+
 void CCVInstrInfo::copyPhysReg(MachineBasicBlock &MBB,
                                MachineBasicBlock::iterator MI,
                                const DebugLoc &DL, MCRegister DestReg,
@@ -109,9 +126,14 @@ void CCVInstrInfo::copyPhysReg(MachineBasicBlock &MBB,
     // 16 bits, no new opcode point, and it reads the source twice rather than
     // needing a dedicated move.
     auto qual = [](MCRegister R) { return unsigned(R - CCV::P0); };
-    BuildMI(MBB, MI, DL, get(CCV::POR), DestReg)
-        .addImm(qual(SrcReg))
-        .addImm(qual(SrcReg));
+    // The qualifiers name ps, so ps goes on as an implicit use: without it
+    // nothing after allocation sees the copy read it (CCVRegisterInfo's
+    // predicate spills, CP-138).
+    auto B = BuildMI(MBB, MI, DL, get(CCV::POR), DestReg)
+                 .addImm(qual(SrcReg))
+                 .addImm(qual(SrcReg));
+    if (!CCVPredBare)
+      B.addReg(SrcReg, RegState::Implicit | getKillRegState(KillSrc));
     return;
   }
 
@@ -252,6 +274,16 @@ bool CCVInstrInfo::reverseBranchCondition(
 //===----------------------------------------------------------------------===//
 // PF-73 (1): two-address copies.
 //===----------------------------------------------------------------------===//
+
+cl::opt<bool> llvm::CCVPredBare(
+    "ccv-pred-bare", cl::init(false), cl::Hidden,
+    cl::desc("negative control (CP-138): predicate spills, reloads and copies "
+             "without their implicit register operand"));
+
+cl::opt<bool> llvm::CCVP3Unbounded(
+    "ccv-p3-unbounded", cl::init(false), cl::Hidden,
+    cl::desc("negative control (CP-138): the lane-0 mask's pmov p3 is no "
+             "scheduling boundary"));
 
 cl::opt<bool> llvm::CCVOptBase(
     "ccv-opt-base", cl::init(false), cl::Hidden,

@@ -106,6 +106,12 @@ python3 tools/check-base-twins.py "$A/kernels-base" --strip "$A/kernels" || die 
 # checked against its reference, beside the default set, for FI to price.
 python3 tools/export-kernels.py --ifcvt "$A/kernels-ifcvt" >/dev/null || die "export-kernels --ifcvt failed"
 python3 tools/strip-twins.py "$A/kernels-ifcvt" "$A/kernels" -ccv-if-convert "If-converted kernels (PF-73 (5))" || die "if-converted set failed"
+# PF-73 (4) (FA rev 280; CP-138): the five heavy benches under two schedules,
+# for FI to price; without kernel.s, which would take release/ past its cap.
+python3 tools/export-kernels.py --sched-post "$A/kernels-sched-post" >/dev/null || die "export-kernels --sched-post failed"
+python3 tools/strip-twins.py "$A/kernels-sched-post" "$A/kernels" -ccv-sched-post "Scheduled after allocation (PF-73 (4))" --no-asm || die "sched-post set failed"
+python3 tools/export-kernels.py --sched-tdpost "$A/kernels-sched-tdpost" >/dev/null || die "export-kernels --sched-tdpost failed"
+python3 tools/strip-twins.py "$A/kernels-sched-tdpost" "$A/kernels" "-ccv-sched -misched-topdown -ccv-sched-post -misched-postra" "Scheduled top-down before and after allocation (PF-73 (4))" --no-asm || die "sched-tdpost set failed"
 
 big=$(find "$A" -type f -size +"$MAXFILE"c)
 [ -z "$big" ] || die "artifact over the $((MAXFILE / 1024 / 1024)) MB cap: $big"
@@ -142,6 +148,10 @@ ver() { "$@" 2>&1 | head -1; }
   echo "- **\`release/kernels-ifcvt/\`:** the kernels PF-73 (5)'s if-conversion"
   echo "  (\`-ccv-if-convert\`, off by default) changes, compiled with it and each"
   echo "  checked against its reference, to compare against \`kernels/\` (AR 647)."
+  echo "- **\`release/kernels-sched-post/\`, \`release/kernels-sched-tdpost/\`:** the five"
+  echo "  heavy benches under PF-73 (4)'s schedules (off by default): after"
+  echo "  allocation (\`-ccv-sched-post\`), and top-down before and after it; each"
+  echo "  checked against its reference; images without kernel.s (FA rev 280)."
   echo "- **\`release/verify.log\`:** the gate."
   echo
   echo "| | |"

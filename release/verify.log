@@ -1,5 +1,5 @@
   gen-register-info    ok (735 lines)
-  gen-instr-info       ok (6528 lines)
+  gen-instr-info       ok (6535 lines)
   gen-emitter          ok (3231 lines)
   gen-disassembler     ok (1868 lines)
   gen-asm-writer       ok (2273 lines)
@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -314,6 +314,8 @@ checked 460 instructions
   ok    three-address: 18 instructions against 22, 19 without sel; 361 operand pairs agree with -ccv-opt-base
   if-conversion (PF-73 (5))
   ok    if-convert: 3 branches against the control's 11; 96 lanes agree with -ccv-opt-base; unguarded, 68 words differ
+  scheduling on CCVModel (PF-73 (4))
+  ok    sched: verifier clean on 4 inputs under both schedules; -ccv-sched moves 4, -ccv-sched-post 4; -ccv-opt-base undoes both; -ccv-pred-bare rejected on all 4; p3 written before read under 4 schedules, crossed with -ccv-p3-unbounded
   forward progress between diverged lanes (O-60)
   PASS  spinwait hangs under strict lowest-PC-first (the control)
   PASS  test/spinwait.s assembles to the compiled kernel's bytes
@@ -333,7 +335,7 @@ checked 460 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 236 findings and 103 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 236 findings and 104 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -421,6 +423,8 @@ checked 460 instructions
   PASS  sized loads and stores: u8, s8, u16, s16, st.8, st.16 on .global and .shared, scaled, into a narrow rdata, and F-WIDTH when the transfer is wider (O-80)
   PASS  a chwidth from a diverged warp raises F-WIDTH, a converged one does not (O-81)
   PASS  mov across widths truncates to the element and zero-extends it (O-82; control copies 32 bits)
+  PASS  add.p and min.s.p read sources at their width, extended to rd's, and write rd's element (O-67; control reads 32 bits)
+  PASS  mul.hi.u and mul.hi.s.p at 16 and 8 bits return bits 2w-1:w of the product (O-104; control takes 63:32)
   PASS  interleaved per-thread memory: each lane's own bytes, one line a word, sized in its cell, decided on the lowest issuing lane; F-ADDR past L and in the run's windows (O-83)
   PASS  -load puts a file's words in memory and in the oracle's init record; -dump writes them back (control: without -load, 0)
 

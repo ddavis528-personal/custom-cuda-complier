@@ -102,35 +102,35 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*    83*/    /*Scope*/ 20, /*->104*/
 /*    84*/     OPC_CheckPredicate, 9, // Predicate_extload
 /*    86*/     OPC_CheckPredicate, 13, // Predicate_extloadi16
-/*    88*/     OPC_CheckPredicate0,  // Predicate_anonymous_7402
+/*    88*/     OPC_CheckPredicate0,  // Predicate_anonymous_7409
 /*    89*/     OPC_EmitMergeInputChains1_0,
 /*    90*/     OPC_EmitInteger32, 0, 
 /*    92*/     OPC_EmitInteger32, 0, 
 /*    94*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7402>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   104*/    /*Scope*/ 20, /*->125*/
 /*   105*/     OPC_CheckPredicate, 10, // Predicate_zextload
 /*   107*/     OPC_CheckPredicate, 13, // Predicate_zextloadi16
-/*   109*/     OPC_CheckPredicate0,  // Predicate_anonymous_7403
+/*   109*/     OPC_CheckPredicate0,  // Predicate_anonymous_7410
 /*   110*/     OPC_EmitMergeInputChains1_0,
 /*   111*/     OPC_EmitInteger32, 0, 
 /*   113*/     OPC_EmitInteger32, 0, 
 /*   115*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7403>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7410>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   125*/    /*Scope*/ 20, /*->146*/
 /*   126*/     OPC_CheckPredicate, 11, // Predicate_sextload
 /*   128*/     OPC_CheckPredicate, 13, // Predicate_sextloadi16
-/*   130*/     OPC_CheckPredicate0,  // Predicate_anonymous_7409
+/*   130*/     OPC_CheckPredicate0,  // Predicate_anonymous_7416
 /*   131*/     OPC_EmitMergeInputChains1_0,
 /*   132*/     OPC_EmitInteger32, 0, 
 /*   134*/     OPC_EmitInteger32, 0, 
 /*   136*/     OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S16), 0|OPFL_Chain|OPFL_MemRefs,
                    MVT::i32, 4/*#Ops*/, 1, 2, 3, 4, 
-               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 107
+               // Src: (ld:{ *:[i32] } (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7416>> - Complexity = 107
                // Dst: (SZ_SHARED_LD_S16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   146*/    0, /*End of Scope*/
 /*   147*/   /*SwitchType*/ 26, MVT::i16,// ->175
@@ -198,7 +198,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*   273*/     /*Scope*/ 28, /*->302*/
 /*   274*/      OPC_CheckPredicate, 9, // Predicate_extload
 /*   276*/      OPC_CheckPredicate, 13, // Predicate_extloadi16
-/*   278*/      OPC_CheckPredicate0,  // Predicate_anonymous_7402
+/*   278*/      OPC_CheckPredicate0,  // Predicate_anonymous_7409
 /*   279*/      OPC_EmitMergeInputChains1_0,
 /*   280*/      OPC_EmitInteger32, 0, 
 /*   282*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
@@ -207,12 +207,12 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*   290*/      OPC_EmitInteger32, 0, 
 /*   292*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7402>> - Complexity = 104
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_extload>><<P:Predicate_extloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 104
                 // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   302*/     /*Scope*/ 28, /*->331*/
 /*   303*/      OPC_CheckPredicate, 10, // Predicate_zextload
 /*   305*/      OPC_CheckPredicate, 13, // Predicate_zextloadi16
-/*   307*/      OPC_CheckPredicate0,  // Predicate_anonymous_7403
+/*   307*/      OPC_CheckPredicate0,  // Predicate_anonymous_7410
 /*   308*/      OPC_EmitMergeInputChains1_0,
 /*   309*/      OPC_EmitInteger32, 0, 
 /*   311*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
@@ -221,12 +221,12 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*   319*/      OPC_EmitInteger32, 0, 
 /*   321*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_U16), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7403>> - Complexity = 104
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_zextload>><<P:Predicate_zextloadi16>><<P:Predicate_anonymous_7410>> - Complexity = 104
                 // Dst: (SZ_SHARED_LD_U16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   331*/     /*Scope*/ 28, /*->360*/
 /*   332*/      OPC_CheckPredicate, 11, // Predicate_sextload
 /*   334*/      OPC_CheckPredicate, 13, // Predicate_sextloadi16
-/*   336*/      OPC_CheckPredicate0,  // Predicate_anonymous_7409
+/*   336*/      OPC_CheckPredicate0,  // Predicate_anonymous_7416
 /*   337*/      OPC_EmitMergeInputChains1_0,
 /*   338*/      OPC_EmitInteger32, 0, 
 /*   340*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
@@ -235,7 +235,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*   348*/      OPC_EmitInteger32, 0, 
 /*   350*/      OPC_MorphNodeTo1, TARGET_VAL(CCV::SZ_SHARED_LD_S16), 0|OPFL_Chain|OPFL_MemRefs,
                     MVT::i32, 4/*#Ops*/, 1, 3, 4, 5, 
-                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7409>> - Complexity = 104
+                // Src: (ld:{ *:[i32] } GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedload>><<P:Predicate_sextload>><<P:Predicate_sextloadi16>><<P:Predicate_anonymous_7416>> - Complexity = 104
                 // Dst: (SZ_SHARED_LD_S16:{ *:[i32] } GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
 /*   360*/     0, /*End of Scope*/
 /*   361*/    /*SwitchType*/ 34, MVT::i16,// ->397
@@ -650,13 +650,13 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
                // Dst: (SZ_SHARED_ST_8 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*  1056*/    /*Scope*/ 18, /*->1075*/
 /*  1057*/     OPC_CheckPredicate, 17, // Predicate_truncstorei16
-/*  1059*/     OPC_CheckPredicate1,  // Predicate_anonymous_7412
+/*  1059*/     OPC_CheckPredicate1,  // Predicate_anonymous_7419
 /*  1060*/     OPC_EmitMergeInputChains1_0,
 /*  1061*/     OPC_EmitInteger32, 0, 
 /*  1063*/     OPC_EmitInteger32, 0, 
 /*  1065*/     OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
                    5/*#Ops*/, 1, 2, 3, 4, 5, 
-               // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7412>> - Complexity = 107
+               // Src: (st GPR:{ *:[i32] }:$v, (add:{ *:[i32] } GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri))<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7419>> - Complexity = 107
                // Dst: (SZ_SHARED_ST_16 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, GPR:{ *:[i32] }:$ri, 0:{ *:[i32] }, 0:{ *:[i32] })
 /*  1075*/    0, /*End of Scope*/
 /*  1076*/   /*Scope*/ 93, /*->1170*/
@@ -680,7 +680,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
                 // Dst: (SZ_SHARED_ST_8 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
 /*  1111*/     /*Scope*/ 26, /*->1138*/
 /*  1112*/      OPC_CheckPredicate, 17, // Predicate_truncstorei16
-/*  1114*/      OPC_CheckPredicate1,  // Predicate_anonymous_7412
+/*  1114*/      OPC_CheckPredicate1,  // Predicate_anonymous_7419
 /*  1115*/      OPC_EmitMergeInputChains1_0,
 /*  1116*/      OPC_EmitInteger32, 0, 
 /*  1118*/      OPC_EmitNode1None, TARGET_VAL(CCV::MOVI),
@@ -689,7 +689,7 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
 /*  1126*/      OPC_EmitInteger32, 0, 
 /*  1128*/      OPC_MorphNodeTo0, TARGET_VAL(CCV::SZ_SHARED_ST_16), 0|OPFL_Chain|OPFL_MemRefs,
                     5/*#Ops*/, 1, 2, 4, 5, 6, 
-                // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7412>> - Complexity = 104
+                // Src: (st GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase)<<P:Predicate_unindexedstore>><<P:Predicate_truncstore>><<P:Predicate_truncstorei16>><<P:Predicate_anonymous_7419>> - Complexity = 104
                 // Dst: (SZ_SHARED_ST_16 GPR:{ *:[i32] }:$v, GPR:{ *:[i32] }:$rbase, (MOVI:{ *:[i32] } 0:{ *:[i32] }), 0:{ *:[i32] }, 0:{ *:[i32] })
 /*  1138*/     0, /*End of Scope*/
 /*  1139*/    /*Scope*/ 29, /*->1169*/
@@ -2030,9 +2030,9 @@ bool DAGISEL_CLASS_COLONCOLON CheckNodePredicate(SDNode *Node, unsigned PredNo) 
   switch (PredNo) {
   default: llvm_unreachable("Invalid predicate in table?");
   case 0: {
-    // Predicate_anonymous_7402
-    // Predicate_anonymous_7403
     // Predicate_anonymous_7409
+    // Predicate_anonymous_7410
+    // Predicate_anonymous_7416
     // Predicate_ld_shared
     // Predicate_ld_shared_s8
     // Predicate_ld_shared_u8
@@ -2044,7 +2044,7 @@ bool DAGISEL_CLASS_COLONCOLON CheckNodePredicate(SDNode *Node, unsigned PredNo) 
 
   }
   case 1: {
-    // Predicate_anonymous_7412
+    // Predicate_anonymous_7419
     // Predicate_st_shared
     // Predicate_st_shared_8
     SDNode *N = Node;
