@@ -752,6 +752,19 @@ run_mov_width() {
     echo "  FAIL  mov-width: got '$got', want 63096 (control: '$ctl', want 305460856)"; return 1
   fi
 }
+# --- Format A' two-source integer ops at width (O-67; LI-8 (b)) -------------
+run_pred_alu_width() {
+  python3 "$AS" "$JSON" test/pred-alu-width.s "$TMP/paw.bin" >/dev/null || return 1
+  local got ctl
+  got=$("$SIM" "$TMP/paw.bin" -peek 0x90000 -peek 0x90004 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: the predicated forms read and write all 32 bits.
+  ctl=$("$SIM" "$TMP/paw.bin" -peek 0x90000 -peek 0x90004 -ccv-test-pred-alu-raw 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "122 32768" ] && [ "$ctl" = "63098 1" ]; then
+    echo "  PASS  add.p and min.s.p read sources at their width, extended to rd's, and write rd's element (O-67; control reads 32 bits)"
+  else
+    echo "  FAIL  pred-alu-width: got '$got', want '122 32768' (control '$ctl', want '63098 1')"; return 1
+  fi
+}
 # --- a chwidth from a diverged warp (O-81) ----------------------------------
 run_diverged_chwidth() {
   python3 "$AS" "$JSON" test/faults/diverged-chwidth.s "$TMP/dc.bin" >/dev/null || return 1
@@ -859,6 +872,7 @@ run_addr_narrow || fail=1
 run_sized || fail=1
 run_diverged_chwidth || fail=1
 run_mov_width || fail=1
+run_pred_alu_width || fail=1
 run_priv || fail=1
 run_load_dump || fail=1
 

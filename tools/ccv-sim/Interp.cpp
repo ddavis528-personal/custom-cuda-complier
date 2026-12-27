@@ -363,6 +363,11 @@ static bool isWidthAware(unsigned Op) {
   case CCV::SUBI: case CCV::MULI: case CCV::ANDI: case CCV::ORI:
   case CCV::XORI: case CCV::ANDNI: case CCV::SHLI: case CCV::SHRI:
   case CCV::SRAI:
+  // Format A' twins of the width-aware two-source ops above (LI-8 (b)). Their
+  // shifts and mul.hi stay out with their unpredicated forms.
+  case CCV::ADD_P: case CCV::SUB_P: case CCV::AND_P: case CCV::OR_P:
+  case CCV::XOR_P: case CCV::MIN_S_P: case CCV::MIN_U_P: case CCV::MAX_S_P:
+  case CCV::MAX_U_P:
   case CCV::LD_GLOBAL: case CCV::ST_GLOBAL:
   case CCV::LD_LOCAL: case CCV::ST_LOCAL:
   // Predicate transfers (MI-240): a predicate is 32 bits at every width
@@ -2324,12 +2329,27 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     unsigned D = regOf(MI, 0), A = regOf(MI, 2), Bx = regOf(MI, 3);
     uint32_t G = guardMask(W, uint32_t(MI.getOperand(1).getImm())) & Mask;
     R.Active = G; R.ActiveSet = true;
+    // O-67, as the unpredicated form above reads it: sources at their own
+    // width, zero- or (for a signed operation) sign-extended to the
+    // destination's, and the result written into rd's element only (LI-8 (b);
+    // isWidthAware lets narrow operands reach the forms whose base does).
+    // -ccv-test-pred-alu-raw reads and writes all 32 bits, the control.
+    uint8_t WA = W.ChWidth[A], WB = W.ChWidth[Bx], WD = W.ChWidth[D];
+    bool Signed = Base == CCV::MIN_S || Base == CCV::MAX_S ||
+                  Base == CCV::SRA || Base == CCV::MUL_HI_S;
     forEachLane([&](unsigned L) {
       // Invariant 10: a predicated write preserves the lanes the guard
       // excludes. That is what lets the masked region leave lanes 1-31 holding
       // whatever they held, to be overwritten by the broadcast.
-      if ((G >> L) & 1)
+      if (!((G >> L) & 1))
+        return;
+      if (nfp::TestPredAluRaw) {
         W.GPR[D][L] = aluRR(Base, W.GPR[A][L], W.GPR[Bx][L]);
+        return;
+      }
+      uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
+      uint32_t Y = Signed ? opndS(W.GPR[Bx][L], WB, WD) : opnd(W.GPR[Bx][L], WB, WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Base, X, Y), WD);
     });
     break;
   }
