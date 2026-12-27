@@ -174,6 +174,12 @@ UNREACHABLE = {
     **{n: ("todo", "no PTX intrinsic lowering yet; ccv-sim runs them "
                    "(test/wait.s); F-215")
        for n in "NANOWAIT MONITOR MWAIT".split()},
+    # O-105 (IS-35): mad.hi.s and mad.hi.u, rd = hi(rs0 * rs1) + rs2 at the
+    # operating width. ccv-as and ccv-sim have them (test/madhi-width.s); no
+    # pattern folds a mulhs/mulhu and its add into one yet.
+    **{n: ("todo", "no ISel pattern for mulh + add yet; ccv-sim runs them "
+                   "(test/madhi-width.s); O-105")
+       for n in "MADHI_S MADHI_U".split()},
     # Format J's second FP format code is BF16/E5M2, and the backend has no
     # bfloat type, so nothing can produce a contract-flagged bf16 multiply-add
     # for CCVCompress to fold. F-121.
