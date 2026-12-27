@@ -1,12 +1,12 @@
   gen-register-info    ok (735 lines)
-  gen-instr-info       ok (6535 lines)
-  gen-emitter          ok (3231 lines)
-  gen-disassembler     ok (1868 lines)
-  gen-asm-writer       ok (2273 lines)
+  gen-instr-info       ok (6552 lines)
+  gen-emitter          ok (3237 lines)
+  gen-disassembler     ok (1873 lines)
+  gen-asm-writer       ok (2277 lines)
   gen-dag-isel         ok (2278 lines)
   gen-callingconv      ok (92 lines)
 
-checked 460 instructions
+checked 462 instructions
 
   EXEMPT       CHWIDTH_MULTI: Format I metadata: register mask, no canonical slots
   EXEMPT       PMOV_IMM: Format I metadata: pd at [9:8], excluded by invariant 8 (v1.4)
@@ -34,8 +34,8 @@ checked 460 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
   INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
+  INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -327,7 +327,7 @@ checked 460 instructions
   dp4 against a four-MAC reference
   PASS  dp4: 32 lanes correct against a four-MAC reference (1 dp4 instruction(s) emitted)
   every instruction has a production path
-  PASS  480 instructions, all with a production path (isel 90, pass 191, mc 1, declared 198)
+  PASS  482 instructions, all with a production path (isel 90, pass 191, mc 1, declared 200)
   the production-path gate catches its own cases
   PASS  removing the bra.short pattern (with insertBranch also removed) fails the check
   PASS  removing the immediate-compare mapping fails the check
@@ -335,7 +335,7 @@ checked 460 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 236 findings and 104 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 236 findings and 105 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -354,8 +354,8 @@ checked 460 instructions
   PASS  fused-corpus sweep matches the tool
   encode -> decode round trip
 
-  CCV instructions     : 460
-  round trips          : 29440 (64 random operand sets each)
+  CCV instructions     : 462
+  round trips          : 29568 (64 random operand sets each)
   non-CCV opcodes      : 291 (LLVM pseudos and GlobalISel generics, no encoding)
   unbuildable operands : 0
   failures             : 0
@@ -425,6 +425,7 @@ checked 460 instructions
   PASS  mov across widths truncates to the element and zero-extends it (O-82; control copies 32 bits)
   PASS  add.p and min.s.p read sources at their width, extended to rd's, and write rd's element (O-67; control reads 32 bits)
   PASS  mul.hi.u and mul.hi.s.p at 16 and 8 bits return bits 2w-1:w of the product (O-104; control takes 63:32)
+  PASS  mad.hi.u at 16 bits and mad.hi.s/.u at 8 bits add rs2 to bits 2w-1:w of the product, modulo 2^w (O-105; control takes 63:32)
   PASS  interleaved per-thread memory: each lane's own bytes, one line a word, sized in its cell, decided on the lowest issuing lane; F-ADDR past L and in the run's windows (O-83)
   PASS  -load puts a file's words in memory and in the oracle's init record; -dump writes them back (control: without -load, 0)
 

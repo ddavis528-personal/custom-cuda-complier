@@ -328,9 +328,16 @@ changes.
 
 ### `mul.hi` and `mad.hi` return the w-bit high half at every width (O-104; LI-8, IS-34, AR 652)
 
-At an operating width w of 16, 8 or 4, `mul.hi.s`, `mul.hi.u` and `mad.hi` take the high half as
+At an operating width w of 16, 8 or 4, `mul.hi.s`, `mul.hi.u`, `mad.hi.s` and `mad.hi.u` (O-105) take the high half as
 bits 2w−1:w of the 2w-bit product of their w-bit sources, not bits 63:32 of a 32-bit product (§3,
 integer points). No encoding changes.
+
+### `mad.hi` is split into `mad.hi.s` and `mad.hi.u` (O-105; IS-35, CP-139, AR 653)
+
+Point 6, `mad.hi`, had no signedness and nothing implemented it. It becomes `mad.hi.s`, and the
+free point 26 becomes `mad.hi.u`: `rd = hi(rs0 × rs1) + rs2` modulo 2^w, signed or unsigned per
+suffix, at the operating width (§3, integer points). Integer points used: 27 of 32; 27–31 stay
+reserved. Encoding change: point 26 is allocated.
 
 ### Still open
 
@@ -1110,7 +1117,7 @@ point 0 against `add` at §4 point 0 was already this rule, applied unaided.
 | | | | | 22 | `unpacki` |
 
 **Arity, stated because the rule depends on it.** §4's binary points are 0–4 and 7–17.
-Unary: 18, 20–24. Ternary: 5 (`mad.lo`), 6 (`mad.hi`), 25 (`prmt`). **Point 19 `sel` is
+Unary: 18, 20–24. Ternary: 5 (`mad.lo`), 6 (`mad.hi.s`), 25 (`prmt`), 26 (`mad.hi.u`, O-105). **Point 19 `sel` is
 binary in register operands** — `rd = pq ? rs0 : rs1`, with the condition taken from the
 predicate qualifier field rather than a third register — so the rule projects it. But a
 qualifier is exactly what plain Format B lacks, so **`seli` is meaningful only in the B′
@@ -1125,11 +1132,11 @@ next wants a Format B point.
 |---|---|---|
 | Binary | 0–4, 7–17 (16) | **claimed by the rule.** 10 defined above; 6 reserved — `mul.hi.s`/`u`, `min.s`/`u`, `max.s`/`u` |
 | Unary | 18, 20–24 (6) | free for immediate-only; 3 used by the `packi` family |
-| Ternary | 5, 6, 25 (3) | free for immediate-only |
+| Ternary | 5, 6, 25, 26 (4) | free for immediate-only |
 | `sel` | 19 | B′/B″ only |
-| Unallocated in §4 | 26–31 (6) | free, but **claimed if §4 later allocates a binary operation there** |
+| Unallocated in §4 | 27–31 (5) | free, but **claimed if §4 later allocates a binary operation there** |
 
-**Genuinely free for a future immediate-only operation: 12 of 32, not 28** (1.7 said 13; the table above sums to 3 + 3 + 6) — and shrinking
+**Genuinely free for a future immediate-only operation: 12 of 32, not 28** (1.7 said 13; the table above sums to 3 + 4 + 5, as 3 + 3 + 6 did before O-105 moved point 26 from unallocated to ternary) — and shrinking
 as §4 grows.
 
 **`packi` and `unpacki` — moving between narrow and wide registers.**
@@ -2302,7 +2309,7 @@ ordering above is a constraint on the map rather than a description of it.
 
 ### Integer / bitwise / misc — points 0–31
 
-**26 of 32 used.** The numbering is the list order, and it is normative — see O-28.
+**27 of 32 used** (26 before O-105). The numbering is the list order, and it is normative — see O-28.
 
 | pt | | pt | | pt | | pt | |
 |---|---|---|---|---|---|---|---|
@@ -2311,14 +2318,19 @@ ordering above is a constraint on the map rather than a description of it.
 | 2 | `mul.lo` | 9 | `xor` | 16 | `max.s` | 23 | `clz` |
 | 3 | `mul.hi.s` | 10 | `andn` | 17 | `max.u` | 24 | `brev` |
 | 4 | `mul.hi.u` | 11 | `shl` | 18 | `mov` | 25 | `prmt` |
-| 5 | `mad.lo` | 12 | `shr` | 19 | `sel` | 26–31 | free |
-| 6 | `mad.hi` | 13 | `sra` | 20 | `abs` | | |
+| 5 | `mad.lo` | 12 | `shr` | 19 | `sel` | 26 | `mad.hi.u` |
+| 6 | `mad.hi.s` | 13 | `sra` | 20 | `abs` | 27–31 | free |
+
+**`mad.hi.s` and `mad.hi.u` — normative (O-105).** `mad.hi.s rd, rs0, rs1, rs2` (point 6) and
+`mad.hi.u` (point 26) compute `rd = hi(rs0 × rs1) + rs2`, the product's sources read signed or
+unsigned as the suffix says, the sum taken modulo 2^w. Unlike `mad.lo` they do not mix widths:
+every source and the result are at the operating width (O-67). They are PTX's `mad.hi.s32`/`.u32`.
 
 **The high half at a narrow width — normative (O-104).** At operating width w (O-67), `mul.hi.s`
 and `mul.hi.u` return bits 2w−1:w of the exact 2w-bit product of their two w-bit sources,
-read signed or unsigned as the operation says; `mad.hi` adds its w-bit third source to that
-high half, modulo 2^w. At w = 32 this is the existing definition; at 16 it is PTX's
-`mul.hi.s16`/`.u16` and `mad.hi` at 16 bits.
+read signed or unsigned as the operation says; `mad.hi.s` and `mad.hi.u` add their w-bit third
+source to that high half, modulo 2^w. At w = 32 this is the existing definition; at 16 it is
+PTX's `mul.hi.s16`/`.u16` and `mad.hi` at 16 bits.
 
 ### Floating point — points 32–47
 
@@ -3825,6 +3837,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-105 — `mad.hi` is split into `mad.hi.s` and `mad.hi.u` — decided in 1.9.** CP-139, from CP while implementing O-104: integer point 6, `mad.hi`, was allocated and O-104 defined its narrow result, but it had no signedness (`mul.hi` has `.s` and `.u` at points 3 and 4), and nothing implemented it: the compiler only named `MAD_HI = 6` and never emitted it, and ccv-as and ccv-sim had no instruction. IS put three options to AR and CP (IS-35): (A) reserve point 6 until a kernel needs it; (B) define it as unsigned; (C) split it into `.s` and `.u`, taking a free point for the second. CP-140 agreed with (A): the exports hold one `mad.hi.u` shape, the udiv-by-variable reciprocal step in 7 kernels, about 0.01% of issue groups. AR 653 supported (A): nothing emits it, it saves one add over `mul.hi` and `add`, and an unsigned form costs LANE about 16 NGD of pre-adder in E1 (LANE spec B5); (A) is reversible. IS also recommended (A). Daniel decided it in IS's session on 2026-12-27, answering IS's question: "Split into .s and .u". Adopted (§3, integer points; §3 Format B arity; §12's reserved list): point 6 is `mad.hi.s` and point 26 is `mad.hi.u`, each `rd = hi(rs0 × rs1) + rs2` at the operating width, modulo 2^w, the high half per O-104; integer points 27–31 stay reserved, and Format B's ternary set gains point 26 (its free count stays 12). Cost: LANE's pre-adder in E1 (AR 653), and CP adds both to ccv-as and ccv-sim; the compiler may use `mad.hi.u` for the reciprocal step. What lost: reserving point 6, which was free and reversible, and a single unsigned `mad.hi`, which keeps point 26 free. Encoding change: point 26 allocated, point 6 renamed.
 
 **O-104 — `mul.hi` and `mad.hi` return the w-bit high half at every width — decided in 1.9.** LI-8, from LI for the lane: O-67 says an operation works at its operating width but never said which bits are `mul.hi`'s high half at 16, 8 or 4 bits. ccv-sim widened both sources to 32 and returned product bits 63:32, so a narrow `mul.hi.u` was always 0 and a narrow `mul.hi.s` only the product's sign, a result no program can use. IS put it to AR first (IS-34); AR 652 supported bits 2w−1:w of the 2w-bit product: on paper a per-width select of the w-bit slice, about 2 NGD and under 100 cells, inside the integer multiply's E2 (17.0/20.2 against 25), which LI confirms in synthesis. Daniel decided it in IS's session on 2026-12-27, answering IS's question: "Bits 2w−1:w (Recommended)". Adopted (§3, integer points): at width w, `mul.hi.s`/`.u` return bits 2w−1:w of the exact 2w-bit product of their w-bit sources, signed or unsigned per op, and `mad.hi` adds its w-bit third source to that half modulo 2^w; this is PTX's 16-bit `mul.hi` and `mad.hi`. ccv-sim follows it (CP). What lost: bits 63:32 of a 32-bit product, which costs nothing but is useless at a narrow width. No encoding changes; the compiler emits no narrow `mul.hi` today.
 
@@ -5856,7 +5870,7 @@ raises an execute-stage fault, whatever its operand values.
 | `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load, store merge or atomic read; or core-wide, owned by no single context (§12.7) |
 
 **`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points (Format K
-29–31, §4 integer 26–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `01000`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
+29–31, §4 integer 27–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `01000`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
 has no form for); reserved field bits nonzero (Format I `[47:37]`, `bar.wait`'s `[14:15]`, and
 every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 8–15, `fence` scopes 3–7,
 the meaningless-rounding points of the conversion product); and non-canonical encodings (A′ long

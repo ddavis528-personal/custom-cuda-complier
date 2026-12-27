@@ -274,6 +274,8 @@ static const CCVOperandInfo Operands_LD_SHARED_IDX[] = {{4, false, false}, {4, f
 static const CCVOperandInfo Operands_LD_SHARED_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
 static const CCVOperandInfo Operands_LD_SHARED_W8[] = {{4, false, false}, {4, false, false}, {13, true, false}};
 static const CCVOperandInfo Operands_LG2_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
+static const CCVOperandInfo Operands_MADHI_S[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_MADHI_U[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_MADLO[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_MADLO_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_MAD_ACC[] = {{4, false, false}, {0, false, false}, {4, false, false}, {4, false, false}};
@@ -736,6 +738,8 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"LD_SHARED_W16", 3, Operands_LD_SHARED_W16, 0x0ull},
   {"LD_SHARED_W8", 3, Operands_LD_SHARED_W8, 0x0ull},
   {"LG2_F32", 4, Operands_LG2_F32, 0x7f80000ull},
+  {"MADHI_S", 4, Operands_MADHI_S, 0x0ull},
+  {"MADHI_U", 4, Operands_MADHI_U, 0x0ull},
   {"MADLO", 4, Operands_MADLO, 0x0ull},
   {"MADLO_P", 5, Operands_MADLO_P, 0x0ull},
   {"MAD_ACC", 4, Operands_MAD_ACC, 0x0ull},
@@ -930,4 +934,4 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"XOR_P", 5, Operands_XOR_P, 0x7800000ull},
   {"XOR_W16", 4, Operands_XOR_W16, 0x7800000ull},
 };
-static const unsigned CCVNumInstOperands = 460;
+static const unsigned CCVNumInstOperands = 462;

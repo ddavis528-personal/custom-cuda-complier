@@ -568,6 +568,8 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(160),	// LD_SHARED_W16
     UINT64_C(160),	// LD_SHARED_W8
     UINT64_C(1073742080),	// LG2_F32
+    UINT64_C(384),	// MADHI_S
+    UINT64_C(1664),	// MADHI_U
     UINT64_C(320),	// MADLO
     UINT64_C(324),	// MADLO_P
     UINT64_C(13),	// MAD_ACC
@@ -1232,6 +1234,8 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     case CCV::FSUB_F1_W8:
     case CCV::FSUB_W8:
     case CCV::LG2_F32:
+    case CCV::MADHI_S:
+    case CCV::MADHI_U:
     case CCV::MADLO:
     case CCV::MAX_S:
     case CCV::MAX_S_W16:
@@ -2392,6 +2396,8 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
     case CCV::FSUB_F1_W8:
     case CCV::FSUB_W8:
     case CCV::LG2_F32:
+    case CCV::MADHI_S:
+    case CCV::MADHI_U:
     case CCV::MADLO:
     case CCV::MAX_S:
     case CCV::MAX_S_W16:

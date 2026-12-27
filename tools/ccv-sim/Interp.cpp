@@ -360,6 +360,7 @@ static bool isWidthAware(unsigned Op) {
   case CCV::MIN_S: case CCV::MIN_U: case CCV::MAX_S: case CCV::MAX_U:
   case CCV::CVT_SEXT:
   case CCV::ADDI: case CCV::MUL_LO:
+  case CCV::MADHI_S: case CCV::MADHI_U:   // O-105
   case CCV::SUBI: case CCV::MULI: case CCV::ANDI: case CCV::ORI:
   case CCV::XORI: case CCV::ANDNI: case CCV::SHLI: case CCV::SHRI:
   case CCV::SRAI:
@@ -1432,6 +1433,27 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
     forEachLane([&](unsigned L) {
       W.GPR[D][L] = W.GPR[A][L] * W.GPR[B][L] + W.GPR[C][L];
+    });
+    break;
+  }
+
+  // O-105: mad.hi.s and mad.hi.u. rd = hi(rs0 * rs1) + rs2 modulo 2^w: the
+  // product's sources read signed or unsigned per suffix, every source at the
+  // destination's operating width (no mixed widths, unlike mad.lo), the high
+  // half O-104's bits 2w-1:w (aluRR's mul.hi, so -ccv-test-mulhi-wide is its
+  // control too), and the sum written into rd's element only.
+  case CCV::MADHI_S: case CCV::MADHI_U: {
+    unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
+    uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WC = W.ChWidth[C],
+            WD = W.ChWidth[D];
+    bool Signed = Op == CCV::MADHI_S;
+    unsigned HiOp = Signed ? CCV::MUL_HI_S : CCV::MUL_HI_U;
+    forEachLane([&](unsigned L) {
+      uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
+      uint32_t Y = Signed ? opndS(W.GPR[B][L], WB, WD) : opnd(W.GPR[B][L], WB, WD);
+      uint32_t Z = opnd(W.GPR[C][L], WC, WD);
+      uint32_t Hi = aluRR(HiOp, X, Y, widthBits(WD));
+      W.GPR[D][L] = writeElem(W.GPR[D][L], Hi + Z, WD);
     });
     break;
   }

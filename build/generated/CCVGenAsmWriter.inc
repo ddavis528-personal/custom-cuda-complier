@@ -183,65 +183,67 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
   /* 1992 */ "cvt.rn.fp1.s \0"
   /* 2006 */ "cvt.rp.fp1.s \0"
   /* 2020 */ "cvt.rz.fp1.s \0"
-  /* 2034 */ "mul.hi.s \0"
-  /* 2044 */ "min.s \0"
-  /* 2051 */ "cvt.u.s \0"
-  /* 2060 */ "max.s \0"
-  /* 2067 */ "abs \0"
-  /* 2072 */ "dp4.ss \0"
-  /* 2080 */ "# ret \0"
-  /* 2087 */ "setp.gt \0"
-  /* 2096 */ "bar.wait \0"
-  /* 2106 */ "bar.init \0"
-  /* 2116 */ "setp.lt \0"
-  /* 2125 */ "reconv.hint \0"
-  /* 2138 */ "cvt.sint.sint \0"
-  /* 2153 */ "ballot \0"
-  /* 2161 */ "not \0"
-  /* 2166 */ "bra.short \0"
-  /* 2177 */ "call.short \0"
-  /* 2189 */ "# broadcast \0"
-  /* 2202 */ "cvt.rm.fp0.u \0"
-  /* 2216 */ "cvt.rp.fp0.u \0"
-  /* 2230 */ "cvt.rz.fp0.u \0"
-  /* 2244 */ "cvt.rm.fp1.u \0"
-  /* 2258 */ "cvt.rn.fp1.u \0"
-  /* 2272 */ "cvt.rp.fp1.u \0"
-  /* 2286 */ "cvt.rz.fp1.u \0"
-  /* 2300 */ "setp.ge.u \0"
-  /* 2311 */ "setp.le.u \0"
-  /* 2322 */ "mul.hi.u \0"
-  /* 2332 */ "min.u \0"
-  /* 2339 */ "cvt.s.u \0"
-  /* 2348 */ "setp.gt.u \0"
-  /* 2359 */ "setp.lt.u \0"
-  /* 2370 */ "cvt.u.u \0"
-  /* 2379 */ "max.u \0"
-  /* 2386 */ "brev \0"
-  /* 2392 */ "pmov \0"
-  /* 2398 */ "# narrow \0"
-  /* 2408 */ "fmax \0"
-  /* 2414 */ "vote.any \0"
-  /* 2424 */ "packi.z \0"
-  /* 2433 */ "clz \0"
-  /* 2438 */ "# XRay Function Patchable RET.\0"
-  /* 2469 */ "# XRay Typed Event Log.\0"
-  /* 2493 */ "# XRay Custom Event Log.\0"
-  /* 2518 */ "# XRay Function Enter.\0"
-  /* 2541 */ "# XRay Tail Call Exit.\0"
-  /* 2564 */ "# XRay Function Exit.\0"
-  /* 2586 */ "# @\0"
-  /* 2590 */ "LIFETIME_END\0"
-  /* 2603 */ "PSEUDO_PROBE\0"
-  /* 2616 */ "BUNDLE\0"
-  /* 2623 */ "DBG_VALUE\0"
-  /* 2633 */ "DBG_INSTR_REF\0"
-  /* 2647 */ "DBG_PHI\0"
-  /* 2655 */ "DBG_LABEL\0"
-  /* 2665 */ "LIFETIME_START\0"
-  /* 2680 */ "DBG_VALUE_LIST\0"
-  /* 2695 */ "# FEntry call\0"
-  /* 2709 */ "exit\0"
+  /* 2034 */ "mad.hi.s \0"
+  /* 2044 */ "mul.hi.s \0"
+  /* 2054 */ "min.s \0"
+  /* 2061 */ "cvt.u.s \0"
+  /* 2070 */ "max.s \0"
+  /* 2077 */ "abs \0"
+  /* 2082 */ "dp4.ss \0"
+  /* 2090 */ "# ret \0"
+  /* 2097 */ "setp.gt \0"
+  /* 2106 */ "bar.wait \0"
+  /* 2116 */ "bar.init \0"
+  /* 2126 */ "setp.lt \0"
+  /* 2135 */ "reconv.hint \0"
+  /* 2148 */ "cvt.sint.sint \0"
+  /* 2163 */ "ballot \0"
+  /* 2171 */ "not \0"
+  /* 2176 */ "bra.short \0"
+  /* 2187 */ "call.short \0"
+  /* 2199 */ "# broadcast \0"
+  /* 2212 */ "cvt.rm.fp0.u \0"
+  /* 2226 */ "cvt.rp.fp0.u \0"
+  /* 2240 */ "cvt.rz.fp0.u \0"
+  /* 2254 */ "cvt.rm.fp1.u \0"
+  /* 2268 */ "cvt.rn.fp1.u \0"
+  /* 2282 */ "cvt.rp.fp1.u \0"
+  /* 2296 */ "cvt.rz.fp1.u \0"
+  /* 2310 */ "setp.ge.u \0"
+  /* 2321 */ "setp.le.u \0"
+  /* 2332 */ "mad.hi.u \0"
+  /* 2342 */ "mul.hi.u \0"
+  /* 2352 */ "min.u \0"
+  /* 2359 */ "cvt.s.u \0"
+  /* 2368 */ "setp.gt.u \0"
+  /* 2379 */ "setp.lt.u \0"
+  /* 2390 */ "cvt.u.u \0"
+  /* 2399 */ "max.u \0"
+  /* 2406 */ "brev \0"
+  /* 2412 */ "pmov \0"
+  /* 2418 */ "# narrow \0"
+  /* 2428 */ "fmax \0"
+  /* 2434 */ "vote.any \0"
+  /* 2444 */ "packi.z \0"
+  /* 2453 */ "clz \0"
+  /* 2458 */ "# XRay Function Patchable RET.\0"
+  /* 2489 */ "# XRay Typed Event Log.\0"
+  /* 2513 */ "# XRay Custom Event Log.\0"
+  /* 2538 */ "# XRay Function Enter.\0"
+  /* 2561 */ "# XRay Tail Call Exit.\0"
+  /* 2584 */ "# XRay Function Exit.\0"
+  /* 2606 */ "# @\0"
+  /* 2610 */ "LIFETIME_END\0"
+  /* 2623 */ "PSEUDO_PROBE\0"
+  /* 2636 */ "BUNDLE\0"
+  /* 2643 */ "DBG_VALUE\0"
+  /* 2653 */ "DBG_INSTR_REF\0"
+  /* 2667 */ "DBG_PHI\0"
+  /* 2675 */ "DBG_LABEL\0"
+  /* 2685 */ "LIFETIME_START\0"
+  /* 2700 */ "DBG_VALUE_LIST\0"
+  /* 2715 */ "# FEntry call\0"
+  /* 2729 */ "exit\0"
 };
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
@@ -261,20 +263,20 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     0U,	// IMPLICIT_DEF
     0U,	// SUBREG_TO_REG
     0U,	// COPY_TO_REGCLASS
-    2624U,	// DBG_VALUE
-    2681U,	// DBG_VALUE_LIST
-    2634U,	// DBG_INSTR_REF
-    2648U,	// DBG_PHI
-    2656U,	// DBG_LABEL
+    2644U,	// DBG_VALUE
+    2701U,	// DBG_VALUE_LIST
+    2654U,	// DBG_INSTR_REF
+    2668U,	// DBG_PHI
+    2676U,	// DBG_LABEL
     0U,	// REG_SEQUENCE
     0U,	// COPY
-    2617U,	// BUNDLE
-    2666U,	// LIFETIME_START
-    2591U,	// LIFETIME_END
-    2604U,	// PSEUDO_PROBE
+    2637U,	// BUNDLE
+    2686U,	// LIFETIME_START
+    2611U,	// LIFETIME_END
+    2624U,	// PSEUDO_PROBE
     0U,	// ARITH_FENCE
     0U,	// STACKMAP
-    2696U,	// FENTRY_CALL
+    2716U,	// FENTRY_CALL
     0U,	// PATCHPOINT
     0U,	// LOAD_STACK_GUARD
     0U,	// PREALLOCATED_SETUP
@@ -283,12 +285,12 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     0U,	// LOCAL_ESCAPE
     0U,	// FAULTING_OP
     0U,	// PATCHABLE_OP
-    2519U,	// PATCHABLE_FUNCTION_ENTER
-    2439U,	// PATCHABLE_RET
-    2565U,	// PATCHABLE_FUNCTION_EXIT
-    2542U,	// PATCHABLE_TAIL_CALL
-    2494U,	// PATCHABLE_EVENT_CALL
-    2470U,	// PATCHABLE_TYPED_EVENT_CALL
+    2539U,	// PATCHABLE_FUNCTION_ENTER
+    2459U,	// PATCHABLE_RET
+    2585U,	// PATCHABLE_FUNCTION_EXIT
+    2562U,	// PATCHABLE_TAIL_CALL
+    2514U,	// PATCHABLE_EVENT_CALL
+    2490U,	// PATCHABLE_TYPED_EVENT_CALL
     0U,	// ICALL_BRANCH_FUNNEL
     0U,	// MEMBARRIER
     0U,	// JUMP_TABLE_DEBUG_INFO
@@ -521,41 +523,41 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     0U,	// G_UBFX
     5941U,	// ADJCALLSTACKDOWN
     5977U,	// ADJCALLSTACKUP
-    39054U,	// PSEUDO_BCAST
-    72219U,	// PSEUDO_BRA_PRED
+    39064U,	// PSEUDO_BCAST
+    72239U,	// PSEUDO_BRA_PRED
     5915U,	// PSEUDO_CALL
-    109083U,	// PSEUDO_CAS_G
-    109083U,	// PSEUDO_CAS_S
+    109103U,	// PSEUDO_CAS_G
+    109103U,	// PSEUDO_CAS_S
     136509U,	// PSEUDO_LD_PRED
-    4364639U,	// PSEUDO_NARROW
-    8595995U,	// PSEUDO_PADDI
+    4364659U,	// PSEUDO_NARROW
+    8596015U,	// PSEUDO_PADDI
     4363277U,	// PSEUDO_PAND
-    240155U,	// PSEUDO_PMOV
+    240175U,	// PSEUDO_PMOV
     4363293U,	// PSEUDO_POR
     5626U,	// PSEUDO_PRIVCHECK
     6009U,	// PSEUDO_PRIVFLOOR
     4363285U,	// PSEUDO_PXOR
-    6177U,	// PSEUDO_RET
+    6187U,	// PSEUDO_RET
     272799493U,	// PSEUDO_SEL
     136520U,	// PSEUDO_ST_PRED
     4363100U,	// PSEUDO_TRUNC16
-    37918740U,	// ABS
+    37918750U,	// ABS
     4363340U,	// ADD
     4363340U,	// ADDI
     4363340U,	// ADDI48
-    147012125U,	// ADDI_P
-    16992797U,	// ADDI_PP
+    147012145U,	// ADDI_P
+    16992817U,	// ADDI_PP
     4363340U,	// ADDI_W16
-    147012125U,	// ADD_P
-    16992797U,	// ADD_PP
+    147012145U,	// ADD_P
+    16992817U,	// ADD_PP
     4363340U,	// ADD_W16
     4363604U,	// AND
     4363604U,	// ANDI
-    277021U,	// ANDI_P
+    277041U,	// ANDI_P
     4364073U,	// ANDN
     4364073U,	// ANDNI
-    309789U,	// ANDNI_P
-    277021U,	// AND_P
+    309809U,	// ANDNI_P
+    277041U,	// AND_P
     4363604U,	// AND_W16
     88217095U,	// ATOM_ADD_F_G
     88216657U,	// ATOM_ADD_F_S
@@ -577,20 +579,20 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     88216773U,	// ATOM_OR_S
     88217195U,	// ATOM_XOR_G
     88216789U,	// ATOM_XOR_S
-    342557U,	// BALLOT
-    37918779U,	// BAR_INIT
-    383517U,	// BAR_WAIT_PHASE
+    342577U,	// BALLOT
+    37918789U,	// BAR_INIT
+    383537U,	// BAR_WAIT_PHASE
     5156U,	// BRA
-    416285U,	// BRA_PRED
-    37919059U,	// BREV
+    416305U,	// BRA_PRED
+    37919079U,	// BREV
     37918493U,	// CALL
-    444957U,	// CAS_G
-    477725U,	// CAS_S
+    444977U,	// CAS_G
+    477745U,	// CAS_S
     37918181U,	// CHWIDTH_MULTI
-    37919106U,	// CLZ
+    37919126U,	// CLZ
     37917429U,	// COS_F32
     37916774U,	// CVT_D0_S0_R0
-    506397U,	// CVT_D0_S0_R0_P
+    506417U,	// CVT_D0_S0_R0_P
     37916774U,	// CVT_D0_S0_R0_W16_32
     37916774U,	// CVT_D0_S0_R0_W16_8
     37916774U,	// CVT_D0_S0_R0_W32_16
@@ -599,146 +601,146 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     37916774U,	// CVT_D0_S0_R0_W4_32
     37916774U,	// CVT_D0_S0_R0_W8_32
     37916806U,	// CVT_D0_S0_R1
-    539165U,	// CVT_D0_S0_R1_P
+    539185U,	// CVT_D0_S0_R1_P
     37916758U,	// CVT_D0_S0_R2
-    571933U,	// CVT_D0_S0_R2_P
+    571953U,	// CVT_D0_S0_R2_P
     37916790U,	// CVT_D0_S0_R3
-    604701U,	// CVT_D0_S0_R3_P
+    604721U,	// CVT_D0_S0_R3_P
     37917143U,	// CVT_D0_S1_R0
-    637469U,	// CVT_D0_S1_R0_P
+    637489U,	// CVT_D0_S1_R0_P
     37917143U,	// CVT_D0_S1_R0_W16_8
     37917143U,	// CVT_D0_S1_R0_W32_8
     37917175U,	// CVT_D0_S1_R1
-    670237U,	// CVT_D0_S1_R1_P
+    670257U,	// CVT_D0_S1_R1_P
     37917127U,	// CVT_D0_S1_R2
-    703005U,	// CVT_D0_S1_R2_P
+    703025U,	// CVT_D0_S1_R2_P
     37917159U,	// CVT_D0_S1_R3
-    735773U,	// CVT_D0_S1_R3_P
+    735793U,	// CVT_D0_S1_R3_P
     37918637U,	// CVT_D0_S2_R1
-    768541U,	// CVT_D0_S2_R1_P
+    768561U,	// CVT_D0_S2_R1_P
     37918609U,	// CVT_D0_S2_R2
-    801309U,	// CVT_D0_S2_R2_P
+    801329U,	// CVT_D0_S2_R2_P
     37918623U,	// CVT_D0_S2_R3
-    834077U,	// CVT_D0_S2_R3_P
-    37918903U,	// CVT_D0_S3_R1
-    866845U,	// CVT_D0_S3_R1_P
-    37918875U,	// CVT_D0_S3_R2
-    899613U,	// CVT_D0_S3_R2_P
-    37918889U,	// CVT_D0_S3_R3
-    932381U,	// CVT_D0_S3_R3_P
+    834097U,	// CVT_D0_S2_R3_P
+    37918913U,	// CVT_D0_S3_R1
+    866865U,	// CVT_D0_S3_R1_P
+    37918885U,	// CVT_D0_S3_R2
+    899633U,	// CVT_D0_S3_R2_P
+    37918899U,	// CVT_D0_S3_R3
+    932401U,	// CVT_D0_S3_R3_P
     37916838U,	// CVT_D1_S0_R0
-    965149U,	// CVT_D1_S0_R0_P
+    965169U,	// CVT_D1_S0_R0_P
     37916838U,	// CVT_D1_S0_R0_W8_32
     37916870U,	// CVT_D1_S0_R1
-    997917U,	// CVT_D1_S0_R1_P
+    997937U,	// CVT_D1_S0_R1_P
     37916822U,	// CVT_D1_S0_R2
-    1030685U,	// CVT_D1_S0_R2_P
+    1030705U,	// CVT_D1_S0_R2_P
     37916854U,	// CVT_D1_S0_R3
-    1063453U,	// CVT_D1_S0_R3_P
+    1063473U,	// CVT_D1_S0_R3_P
     37917207U,	// CVT_D1_S1_R0
-    1096221U,	// CVT_D1_S1_R0_P
+    1096241U,	// CVT_D1_S1_R0_P
     37917239U,	// CVT_D1_S1_R1
-    1128989U,	// CVT_D1_S1_R1_P
+    1129009U,	// CVT_D1_S1_R1_P
     37917191U,	// CVT_D1_S1_R2
-    1161757U,	// CVT_D1_S1_R2_P
+    1161777U,	// CVT_D1_S1_R2_P
     37917223U,	// CVT_D1_S1_R3
-    1194525U,	// CVT_D1_S1_R3_P
+    1194545U,	// CVT_D1_S1_R3_P
     37918665U,	// CVT_D1_S2_R0
-    1227293U,	// CVT_D1_S2_R0_P
+    1227313U,	// CVT_D1_S2_R0_P
     37918693U,	// CVT_D1_S2_R1
-    1260061U,	// CVT_D1_S2_R1_P
+    1260081U,	// CVT_D1_S2_R1_P
     37918651U,	// CVT_D1_S2_R2
-    1292829U,	// CVT_D1_S2_R2_P
+    1292849U,	// CVT_D1_S2_R2_P
     37918679U,	// CVT_D1_S2_R3
-    1325597U,	// CVT_D1_S2_R3_P
-    37918931U,	// CVT_D1_S3_R0
-    1358365U,	// CVT_D1_S3_R0_P
-    37918959U,	// CVT_D1_S3_R1
-    1391133U,	// CVT_D1_S3_R1_P
-    37918917U,	// CVT_D1_S3_R2
-    1423901U,	// CVT_D1_S3_R2_P
-    37918945U,	// CVT_D1_S3_R3
-    1456669U,	// CVT_D1_S3_R3_P
+    1325617U,	// CVT_D1_S2_R3_P
+    37918941U,	// CVT_D1_S3_R0
+    1358385U,	// CVT_D1_S3_R0_P
+    37918969U,	// CVT_D1_S3_R1
+    1391153U,	// CVT_D1_S3_R1_P
+    37918927U,	// CVT_D1_S3_R2
+    1423921U,	// CVT_D1_S3_R2_P
+    37918955U,	// CVT_D1_S3_R3
+    1456689U,	// CVT_D1_S3_R3_P
     37916900U,	// CVT_D2_S0_R0
-    1489437U,	// CVT_D2_S0_R0_P
+    1489457U,	// CVT_D2_S0_R0_P
     37916886U,	// CVT_D2_S0_R2
-    1522205U,	// CVT_D2_S0_R2_P
+    1522225U,	// CVT_D2_S0_R2_P
     37916914U,	// CVT_D2_S0_R3
-    1554973U,	// CVT_D2_S0_R3_P
+    1554993U,	// CVT_D2_S0_R3_P
     37917269U,	// CVT_D2_S1_R0
-    1587741U,	// CVT_D2_S1_R0_P
+    1587761U,	// CVT_D2_S1_R0_P
     37917297U,	// CVT_D2_S1_R1
-    1620509U,	// CVT_D2_S1_R1_P
+    1620529U,	// CVT_D2_S1_R1_P
     37917255U,	// CVT_D2_S1_R2
-    1653277U,	// CVT_D2_S1_R2_P
+    1653297U,	// CVT_D2_S1_R2_P
     37917283U,	// CVT_D2_S1_R3
-    1686045U,	// CVT_D2_S1_R3_P
-    37919012U,	// CVT_D2_S3_R0
-    1718813U,	// CVT_D2_S3_R0_P
+    1686065U,	// CVT_D2_S1_R3_P
+    37919032U,	// CVT_D2_S3_R0
+    1718833U,	// CVT_D2_S3_R0_P
     37916942U,	// CVT_D3_S0_R0
-    1751581U,	// CVT_D3_S0_R0_P
+    1751601U,	// CVT_D3_S0_R0_P
     37916928U,	// CVT_D3_S0_R2
-    1784349U,	// CVT_D3_S0_R2_P
+    1784369U,	// CVT_D3_S0_R2_P
     37916956U,	// CVT_D3_S0_R3
-    1817117U,	// CVT_D3_S0_R3_P
+    1817137U,	// CVT_D3_S0_R3_P
     37917325U,	// CVT_D3_S1_R0
-    1849885U,	// CVT_D3_S1_R0_P
+    1849905U,	// CVT_D3_S1_R0_P
     37917353U,	// CVT_D3_S1_R1
-    1882653U,	// CVT_D3_S1_R1_P
+    1882673U,	// CVT_D3_S1_R1_P
     37917311U,	// CVT_D3_S1_R2
-    1915421U,	// CVT_D3_S1_R2_P
+    1915441U,	// CVT_D3_S1_R2_P
     37917339U,	// CVT_D3_S1_R3
-    1948189U,	// CVT_D3_S1_R3_P
-    37918724U,	// CVT_D3_S2_R0
-    1980957U,	// CVT_D3_S2_R0_P
-    37919043U,	// CVT_D3_S3_R0
-    2013725U,	// CVT_D3_S3_R0_P
+    1948209U,	// CVT_D3_S1_R3_P
+    37918734U,	// CVT_D3_S2_R0
+    1980977U,	// CVT_D3_S2_R0_P
+    37919063U,	// CVT_D3_S3_R0
+    2013745U,	// CVT_D3_S3_R0_P
     37917449U,	// CVT_F32_S32
-    2046493U,	// CVT_F32_S32_P
+    2046513U,	// CVT_F32_S32_P
     37917462U,	// CVT_F32_U32
-    2079261U,	// CVT_F32_U32_P
+    2079281U,	// CVT_F32_U32_P
     37917367U,	// CVT_S32_F32
-    2112029U,	// CVT_S32_F32_P
-    37918811U,	// CVT_SEXT
+    2112049U,	// CVT_S32_F32_P
+    37918821U,	// CVT_SEXT
     37917380U,	// CVT_U32_F32
-    2144797U,	// CVT_U32_F32_P
-    37918740U,	// C_ABS
+    2144817U,	// CVT_U32_F32_P
+    37918750U,	// C_ABS
     46306380U,	// C_ADD
     46306380U,	// C_ADDI
     46306644U,	// C_AND
     46306644U,	// C_ANDI
     46307113U,	// C_ANDN
-    37918826U,	// C_BALLOT
+    37918836U,	// C_BALLOT
     5504U,	// C_BAR_ARRIVE
-    6193U,	// C_BAR_WAIT
-    6263U,	// C_BRA
-    6274U,	// C_CALL
+    6203U,	// C_BAR_WAIT
+    6273U,	// C_BRA
+    6284U,	// C_CALL
     37918163U,	// C_CHWIDTH
-    2710U,	// C_EXIT
+    2730U,	// C_EXIT
     46306379U,	// C_FADD
     46305609U,	// C_FADD_F1
     5470U,	// C_FENCE
-    46307689U,	// C_FMAX
+    46307709U,	// C_FMAX
     46307119U,	// C_FMIN
     46307107U,	// C_FMUL
     46305663U,	// C_FMUL_F1
     25302573U,	// C_LD_GLOBAL
     25302167U,	// C_LD_SHARED
-    46307341U,	// C_MAX_S
-    46307341U,	// C_MAX_SI
-    46307660U,	// C_MAX_U
-    46307325U,	// C_MIN_S
-    46307325U,	// C_MIN_SI
-    46307613U,	// C_MIN_U
-    37919066U,	// C_MOV
-    37919066U,	// C_MOVI
+    46307351U,	// C_MAX_S
+    46307351U,	// C_MAX_SI
+    46307680U,	// C_MAX_U
+    46307335U,	// C_MIN_S
+    46307335U,	// C_MIN_SI
+    46307633U,	// C_MIN_U
+    37919086U,	// C_MOV
+    37919086U,	// C_MOVI
     46307153U,	// C_MUL_LO
     37918158U,	// C_NEG
-    37918834U,	// C_NOT
+    37918844U,	// C_NOT
     46307202U,	// C_OR
     46307202U,	// C_ORI
-    6222U,	// C_RECONV
-    6179U,	// C_RET
+    6232U,	// C_RECONV
+    6189U,	// C_RET
     46307084U,	// C_SHL
     46307084U,	// C_SHLI
     46307188U,	// C_SHR
@@ -750,7 +752,7 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     46306350U,	// C_SUB
     46306350U,	// C_SUBI
     37918481U,	// C_VOTE_ALL
-    37919087U,	// C_VOTE_ANY
+    37919107U,	// C_VOTE_ANY
     46307212U,	// C_XOR
     46307212U,	// C_XORI
     272798576U,	// DP2_BF16
@@ -758,14 +760,14 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     146969651U,	// DP4_ACC
     272798518U,	// DP4_E4M3
     272798508U,	// DP4_E5M2
-    272799769U,	// DP4_SS
+    272799779U,	// DP4_SS
     37917402U,	// EX2_F32
     37916740U,	// FABS_F0
     37917085U,	// FABS_F1
     4362272U,	// FADD
     4362569U,	// FADD_F1
     4362569U,	// FADD_F1_W8
-    2177565U,	// FADD_P
+    2177585U,	// FADD_P
     4362272U,	// FADD_W8
     146968595U,	// FFMA_ACC_F0
     146968892U,	// FFMA_ACC_F1
@@ -778,20 +780,20 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4362290U,	// FMUL
     4362623U,	// FMUL_F1
     4362623U,	// FMUL_F1_W8
-    2210333U,	// FMUL_P
+    2210353U,	// FMUL_P
     4362290U,	// FMUL_W8
     37916713U,	// FNEG_F0
     37917046U,	// FNEG_F1
     4362250U,	// FSUB
     4362547U,	// FSUB_F1
     4362547U,	// FSUB_F1_W8
-    2243101U,	// FSUB_P
+    2243121U,	// FSUB_P
     4362250U,	// FSUB_W8
     136749U,	// LD_GLOBAL
     121771565U,	// LD_GLOBAL_IDX
     121771565U,	// LD_GLOBAL_IDX_W16
     121771565U,	// LD_GLOBAL_IDX_W8
-    2275869U,	// LD_GLOBAL_P
+    2275889U,	// LD_GLOBAL_P
     2299437U,	// LD_GLOBAL_SLOT
     2299437U,	// LD_GLOBAL_SLOT_W16
     2299437U,	// LD_GLOBAL_SLOT_W8
@@ -806,149 +808,151 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     136343U,	// LD_SHARED_W16
     136343U,	// LD_SHARED_W8
     37917393U,	// LG2_F32
+    272799731U,	// MADHI_S
+    272800029U,	// MADHI_U
     272799561U,	// MADLO
-    2341405U,	// MADLO_P
+    2341425U,	// MADLO_P
     146969660U,	// MAD_ACC
-    4364301U,	// MAX_S
-    2374173U,	// MAX_S_P
-    4364301U,	// MAX_S_W16
-    4364620U,	// MAX_U
-    2406941U,	// MAX_U_P
-    4364285U,	// MIN_S
-    2439709U,	// MIN_S_P
-    4364285U,	// MIN_S_W16
-    4364573U,	// MIN_U
-    2472477U,	// MIN_U_P
-    2513437U,	// MONITOR
+    4364311U,	// MAX_S
+    2374193U,	// MAX_S_P
+    4364311U,	// MAX_S_W16
+    4364640U,	// MAX_U
+    2406961U,	// MAX_U_P
+    4364295U,	// MIN_S
+    2439729U,	// MIN_S_P
+    4364295U,	// MIN_S_W16
+    4364593U,	// MIN_U
+    2472497U,	// MIN_U_P
+    2513457U,	// MONITOR
     37918196U,	// MOVI
     37917648U,	// MOVI48
-    248349U,	// MOV_P
+    248369U,	// MOV_P
     4364113U,	// MULI
-    2538013U,	// MULI_P
-    4364275U,	// MUL_HI_S
-    2570781U,	// MUL_HI_S_P
-    4364563U,	// MUL_HI_U
-    2603549U,	// MUL_HI_U_P
+    2538033U,	// MULI_P
+    4364285U,	// MUL_HI_S
+    2570801U,	// MUL_HI_S_P
+    4364583U,	// MUL_HI_U
+    2603569U,	// MUL_HI_U_P
     4364113U,	// MUL_LO
-    2644509U,	// MWAIT
-    2677277U,	// NANOWAIT
+    2644529U,	// MWAIT
+    2677297U,	// NANOWAIT
     37918158U,	// NEG
     4364162U,	// OR
     4364162U,	// ORI
-    2701853U,	// ORI_P
-    2701853U,	// OR_P
+    2701873U,	// ORI_P
+    2701873U,	// OR_P
     4364162U,	// OR_W16
     146970078U,	// PACKI
-    4364665U,	// PACKI_Z
+    4364685U,	// PACKI_Z
     4363603U,	// PAND
-    37919065U,	// PMOV
-    37919065U,	// PMOV_IMM
+    37919085U,	// PMOV
+    37919085U,	// PMOV_IMM
     37917765U,	// POPC
     4364166U,	// POR
     4364171U,	// PXOR
     37917420U,	// RCP_F32
-    2734621U,	// RCP_F32_P
+    2734641U,	// RCP_F32_P
     37917475U,	// RCP_U32
     37917438U,	// RSQRT_F32
-    2767389U,	// SEL
-    2804253U,	// SETP_EQ
-    2837021U,	// SETP_EQ_F
-    2869789U,	// SETP_EQ_F1
+    2767409U,	// SEL
+    2804273U,	// SETP_EQ
+    2837041U,	// SETP_EQ_F
+    2869809U,	// SETP_EQ_F1
     146968977U,	// SETP_EQ_F1_NP
-    2837021U,	// SETP_EQ_F_I
+    2837041U,	// SETP_EQ_F_I
     146970029U,	// SETP_EQ_F_NP
     146970029U,	// SETP_EQ_F_NPI
-    2804253U,	// SETP_EQ_I
+    2804273U,	// SETP_EQ_I
     146970475U,	// SETP_EQ_NP
     146970475U,	// SETP_EQ_NPI
-    2902557U,	// SETP_GE
-    2935325U,	// SETP_GE_F
-    2968093U,	// SETP_GE_F1
+    2902577U,	// SETP_GE
+    2935345U,	// SETP_GE_F
+    2968113U,	// SETP_GE_F1
     146968914U,	// SETP_GE_F1_NP
-    2935325U,	// SETP_GE_F_I
+    2935345U,	// SETP_GE_F_I
     146969996U,	// SETP_GE_F_NP
     146969996U,	// SETP_GE_F_NPI
-    2902557U,	// SETP_GE_I
+    2902577U,	// SETP_GE_I
     146969957U,	// SETP_GE_NP
     146969957U,	// SETP_GE_NPI
-    3000861U,	// SETP_GE_U
-    3000861U,	// SETP_GE_U_I
-    146970877U,	// SETP_GE_U_NP
-    146970877U,	// SETP_GE_U_NPI
-    3033629U,	// SETP_GT
-    3066397U,	// SETP_GT_F
-    3099165U,	// SETP_GT_F1
+    3000881U,	// SETP_GE_U
+    3000881U,	// SETP_GE_U_I
+    146970887U,	// SETP_GE_U_NP
+    146970887U,	// SETP_GE_U_NPI
+    3033649U,	// SETP_GT
+    3066417U,	// SETP_GT_F
+    3099185U,	// SETP_GT_F1
     146968998U,	// SETP_GT_F1_NP
-    3066397U,	// SETP_GT_F_I
+    3066417U,	// SETP_GT_F_I
     146970040U,	// SETP_GT_F_NP
     146970040U,	// SETP_GT_F_NPI
-    3033629U,	// SETP_GT_I
-    146970664U,	// SETP_GT_NP
-    146970664U,	// SETP_GT_NPI
-    3131933U,	// SETP_GT_U
-    3131933U,	// SETP_GT_U_I
-    146970925U,	// SETP_GT_U_NP
-    146970925U,	// SETP_GT_U_NPI
-    3164701U,	// SETP_LE
-    3197469U,	// SETP_LE_F
-    3230237U,	// SETP_LE_F1
+    3033649U,	// SETP_GT_I
+    146970674U,	// SETP_GT_NP
+    146970674U,	// SETP_GT_NPI
+    3131953U,	// SETP_GT_U
+    3131953U,	// SETP_GT_U_I
+    146970945U,	// SETP_GT_U_NP
+    146970945U,	// SETP_GT_U_NPI
+    3164721U,	// SETP_LE
+    3197489U,	// SETP_LE_F
+    3230257U,	// SETP_LE_F1
     146968926U,	// SETP_LE_F1_NP
-    3197469U,	// SETP_LE_F_I
+    3197489U,	// SETP_LE_F_I
     146970007U,	// SETP_LE_F_NP
     146970007U,	// SETP_LE_F_NPI
-    3164701U,	// SETP_LE_I
+    3164721U,	// SETP_LE_I
     146969966U,	// SETP_LE_NP
     146969966U,	// SETP_LE_NPI
-    3263005U,	// SETP_LE_U
-    3263005U,	// SETP_LE_U_I
-    146970888U,	// SETP_LE_U_NP
-    146970888U,	// SETP_LE_U_NPI
-    3295773U,	// SETP_LT
-    3328541U,	// SETP_LT_F
-    3361309U,	// SETP_LT_F1
+    3263025U,	// SETP_LE_U
+    3263025U,	// SETP_LE_U_I
+    146970898U,	// SETP_LE_U_NP
+    146970898U,	// SETP_LE_U_NPI
+    3295793U,	// SETP_LT
+    3328561U,	// SETP_LT_F
+    3361329U,	// SETP_LT_F1
     146969010U,	// SETP_LT_F1_NP
-    3328541U,	// SETP_LT_F_I
+    3328561U,	// SETP_LT_F_I
     146970051U,	// SETP_LT_F_NP
     146970051U,	// SETP_LT_F_NPI
-    3295773U,	// SETP_LT_I
-    146970693U,	// SETP_LT_NP
-    146970693U,	// SETP_LT_NPI
-    3394077U,	// SETP_LT_U
-    3394077U,	// SETP_LT_U_I
-    146970936U,	// SETP_LT_U_NP
-    146970936U,	// SETP_LT_U_NPI
-    3426845U,	// SETP_NE
-    3459613U,	// SETP_NE_F
-    3492381U,	// SETP_NE_F1
+    3295793U,	// SETP_LT_I
+    146970703U,	// SETP_LT_NP
+    146970703U,	// SETP_LT_NPI
+    3394097U,	// SETP_LT_U
+    3394097U,	// SETP_LT_U_I
+    146970956U,	// SETP_LT_U_NP
+    146970956U,	// SETP_LT_U_NPI
+    3426865U,	// SETP_NE
+    3459633U,	// SETP_NE_F
+    3492401U,	// SETP_NE_F1
     146968938U,	// SETP_NE_F1_NP
-    3459613U,	// SETP_NE_F_I
+    3459633U,	// SETP_NE_F_I
     146970018U,	// SETP_NE_F_NP
     146970018U,	// SETP_NE_F_NPI
-    3426845U,	// SETP_NE_I
+    3426865U,	// SETP_NE_I
     146969975U,	// SETP_NE_NP
     146969975U,	// SETP_NE_NPI
-    3521053U,	// SHFL_BFLY
-    3521053U,	// SHFL_BFLY_R
-    3553821U,	// SHFL_DOWN
-    3553821U,	// SHFL_DOWN_R
-    3586589U,	// SHFL_IDX
-    3586589U,	// SHFL_IDX_R
-    3619357U,	// SHFL_UP
-    3619357U,	// SHFL_UP_R
+    3521073U,	// SHFL_BFLY
+    3521073U,	// SHFL_BFLY_R
+    3553841U,	// SHFL_DOWN
+    3553841U,	// SHFL_DOWN_R
+    3586609U,	// SHFL_IDX
+    3586609U,	// SHFL_IDX_R
+    3619377U,	// SHFL_UP
+    3619377U,	// SHFL_UP_R
     4364044U,	// SHL
     4364044U,	// SHLI
-    3652125U,	// SHLI_P
-    3652125U,	// SHL_P
+    3652145U,	// SHLI_P
+    3652145U,	// SHL_P
     4364148U,	// SHR
     4364148U,	// SHRI
-    3684893U,	// SHRI_P
-    3684893U,	// SHR_P
+    3684913U,	// SHRI_P
+    3684913U,	// SHR_P
     37917411U,	// SIN_F32
     37917439U,	// SQRT_F32
     4363305U,	// SRA
     4363305U,	// SRAI
-    3717661U,	// SRAI_P
-    3717661U,	// SRA_P
+    3717681U,	// SRAI_P
+    3717681U,	// SRA_P
     37918041U,	// SRD
     136866U,	// ST_GLOBAL
     121771682U,	// ST_GLOBAL_IDX
@@ -969,8 +973,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     136460U,	// ST_SHARED_W8
     4363310U,	// SUB
     4363310U,	// SUBI
-    3750429U,	// SUBI_P
-    3750429U,	// SUB_P
+    3750449U,	// SUBI_P
+    3750449U,	// SUB_P
     4363310U,	// SUB_W16
     121770889U,	// SZ_GLOBAL_LD_S16
     121770889U,	// SZ_GLOBAL_LD_S16_W16
@@ -990,14 +994,14 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     121770993U,	// SZ_SHARED_LD_U8
     121770816U,	// SZ_SHARED_ST_16
     121770934U,	// SZ_SHARED_ST_8
-    3783197U,	// UNBALLOT
+    3783217U,	// UNBALLOT
     4363740U,	// UNPACKI
-    3815965U,	// VOTE_ALL
-    3848733U,	// VOTE_ANY
+    3815985U,	// VOTE_ALL
+    3848753U,	// VOTE_ANY
     4364172U,	// XOR
     4364172U,	// XORI
-    3881501U,	// XORI_P
-    3881501U,	// XOR_P
+    3881521U,	// XORI_P
+    3881521U,	// XOR_P
     4364172U,	// XOR_W16
   };
 

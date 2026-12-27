@@ -778,6 +778,19 @@ run_mulhi_width() {
     echo "  FAIL  mulhi-width: got '$got', want '65534 254' (control '$ctl', want '0 255')"; return 1
   fi
 }
+# --- mad.hi.s and mad.hi.u at narrow widths (O-105) ------------------------
+run_madhi_width() {
+  python3 "$AS" "$JSON" test/madhi-width.s "$TMP/mdh.bin" >/dev/null || return 1
+  local got ctl
+  got=$("$SIM" "$TMP/mdh.bin" -peek 0x90000 -peek 0x90004 -peek 0x90008 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: the high half taken as bits 63:32, as before O-104.
+  ctl=$("$SIM" "$TMP/mdh.bin" -peek 0x90000 -peek 0x90004 -peek 0x90008 -ccv-test-mulhi-wide 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "3 5 8" ] && [ "$ctl" = "5 6 7" ]; then
+    echo "  PASS  mad.hi.u at 16 bits and mad.hi.s/.u at 8 bits add rs2 to bits 2w-1:w of the product, modulo 2^w (O-105; control takes 63:32)"
+  else
+    echo "  FAIL  madhi-width: got '$got', want '3 5 8' (control '$ctl', want '5 6 7')"; return 1
+  fi
+}
 # --- a chwidth from a diverged warp (O-81) ----------------------------------
 run_diverged_chwidth() {
   python3 "$AS" "$JSON" test/faults/diverged-chwidth.s "$TMP/dc.bin" >/dev/null || return 1
@@ -887,6 +900,7 @@ run_diverged_chwidth || fail=1
 run_mov_width || fail=1
 run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
+run_madhi_width || fail=1
 run_priv || fail=1
 run_load_dump || fail=1
 
