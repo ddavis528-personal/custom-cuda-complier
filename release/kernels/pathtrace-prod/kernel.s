@@ -24,7 +24,7 @@
         ST_LOCAL         R2, 224   # 0x004c
         ST_LOCAL         R4, 188   # 0x0050
         ST_LOCAL         R3, 208   # 0x0054
-        BRA_PRED         0, L38d2   # 0x0058
+        BRA_PRED         0, L385e   # 0x0058
         SRAI_P           R0, 3, R3, 31   # 0x005c
         SHRI_P           R0, 3, R0, 30   # 0x0060
         ADD_P            R0, 3, R3, R0, R0   # 0x0064
@@ -40,7 +40,7 @@
         SRAI             R7, R2, 5   # 0x0086
         ST_LOCAL         R0, 184   # 0x008a
         SETP_LE_NP       P0, R0, R0, R7   # 0x008e
-        BRA_PRED         0, L38d2   # 0x0092
+        BRA_PRED         0, L385e   # 0x0092
         LD_LOCAL         R0, 196   # 0x0096
         SRAI             R0, R0, 5   # 0x009a
         ST_LOCAL         R0, 192   # 0x009e
@@ -55,158 +55,157 @@
         SHRI             R0, R0, 3   # 0x00c2
         C_ANDI           R0, 3   # 0x00c6
         ST_LOCAL         R0, 204   # 0x00c8
-        MOVI48           R13, 1266679808   # 0x00cc
-        MOVI48           R10, 8388608   # 0x00d2
-        MOVI             R8, 1   # 0x00d8
-        MOVI             R0, 0   # 0x00dc
-        ST_LOCAL         R0, 84   # 0x00e0
-L00e4:  LD_LOCAL         R5, 180   # 0x00e4
-        SRAI             R0, R5, 31   # 0x00e8
-        XOR              R1, R5, R0, R0   # 0x00ec
-        SUB              R0, R1, R0, R0   # 0x00f0
-        SRAI             R1, R7, 31   # 0x00f4
-        XOR              R2, R7, R1, R0   # 0x00f8
-        C_SUB            R2, R1   # 0x00fc
-        RCP_U32          R1, R0, R0, R0   # 0x00fe
-        MUL_LO           R3, R1, R0, R0   # 0x0102
-        C_NEG            R3, R3   # 0x0106
-        MUL_HI_U         R3, R1, R3, R0   # 0x0108
-        C_ADD            R1, R3   # 0x010c
-        MUL_HI_U         R1, R2, R1, R0   # 0x010e
-        MUL_LO           R3, R1, R0, R0   # 0x0112
-        C_SUB            R2, R3   # 0x0116
-        SETP_LE_U_NP     P0, R0, R0, R2   # 0x0118
-        ADDI             R3, R1, 1   # 0x011c
-        MOV_P            R1, 0, R3, R0, R0   # 0x0120
-        SUB              R3, R2, R0, R0   # 0x0124
-        MOV_P            R2, 0, R3, R0, R0   # 0x0128
-        SETP_LE_U_NP     P0, R0, R0, R2   # 0x012c
-        ADDI             R0, R1, 1   # 0x0130
-        MOV_P            R1, 0, R0, R0, R0   # 0x0134
-        XOR              R0, R7, R5, R0   # 0x0138
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x013c
-        C_NEG            R0, R1   # 0x0140
-        MOV_P            R1, 0, R0, R0, R0   # 0x0142
-        LD_LOCAL         R2, 164   # 0x0146
-        FABS_F0          R0, R2, R0, R0   # 0x014a
-        C_FMUL           R0, R13   # 0x014e
-        MOVI48           R3, 2147483647   # 0x0150
-        C_AND            R3, R2   # 0x0156
-        ST_LOCAL         R3, 12   # 0x0158
-        SETP_LT_U_NP     P0, R0, R3, R10   # 0x015c
-        ST_PRED_LOCAL    1, 228   # 0x0160
-        SEL              R2, 0, R0, R3, R0   # 0x0164
-        ST_LOCAL         R2, 32   # 0x0168
-        MOVI48           R0, 8388607   # 0x016c
-        C_AND            R0, R2   # 0x0172
-        MOVI48           R3, 1065353216   # 0x0174
-        OR               R14, R0, R3, R0   # 0x017a
-        RCP_F32          R0, R14, R0, R0   # 0x017e
-        FNEG_F0          R6, R14, R0, R0   # 0x0182
-        FFMA_F0          R2, R6, R0, R3   # 0x0186
-        FFMA_ACC_F0      R0, R0, R2   # 0x018a
-        FFMA_F0          R2, R6, R0, R3   # 0x018c
-        MOVI48           R12, 1065353216   # 0x0190
-        FFMA_ACC_F0      R0, R0, R2   # 0x0196
-        SHLI             R2, R1, 2   # 0x0198
-        LD_LOCAL         R3, 204   # 0x019c
-        C_OR             R2, R3   # 0x01a0
-        C_MUL_LO         R1, R5   # 0x01a2
-        ST_LOCAL         R7, 172   # 0x01a4
-        SUB              R1, R7, R1, R0   # 0x01a8
-        C_SHLI           R1, 3   # 0x01ac
-        LD_LOCAL         R3, 200   # 0x01ae
-        C_OR             R3, R1   # 0x01b2
-        MADLO            R4, R2, R4, R3   # 0x01b4
-        MOVI             R1, 9781   # 0x01b8
-        ST_LOCAL         R4, 176   # 0x01bc
-        C_MUL_LO         R1, R4   # 0x01c0
-        C_ADDI           R1, 1   # 0x01c2
-        SHRI             R4, R1, 16   # 0x01c4
-        C_XOR            R1, R4   # 0x01c8
-        XORI             R1, R1, 61   # 0x01ca
-        MULI             R1, R1, 9   # 0x01ce
-        SHRI             R4, R1, 4   # 0x01d2
-        C_XOR            R1, R4   # 0x01d6
-        MOVI48           R4, 668265261   # 0x01d8
-        C_MUL_LO         R1, R4   # 0x01de
-        SHRI             R4, R1, 15   # 0x01e0
-        C_XOR            R1, R4   # 0x01e4
-        SETP_LT_U_NP     P0, R0, R8, R1   # 0x01e6
-        SEL              R1, 0, R1, R8, R0   # 0x01ea
-        SHLI             R4, R1, 13   # 0x01ee
-        C_XOR            R1, R4   # 0x01f2
-        SHRI             R4, R1, 17   # 0x01f4
-        C_XOR            R1, R4   # 0x01f8
-        SHLI             R4, R1, 5   # 0x01fa
-        XOR              R9, R4, R1, R0   # 0x01fe
-        SHLI             R1, R9, 13   # 0x0202
-        C_XOR            R1, R9   # 0x0206
-        SHRI             R4, R1, 17   # 0x0208
-        C_XOR            R1, R4   # 0x020c
-        SHLI             R4, R1, 5   # 0x020e
-        C_XOR            R4, R1   # 0x0212
-        CVT_F32_S32      R1, R2, R0, R0   # 0x0214
-        ST_LOCAL         R4, 160   # 0x0218
-        SHRI             R2, R4, 8   # 0x021c
-        CVT_F32_U32      R7, R2, R0, R0   # 0x0220
-        MOVI48           R2, 864026624   # 0x0224
-        C_FMUL           R7, R2   # 0x022a
-        C_FADD           R7, R1   # 0x022c
-        FABS_F0          R1, R7, R0, R0   # 0x022e
-        C_FMUL           R1, R13   # 0x0232
-        MOVI48           R10, 2147483647   # 0x0234
-        AND              R4, R7, R10, R0   # 0x023a
-        ST_LOCAL         R4, 20   # 0x023e
-        MOVI48           R8, 8388608   # 0x0242
-        SETP_LT_U_NP     P0, R0, R4, R8   # 0x0248
-        ST_PRED_LOCAL    1, 240   # 0x024c
-        SEL              R1, 0, R1, R4, R0   # 0x0250
-        ST_LOCAL         R1, 44   # 0x0254
-        MOVI48           R4, 8388607   # 0x0258
-        C_AND            R1, R4   # 0x025e
-        C_OR             R12, R1   # 0x0260
-        FMUL             R1, R12, R0, R0   # 0x0262
-        FFMA_F0          R2, R6, R1, R12   # 0x0266
-        FFMA_F0          R5, R2, R0, R1   # 0x026a
-        LD_LOCAL         R1, 168   # 0x026e
-        FABS_F0          R0, R1, R0, R0   # 0x0272
-        C_FMUL           R0, R13   # 0x0276
-        C_AND            R1, R10   # 0x0278
-        ST_LOCAL         R1, 16   # 0x027a
-        SETP_LT_U_NP     P0, R0, R1, R8   # 0x027e
-        ST_PRED_LOCAL    1, 232   # 0x0282
-        SEL              R0, 0, R0, R1, R0   # 0x0286
-        ST_LOCAL         R0, 36   # 0x028a
-        C_AND            R0, R4   # 0x028e
-        MOVI48           R1, 1065353216   # 0x0290
-        OR               R2, R0, R1, R0   # 0x0296
-        RCP_F32          R0, R2, R0, R0   # 0x029a
-        FNEG_F0          R8, R2, R0, R0   # 0x029e
-        FFMA_F0          R4, R8, R0, R1   # 0x02a2
-        FFMA_ACC_F0      R0, R0, R4   # 0x02a6
-        FFMA_F0          R4, R8, R0, R1   # 0x02a8
-        MOVI48           R11, 1065353216   # 0x02ac
-        FFMA_ACC_F0      R0, R0, R4   # 0x02b2
-        C_SHRI           R9, 8   # 0x02b4
-        CVT_F32_U32      R4, R9, R0, R0   # 0x02b6
-        MOVI48           R1, 864026624   # 0x02ba
-        C_FMUL           R4, R1   # 0x02c0
-        CVT_F32_S32      R1, R3, R0, R0   # 0x02c2
-        C_FADD           R1, R4   # 0x02c6
-        ST_LOCAL         R1, 28   # 0x02c8
-        FABS_F0          R3, R1, R0, R0   # 0x02cc
-        C_FMUL           R3, R13   # 0x02d0
-        C_AND            R1, R10   # 0x02d2
+        MOVI48           R14, 1266679808   # 0x00cc
+        MOVI48           R11, 2147483647   # 0x00d2
+        MOVI48           R13, 8388608   # 0x00d8
+        MOVI             R8, 1   # 0x00de
+        MOVI             R0, 0   # 0x00e2
+        ST_LOCAL         R0, 84   # 0x00e6
+L00ea:  LD_LOCAL         R5, 180   # 0x00ea
+        SRAI             R0, R5, 31   # 0x00ee
+        XOR              R1, R5, R0, R0   # 0x00f2
+        SUB              R0, R1, R0, R0   # 0x00f6
+        SRAI             R1, R7, 31   # 0x00fa
+        XOR              R2, R7, R1, R0   # 0x00fe
+        C_SUB            R2, R1   # 0x0102
+        RCP_U32          R1, R0, R0, R0   # 0x0104
+        MUL_LO           R3, R1, R0, R0   # 0x0108
+        C_NEG            R3, R3   # 0x010c
+        MUL_HI_U         R3, R1, R3, R0   # 0x010e
+        C_ADD            R1, R3   # 0x0112
+        MUL_HI_U         R1, R2, R1, R0   # 0x0114
+        MUL_LO           R3, R1, R0, R0   # 0x0118
+        C_SUB            R2, R3   # 0x011c
+        SETP_LE_U_NP     P0, R0, R0, R2   # 0x011e
+        ADDI             R3, R1, 1   # 0x0122
+        MOV_P            R1, 0, R3, R0, R0   # 0x0126
+        SUB              R3, R2, R0, R0   # 0x012a
+        MOV_P            R2, 0, R3, R0, R0   # 0x012e
+        SETP_LE_U_NP     P0, R0, R0, R2   # 0x0132
+        ADDI             R0, R1, 1   # 0x0136
+        MOV_P            R1, 0, R0, R0, R0   # 0x013a
+        XOR              R0, R7, R5, R0   # 0x013e
+        SETP_LT_NPI      P0, R0, R0, 0   # 0x0142
+        C_NEG            R0, R1   # 0x0146
+        MOV_P            R1, 0, R0, R0, R0   # 0x0148
+        LD_LOCAL         R2, 164   # 0x014c
+        FABS_F0          R0, R2, R0, R0   # 0x0150
+        C_FMUL           R0, R14   # 0x0154
+        AND              R3, R2, R11, R0   # 0x0156
+        ST_LOCAL         R3, 12   # 0x015a
+        SETP_LT_U_NP     P0, R0, R3, R13   # 0x015e
+        ST_PRED_LOCAL    1, 228   # 0x0162
+        SEL              R2, 0, R0, R3, R0   # 0x0166
+        ST_LOCAL         R2, 32   # 0x016a
+        MOVI48           R0, 8388607   # 0x016e
+        C_AND            R0, R2   # 0x0174
+        MOVI48           R3, 1065353216   # 0x0176
+        OR               R14, R0, R3, R0   # 0x017c
+        RCP_F32          R0, R14, R0, R0   # 0x0180
+        FNEG_F0          R6, R14, R0, R0   # 0x0184
+        FFMA_F0          R2, R6, R0, R3   # 0x0188
+        FFMA_ACC_F0      R0, R0, R2   # 0x018c
+        FFMA_F0          R2, R6, R0, R3   # 0x018e
+        MOVI48           R12, 1065353216   # 0x0192
+        FFMA_ACC_F0      R0, R0, R2   # 0x0198
+        SHLI             R2, R1, 2   # 0x019a
+        LD_LOCAL         R3, 204   # 0x019e
+        C_OR             R2, R3   # 0x01a2
+        C_MUL_LO         R1, R5   # 0x01a4
+        ST_LOCAL         R7, 172   # 0x01a6
+        SUB              R1, R7, R1, R0   # 0x01aa
+        C_SHLI           R1, 3   # 0x01ae
+        LD_LOCAL         R3, 200   # 0x01b0
+        C_OR             R3, R1   # 0x01b4
+        MADLO            R4, R2, R4, R3   # 0x01b6
+        MOVI             R1, 9781   # 0x01ba
+        ST_LOCAL         R4, 176   # 0x01be
+        C_MUL_LO         R1, R4   # 0x01c2
+        C_ADDI           R1, 1   # 0x01c4
+        SHRI             R4, R1, 16   # 0x01c6
+        C_XOR            R1, R4   # 0x01ca
+        XORI             R1, R1, 61   # 0x01cc
+        MULI             R1, R1, 9   # 0x01d0
+        SHRI             R4, R1, 4   # 0x01d4
+        C_XOR            R1, R4   # 0x01d8
+        MOVI48           R4, 668265261   # 0x01da
+        C_MUL_LO         R1, R4   # 0x01e0
+        SHRI             R4, R1, 15   # 0x01e2
+        C_XOR            R1, R4   # 0x01e6
+        SETP_LT_U_NP     P0, R0, R8, R1   # 0x01e8
+        SEL              R1, 0, R1, R8, R0   # 0x01ec
+        SHLI             R4, R1, 13   # 0x01f0
+        C_XOR            R1, R4   # 0x01f4
+        SHRI             R4, R1, 17   # 0x01f6
+        C_XOR            R1, R4   # 0x01fa
+        SHLI             R4, R1, 5   # 0x01fc
+        XOR              R9, R4, R1, R0   # 0x0200
+        SHLI             R1, R9, 13   # 0x0204
+        C_XOR            R1, R9   # 0x0208
+        SHRI             R4, R1, 17   # 0x020a
+        C_XOR            R1, R4   # 0x020e
+        SHLI             R4, R1, 5   # 0x0210
+        C_XOR            R4, R1   # 0x0214
+        CVT_F32_S32      R1, R2, R0, R0   # 0x0216
+        ST_LOCAL         R4, 160   # 0x021a
+        SHRI             R2, R4, 8   # 0x021e
+        CVT_F32_U32      R7, R2, R0, R0   # 0x0222
+        MOVI48           R10, 864026624   # 0x0226
+        C_FMUL           R7, R10   # 0x022c
+        C_FADD           R7, R1   # 0x022e
+        FABS_F0          R1, R7, R0, R0   # 0x0230
+        MOVI48           R2, 1266679808   # 0x0234
+        C_FMUL           R1, R2   # 0x023a
+        AND              R4, R7, R11, R0   # 0x023c
+        ST_LOCAL         R4, 20   # 0x0240
+        SETP_LT_U_NP     P0, R0, R4, R13   # 0x0244
+        ST_PRED_LOCAL    1, 240   # 0x0248
+        SEL              R1, 0, R1, R4, R0   # 0x024c
+        ST_LOCAL         R1, 44   # 0x0250
+        MOVI48           R4, 8388607   # 0x0254
+        C_AND            R1, R4   # 0x025a
+        C_OR             R12, R1   # 0x025c
+        FMUL             R1, R12, R0, R0   # 0x025e
+        FFMA_F0          R2, R6, R1, R12   # 0x0262
+        FFMA_F0          R5, R2, R0, R1   # 0x0266
+        LD_LOCAL         R2, 168   # 0x026a
+        FABS_F0          R0, R2, R0, R0   # 0x026e
+        MOVI48           R1, 1266679808   # 0x0272
+        C_FMUL           R0, R1   # 0x0278
+        AND              R1, R2, R11, R0   # 0x027a
+        ST_LOCAL         R1, 16   # 0x027e
+        SETP_LT_U_NP     P0, R0, R1, R13   # 0x0282
+        ST_PRED_LOCAL    1, 232   # 0x0286
+        SEL              R0, 0, R0, R1, R0   # 0x028a
+        ST_LOCAL         R0, 36   # 0x028e
+        C_AND            R0, R4   # 0x0292
+        MOVI48           R1, 1065353216   # 0x0294
+        OR               R2, R0, R1, R0   # 0x029a
+        RCP_F32          R0, R2, R0, R0   # 0x029e
+        FNEG_F0          R8, R2, R0, R0   # 0x02a2
+        FFMA_F0          R4, R8, R0, R1   # 0x02a6
+        FFMA_ACC_F0      R0, R0, R4   # 0x02aa
+        FFMA_F0          R4, R8, R0, R1   # 0x02ac
+        FFMA_ACC_F0      R0, R0, R4   # 0x02b0
+        C_SHRI           R9, 8   # 0x02b2
+        CVT_F32_U32      R4, R9, R0, R0   # 0x02b4
+        C_FMUL           R4, R10   # 0x02b8
+        CVT_F32_S32      R9, R3, R0, R0   # 0x02ba
+        C_FADD           R9, R4   # 0x02be
+        ST_LOCAL         R9, 28   # 0x02c0
+        FABS_F0          R3, R9, R0, R0   # 0x02c4
+        MOVI48           R1, 1266679808   # 0x02c8
+        C_FMUL           R3, R1   # 0x02ce
+        AND              R1, R9, R11, R0   # 0x02d0
         ST_LOCAL         R1, 24   # 0x02d4
-        MOVI48           R4, 8388608   # 0x02d8
-        SETP_LT_U_NP     P0, R0, R1, R4   # 0x02de
-        ST_PRED_LOCAL    1, 236   # 0x02e2
-        SEL              R1, 0, R3, R1, R0   # 0x02e6
-        ST_LOCAL         R1, 40   # 0x02ea
-        MOVI48           R3, 8388607   # 0x02ee
-        C_AND            R3, R1   # 0x02f4
-        OR               R10, R3, R11, R0   # 0x02f6
+        SETP_LT_U_NP     P0, R0, R1, R13   # 0x02d8
+        ST_PRED_LOCAL    1, 236   # 0x02dc
+        SEL              R1, 0, R3, R1, R0   # 0x02e0
+        ST_LOCAL         R1, 40   # 0x02e4
+        MOVI48           R3, 8388607   # 0x02e8
+        C_AND            R3, R1   # 0x02ee
+        MOVI48           R1, 1065353216   # 0x02f0
+        OR               R10, R3, R1, R0   # 0x02f6
         FMUL             R3, R10, R0, R0   # 0x02fa
         FFMA_F0          R4, R8, R3, R10   # 0x02fe
         FFMA_F0          R0, R4, R0, R3   # 0x0302
@@ -262,7307 +261,7272 @@ L00e4:  LD_LOCAL         R5, 180   # 0x00e4
         MOVI             R0, 0   # 0x03c4
         SETP_LT_F_NP     P0, R0, R0, R4   # 0x03c8
         MOV_P            R2, 0, R13, R0, R0   # 0x03cc
-        MOVI48           R13, 1266679808   # 0x03d0
-        MOVI             R0, 0   # 0x03d6
-        SETP_LT_F_NP     P0, R0, R0, R3   # 0x03da
-        MOV_P            R14, 0, R5, R0, R0   # 0x03de
-        LD_LOCAL         R0, 32   # 0x03e2
-        SHRI             R0, R0, 23   # 0x03e6
-        MOVI             R1, 0   # 0x03ea
-        MOVI             R9, 24   # 0x03ee
-        LD_PRED_LOCAL    1, 228   # 0x03f2
-        SEL              R1, 0, R9, R1, R0   # 0x03f6
-        SUB              R0, R1, R0, R0   # 0x03fa
-        LD_LOCAL         R1, 44   # 0x03fe
-        SHRI             R1, R1, 23   # 0x0402
-        MOVI             R3, 0   # 0x0406
-        LD_PRED_LOCAL    1, 240   # 0x040a
-        SEL              R3, 0, R9, R3, R0   # 0x040e
-        C_SUB            R1, R3   # 0x0412
-        C_ADD            R0, R1   # 0x0414
-        SHRI             R1, R2, 23   # 0x0416
-        C_ADD            R0, R1   # 0x041a
-        FFMA_F0          R1, R6, R2, R12   # 0x041c
-        MOVI             R5, 1   # 0x0420
-        SUB              R3, R5, R0, R0   # 0x0424
-        SETP_LT_NP       P0, R0, R9, R3   # 0x0428
-        ST_PRED_LOCAL    1, 228   # 0x042c
-        MOV_P            R3, 0, R9, R0, R0   # 0x0430
-        ADDI             R4, R3, -1   # 0x0434
-        SHL              R4, R5, R4, R0   # 0x0438
-        C_SHL            R5, R3   # 0x043c
-        ADDI             R5, R5, -1   # 0x043e
-        MOVI48           R6, 8388607   # 0x0442
-        C_AND            R2, R6   # 0x0448
-        MOVI48           R6, 8388608   # 0x044a
-        C_OR             R6, R2   # 0x0450
-        C_AND            R5, R6   # 0x0452
-        SETP_LT_U_NP     P0, R0, R4, R5   # 0x0454
-        ST_PRED_LOCAL    1, 240   # 0x0458
-        MOVI48           R11, 8388608   # 0x045c
-        SETP_EQ_NP       P2, R0, R5, R4   # 0x0462
-        C_SHR            R6, R3   # 0x0466
-        ANDI             R3, R6, 1   # 0x0468
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x046c
-        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x0470
-        PAND             P0, 1, 0   # 0x0474
-        MOVI             R3, 0   # 0x0476
-        SETP_LT_F_NP     P1, R0, R3, R1   # 0x047a
-        POR              P0, 1, 0   # 0x047e
-        PAND             P0, 2, 0   # 0x0480
-        ADDI             R12, R0, -127   # 0x0482
-        SHLI             R0, R12, 23   # 0x0486
-        C_OR             R0, R2   # 0x048a
-        LD_PRED_LOCAL    2, 236   # 0x048c
-        POR              P0, 1, 0   # 0x0490
-        ADDI_P           R6, 0, R6, 1   # 0x0492
-        MOVI             R1, 0   # 0x0496
-        LD_PRED_LOCAL    1, 228   # 0x049a
-        MOV_P            R6, 0, R1, R0, R0   # 0x049e
-        MOVI48           R9, 1065353216   # 0x04a2
-        C_ADD            R0, R9   # 0x04a8
-        MOVI48           R1, 4294967169   # 0x04aa
-        SETP_LT_NP       P0, R0, R1, R12   # 0x04b0
-        MOV_P            R6, 0, R0, R0, R0   # 0x04b4
-        LD_LOCAL         R0, 36   # 0x04b8
-        SHRI             R0, R0, 23   # 0x04bc
-        MOVI             R1, 0   # 0x04c0
-        MOVI             R4, 24   # 0x04c4
-        LD_PRED_LOCAL    1, 232   # 0x04c8
-        SEL              R1, 0, R4, R1, R0   # 0x04cc
-        SUB              R0, R1, R0, R0   # 0x04d0
-        LD_LOCAL         R1, 40   # 0x04d4
-        SHRI             R1, R1, 23   # 0x04d8
-        MOVI             R2, 0   # 0x04dc
-        LD_PRED_LOCAL    1, 236   # 0x04e0
-        SEL              R2, 0, R4, R2, R0   # 0x04e4
-        C_SUB            R1, R2   # 0x04e8
-        C_ADD            R0, R1   # 0x04ea
-        SHRI             R1, R14, 23   # 0x04ec
-        C_ADD            R1, R0   # 0x04f0
-        FFMA_F0          R2, R8, R14, R10   # 0x04f2
-        MOVI             R5, 1   # 0x04f6
-        SUB              R0, R5, R1, R0   # 0x04fa
-        SETP_LT_NP       P0, R0, R4, R0   # 0x04fe
-        ST_PRED_LOCAL    1, 228   # 0x0502
-        MOV_P            R0, 0, R4, R0, R0   # 0x0506
-        ADDI             R3, R0, -1   # 0x050a
-        SHL              R3, R5, R3, R0   # 0x050e
-        SHL              R4, R5, R0, R0   # 0x0512
-        ADDI             R4, R4, -1   # 0x0516
-        MOVI48           R5, 8388607   # 0x051a
-        C_AND            R5, R14   # 0x0520
-        OR               R8, R5, R11, R0   # 0x0522
-        C_AND            R4, R8   # 0x0526
-        SETP_LT_U_NP     P0, R0, R3, R4   # 0x0528
-        ST_PRED_LOCAL    1, 232   # 0x052c
-        MOVI48           R10, 2147483647   # 0x0530
-        SETP_EQ_NP       P2, R0, R4, R3   # 0x0536
-        SHR              R0, R8, R0, R0   # 0x053a
-        ANDI             R3, R0, 1   # 0x053e
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x0542
-        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x0546
-        PAND             P0, 1, 0   # 0x054a
-        MOVI             R3, 0   # 0x054c
-        SETP_LT_F_NP     P1, R0, R3, R2   # 0x0550
-        POR              P0, 1, 0   # 0x0554
-        PAND             P0, 2, 0   # 0x0556
-        ADDI             R1, R1, -127   # 0x0558
-        SHLI             R2, R1, 23   # 0x055c
-        C_OR             R2, R5   # 0x0560
-        LD_PRED_LOCAL    2, 228   # 0x0562
-        POR              P0, 1, 0   # 0x0566
-        ADDI_P           R0, 0, R0, 1   # 0x0568
-        LD_PRED_LOCAL    1, 228   # 0x056c
-        MOV_P            R0, 0, R3, R0, R0   # 0x0570
-        C_ADD            R2, R9   # 0x0574
-        MOVI48           R3, 4294967169   # 0x0576
-        SETP_LT_NP       P0, R0, R3, R1   # 0x057c
-        MOV_P            R0, 0, R2, R0, R0   # 0x0580
-        LD_LOCAL         R2, 164   # 0x0584
-        C_XOR            R2, R7   # 0x0588
-        MOVI             R3, 127   # 0x058a
-        SETP_LT_NP       P0, R0, R3, R12   # 0x058e
-        MOVI             R7, 127   # 0x0592
-        MOVI             R12, 0   # 0x0596
-        MOVI48           R14, 2139095040   # 0x059a
-        MOV_P            R6, 0, R14, R0, R0   # 0x05a0
-        LD_LOCAL         R5, 12   # 0x05a4
-        SETP_EQ_NP       P0, R0, R5, R14   # 0x05a8
-        MOV_P            R6, 0, R12, R0, R0   # 0x05ac
-        LD_LOCAL         R4, 20   # 0x05b0
-        SETP_EQ_NPI      P1, R0, R4, 0   # 0x05b4
-        MOV_P            R6, 1, R12, R0, R0   # 0x05b8
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x05bc
-        MOV_P            R6, 1, R14, R0, R0   # 0x05c0
-        MOVI48           R3, 2147483648   # 0x05c4
-        C_AND            R2, R3   # 0x05ca
-        MOVI48           R8, 2147483648   # 0x05cc
-        SETP_EQ_NP       P1, R0, R4, R14   # 0x05d2
-        C_MOV            R3, R4   # 0x05d6
-        MOV_P            R6, 1, R14, R0, R0   # 0x05d8
-        OR               R4, R6, R2, R0   # 0x05dc
-        SEL              R2, 0, R10, R4, R0   # 0x05e0
-        MOV_P            R4, 1, R2, R0, R0   # 0x05e4
-        LD_LOCAL         R2, 168   # 0x05e8
-        LD_LOCAL         R6, 28   # 0x05ec
-        C_XOR            R2, R6   # 0x05f0
-        SETP_LT_NP       P0, R0, R7, R1   # 0x05f2
-        MOV_P            R0, 0, R14, R0, R0   # 0x05f6
-        LD_LOCAL         R6, 16   # 0x05fa
-        SETP_EQ_NP       P0, R0, R6, R14   # 0x05fe
-        MOV_P            R0, 0, R12, R0, R0   # 0x0602
-        LD_LOCAL         R7, 24   # 0x0606
-        SETP_EQ_NPI      P1, R0, R7, 0   # 0x060a
-        MOV_P            R0, 1, R12, R0, R0   # 0x060e
-        SETP_EQ_NPI      P1, R0, R6, 0   # 0x0612
-        MOV_P            R0, 1, R14, R0, R0   # 0x0616
-        AND              R1, R2, R8, R0   # 0x061a
-        SETP_EQ_NP       P1, R0, R7, R14   # 0x061e
-        MOV_P            R0, 1, R14, R0, R0   # 0x0622
-        OR               R11, R0, R1, R0   # 0x0626
-        MOVI48           R1, 2147483647   # 0x062a
-        SEL              R0, 0, R1, R11, R0   # 0x0630
-        MOV_P            R11, 1, R0, R0, R0   # 0x0634
-        OR               R0, R3, R5, R0   # 0x0638
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x063c
-        MOV_P            R4, 0, R1, R0, R0   # 0x0640
-        OR               R0, R7, R6, R0   # 0x0644
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x0648
-        MOV_P            R11, 0, R1, R0, R0   # 0x064c
-        SETP_LT_U_NP     P0, R0, R14, R5   # 0x0650
-        MOV_P            R4, 0, R1, R0, R0   # 0x0654
-        SETP_LT_U_NP     P0, R0, R14, R6   # 0x0658
-        MOV_P            R11, 0, R1, R0, R0   # 0x065c
-        SETP_LT_U_NP     P0, R0, R14, R3   # 0x0660
-        MOV_P            R4, 0, R1, R0, R0   # 0x0664
-        SETP_LT_U_NP     P0, R0, R14, R7   # 0x0668
-        MOV_P            R11, 0, R1, R0, R0   # 0x066c
-        C_FADD           R11, R11   # 0x0670
-        MOVI48           R0, 3212836864   # 0x0672
-        C_FADD           R11, R0   # 0x0678
-        C_FADD           R4, R4   # 0x067a
-        MOVI48           R1, 1065353216   # 0x067c
-        FSUB             R2, R1, R4, R0   # 0x0682
-        MOVI48           R0, 1056964608   # 0x0686
-        C_FMUL           R2, R0   # 0x068c
-        ST_LOCAL         R2, 40   # 0x068e
-        C_FMUL           R11, R0   # 0x0692
-        MOVI48           R6, 1056964608   # 0x0694
-        FMUL             R0, R11, R11, R0   # 0x069a
-        FFMA_ACC_F0      R0, R2, R2   # 0x069e
-        C_FADD           R0, R1   # 0x06a0
-        MOVI48           R4, 1065353216   # 0x06a2
-        FMUL             R1, R0, R13, R0   # 0x06a8
-        MOVI48           R8, 8388608   # 0x06ac
-        SETP_LT_U_NP     P0, R0, R0, R8   # 0x06b2
-        SEL              R1, 0, R1, R0, R0   # 0x06b6
-        MOVI             R2, 24   # 0x06ba
-        SEL              R2, 0, R2, R12, R0   # 0x06be
-        SHRI             R3, R1, 23   # 0x06c2
-        SUB              R2, R3, R2, R0   # 0x06c6
-        MOVI48           R7, 8388607   # 0x06ca
-        C_AND            R1, R7   # 0x06d0
-        ADDI             R2, R2, -127   # 0x06d2
-        ANDI             R3, R2, 1   # 0x06d6
-        SHLI             R3, R3, 23   # 0x06da
-        C_OR             R1, R3   # 0x06de
-        C_ADD            R1, R4   # 0x06e0
-        RSQRT_F32        R3, R1, R0, R0   # 0x06e2
-        FMUL             R4, R1, R3, R0   # 0x06e6
-        C_FMUL           R3, R6   # 0x06ea
-        FNEG_F0          R5, R4, R0, R0   # 0x06ec
-        FFMA_F0          R5, R5, R3, R6   # 0x06f0
-        MOVI48           R9, 1056964608   # 0x06f4
-        FFMA_ACC_F0      R4, R4, R5   # 0x06fa
-        FNEG_F0          R6, R4, R0, R0   # 0x06fc
-        FFMA_ACC_F0      R1, R6, R4   # 0x0700
-        FFMA_ACC_F0      R3, R3, R5   # 0x0702
-        FFMA_F0          R1, R1, R3, R4   # 0x0704
-        ANDI             R2, R2, 1022   # 0x0708
-        SHLI             R2, R2, 22   # 0x070c
-        C_ADD            R1, R2   # 0x0710
-        SETP_EQ_NP       P0, R0, R0, R14   # 0x0712
-        MOV_P            R1, 0, R0, R0, R0   # 0x0716
-        MOVI48           R4, 2147483647   # 0x071a
-        AND              R2, R0, R4, R0   # 0x0720
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x0724
-        MOV_P            R1, 0, R0, R0, R0   # 0x0728
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x072c
-        SEL              R0, 0, R4, R1, R0   # 0x0730
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x0734
-        MOV_P            R1, 0, R0, R0, R0   # 0x0738
-        SETP_LT_U_NP     P0, R0, R14, R2   # 0x073c
-        MOV_P            R1, 0, R4, R0, R0   # 0x0740
-        AND              R2, R1, R4, R0   # 0x0744
-        FMUL             R0, R2, R13, R0   # 0x0748
-        SETP_LT_U_NP     P0, R0, R2, R8   # 0x074c
-        SEL              R3, 0, R0, R2, R0   # 0x0750
-        AND              R0, R3, R7, R0   # 0x0754
-        MOVI48           R8, 1065353216   # 0x0758
-        OR               R4, R0, R8, R0   # 0x075e
-        RCP_F32          R5, R4, R0, R0   # 0x0762
-        FNEG_F0          R0, R4, R0, R0   # 0x0766
-        FFMA_F0          R6, R0, R5, R8   # 0x076a
-        FFMA_ACC_F0      R5, R5, R6   # 0x076e
-        FFMA_F0          R6, R0, R5, R8   # 0x0770
-        FFMA_ACC_F0      R5, R5, R6   # 0x0774
-        FFMA_F0          R6, R0, R5, R8   # 0x0776
-        FFMA_ACC_F0      R5, R6, R5   # 0x077a
-        ADDI             R6, R5, -1   # 0x077c
-        FSUB             R7, R5, R6, R0   # 0x0780
-        C_FMUL           R7, R9   # 0x0784
-        FFMA_ACC_F0      R8, R0, R5   # 0x0786
-        MOVI48           R10, 1065353216   # 0x0788
-        FFMA_F0          R4, R4, R7, R8   # 0x078e
-        ANDI             R7, R5, 1   # 0x0792
-        SETP_NE_NPI      P1, R0, R7, 0   # 0x0796
-        SEL              R7, 1, R6, R5, R0   # 0x079a
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x079e
-        SEL              R7, 2, R7, R5, R0   # 0x07a2
-        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x07a6
-        MOV_P            R7, 2, R6, R0, R0   # 0x07aa
-        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x07ae
-        SEL              R4, 2, R7, R5, R0   # 0x07b2
-        ADDI             R6, R5, 1   # 0x07b6
-        FSUB             R5, R6, R5, R0   # 0x07ba
-        MOVI48           R7, 1056964608   # 0x07be
-        C_FMUL           R5, R7   # 0x07c4
-        SEL              R7, 1, R6, R4, R0   # 0x07c6
-        FFMA_F0          R5, R0, R5, R8   # 0x07ca
-        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x07ce
-        SEL              R7, 1, R7, R4, R0   # 0x07d2
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x07d6
-        MOV_P            R7, 1, R6, R0, R0   # 0x07da
-        SETP_LT_F_NP     P1, R0, R12, R8   # 0x07de
-        MOV_P            R4, 1, R7, R0, R0   # 0x07e2
-        SHRI             R3, R3, 23   # 0x07e6
-        MOVI             R6, 24   # 0x07ea
-        SEL              R5, 0, R6, R12, R0   # 0x07ee
-        SUB              R3, R5, R3, R0   # 0x07f2
-        SHRI             R5, R4, 23   # 0x07f6
-        C_ADD            R5, R3   # 0x07fa
-        MOVI48           R3, 4294967170   # 0x07fc
-        C_SUB            R3, R5   # 0x0802
-        SETP_LT_NP       P0, R0, R6, R3   # 0x0804
-        ST_PRED_LOCAL    1, 228   # 0x0808
-        MOVI             R6, 24   # 0x080c
-        MOV_P            R3, 0, R6, R0, R0   # 0x0810
-        ADDI             R6, R3, -1   # 0x0814
-        MOVI             R7, 1   # 0x0818
-        SHL              R6, R7, R6, R0   # 0x081c
-        C_SHL            R7, R3   # 0x0820
-        MOVI48           R8, 8388607   # 0x0822
-        C_AND            R8, R4   # 0x0828
-        MOVI48           R9, 8388608   # 0x082a
-        C_OR             R9, R8   # 0x0830
-        SHR              R3, R9, R3, R0   # 0x0832
-        ADDI             R7, R7, -1   # 0x0836
-        C_AND            R7, R9   # 0x083a
-        SETP_LT_U_NP     P0, R0, R6, R7   # 0x083c
-        ST_PRED_LOCAL    1, 232   # 0x0840
-        SETP_EQ_NP       P2, R0, R7, R6   # 0x0844
-        SHLI             R6, R5, 23   # 0x0848
-        C_OR             R6, R8   # 0x084c
-        FFMA_F0          R0, R0, R4, R10   # 0x084e
-        ANDI             R4, R3, 1   # 0x0852
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x0856
-        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x085a
-        PAND             P0, 1, 0   # 0x085e
-        SETP_LT_F_NP     P1, R0, R12, R0   # 0x0860
-        POR              P0, 1, 0   # 0x0864
-        PAND             P0, 2, 0   # 0x0866
-        ADD              R0, R6, R10, R0   # 0x0868
-        LD_PRED_LOCAL    2, 228   # 0x086c
-        POR              P0, 1, 0   # 0x0870
-        ADDI_P           R3, 0, R3, 1   # 0x0872
-        LD_PRED_LOCAL    1, 228   # 0x0876
-        MOV_P            R3, 0, R12, R0, R0   # 0x087a
-        MOVI48           R4, 4294967169   # 0x087e
-        SETP_LT_NP       P0, R0, R4, R5   # 0x0884
-        MOV_P            R3, 0, R0, R0, R0   # 0x0888
-        MOVI             R0, 127   # 0x088c
-        SETP_LT_NP       P0, R0, R0, R5   # 0x0890
-        MOV_P            R3, 0, R14, R0, R0   # 0x0894
-        SETP_EQ_NP       P0, R0, R2, R14   # 0x0898
-        MOV_P            R3, 0, R12, R0, R0   # 0x089c
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x08a0
-        MOV_P            R3, 0, R14, R0, R0   # 0x08a4
-        SETP_LT_U_NP     P0, R0, R14, R2   # 0x08a8
-        MOVI48           R10, 8388608   # 0x08ac
-        MOVI48           R0, 2147483648   # 0x08b2
-        C_AND            R0, R1   # 0x08b8
-        C_OR             R0, R3   # 0x08ba
-        MOVI48           R1, 2147483647   # 0x08bc
-        MOV_P            R0, 0, R1, R0, R0   # 0x08c2
-        MOVI48           R1, 1080452710   # 0x08c6
-        ST_LOCAL         R1, 24   # 0x08cc
-        LD_LOCAL         R1, 40   # 0x08d0
-        C_FMUL           R1, R0   # 0x08d4
-        ST_LOCAL         R1, 40   # 0x08d6
-        C_FMUL           R11, R0   # 0x08da
-        ST_LOCAL         R11, 16   # 0x08dc
-        FNEG_F0          R7, R0, R0, R0   # 0x08e0
-        MOVI             R3, 0   # 0x08e4
-        MOVI             R4, 0   # 0x08e8
-        MOVI             R5, 0   # 0x08ec
-        MOVI             R0, 0   # 0x08f0
-        ST_LOCAL         R0, 28   # 0x08f4
-        ST_LOCAL         R0, 32   # 0x08f8
-        MOVI48           R0, 1065353216   # 0x08fc
-        ST_LOCAL         R0, 148   # 0x0902
-        ST_LOCAL         R0, 152   # 0x0906
-        ST_LOCAL         R0, 156   # 0x090a
-        MOVI             R0, 0   # 0x090e
-        ST_LOCAL         R0, 116   # 0x0912
-L0916:  ST_LOCAL         R7, 20   # 0x0916
-        ST_LOCAL         R5, 132   # 0x091a
-        ST_LOCAL         R4, 128   # 0x091e
-        ST_LOCAL         R3, 124   # 0x0922
-        FABS_F0          R1, R7, R0, R0   # 0x0926
-        C_FMUL           R1, R13   # 0x092a
-        MOVI48           R11, 2147483647   # 0x092c
-        AND              R2, R7, R11, R0   # 0x0932
-        ST_LOCAL         R2, 96   # 0x0936
-        SETP_LT_U_NP     P0, R0, R2, R10   # 0x093a
-        ST_PRED_LOCAL    1, 232   # 0x093e
-        ST_LOCAL         R1, 136   # 0x0942
-        SEL              R1, 0, R1, R2, R0   # 0x0946
-        ST_LOCAL         R1, 44   # 0x094a
-        MOVI48           R0, 8388607   # 0x094e
-        C_AND            R0, R1   # 0x0954
-        MOVI48           R4, 1065353216   # 0x0956
-        C_OR             R0, R4   # 0x095c
-        RCP_F32          R1, R0, R0, R0   # 0x095e
-        FNEG_F0          R3, R0, R0, R0   # 0x0962
-        FFMA_F0          R2, R3, R1, R4   # 0x0966
-        FFMA_ACC_F0      R1, R1, R2   # 0x096a
-        FFMA_F0          R2, R3, R1, R4   # 0x096c
-        FFMA_ACC_F0      R1, R1, R2   # 0x0970
-        FFMA_F0          R2, R3, R1, R4   # 0x0972
-        FFMA_ACC_F0      R1, R2, R1   # 0x0976
-        ADDI             R2, R1, -1   # 0x0978
-        FSUB             R6, R1, R2, R0   # 0x097c
-        MOVI48           R5, 1056964608   # 0x0980
-        C_FMUL           R6, R5   # 0x0986
-        MOVI48           R8, 1056964608   # 0x0988
-        FFMA_F0          R5, R3, R1, R4   # 0x098e
-        FFMA_F0          R0, R0, R6, R5   # 0x0992
-        ANDI             R6, R1, 1   # 0x0996
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x099a
-        SEL              R6, 0, R2, R1, R0   # 0x099e
-        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x09a2
-        SEL              R6, 1, R6, R1, R0   # 0x09a6
-        SETP_LT_F_NPI    P1, R0, R0, 0   # 0x09aa
-        MOV_P            R6, 1, R2, R0, R0   # 0x09ae
-        SETP_LT_F_NPI    P1, R0, R5, 0   # 0x09b2
-        SEL              R9, 1, R6, R1, R0   # 0x09b6
-        ADDI             R0, R1, 1   # 0x09ba
-        FSUB             R1, R0, R1, R0   # 0x09be
-        SEL              R2, 0, R0, R9, R0   # 0x09c2
-        C_FMUL           R1, R8   # 0x09c6
-        MOVI48           R14, 1056964608   # 0x09c8
-        FFMA_F0          R1, R3, R1, R5   # 0x09ce
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x09d2
-        SEL              R6, 0, R2, R9, R0   # 0x09d6
-        SETP_LT_F_NP     P0, R0, R12, R1   # 0x09da
-        MOV_P            R6, 0, R0, R0, R0   # 0x09de
-        LD_LOCAL         R0, 16   # 0x09e2
-        ST_LOCAL         R0, 16   # 0x09e6
-        FABS_F0          R1, R0, R0, R0   # 0x09ea
-        C_FMUL           R1, R13   # 0x09ee
-        AND              R2, R0, R11, R0   # 0x09f0
-        ST_LOCAL         R2, 104   # 0x09f4
-        SETP_LT_U_NP     P0, R0, R2, R10   # 0x09f8
-        ST_PRED_LOCAL    1, 228   # 0x09fc
-        ST_LOCAL         R1, 144   # 0x0a00
-        SEL              R0, 0, R1, R2, R0   # 0x0a04
-        ST_LOCAL         R0, 36   # 0x0a08
-        MOVI48           R4, 8388607   # 0x0a0c
-        C_AND            R0, R4   # 0x0a12
-        MOVI48           R1, 1065353216   # 0x0a14
-        OR               R7, R0, R1, R0   # 0x0a1a
-        RCP_F32          R0, R7, R0, R0   # 0x0a1e
-        FNEG_F0          R2, R7, R0, R0   # 0x0a22
-        ST_LOCAL         R2, 12   # 0x0a26
-        FFMA_F0          R8, R2, R0, R1   # 0x0a2a
-        FFMA_ACC_F0      R0, R0, R8   # 0x0a2e
-        FFMA_F0          R8, R2, R0, R1   # 0x0a30
-        FFMA_ACC_F0      R0, R0, R8   # 0x0a34
-        FFMA_F0          R8, R2, R0, R1   # 0x0a36
-        FFMA_F0          R8, R8, R0, R0   # 0x0a3a
-        ADDI             R11, R8, -1   # 0x0a3e
-        MOVI48           R0, 2147483647   # 0x0a42
-        FSUB             R10, R8, R11, R0   # 0x0a48
-        C_FMUL           R10, R14   # 0x0a4c
-        FFMA_F0          R2, R2, R8, R1   # 0x0a4e
-        FFMA_F0          R7, R7, R10, R2   # 0x0a52
-        ANDI             R10, R8, 1   # 0x0a56
-        SETP_NE_NPI      P1, R0, R10, 0   # 0x0a5a
-        SEL              R10, 1, R11, R8, R0   # 0x0a5e
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x0a62
-        SEL              R10, 0, R10, R8, R0   # 0x0a66
-        SETP_LT_F_NPI    P0, R0, R7, 0   # 0x0a6a
-        MOV_P            R10, 0, R11, R0, R0   # 0x0a6e
-        LD_LOCAL         R7, 40   # 0x0a72
-        ST_LOCAL         R7, 40   # 0x0a76
-        FABS_F0          R1, R7, R0, R0   # 0x0a7a
-        C_FMUL           R1, R13   # 0x0a7e
-        AND              R11, R7, R0, R0   # 0x0a80
-        ST_LOCAL         R11, 100   # 0x0a84
-        MOVI48           R0, 8388608   # 0x0a88
-        SETP_LT_U_NP     P0, R0, R11, R0   # 0x0a8e
-        ST_PRED_LOCAL    1, 236   # 0x0a92
-        ST_LOCAL         R1, 140   # 0x0a96
-        SEL              R7, 0, R1, R11, R0   # 0x0a9a
-        AND              R11, R7, R4, R0   # 0x0a9e
-        MOVI48           R0, 1065353216   # 0x0aa2
-        OR               R14, R11, R0, R0   # 0x0aa8
-        RCP_F32          R11, R14, R0, R0   # 0x0aac
-        FNEG_F0          R12, R14, R0, R0   # 0x0ab0
-        FFMA_F0          R13, R12, R11, R0   # 0x0ab4
-        FFMA_ACC_F0      R11, R11, R13   # 0x0ab8
-        FFMA_F0          R13, R12, R11, R0   # 0x0aba
-        FFMA_ACC_F0      R11, R11, R13   # 0x0abe
-        FFMA_F0          R13, R12, R11, R0   # 0x0ac0
-        MOVI48           R4, 1065353216   # 0x0ac4
-        FFMA_F0          R13, R13, R11, R11   # 0x0aca
-        ADDI             R1, R13, -1   # 0x0ace
-        FSUB             R0, R13, R1, R0   # 0x0ad2
-        MOVI48           R11, 1056964608   # 0x0ad6
-        C_FMUL           R0, R11   # 0x0adc
-        FFMA_F0          R11, R12, R13, R4   # 0x0ade
-        FFMA_F0          R0, R14, R0, R11   # 0x0ae2
-        ANDI             R14, R13, 1   # 0x0ae6
-        SETP_NE_NPI      P0, R0, R14, 0   # 0x0aea
-        SEL              R14, 0, R1, R13, R0   # 0x0aee
-        SETP_EQ_F_NPI    P2, R0, R0, 0   # 0x0af2
-        SEL              R4, 2, R14, R13, R0   # 0x0af6
-        SETP_LT_F_NPI    P2, R0, R0, 0   # 0x0afa
-        MOV_P            R4, 2, R1, R0, R0   # 0x0afe
-        MOVI             R0, 0   # 0x0b02
-        SETP_LT_F_NP     P2, R0, R0, R5   # 0x0b06
-        MOV_P            R9, 2, R6, R0, R0   # 0x0b0a
-        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x0b0e
-        SEL              R10, 2, R10, R8, R0   # 0x0b12
-        ADDI             R0, R8, 1   # 0x0b16
-        FSUB             R1, R0, R8, R0   # 0x0b1a
-        SEL              R5, 1, R0, R10, R0   # 0x0b1e
-        MOVI48           R14, 1056964608   # 0x0b22
-        C_FMUL           R1, R14   # 0x0b28
-        LD_LOCAL         R6, 12   # 0x0b2a
-        FFMA_F0          R1, R6, R1, R2   # 0x0b2e
-        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x0b32
-        SEL              R5, 1, R5, R10, R0   # 0x0b36
-        MOVI             R6, 0   # 0x0b3a
-        SETP_LT_F_NP     P1, R0, R6, R1   # 0x0b3e
-        MOV_P            R5, 1, R0, R0, R0   # 0x0b42
-        SETP_LT_F_NPI    P1, R0, R11, 0   # 0x0b46
-        SEL              R8, 1, R4, R13, R0   # 0x0b4a
-        ADDI             R0, R13, 1   # 0x0b4e
-        FSUB             R1, R0, R13, R0   # 0x0b52
-        MOVI48           R13, 1266679808   # 0x0b56
-        C_FMUL           R1, R14   # 0x0b5c
-        SEL              R4, 0, R0, R8, R0   # 0x0b5e
-        FFMA_F0          R1, R12, R1, R11   # 0x0b62
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x0b66
-        SEL              R4, 0, R4, R8, R0   # 0x0b6a
-        MOVI             R6, 0   # 0x0b6e
-        SETP_LT_F_NP     P0, R0, R6, R1   # 0x0b72
-        MOV_P            R4, 0, R0, R0, R0   # 0x0b76
-        MOVI             R0, 0   # 0x0b7a
-        SETP_LT_F_NP     P0, R0, R0, R11   # 0x0b7e
-        MOV_P            R8, 0, R4, R0, R0   # 0x0b82
-        MOVI             R0, 0   # 0x0b86
-        SETP_LT_F_NP     P0, R0, R0, R2   # 0x0b8a
-        MOV_P            R10, 0, R5, R0, R0   # 0x0b8e
-        LD_LOCAL         R0, 44   # 0x0b92
-        SHRI             R0, R0, 23   # 0x0b96
-        MOVI             R14, 24   # 0x0b9a
-        LD_PRED_LOCAL    1, 232   # 0x0b9e
-        SEL              R1, 0, R14, R6, R0   # 0x0ba2
-        SUB              R0, R1, R0, R0   # 0x0ba6
-        SHRI             R1, R9, 23   # 0x0baa
-        ADD              R4, R1, R0, R0   # 0x0bae
-        MOVI48           R0, 4294967170   # 0x0bb2
-        C_SUB            R0, R4   # 0x0bb8
-        SETP_LT_NP       P0, R0, R14, R0   # 0x0bba
-        ST_PRED_LOCAL    1, 232   # 0x0bbe
-        MOV_P            R0, 0, R14, R0, R0   # 0x0bc2
-        MOVI             R11, 1   # 0x0bc6
-        SHL              R1, R11, R0, R0   # 0x0bca
-        ADDI             R1, R1, -1   # 0x0bce
-        MOVI48           R2, 1065353216   # 0x0bd2
-        FFMA_ACC_F0      R2, R3, R9   # 0x0bd8
-        MOVI48           R5, 8388607   # 0x0bda
-        C_AND            R9, R5   # 0x0be0
-        MOVI48           R3, 8388608   # 0x0be2
-        C_OR             R3, R9   # 0x0be8
-        C_AND            R1, R3   # 0x0bea
-        C_SHR            R3, R0   # 0x0bec
-        ADDI             R0, R0, -1   # 0x0bee
-        SHL              R0, R11, R0, R0   # 0x0bf2
-        SETP_LT_U_NP     P0, R0, R0, R1   # 0x0bf6
-        ST_PRED_LOCAL    1, 240   # 0x0bfa
-        SETP_EQ_NP       P1, R0, R1, R0   # 0x0bfe
-        SHLI             R0, R4, 23   # 0x0c02
-        C_OR             R0, R9   # 0x0c06
-        ANDI             R1, R3, 1   # 0x0c08
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x0c0c
-        SETP_EQ_F_NPI    P2, R0, R2, 0   # 0x0c10
-        PAND             P0, 2, 0   # 0x0c14
-        MOVI             R1, 0   # 0x0c16
-        SETP_LT_F_NP     P2, R0, R1, R2   # 0x0c1a
-        POR              P0, 2, 0   # 0x0c1e
-        PAND             P0, 1, 0   # 0x0c20
-        LD_PRED_LOCAL    2, 236   # 0x0c22
-        POR              P0, 1, 0   # 0x0c26
-        ADDI_P           R3, 0, R3, 1   # 0x0c28
-        LD_PRED_LOCAL    1, 232   # 0x0c2c
-        MOV_P            R3, 0, R6, R0, R0   # 0x0c30
-        MOVI48           R9, 1065353216   # 0x0c34
-        C_ADD            R0, R9   # 0x0c3a
-        MOVI48           R1, 4294967169   # 0x0c3c
-        SETP_LT_NP       P0, R0, R1, R4   # 0x0c42
-        MOV_P            R3, 0, R0, R0, R0   # 0x0c46
-        SHRI             R0, R7, 23   # 0x0c4a
-        LD_PRED_LOCAL    1, 236   # 0x0c4e
-        SEL              R1, 0, R14, R6, R0   # 0x0c52
-        SUB              R0, R1, R0, R0   # 0x0c56
-        SHRI             R1, R8, 23   # 0x0c5a
-        C_ADD            R0, R1   # 0x0c5e
-        MOVI48           R1, 4294967170   # 0x0c60
-        C_SUB            R1, R0   # 0x0c66
-        SETP_LT_NP       P0, R0, R14, R1   # 0x0c68
-        ST_PRED_LOCAL    1, 232   # 0x0c6c
-        MOV_P            R1, 0, R14, R0, R0   # 0x0c70
-        MOVI             R11, 1   # 0x0c74
-        SHL              R2, R11, R1, R0   # 0x0c78
-        ADDI             R2, R2, -1   # 0x0c7c
-        FFMA_ACC_F0      R9, R12, R8   # 0x0c80
-        C_AND            R8, R5   # 0x0c82
-        MOVI48           R5, 8388608   # 0x0c84
-        OR               R7, R8, R5, R0   # 0x0c8a
-        C_AND            R2, R7   # 0x0c8e
-        C_SHR            R7, R1   # 0x0c90
-        ADDI             R1, R1, -1   # 0x0c92
-        SHL              R1, R11, R1, R0   # 0x0c96
-        MOVI             R12, 1   # 0x0c9a
-        SETP_LT_U_NP     P0, R0, R1, R2   # 0x0c9e
-        ST_PRED_LOCAL    1, 236   # 0x0ca2
-        SETP_EQ_NP       P2, R0, R2, R1   # 0x0ca6
-        SHLI             R1, R0, 23   # 0x0caa
-        C_OR             R1, R8   # 0x0cae
-        ANDI             R2, R7, 1   # 0x0cb0
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x0cb4
-        SETP_EQ_F_NPI    P1, R0, R9, 0   # 0x0cb8
-        PAND             P0, 1, 0   # 0x0cbc
-        MOVI             R2, 0   # 0x0cbe
-        SETP_LT_F_NP     P1, R0, R2, R9   # 0x0cc2
-        POR              P0, 1, 0   # 0x0cc6
-        PAND             P0, 2, 0   # 0x0cc8
-        LD_PRED_LOCAL    2, 232   # 0x0cca
-        POR              P0, 1, 0   # 0x0cce
-        ADDI_P           R7, 0, R7, 1   # 0x0cd0
-        LD_PRED_LOCAL    1, 232   # 0x0cd4
-        MOV_P            R7, 0, R6, R0, R0   # 0x0cd8
-        MOVI48           R5, 1065353216   # 0x0cdc
-        C_ADD            R1, R5   # 0x0ce2
-        MOVI48           R2, 4294967169   # 0x0ce4
-        SETP_LT_NP       P0, R0, R2, R0   # 0x0cea
-        MOV_P            R7, 0, R1, R0, R0   # 0x0cee
-        LD_LOCAL         R1, 36   # 0x0cf2
-        SHRI             R1, R1, 23   # 0x0cf6
-        LD_PRED_LOCAL    1, 228   # 0x0cfa
-        SEL              R2, 0, R14, R6, R0   # 0x0cfe
-        SUB              R1, R2, R1, R0   # 0x0d02
-        SHRI             R2, R10, 23   # 0x0d06
-        C_ADD            R2, R1   # 0x0d0a
-        MOVI48           R1, 4294967170   # 0x0d0c
-        SUB              R8, R1, R2, R0   # 0x0d12
-        SETP_LT_NP       P0, R0, R14, R8   # 0x0d16
-        ST_PRED_LOCAL    1, 228   # 0x0d1a
-        MOV_P            R8, 0, R14, R0, R0   # 0x0d1e
-        LD_LOCAL         R1, 12   # 0x0d22
-        FFMA_F0          R9, R1, R10, R5   # 0x0d26
-        MOVI48           R1, 8388607   # 0x0d2a
-        C_AND            R10, R1   # 0x0d30
-        SHL              R1, R12, R8, R0   # 0x0d32
-        MOVI             R14, 1   # 0x0d36
-        ADDI             R1, R1, -1   # 0x0d3a
-        MOVI48           R5, 8388608   # 0x0d3e
-        OR               R11, R10, R5, R0   # 0x0d44
-        AND              R12, R11, R1, R0   # 0x0d48
-        SHR              R1, R11, R8, R0   # 0x0d4c
-        ADDI             R8, R8, -1   # 0x0d50
-        MOVI             R5, 1   # 0x0d54
-        ST_LOCAL         R5, 44   # 0x0d58
-        SHL              R8, R14, R8, R0   # 0x0d5c
-        SETP_LT_U_NP     P0, R0, R8, R12   # 0x0d60
-        ST_PRED_LOCAL    1, 232   # 0x0d64
-        MOVI48           R11, 8388608   # 0x0d68
-        SETP_EQ_NP       P0, R0, R12, R8   # 0x0d6e
-        ST_PRED_LOCAL    1, 236   # 0x0d72
-        MOVI             R12, 0   # 0x0d76
-        SHLI             R8, R2, 23   # 0x0d7a
-        C_OR             R8, R10   # 0x0d7e
-        ANDI             R10, R1, 1   # 0x0d80
-        SETP_NE_NPI      P0, R0, R10, 0   # 0x0d84
-        SETP_LT_F_NP     P1, R0, R12, R9   # 0x0d88
-        MOVI48           R10, 2147483647   # 0x0d8c
-        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x0d92
-        PAND             P0, 2, 0   # 0x0d96
-        POR              P0, 1, 0   # 0x0d98
-        LD_PRED_LOCAL    2, 232   # 0x0d9a
-        PAND             P0, 1, 0   # 0x0d9e
-        MOVI48           R5, 1065353216   # 0x0da0
-        C_ADD            R8, R5   # 0x0da6
-        LD_PRED_LOCAL    2, 228   # 0x0da8
-        POR              P0, 1, 0   # 0x0dac
-        ADDI_P           R1, 0, R1, 1   # 0x0dae
-        LD_PRED_LOCAL    1, 228   # 0x0db2
-        MOV_P            R1, 0, R6, R0, R0   # 0x0db6
-        MOVI48           R5, 4294967169   # 0x0dba
-        SETP_LT_NP       P0, R0, R5, R2   # 0x0dc0
-        LD_LOCAL         R9, 40   # 0x0dc4
-        MOV_P            R1, 0, R8, R0, R0   # 0x0dc8
-        MOVI             R5, 127   # 0x0dcc
-        SETP_LT_NP       P0, R0, R5, R4   # 0x0dd0
-        SETP_LT_NP       P1, R0, R5, R0   # 0x0dd4
-        SETP_LT_NP       P2, R0, R5, R2   # 0x0dd8
-        MOVI48           R2, 2139095040   # 0x0ddc
-        MOV_P            R1, 2, R2, R0, R0   # 0x0de2
-        MOV_P            R7, 1, R2, R0, R0   # 0x0de6
-        LD_LOCAL         R8, 100   # 0x0dea
-        SETP_EQ_NP       P1, R0, R8, R2   # 0x0dee
-        MOV_P            R7, 1, R6, R0, R0   # 0x0df2
-        LD_LOCAL         R5, 104   # 0x0df6
-        SETP_EQ_NP       P1, R0, R5, R2   # 0x0dfa
-        MOV_P            R1, 1, R6, R0, R0   # 0x0dfe
-        MOV_P            R3, 0, R2, R0, R0   # 0x0e02
-        LD_LOCAL         R4, 96   # 0x0e06
-        SETP_EQ_NP       P0, R0, R4, R2   # 0x0e0a
-        MOV_P            R3, 0, R6, R0, R0   # 0x0e0e
-        SETP_EQ_NPI      P0, R0, R4, 0   # 0x0e12
-        MOV_P            R3, 0, R2, R0, R0   # 0x0e16
-        SETP_EQ_NPI      P0, R0, R5, 0   # 0x0e1a
-        MOV_P            R1, 0, R2, R0, R0   # 0x0e1e
-        SETP_EQ_NPI      P0, R0, R8, 0   # 0x0e22
-        C_MOV            R0, R8   # 0x0e26
-        MOV_P            R7, 0, R2, R0, R0   # 0x0e28
-        SETP_LT_U_NP     P0, R0, R2, R0   # 0x0e2c
-        SETP_LT_U_NP     P1, R0, R2, R5   # 0x0e30
-        SETP_LT_U_NP     P2, R0, R2, R4   # 0x0e34
-        MOVI48           R4, 2147483648   # 0x0e38
-        LD_LOCAL         R0, 20   # 0x0e3e
-        C_AND            R0, R4   # 0x0e42
-        LD_LOCAL         R2, 16   # 0x0e44
-        C_AND            R2, R4   # 0x0e48
-        C_AND            R4, R9   # 0x0e4a
-        C_OR             R4, R7   # 0x0e4c
-        C_OR             R2, R1   # 0x0e4e
-        C_OR             R3, R0   # 0x0e50
-        MOV_P            R3, 2, R10, R0, R0   # 0x0e52
-        MOV_P            R2, 1, R10, R0, R0   # 0x0e56
-        MOV_P            R4, 0, R10, R0, R0   # 0x0e5a
-        MOVI48           R1, 4294967295   # 0x0e5e
-        MOVI48           R0, 4294967295   # 0x0e64
-        ST_LOCAL         R0, 36   # 0x0e6a
-        C_ST_GLOBAL      R1, R15   # 0x0e6e
-        MOVI48           R0, 1900671690   # 0x0e70
-        ST_LOCAL         R0, 12   # 0x0e76
-        LD_LOCAL         R0, 24   # 0x0e7a
-        FNEG_F0          R0, R0, R0, R0   # 0x0e7e
-        ST_LOCAL         R3, 64   # 0x0e82
-        C_FMUL           R0, R3   # 0x0e86
-        ST_LOCAL         R0, 68   # 0x0e88
-        LD_LOCAL         R0, 28   # 0x0e8c
-        FNEG_F0          R0, R0, R0, R0   # 0x0e90
-        ST_LOCAL         R4, 56   # 0x0e94
-        C_FMUL           R0, R4   # 0x0e98
-        ST_LOCAL         R0, 72   # 0x0e9a
-        LD_LOCAL         R0, 32   # 0x0e9e
-        FNEG_F0          R0, R0, R0, R0   # 0x0ea2
-        ST_LOCAL         R2, 60   # 0x0ea6
-        C_FMUL           R0, R2   # 0x0eaa
-        ST_LOCAL         R0, 76   # 0x0eac
-        LD_LOCAL         R14, 84   # 0x0eb0
-L0eb4:  MOVI             R0, 32   # 0x0eb4
-        C_SUB            R0, R6   # 0x0eb8
-        MOVI48           R1, 321332815   # 0x0eba
-        SHL              R0, R1, R0, R0   # 0x0ec0
-        MOVI48           R3, 642665631   # 0x0ec4
-        SHR              R2, R3, R6, R0   # 0x0eca
-        C_OR             R0, R2   # 0x0ece
-        ADDI             R2, R6, -32   # 0x0ed0
-        SHR              R2, R1, R2, R0   # 0x0ed4
-        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x0ed8
-        MOV_P            R2, 0, R0, R0, R0   # 0x0edc
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x0ee0
-        MOV_P            R2, 0, R3, R0, R0   # 0x0ee4
-        ANDI             R0, R2, 1   # 0x0ee8
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x0eec
-        BRA_PRED         4, L10a2   # 0x0ef0
-        ST_LOCAL         R14, 84   # 0x0ef4
-        MOVI             R0, 2   # 0x0ef8
-        LD_GLOBAL        R2, R0, 28   # 0x0efc
-        SHLI             R0, R6, 3   # 0x0f00
-        ADDI             R0, R0, 2816   # 0x0f04
-        LD_GLOBAL_IDX    R11, R2, R0, 0, 0   # 0x0f08
-        ADDI             R1, R6, 1   # 0x0f0c
-        MULI             R9, R11, 24   # 0x0f10
-        ADDI             R0, R9, 3328   # 0x0f14
-        LD_GLOBAL_IDX    R0, R2, R0, 0, 0   # 0x0f18
-        ADDI             R4, R9, 3340   # 0x0f1c
-        LD_GLOBAL_IDX    R4, R2, R4, 0, 0   # 0x0f20
-        ST_LOCAL         R1, 52   # 0x0f24
-        MULI             R12, R1, 24   # 0x0f28
-        ADDI             R6, R12, 3328   # 0x0f2c
-        LD_GLOBAL_IDX    R6, R2, R6, 0, 0   # 0x0f30
-        ADDI             R10, R12, 3340   # 0x0f34
-        LD_GLOBAL_IDX    R10, R2, R10, 0, 0   # 0x0f38
-        LD_LOCAL         R1, 64   # 0x0f3c
-        LD_LOCAL         R3, 68   # 0x0f40
-        FFMA_F0          R5, R10, R1, R3   # 0x0f44
-        ST_LOCAL         R5, 48   # 0x0f48
-        FFMA_F0          R6, R6, R1, R3   # 0x0f4c
-        FFMA_F0          R10, R4, R1, R3   # 0x0f50
-        FFMA_F0          R0, R0, R1, R3   # 0x0f54
-        ADDI             R4, R12, 3320   # 0x0f58
-        LD_GLOBAL_IDX    R13, R2, R4, 0, 0   # 0x0f5c
-        ADDI             R4, R9, 3320   # 0x0f60
-        LD_GLOBAL_IDX    R4, R2, R4, 0, 0   # 0x0f64
-        ADDI             R14, R9, 3332   # 0x0f68
-        LD_GLOBAL_IDX    R3, R2, R14, 0, 0   # 0x0f6c
-        ADDI             R14, R12, 3332   # 0x0f70
-        LD_GLOBAL_IDX    R14, R2, R14, 0, 0   # 0x0f74
-        LD_LOCAL         R1, 60   # 0x0f78
-        LD_LOCAL         R5, 76   # 0x0f7c
-        FFMA_F0          R14, R14, R1, R5   # 0x0f80
-        FFMA_F0          R3, R3, R1, R5   # 0x0f84
-        FFMA_F0          R4, R4, R1, R5   # 0x0f88
-        FFMA_F0          R13, R13, R1, R5   # 0x0f8c
-        ADDI             R5, R9, 3336   # 0x0f90
-        ADDI             R9, R9, 3324   # 0x0f94
-        LD_GLOBAL_IDX    R1, R2, R9, 0, 0   # 0x0f98
-        LD_GLOBAL_IDX    R5, R2, R5, 0, 0   # 0x0f9c
-        ADDI             R9, R12, 3324   # 0x0fa0
-        LD_GLOBAL_IDX    R9, R2, R9, 0, 0   # 0x0fa4
-        ADDI             R12, R12, 3336   # 0x0fa8
-        LD_GLOBAL_IDX    R2, R2, R12, 0, 0   # 0x0fac
-        LD_LOCAL         R8, 56   # 0x0fb0
-        LD_LOCAL         R7, 72   # 0x0fb4
-        FFMA_F0          R12, R2, R8, R7   # 0x0fb8
-        FFMA_F0          R9, R9, R8, R7   # 0x0fbc
-        FFMA_F0          R2, R5, R8, R7   # 0x0fc0
-        FFMA_F0          R1, R1, R8, R7   # 0x0fc4
-        FMAX             R5, R1, R2, R0   # 0x0fc8
-        C_FMIN           R1, R2   # 0x0fcc
-        FMAX             R8, R4, R3, R0   # 0x0fce
-        C_FMIN           R4, R3   # 0x0fd2
-        FMAX             R2, R9, R12, R0   # 0x0fd4
-        FMAX             R3, R13, R14, R0   # 0x0fd8
-        C_FMIN           R3, R2   # 0x0fdc
-        C_FMAX           R4, R1   # 0x0fde
-        C_FMIN           R8, R5   # 0x0fe0
-        FMIN             R2, R0, R10, R0   # 0x0fe2
-        C_FMAX           R0, R10   # 0x0fe6
-        LD_LOCAL         R5, 48   # 0x0fe8
-        FMAX             R10, R6, R5, R0   # 0x0fec
-        LD_LOCAL         R1, 12   # 0x0ff0
-        C_FMIN           R10, R1   # 0x0ff4
-        C_FMIN           R0, R1   # 0x0ff6
-        C_FMIN           R0, R8   # 0x0ff8
-        MOVI             R1, 0   # 0x0ffa
-        C_FMAX           R2, R1   # 0x0ffe
-        C_FMAX           R2, R4   # 0x1000
-        C_FMIN           R10, R3   # 0x1002
-        C_FMIN           R9, R12   # 0x1004
-        MOVI             R12, 0   # 0x1006
-        C_FMIN           R13, R14   # 0x100a
-        C_FMAX           R13, R9   # 0x100c
-        C_FMIN           R6, R5   # 0x100e
-        C_FMAX           R6, R12   # 0x1010
-        C_FMAX           R6, R13   # 0x1012
-        SETP_LE_F_NP     P0, R0, R6, R10   # 0x1014
-        BRA_PRED         4, L1048   # 0x1018
-        SETP_LE_F_NP     P0, R0, R2, R0   # 0x101c
-        BRA_PRED         4, L1048   # 0x1020
-        SETP_LT_F_NP     P0, R0, R2, R6   # 0x1024
-        LD_LOCAL         R0, 52   # 0x1028
-        SEL              R6, 0, R11, R0, R0   # 0x102c
-        MOV_P            R11, 0, R0, R0, R0   # 0x1030
-        LD_LOCAL         R0, 44   # 0x1034
-        ST_GLOBAL_IDX    R11, R15, R0, 1, 0   # 0x1038
-        C_ADDI           R0, 1   # 0x103c
-        ST_LOCAL         R0, 44   # 0x103e
-        LD_LOCAL         R14, 84   # 0x1042
-        C_BRA            L107c   # 0x1046
-L1048:  SETP_LE_F_NP     P0, R0, R6, R10   # 0x1048
-        LD_LOCAL         R14, 84   # 0x104c
-        BRA_PRED         0, L105c   # 0x1050
-        SETP_LE_F_NP     P0, R0, R2, R0   # 0x1054
-        BRA_PRED         4, L106c   # 0x1058
-L105c:  SETP_LE_F_NP     P0, R0, R6, R10   # 0x105c
-        LD_LOCAL         R0, 52   # 0x1060
-        MOV_P            R11, 0, R0, R0, R0   # 0x1064
-        C_MOV            R6, R11   # 0x1068
-        C_BRA            L107c   # 0x106a
-L106c:  LD_LOCAL         R0, 44   # 0x106c
-        ADDI             R0, R0, -1   # 0x1070
-        ST_LOCAL         R0, 44   # 0x1074
-        LD_GLOBAL_IDX    R6, R15, R0, 1, 0   # 0x1078
-L107c:  MOVI48           R13, 1266679808   # 0x107c
-        MOVI48           R10, 2147483647   # 0x1082
-        MOVI48           R11, 8388608   # 0x1088
-        LD_LOCAL         R9, 40   # 0x108e
-        C_ADDI           R14, 1   # 0x1092
-        SETP_NE_NPI      P0, R0, R6, -1   # 0x1094
-        BRA_PRED         0, L0eb4   # 0x1098
-        MOVI48           R6, 4294967295   # 0x109c
-L10a2:  SETP_EQ_NPI      P0, R0, R6, -1   # 0x10a2
-        BRA_PRED         0, L129a   # 0x10a6
-        MOVI             R0, 32   # 0x10aa
-        C_SUB            R0, R6   # 0x10ae
-        MOVI48           R3, 321332815   # 0x10b0
-        SHL              R1, R3, R0, R0   # 0x10b6
-        MOVI48           R5, 642665631   # 0x10ba
-        SHR              R2, R5, R6, R0   # 0x10c0
-        C_OR             R1, R2   # 0x10c4
-        ADDI             R2, R6, -32   # 0x10c6
-        C_SHR            R3, R2   # 0x10ca
-        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x10cc
-        MOV_P            R3, 0, R1, R0, R0   # 0x10d0
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x10d4
-        MOV_P            R3, 0, R5, R0, R0   # 0x10d8
-        ANDI             R1, R3, 1   # 0x10dc
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x10e0
-        BRA_PRED         0, L12a0   # 0x10e4
-        MOVI48           R3, 1826150832   # 0x10e8
-        SHL              R0, R3, R0, R0   # 0x10ee
-        MOVI48           R4, 3652301664   # 0x10f2
-        SHR              R1, R4, R6, R0   # 0x10f8
-        C_OR             R0, R1   # 0x10fc
-        SHR              R1, R3, R2, R0   # 0x10fe
-        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x1102
-        MOV_P            R1, 0, R0, R0, R0   # 0x1106
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x110a
-        MOV_P            R1, 0, R4, R0, R0   # 0x110e
-        MOVI             R0, 2   # 0x1112
-        LD_GLOBAL        R2, R0, 28   # 0x1116
-        C_SHLI           R6, 3   # 0x111a
-        ADDI             R0, R6, 2820   # 0x111c
-        LD_GLOBAL_IDX    R0, R2, R0, 0, 0   # 0x1120
-        ADDI             R3, R6, 2816   # 0x1124
-        LD_GLOBAL_IDX    R6, R2, R3, 0, 0   # 0x1128
-        C_ANDI           R1, 1   # 0x112c
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x112e
-        BRA_PRED         4, L1284   # 0x1132
-        ADD              R7, R6, R0, R0   # 0x1136
-L113a:  MULI             R1, R6, 40   # 0x113a
-        MOVI             R0, 2   # 0x113e
-        LD_GLOBAL        R2, R0, 28   # 0x1142
-        LD_GLOBAL_IDX    R0, R2, R1, 0, 4   # 0x1146
-        LD_LOCAL         R3, 28   # 0x114a
-        FSUB             R3, R3, R0, R0   # 0x114e
-        LD_GLOBAL_IDX    R0, R2, R1, 0, 0   # 0x1152
-        LD_LOCAL         R4, 32   # 0x1156
-        FSUB             R4, R4, R0, R0   # 0x115a
-        LD_LOCAL         R0, 16   # 0x115e
-        FMUL             R0, R0, R4, R0   # 0x1162
-        FFMA_ACC_F0      R0, R3, R9   # 0x1166
-        LD_GLOBAL_IDX    R5, R2, R1, 0, 8   # 0x1168
-        LD_LOCAL         R8, 24   # 0x116c
-        FSUB             R5, R8, R5, R0   # 0x1170
-        LD_LOCAL         R8, 20   # 0x1174
-        FFMA_ACC_F0      R0, R5, R8   # 0x1178
-        C_FMUL           R4, R4   # 0x117a
-        FFMA_F0          R3, R3, R3, R4   # 0x117c
-        FFMA_ACC_F0      R3, R5, R5   # 0x1180
-        LD_GLOBAL_IDX    R1, R2, R1, 0, 12   # 0x1182
-        FNEG_F0          R2, R1, R0, R0   # 0x1186
-        FFMA_F0          R1, R1, R2, R3   # 0x118a
-        FNEG_F0          R1, R1, R0, R0   # 0x118e
-        FFMA_F0          R2, R0, R0, R1   # 0x1192
-        SETP_LT_F_NP     P0, R0, R12, R2   # 0x1196
-        BRA_PRED         4, L127a   # 0x119a
-        SETP_LT_U_NP     P0, R0, R2, R11   # 0x119e
-        MOVI             R1, 24   # 0x11a2
-        SEL              R1, 0, R1, R12, R0   # 0x11a6
-        FMUL             R3, R2, R13, R0   # 0x11aa
-        SEL              R3, 0, R3, R2, R0   # 0x11ae
-        MOVI48           R4, 8388607   # 0x11b2
-        C_AND            R4, R3   # 0x11b8
-        SHRI             R3, R3, 23   # 0x11ba
-        SUB              R1, R3, R1, R0   # 0x11be
-        ADDI             R1, R1, -127   # 0x11c2
-        ANDI             R3, R1, 1   # 0x11c6
-        SHLI             R3, R3, 23   # 0x11ca
-        C_OR             R3, R4   # 0x11ce
-        MOVI48           R4, 1065353216   # 0x11d0
-        C_ADD            R3, R4   # 0x11d6
-        RSQRT_F32        R4, R3, R0, R0   # 0x11d8
-        FMUL             R5, R3, R4, R0   # 0x11dc
-        MOVI48           R9, 1056964608   # 0x11e0
-        C_FMUL           R4, R9   # 0x11e6
-        FNEG_F0          R8, R5, R0, R0   # 0x11e8
-        FFMA_F0          R8, R8, R4, R9   # 0x11ec
-        FFMA_ACC_F0      R5, R5, R8   # 0x11f0
-        FNEG_F0          R9, R5, R0, R0   # 0x11f2
-        FFMA_ACC_F0      R3, R9, R5   # 0x11f6
-        LD_LOCAL         R9, 40   # 0x11f8
-        FFMA_ACC_F0      R4, R4, R8   # 0x11fc
-        FFMA_F0          R3, R3, R4, R5   # 0x11fe
-        ANDI             R1, R1, 1022   # 0x1202
-        SHLI             R1, R1, 22   # 0x1206
-        C_ADD            R1, R3   # 0x120a
-        MOVI48           R5, 2139095040   # 0x120c
-        SETP_EQ_NP       P0, R0, R2, R5   # 0x1212
-        MOV_P            R1, 0, R2, R0, R0   # 0x1216
-        AND              R3, R2, R10, R0   # 0x121a
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x121e
-        MOV_P            R1, 0, R2, R0, R0   # 0x1222
-        SETP_LT_NPI      P0, R0, R2, 0   # 0x1226
-        SEL              R2, 0, R10, R1, R0   # 0x122a
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x122e
-        MOV_P            R1, 0, R2, R0, R0   # 0x1232
-        SETP_LT_U_NP     P0, R0, R5, R3   # 0x1236
-        MOV_P            R1, 0, R10, R0, R0   # 0x123a
-        FNEG_F0          R2, R0, R0, R0   # 0x123e
-        FSUB             R0, R1, R0, R0   # 0x1242
-        FSUB             R1, R2, R1, R0   # 0x1246
-        MOVI48           R3, 953267991   # 0x124a
-        SETP_LE_F_NP     P0, R0, R1, R3   # 0x1250
-        MOV_P            R1, 0, R0, R0, R0   # 0x1254
-        SETP_LT_F_NP     P0, R0, R3, R1   # 0x1258
-        LD_LOCAL         R2, 12   # 0x125c
-        SETP_LT_F_NP     P1, R0, R1, R2   # 0x1260
-        PAND             P0, 0, 1   # 0x1264
-        LD_LOCAL         R0, 36   # 0x1266
-        MOV_P            R0, 0, R6, R0, R0   # 0x126a
-        ST_LOCAL         R0, 36   # 0x126e
-        MOV_P            R2, 0, R1, R0, R0   # 0x1272
-        ST_LOCAL         R2, 12   # 0x1276
-L127a:  C_ADDI           R6, 1   # 0x127a
-        SETP_LT_NP       P0, R0, R6, R7   # 0x127c
-        BRA_PRED         0, L113a   # 0x1280
-L1284:  C_ADDI           R14, 1   # 0x1284
-        LD_LOCAL         R0, 44   # 0x1286
-        ADDI             R0, R0, -1   # 0x128a
-        ST_LOCAL         R0, 44   # 0x128e
-        LD_GLOBAL_IDX    R6, R15, R0, 1, 0   # 0x1292
-        BRA              L10a2   # 0x1296
-L129a:  MOVI48           R6, 4294967295   # 0x129a
-L12a0:  SETP_NE_NPI      P0, R0, R6, -1   # 0x12a0
-        BRA_PRED         0, L0eb4   # 0x12a4
-        LD_LOCAL         R0, 16   # 0x12a8
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x12ac
-        BRA_PRED         4, L1498   # 0x12b0
-        MOVI48           R0, 3212836864   # 0x12b4
-        LD_LOCAL         R1, 32   # 0x12ba
-        FSUB             R4, R0, R1, R0   # 0x12be
-        ST_LOCAL         R4, 44   # 0x12c2
-        LD_LOCAL         R1, 104   # 0x12c6
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x12ca
-        ST_PRED_LOCAL    1, 228   # 0x12ce
-        LD_LOCAL         R0, 144   # 0x12d2
-        SEL              R2, 0, R0, R1, R0   # 0x12d6
-        MOVI48           R0, 8388607   # 0x12da
-        C_AND            R0, R2   # 0x12e0
-        MOVI48           R9, 8388607   # 0x12e2
-        MOVI48           R8, 1065353216   # 0x12e8
-        OR               R1, R0, R8, R0   # 0x12ee
-        RCP_F32          R3, R1, R0, R0   # 0x12f2
-        FNEG_F0          R0, R1, R0, R0   # 0x12f6
-        FFMA_F0          R5, R0, R3, R8   # 0x12fa
-        FFMA_ACC_F0      R3, R3, R5   # 0x12fe
-        FABS_F0          R5, R4, R0, R0   # 0x1300
-        C_FMUL           R5, R13   # 0x1304
-        FFMA_F0          R6, R0, R3, R8   # 0x1306
-        FFMA_F0          R7, R3, R6, R3   # 0x130a
-        AND              R3, R4, R10, R0   # 0x130e
-        SETP_LT_U_NP     P1, R0, R3, R11   # 0x1312
-        SEL              R6, 1, R5, R3, R0   # 0x1316
-        AND              R5, R6, R9, R0   # 0x131a
-        C_OR             R5, R8   # 0x131e
-        FMUL             R8, R5, R7, R0   # 0x1320
-        FFMA_F0          R9, R0, R8, R5   # 0x1324
-        FFMA_F0          R7, R9, R7, R8   # 0x1328
-        ADDI             R8, R7, -1   # 0x132c
-        FSUB             R9, R7, R8, R0   # 0x1330
-        MOVI48           R4, 1056964608   # 0x1334
-        C_FMUL           R9, R4   # 0x133a
-        FFMA_F0          R10, R0, R7, R5   # 0x133c
-        FFMA_F0          R1, R1, R9, R10   # 0x1340
-        ANDI             R9, R7, 1   # 0x1344
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1348
-        SEL              R9, 2, R8, R7, R0   # 0x134c
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x1350
-        SEL              R9, 0, R9, R7, R0   # 0x1354
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1358
-        MOV_P            R9, 0, R8, R0, R0   # 0x135c
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1360
-        SEL              R1, 0, R9, R7, R0   # 0x1364
-        ADDI             R8, R7, 1   # 0x1368
-        FSUB             R7, R8, R7, R0   # 0x136c
-        C_FMUL           R7, R4   # 0x1370
-        SEL              R9, 2, R8, R1, R0   # 0x1372
-        FFMA_F0          R7, R0, R7, R10   # 0x1376
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x137a
-        MOVI48           R11, 8388608   # 0x137e
-        SEL              R9, 0, R9, R1, R0   # 0x1384
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x1388
-        MOV_P            R9, 0, R8, R0, R0   # 0x138c
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x1390
-        MOV_P            R1, 0, R9, R0, R0   # 0x1394
-        SHRI             R7, R2, 23   # 0x1398
-        MOVI             R2, 0   # 0x139c
-        MOVI             R4, 24   # 0x13a0
-        LD_PRED_LOCAL    1, 228   # 0x13a4
-        SEL              R8, 0, R4, R2, R0   # 0x13a8
-        SUB              R7, R8, R7, R0   # 0x13ac
-        SHRI             R6, R6, 23   # 0x13b0
-        SEL              R8, 1, R4, R2, R0   # 0x13b4
-        C_SUB            R6, R8   # 0x13b8
-        C_ADD            R6, R7   # 0x13ba
-        SHRI             R7, R1, 23   # 0x13bc
-        C_ADD            R6, R7   # 0x13c0
-        MOVI             R9, 1   # 0x13c2
-        SUB              R7, R9, R6, R0   # 0x13c6
-        SETP_LT_NP       P0, R0, R4, R7   # 0x13ca
-        ST_PRED_LOCAL    1, 228   # 0x13ce
-        MOV_P            R7, 0, R4, R0, R0   # 0x13d2
-        FFMA_ACC_F0      R5, R0, R1   # 0x13d6
-        MOVI48           R0, 8388607   # 0x13d8
-        C_AND            R1, R0   # 0x13de
-        ADDI             R0, R7, -1   # 0x13e0
-        SHL              R0, R9, R0, R0   # 0x13e4
-        SHL              R8, R9, R7, R0   # 0x13e8
-        ADDI             R8, R8, -1   # 0x13ec
-        OR               R9, R1, R11, R0   # 0x13f0
-        C_AND            R8, R9   # 0x13f4
-        SETP_LT_U_NP     P0, R0, R0, R8   # 0x13f6
-        ST_PRED_LOCAL    1, 232   # 0x13fa
-        MOVI48           R10, 2147483647   # 0x13fe
-        SETP_EQ_NP       P0, R0, R8, R0   # 0x1404
-        ST_PRED_LOCAL    1, 236   # 0x1408
-        SHR              R0, R9, R7, R0   # 0x140c
-        ANDI             R7, R0, 1   # 0x1410
-        SETP_NE_NPI      P0, R0, R7, 0   # 0x1414
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x1418
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x141c
-        PAND             P0, 2, 0   # 0x1420
-        POR              P0, 1, 0   # 0x1422
-        LD_PRED_LOCAL    2, 232   # 0x1424
-        PAND             P0, 1, 0   # 0x1428
-        ADDI             R5, R6, -127   # 0x142a
-        SHLI             R6, R5, 23   # 0x142e
-        C_OR             R1, R6   # 0x1432
-        LD_PRED_LOCAL    2, 228   # 0x1434
-        POR              P0, 1, 0   # 0x1438
-        MOVI48           R4, 1065353216   # 0x143a
-        C_ADD            R1, R4   # 0x1440
-        ADDI_P           R0, 0, R0, 1   # 0x1442
-        LD_PRED_LOCAL    1, 228   # 0x1446
-        MOV_P            R0, 0, R2, R0, R0   # 0x144a
-        MOVI48           R4, 4294967169   # 0x144e
-        SETP_LT_NP       P0, R0, R4, R5   # 0x1454
-        MOV_P            R0, 0, R1, R0, R0   # 0x1458
-        LD_LOCAL         R1, 16   # 0x145c
-        LD_LOCAL         R4, 44   # 0x1460
-        C_XOR            R1, R4   # 0x1464
-        MOVI48           R4, 2147483648   # 0x1466
-        C_AND            R1, R4   # 0x146c
-        MOVI             R4, 127   # 0x146e
-        SETP_LT_NP       P0, R0, R4, R5   # 0x1472
-        MOVI48           R5, 2139095040   # 0x1476
-        MOV_P            R0, 0, R5, R0, R0   # 0x147c
-        LD_LOCAL         R6, 104   # 0x1480
-        SETP_EQ_NP       P0, R0, R6, R5   # 0x1484
-        MOV_P            R0, 0, R2, R0, R0   # 0x1488
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x148c
-        MOV_P            R0, 1, R2, R0, R0   # 0x1490
-        BRA              L166e   # 0x1494
-L1498:  LD_LOCAL         R1, 104   # 0x1498
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x149c
-        ST_PRED_LOCAL    1, 228   # 0x14a0
-        LD_LOCAL         R0, 144   # 0x14a4
-        SEL              R2, 0, R0, R1, R0   # 0x14a8
-        MOVI48           R0, 8388607   # 0x14ac
-        C_AND            R0, R2   # 0x14b2
-        MOVI48           R9, 8388607   # 0x14b4
-        MOVI48           R8, 1065353216   # 0x14ba
-        OR               R1, R0, R8, R0   # 0x14c0
-        RCP_F32          R3, R1, R0, R0   # 0x14c4
-        FNEG_F0          R0, R1, R0, R0   # 0x14c8
-        FFMA_F0          R4, R0, R3, R8   # 0x14cc
-        FFMA_ACC_F0      R3, R3, R4   # 0x14d0
-        LD_LOCAL         R4, 32   # 0x14d2
-        FSUB             R4, R8, R4, R0   # 0x14d6
-        ST_LOCAL         R4, 44   # 0x14da
-        FABS_F0          R5, R4, R0, R0   # 0x14de
-        C_FMUL           R5, R13   # 0x14e2
-        FFMA_F0          R6, R0, R3, R8   # 0x14e4
-        FFMA_F0          R7, R3, R6, R3   # 0x14e8
-        AND              R3, R4, R10, R0   # 0x14ec
-        SETP_LT_U_NP     P1, R0, R3, R11   # 0x14f0
-        SEL              R6, 1, R5, R3, R0   # 0x14f4
-        AND              R5, R6, R9, R0   # 0x14f8
-        C_OR             R5, R8   # 0x14fc
-        FMUL             R8, R5, R7, R0   # 0x14fe
-        FFMA_F0          R9, R0, R8, R5   # 0x1502
-        FFMA_F0          R7, R9, R7, R8   # 0x1506
-        ADDI             R8, R7, -1   # 0x150a
-        FSUB             R9, R7, R8, R0   # 0x150e
-        MOVI48           R4, 1056964608   # 0x1512
-        C_FMUL           R9, R4   # 0x1518
-        FFMA_F0          R10, R0, R7, R5   # 0x151a
-        FFMA_F0          R1, R1, R9, R10   # 0x151e
-        ANDI             R9, R7, 1   # 0x1522
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1526
-        SEL              R9, 2, R8, R7, R0   # 0x152a
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x152e
-        SEL              R9, 0, R9, R7, R0   # 0x1532
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1536
-        MOV_P            R9, 0, R8, R0, R0   # 0x153a
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x153e
-        SEL              R1, 0, R9, R7, R0   # 0x1542
-        ADDI             R8, R7, 1   # 0x1546
-        FSUB             R7, R8, R7, R0   # 0x154a
-        C_FMUL           R7, R4   # 0x154e
-        SEL              R9, 2, R8, R1, R0   # 0x1550
-        FFMA_F0          R7, R0, R7, R10   # 0x1554
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1558
-        MOVI48           R11, 8388608   # 0x155c
-        SEL              R9, 0, R9, R1, R0   # 0x1562
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x1566
-        MOV_P            R9, 0, R8, R0, R0   # 0x156a
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x156e
-        MOV_P            R1, 0, R9, R0, R0   # 0x1572
-        SHRI             R2, R2, 23   # 0x1576
-        MOVI             R4, 24   # 0x157a
-        LD_PRED_LOCAL    1, 228   # 0x157e
-        SEL              R7, 0, R4, R12, R0   # 0x1582
-        SUB              R2, R7, R2, R0   # 0x1586
-        SHRI             R6, R6, 23   # 0x158a
-        SEL              R7, 1, R4, R12, R0   # 0x158e
-        C_SUB            R6, R7   # 0x1592
-        C_ADD            R2, R6   # 0x1594
-        SHRI             R6, R1, 23   # 0x1596
-        C_ADD            R6, R2   # 0x159a
-        MOVI             R2, 1   # 0x159c
-        SUB              R7, R2, R6, R0   # 0x15a0
-        SETP_LT_NP       P0, R0, R4, R7   # 0x15a4
-        ST_PRED_LOCAL    1, 228   # 0x15a8
-        MOV_P            R7, 0, R4, R0, R0   # 0x15ac
-        FFMA_ACC_F0      R5, R0, R1   # 0x15b0
-        MOVI48           R0, 8388607   # 0x15b2
-        C_AND            R1, R0   # 0x15b8
-        ADDI             R0, R7, -1   # 0x15ba
-        SHL              R0, R2, R0, R0   # 0x15be
-        SHL              R8, R2, R7, R0   # 0x15c2
-        ADDI             R8, R8, -1   # 0x15c6
-        OR               R9, R1, R11, R0   # 0x15ca
-        C_AND            R8, R9   # 0x15ce
-        SETP_LT_U_NP     P0, R0, R0, R8   # 0x15d0
-        ST_PRED_LOCAL    1, 232   # 0x15d4
-        MOVI48           R10, 2147483647   # 0x15d8
-        SETP_EQ_NP       P0, R0, R8, R0   # 0x15de
-        ST_PRED_LOCAL    1, 236   # 0x15e2
-        SHR              R0, R9, R7, R0   # 0x15e6
-        ANDI             R7, R0, 1   # 0x15ea
-        SETP_NE_NPI      P0, R0, R7, 0   # 0x15ee
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x15f2
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x15f6
-        PAND             P0, 2, 0   # 0x15fa
-        POR              P0, 1, 0   # 0x15fc
-        LD_PRED_LOCAL    2, 232   # 0x15fe
-        PAND             P0, 1, 0   # 0x1602
-        ADDI             R5, R6, -127   # 0x1604
-        SHLI             R6, R5, 23   # 0x1608
-        C_OR             R1, R6   # 0x160c
-        LD_PRED_LOCAL    2, 228   # 0x160e
-        POR              P0, 1, 0   # 0x1612
-        MOVI48           R4, 1065353216   # 0x1614
-        C_ADD            R1, R4   # 0x161a
-        ADDI_P           R0, 0, R0, 1   # 0x161c
-        LD_PRED_LOCAL    1, 228   # 0x1620
-        MOV_P            R0, 0, R12, R0, R0   # 0x1624
-        MOVI48           R4, 4294967169   # 0x1628
-        SETP_LT_NP       P0, R0, R4, R5   # 0x162e
-        MOV_P            R0, 0, R1, R0, R0   # 0x1632
-        MOVI             R1, 127   # 0x1636
-        SETP_LT_NP       P0, R0, R1, R5   # 0x163a
-        MOVI48           R5, 2139095040   # 0x163e
-        MOV_P            R0, 0, R5, R0, R0   # 0x1644
-        LD_LOCAL         R6, 104   # 0x1648
-        SETP_EQ_NP       P0, R0, R6, R5   # 0x164c
-        MOV_P            R0, 0, R12, R0, R0   # 0x1650
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x1654
-        MOV_P            R0, 1, R12, R0, R0   # 0x1658
-        LD_LOCAL         R1, 16   # 0x165c
-        LD_LOCAL         R4, 44   # 0x1660
-        C_XOR            R1, R4   # 0x1664
-        MOVI48           R4, 2147483648   # 0x1666
-        C_AND            R1, R4   # 0x166c
-L166e:  SETP_EQ_NPI      P1, R0, R6, 0   # 0x166e
-        MOV_P            R0, 1, R5, R0, R0   # 0x1672
-        SETP_EQ_NP       P1, R0, R3, R5   # 0x1676
-        MOV_P            R0, 1, R5, R0, R0   # 0x167a
-        C_OR             R0, R1   # 0x167e
-        SEL              R1, 0, R10, R0, R0   # 0x1680
-        MOV_P            R0, 1, R1, R0, R0   # 0x1684
-        OR               R1, R3, R6, R0   # 0x1688
-        SETP_LT_U_NP     P0, R0, R5, R3   # 0x168c
-        SETP_LT_U_NP     P1, R0, R5, R6   # 0x1690
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1694
-        MOV_P            R0, 2, R10, R0, R0   # 0x1698
-        MOV_P            R0, 1, R10, R0, R0   # 0x169c
-        MOV_P            R0, 0, R10, R0, R0   # 0x16a0
-        MOVI48           R3, 4294967295   # 0x16a4
-        LD_LOCAL         R1, 12   # 0x16aa
-        SETP_LT_F_NP     P0, R0, R0, R1   # 0x16ae
-        BRA_PRED         4, L16bc   # 0x16b2
-        ST_LOCAL         R0, 12   # 0x16b6
-        C_MOV            R3, R2   # 0x16ba
-L16bc:  ST_LOCAL         R3, 44   # 0x16bc
-        LD_LOCAL         R0, 40   # 0x16c0
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x16c4
-        BRA_PRED         4, L18e6   # 0x16c8
-        MOVI48           R0, 3212836864   # 0x16cc
-        LD_LOCAL         R1, 28   # 0x16d2
-        FSUB             R2, R0, R1, R0   # 0x16d6
-        ST_LOCAL         R2, 48   # 0x16da
-        LD_LOCAL         R1, 100   # 0x16de
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x16e2
-        ST_PRED_LOCAL    1, 228   # 0x16e6
-        LD_LOCAL         R0, 140   # 0x16ea
-        SEL              R4, 0, R0, R1, R0   # 0x16ee
-        MOVI48           R0, 8388607   # 0x16f2
-        C_AND            R0, R4   # 0x16f8
-        MOVI48           R9, 8388607   # 0x16fa
-        MOVI48           R8, 1065353216   # 0x1700
-        OR               R1, R0, R8, R0   # 0x1706
-        RCP_F32          R3, R1, R0, R0   # 0x170a
-        FNEG_F0          R0, R1, R0, R0   # 0x170e
-        FFMA_F0          R5, R0, R3, R8   # 0x1712
-        FFMA_ACC_F0      R3, R3, R5   # 0x1716
-        FABS_F0          R5, R2, R0, R0   # 0x1718
-        C_FMUL           R5, R13   # 0x171c
-        FFMA_F0          R6, R0, R3, R8   # 0x171e
-        FFMA_F0          R7, R3, R6, R3   # 0x1722
-        AND              R3, R2, R10, R0   # 0x1726
-        SETP_LT_U_NP     P1, R0, R3, R11   # 0x172a
-        SEL              R6, 1, R5, R3, R0   # 0x172e
-        AND              R5, R6, R9, R0   # 0x1732
-        C_OR             R5, R8   # 0x1736
-        FMUL             R8, R5, R7, R0   # 0x1738
-        FFMA_F0          R9, R0, R8, R5   # 0x173c
-        FFMA_F0          R7, R9, R7, R8   # 0x1740
-        ADDI             R8, R7, -1   # 0x1744
-        FSUB             R9, R7, R8, R0   # 0x1748
-        MOVI48           R2, 1056964608   # 0x174c
-        C_FMUL           R9, R2   # 0x1752
-        FFMA_F0          R10, R0, R7, R5   # 0x1754
-        FFMA_F0          R1, R1, R9, R10   # 0x1758
-        ANDI             R9, R7, 1   # 0x175c
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1760
-        SEL              R9, 2, R8, R7, R0   # 0x1764
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x1768
-        SEL              R9, 0, R9, R7, R0   # 0x176c
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1770
-        MOV_P            R9, 0, R8, R0, R0   # 0x1774
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1778
-        SEL              R1, 0, R9, R7, R0   # 0x177c
-        ADDI             R8, R7, 1   # 0x1780
-        FSUB             R7, R8, R7, R0   # 0x1784
-        C_FMUL           R7, R2   # 0x1788
-        SEL              R9, 2, R8, R1, R0   # 0x178a
-        FFMA_F0          R7, R0, R7, R10   # 0x178e
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1792
-        MOVI48           R11, 8388608   # 0x1796
-        SEL              R9, 0, R9, R1, R0   # 0x179c
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x17a0
-        MOV_P            R9, 0, R8, R0, R0   # 0x17a4
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x17a8
-        MOVI48           R10, 2147483647   # 0x17ac
-        MOV_P            R1, 0, R9, R0, R0   # 0x17b2
-        SHRI             R4, R4, 23   # 0x17b6
-        MOVI             R2, 24   # 0x17ba
-        LD_PRED_LOCAL    1, 228   # 0x17be
-        SEL              R7, 0, R2, R12, R0   # 0x17c2
-        SUB              R4, R7, R4, R0   # 0x17c6
-        SHRI             R6, R6, 23   # 0x17ca
-        SEL              R7, 1, R2, R12, R0   # 0x17ce
-        C_SUB            R6, R7   # 0x17d2
-        C_ADD            R4, R6   # 0x17d4
-        SHRI             R6, R1, 23   # 0x17d6
-        C_ADD            R4, R6   # 0x17da
-        MOVI             R8, 1   # 0x17dc
-        SUB              R6, R8, R4, R0   # 0x17e0
-        SETP_LT_NP       P0, R0, R2, R6   # 0x17e4
-        ST_PRED_LOCAL    1, 228   # 0x17e8
-        MOV_P            R6, 0, R2, R0, R0   # 0x17ec
-        FFMA_ACC_F0      R5, R0, R1   # 0x17f0
-        MOVI48           R0, 8388607   # 0x17f2
-        C_AND            R1, R0   # 0x17f8
-        ADDI             R0, R6, -1   # 0x17fa
-        SHL              R0, R8, R0, R0   # 0x17fe
-        SHL              R7, R8, R6, R0   # 0x1802
-        ADDI             R7, R7, -1   # 0x1806
-        OR               R8, R1, R11, R0   # 0x180a
-        C_AND            R7, R8   # 0x180e
-        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1810
-        ST_PRED_LOCAL    1, 232   # 0x1814
-        SETP_EQ_NP       P0, R0, R7, R0   # 0x1818
-        ST_PRED_LOCAL    1, 236   # 0x181c
-        SHR              R0, R8, R6, R0   # 0x1820
-        ANDI             R6, R0, 1   # 0x1824
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x1828
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x182c
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x1830
-        PAND             P0, 2, 0   # 0x1834
-        POR              P0, 1, 0   # 0x1836
-        LD_PRED_LOCAL    2, 232   # 0x1838
-        PAND             P0, 1, 0   # 0x183c
-        ADDI             R4, R4, -127   # 0x183e
-        SHLI             R5, R4, 23   # 0x1842
-        C_OR             R1, R5   # 0x1846
-        LD_PRED_LOCAL    2, 228   # 0x1848
-        POR              P0, 1, 0   # 0x184c
-        MOVI48           R2, 1065353216   # 0x184e
-        C_ADD            R1, R2   # 0x1854
-        ADDI_P           R0, 0, R0, 1   # 0x1856
-        LD_PRED_LOCAL    1, 228   # 0x185a
-        MOV_P            R0, 0, R12, R0, R0   # 0x185e
-        MOVI48           R2, 4294967169   # 0x1862
-        SETP_LT_NP       P0, R0, R2, R4   # 0x1868
-        MOV_P            R0, 0, R1, R0, R0   # 0x186c
-        MOVI             R1, 127   # 0x1870
-        SETP_LT_NP       P0, R0, R1, R4   # 0x1874
-        MOVI48           R4, 2139095040   # 0x1878
-        MOV_P            R0, 0, R4, R0, R0   # 0x187e
-        LD_LOCAL         R5, 100   # 0x1882
-        SETP_EQ_NP       P0, R0, R5, R4   # 0x1886
-        MOV_P            R0, 0, R12, R0, R0   # 0x188a
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x188e
-        MOV_P            R0, 1, R12, R0, R0   # 0x1892
-        LD_LOCAL         R1, 40   # 0x1896
-        LD_LOCAL         R2, 48   # 0x189a
-        C_XOR            R1, R2   # 0x189e
-        MOVI48           R2, 2147483648   # 0x18a0
-        C_AND            R1, R2   # 0x18a6
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x18a8
-        MOV_P            R0, 1, R4, R0, R0   # 0x18ac
-        SETP_EQ_NP       P1, R0, R3, R4   # 0x18b0
-        MOV_P            R0, 1, R4, R0, R0   # 0x18b4
-        C_OR             R0, R1   # 0x18b8
-        SEL              R1, 0, R10, R0, R0   # 0x18ba
-        MOV_P            R0, 1, R1, R0, R0   # 0x18be
-        OR               R1, R3, R5, R0   # 0x18c2
-        SETP_LT_U_NP     P0, R0, R4, R3   # 0x18c6
-        SETP_LT_U_NP     P1, R0, R4, R5   # 0x18ca
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x18ce
-        MOV_P            R0, 2, R10, R0, R0   # 0x18d2
-        MOV_P            R0, 1, R10, R0, R0   # 0x18d6
-        MOV_P            R0, 0, R10, R0, R0   # 0x18da
-        MOVI             R2, 2   # 0x18de
-        BRA              L1af6   # 0x18e2
-L18e6:  LD_LOCAL         R1, 100   # 0x18e6
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x18ea
-        ST_PRED_LOCAL    1, 228   # 0x18ee
-        LD_LOCAL         R0, 140   # 0x18f2
-        SEL              R4, 0, R0, R1, R0   # 0x18f6
-        MOVI48           R0, 8388607   # 0x18fa
-        C_AND            R0, R4   # 0x1900
-        MOVI48           R9, 8388607   # 0x1902
-        MOVI48           R8, 1065353216   # 0x1908
-        OR               R1, R0, R8, R0   # 0x190e
-        RCP_F32          R2, R1, R0, R0   # 0x1912
-        FNEG_F0          R0, R1, R0, R0   # 0x1916
-        FFMA_F0          R3, R0, R2, R8   # 0x191a
-        FFMA_ACC_F0      R2, R2, R3   # 0x191e
-        LD_LOCAL         R3, 28   # 0x1920
-        FSUB             R3, R8, R3, R0   # 0x1924
-        ST_LOCAL         R3, 48   # 0x1928
-        FABS_F0          R5, R3, R0, R0   # 0x192c
-        C_FMUL           R5, R13   # 0x1930
-        FFMA_F0          R6, R0, R2, R8   # 0x1932
-        FFMA_F0          R7, R2, R6, R2   # 0x1936
-        AND              R2, R3, R10, R0   # 0x193a
-        SETP_LT_U_NP     P1, R0, R2, R11   # 0x193e
-        SEL              R6, 1, R5, R2, R0   # 0x1942
-        AND              R5, R6, R9, R0   # 0x1946
-        C_OR             R5, R8   # 0x194a
-        FMUL             R8, R5, R7, R0   # 0x194c
-        FFMA_F0          R9, R0, R8, R5   # 0x1950
-        FFMA_F0          R7, R9, R7, R8   # 0x1954
-        ADDI             R8, R7, -1   # 0x1958
-        FSUB             R9, R7, R8, R0   # 0x195c
-        MOVI48           R3, 1056964608   # 0x1960
-        C_FMUL           R9, R3   # 0x1966
-        FFMA_F0          R10, R0, R7, R5   # 0x1968
-        FFMA_F0          R1, R1, R9, R10   # 0x196c
-        ANDI             R9, R7, 1   # 0x1970
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1974
-        SEL              R9, 2, R8, R7, R0   # 0x1978
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x197c
-        SEL              R9, 0, R9, R7, R0   # 0x1980
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1984
-        MOV_P            R9, 0, R8, R0, R0   # 0x1988
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x198c
-        SEL              R1, 0, R9, R7, R0   # 0x1990
-        ADDI             R8, R7, 1   # 0x1994
-        FSUB             R7, R8, R7, R0   # 0x1998
-        C_FMUL           R7, R3   # 0x199c
-        SEL              R9, 2, R8, R1, R0   # 0x199e
-        FFMA_F0          R7, R0, R7, R10   # 0x19a2
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x19a6
-        MOVI48           R11, 8388608   # 0x19aa
-        SEL              R9, 0, R9, R1, R0   # 0x19b0
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x19b4
-        MOV_P            R9, 0, R8, R0, R0   # 0x19b8
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x19bc
-        MOVI48           R10, 2147483647   # 0x19c0
-        MOV_P            R1, 0, R9, R0, R0   # 0x19c6
-        SHRI             R4, R4, 23   # 0x19ca
-        MOVI             R3, 24   # 0x19ce
-        LD_PRED_LOCAL    1, 228   # 0x19d2
-        SEL              R7, 0, R3, R12, R0   # 0x19d6
-        SUB              R4, R7, R4, R0   # 0x19da
-        SHRI             R6, R6, 23   # 0x19de
-        SEL              R7, 1, R3, R12, R0   # 0x19e2
-        C_SUB            R6, R7   # 0x19e6
-        C_ADD            R4, R6   # 0x19e8
-        SHRI             R6, R1, 23   # 0x19ea
-        C_ADD            R4, R6   # 0x19ee
-        MOVI             R8, 1   # 0x19f0
-        SUB              R6, R8, R4, R0   # 0x19f4
-        SETP_LT_NP       P0, R0, R3, R6   # 0x19f8
-        ST_PRED_LOCAL    1, 228   # 0x19fc
-        MOV_P            R6, 0, R3, R0, R0   # 0x1a00
-        FFMA_ACC_F0      R5, R0, R1   # 0x1a04
-        MOVI48           R0, 8388607   # 0x1a06
-        C_AND            R1, R0   # 0x1a0c
-        ADDI             R0, R6, -1   # 0x1a0e
-        SHL              R0, R8, R0, R0   # 0x1a12
-        SHL              R7, R8, R6, R0   # 0x1a16
-        ADDI             R7, R7, -1   # 0x1a1a
-        OR               R8, R1, R11, R0   # 0x1a1e
-        C_AND            R7, R8   # 0x1a22
-        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1a24
-        ST_PRED_LOCAL    1, 232   # 0x1a28
-        SETP_EQ_NP       P0, R0, R7, R0   # 0x1a2c
-        ST_PRED_LOCAL    1, 236   # 0x1a30
-        SHR              R0, R8, R6, R0   # 0x1a34
-        ANDI             R6, R0, 1   # 0x1a38
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x1a3c
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x1a40
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x1a44
-        PAND             P0, 2, 0   # 0x1a48
-        POR              P0, 1, 0   # 0x1a4a
-        LD_PRED_LOCAL    2, 232   # 0x1a4c
-        PAND             P0, 1, 0   # 0x1a50
-        ADDI             R4, R4, -127   # 0x1a52
-        SHLI             R5, R4, 23   # 0x1a56
-        C_OR             R1, R5   # 0x1a5a
-        LD_PRED_LOCAL    2, 228   # 0x1a5c
-        POR              P0, 1, 0   # 0x1a60
-        MOVI48           R3, 1065353216   # 0x1a62
-        C_ADD            R1, R3   # 0x1a68
-        ADDI_P           R0, 0, R0, 1   # 0x1a6a
-        LD_PRED_LOCAL    1, 228   # 0x1a6e
-        MOV_P            R0, 0, R12, R0, R0   # 0x1a72
-        MOVI48           R3, 4294967169   # 0x1a76
-        SETP_LT_NP       P0, R0, R3, R4   # 0x1a7c
-        MOV_P            R0, 0, R1, R0, R0   # 0x1a80
-        MOVI             R1, 127   # 0x1a84
-        SETP_LT_NP       P0, R0, R1, R4   # 0x1a88
-        MOVI48           R4, 2139095040   # 0x1a8c
-        MOV_P            R0, 0, R4, R0, R0   # 0x1a92
-        LD_LOCAL         R5, 100   # 0x1a96
-        SETP_EQ_NP       P0, R0, R5, R4   # 0x1a9a
-        MOV_P            R0, 0, R12, R0, R0   # 0x1a9e
-        SETP_EQ_NPI      P1, R0, R2, 0   # 0x1aa2
-        MOV_P            R0, 1, R12, R0, R0   # 0x1aa6
-        LD_LOCAL         R1, 40   # 0x1aaa
-        LD_LOCAL         R3, 48   # 0x1aae
-        C_XOR            R1, R3   # 0x1ab2
-        MOVI48           R3, 2147483648   # 0x1ab4
-        C_AND            R1, R3   # 0x1aba
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x1abc
-        MOV_P            R0, 1, R4, R0, R0   # 0x1ac0
-        SETP_EQ_NP       P1, R0, R2, R4   # 0x1ac4
-        MOV_P            R0, 1, R4, R0, R0   # 0x1ac8
-        C_OR             R0, R1   # 0x1acc
-        SEL              R1, 0, R10, R0, R0   # 0x1ace
-        MOV_P            R0, 1, R1, R0, R0   # 0x1ad2
-        OR               R1, R2, R5, R0   # 0x1ad6
-        SETP_LT_U_NP     P0, R0, R4, R2   # 0x1ada
-        SETP_LT_U_NP     P1, R0, R4, R5   # 0x1ade
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1ae2
-        MOV_P            R0, 2, R10, R0, R0   # 0x1ae6
-        MOV_P            R0, 1, R10, R0, R0   # 0x1aea
-        MOV_P            R0, 0, R10, R0, R0   # 0x1aee
-        MOVI             R2, 3   # 0x1af2
-L1af6:  LD_LOCAL         R1, 12   # 0x1af6
-        SETP_LT_F_NP     P0, R0, R0, R1   # 0x1afa
-        BRA_PRED         4, L1b0a   # 0x1afe
-        ST_LOCAL         R0, 12   # 0x1b02
-        ST_LOCAL         R2, 44   # 0x1b06
-L1b0a:  LD_LOCAL         R0, 20   # 0x1b0a
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x1b0e
-        BRA_PRED         4, L1d30   # 0x1b12
-        MOVI48           R0, 3212836864   # 0x1b16
-        LD_LOCAL         R1, 24   # 0x1b1c
-        FSUB             R2, R0, R1, R0   # 0x1b20
-        ST_LOCAL         R2, 48   # 0x1b24
-        LD_LOCAL         R1, 96   # 0x1b28
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x1b2c
-        ST_PRED_LOCAL    1, 228   # 0x1b30
-        LD_LOCAL         R0, 136   # 0x1b34
-        SEL              R4, 0, R0, R1, R0   # 0x1b38
-        MOVI48           R0, 8388607   # 0x1b3c
-        C_AND            R0, R4   # 0x1b42
-        MOVI48           R9, 8388607   # 0x1b44
-        MOVI48           R8, 1065353216   # 0x1b4a
-        OR               R1, R0, R8, R0   # 0x1b50
-        RCP_F32          R3, R1, R0, R0   # 0x1b54
-        FNEG_F0          R0, R1, R0, R0   # 0x1b58
-        FFMA_F0          R5, R0, R3, R8   # 0x1b5c
-        FFMA_ACC_F0      R3, R3, R5   # 0x1b60
-        FABS_F0          R5, R2, R0, R0   # 0x1b62
-        C_FMUL           R5, R13   # 0x1b66
-        FFMA_F0          R6, R0, R3, R8   # 0x1b68
-        FFMA_F0          R7, R3, R6, R3   # 0x1b6c
-        AND              R3, R2, R10, R0   # 0x1b70
-        SETP_LT_U_NP     P1, R0, R3, R11   # 0x1b74
-        SEL              R6, 1, R5, R3, R0   # 0x1b78
-        AND              R5, R6, R9, R0   # 0x1b7c
-        C_OR             R5, R8   # 0x1b80
-        FMUL             R8, R5, R7, R0   # 0x1b82
-        FFMA_F0          R9, R0, R8, R5   # 0x1b86
-        FFMA_F0          R7, R9, R7, R8   # 0x1b8a
-        ADDI             R8, R7, -1   # 0x1b8e
-        FSUB             R9, R7, R8, R0   # 0x1b92
-        MOVI48           R2, 1056964608   # 0x1b96
-        C_FMUL           R9, R2   # 0x1b9c
-        FFMA_F0          R10, R0, R7, R5   # 0x1b9e
-        FFMA_F0          R1, R1, R9, R10   # 0x1ba2
-        ANDI             R9, R7, 1   # 0x1ba6
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1baa
-        SEL              R9, 2, R8, R7, R0   # 0x1bae
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x1bb2
-        SEL              R9, 0, R9, R7, R0   # 0x1bb6
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1bba
-        MOV_P            R9, 0, R8, R0, R0   # 0x1bbe
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1bc2
-        SEL              R1, 0, R9, R7, R0   # 0x1bc6
-        ADDI             R8, R7, 1   # 0x1bca
-        FSUB             R7, R8, R7, R0   # 0x1bce
-        C_FMUL           R7, R2   # 0x1bd2
-        SEL              R9, 2, R8, R1, R0   # 0x1bd4
-        FFMA_F0          R7, R0, R7, R10   # 0x1bd8
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1bdc
-        MOVI48           R11, 8388608   # 0x1be0
-        SEL              R9, 0, R9, R1, R0   # 0x1be6
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x1bea
-        MOV_P            R9, 0, R8, R0, R0   # 0x1bee
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x1bf2
-        MOVI48           R10, 2147483647   # 0x1bf6
-        MOV_P            R1, 0, R9, R0, R0   # 0x1bfc
-        SHRI             R4, R4, 23   # 0x1c00
-        MOVI             R2, 24   # 0x1c04
-        LD_PRED_LOCAL    1, 228   # 0x1c08
-        SEL              R7, 0, R2, R12, R0   # 0x1c0c
-        SUB              R4, R7, R4, R0   # 0x1c10
-        SHRI             R6, R6, 23   # 0x1c14
-        SEL              R7, 1, R2, R12, R0   # 0x1c18
-        C_SUB            R6, R7   # 0x1c1c
-        C_ADD            R4, R6   # 0x1c1e
-        SHRI             R6, R1, 23   # 0x1c20
-        C_ADD            R4, R6   # 0x1c24
-        MOVI             R8, 1   # 0x1c26
-        SUB              R6, R8, R4, R0   # 0x1c2a
-        SETP_LT_NP       P0, R0, R2, R6   # 0x1c2e
-        ST_PRED_LOCAL    1, 228   # 0x1c32
-        MOV_P            R6, 0, R2, R0, R0   # 0x1c36
-        FFMA_ACC_F0      R5, R0, R1   # 0x1c3a
-        MOVI48           R0, 8388607   # 0x1c3c
-        C_AND            R1, R0   # 0x1c42
-        ADDI             R0, R6, -1   # 0x1c44
-        SHL              R0, R8, R0, R0   # 0x1c48
-        SHL              R7, R8, R6, R0   # 0x1c4c
-        ADDI             R7, R7, -1   # 0x1c50
-        OR               R8, R1, R11, R0   # 0x1c54
-        C_AND            R7, R8   # 0x1c58
-        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1c5a
-        ST_PRED_LOCAL    1, 232   # 0x1c5e
-        SETP_EQ_NP       P0, R0, R7, R0   # 0x1c62
-        ST_PRED_LOCAL    1, 236   # 0x1c66
-        SHR              R0, R8, R6, R0   # 0x1c6a
-        ANDI             R6, R0, 1   # 0x1c6e
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x1c72
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x1c76
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x1c7a
-        PAND             P0, 2, 0   # 0x1c7e
-        POR              P0, 1, 0   # 0x1c80
-        LD_PRED_LOCAL    2, 232   # 0x1c82
-        PAND             P0, 1, 0   # 0x1c86
-        ADDI             R4, R4, -127   # 0x1c88
-        SHLI             R5, R4, 23   # 0x1c8c
-        C_OR             R1, R5   # 0x1c90
-        LD_PRED_LOCAL    2, 228   # 0x1c92
-        POR              P0, 1, 0   # 0x1c96
-        MOVI48           R2, 1065353216   # 0x1c98
-        C_ADD            R1, R2   # 0x1c9e
-        ADDI_P           R0, 0, R0, 1   # 0x1ca0
-        LD_PRED_LOCAL    1, 228   # 0x1ca4
-        MOV_P            R0, 0, R12, R0, R0   # 0x1ca8
-        MOVI48           R2, 4294967169   # 0x1cac
-        SETP_LT_NP       P0, R0, R2, R4   # 0x1cb2
-        MOV_P            R0, 0, R1, R0, R0   # 0x1cb6
-        MOVI             R1, 127   # 0x1cba
-        SETP_LT_NP       P0, R0, R1, R4   # 0x1cbe
-        MOVI48           R4, 2139095040   # 0x1cc2
-        MOV_P            R0, 0, R4, R0, R0   # 0x1cc8
-        LD_LOCAL         R6, 96   # 0x1ccc
-        SETP_EQ_NP       P0, R0, R6, R4   # 0x1cd0
-        MOV_P            R0, 0, R12, R0, R0   # 0x1cd4
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x1cd8
-        MOV_P            R0, 1, R12, R0, R0   # 0x1cdc
-        LD_LOCAL         R5, 20   # 0x1ce0
-        LD_LOCAL         R1, 48   # 0x1ce4
-        C_XOR            R1, R5   # 0x1ce8
-        MOVI48           R2, 2147483648   # 0x1cea
-        C_AND            R1, R2   # 0x1cf0
-        SETP_EQ_NPI      P1, R0, R6, 0   # 0x1cf2
-        MOV_P            R0, 1, R4, R0, R0   # 0x1cf6
-        SETP_EQ_NP       P1, R0, R3, R4   # 0x1cfa
+        MOVI             R4, 0   # 0x03d0
+        SETP_LT_F_NP     P0, R0, R4, R3   # 0x03d4
+        MOV_P            R14, 0, R5, R0, R0   # 0x03d8
+        LD_LOCAL         R0, 32   # 0x03dc
+        SHRI             R0, R0, 23   # 0x03e0
+        MOVI             R11, 24   # 0x03e4
+        LD_PRED_LOCAL    1, 228   # 0x03e8
+        SEL              R1, 0, R11, R4, R0   # 0x03ec
+        SUB              R0, R1, R0, R0   # 0x03f0
+        LD_LOCAL         R1, 44   # 0x03f4
+        SHRI             R1, R1, 23   # 0x03f8
+        LD_PRED_LOCAL    1, 240   # 0x03fc
+        SEL              R3, 0, R11, R4, R0   # 0x0400
+        MOVI             R9, 0   # 0x0404
+        C_SUB            R1, R3   # 0x0408
+        C_ADD            R0, R1   # 0x040a
+        SHRI             R1, R2, 23   # 0x040c
+        C_ADD            R0, R1   # 0x0410
+        FFMA_F0          R1, R6, R2, R12   # 0x0412
+        MOVI             R5, 1   # 0x0416
+        SUB              R3, R5, R0, R0   # 0x041a
+        SETP_LT_NP       P0, R0, R11, R3   # 0x041e
+        ST_PRED_LOCAL    1, 228   # 0x0422
+        MOV_P            R3, 0, R11, R0, R0   # 0x0426
+        ADDI             R4, R3, -1   # 0x042a
+        SHL              R4, R5, R4, R0   # 0x042e
+        C_SHL            R5, R3   # 0x0432
+        ADDI             R5, R5, -1   # 0x0434
+        MOVI48           R6, 8388607   # 0x0438
+        C_AND            R2, R6   # 0x043e
+        MOVI48           R13, 8388608   # 0x0440
+        OR               R6, R2, R13, R0   # 0x0446
+        C_AND            R5, R6   # 0x044a
+        SETP_LT_U_NP     P0, R0, R4, R5   # 0x044c
+        ST_PRED_LOCAL    1, 240   # 0x0450
+        MOVI48           R11, 2147483647   # 0x0454
+        SETP_EQ_NP       P2, R0, R5, R4   # 0x045a
+        C_SHR            R6, R3   # 0x045e
+        ANDI             R3, R6, 1   # 0x0460
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x0464
+        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x0468
+        PAND             P0, 1, 0   # 0x046c
+        SETP_LT_F_NP     P1, R0, R9, R1   # 0x046e
+        POR              P0, 1, 0   # 0x0472
+        PAND             P0, 2, 0   # 0x0474
+        ADDI             R12, R0, -127   # 0x0476
+        SHLI             R0, R12, 23   # 0x047a
+        C_OR             R0, R2   # 0x047e
+        LD_PRED_LOCAL    2, 236   # 0x0480
+        POR              P0, 1, 0   # 0x0484
+        ADDI_P           R6, 0, R6, 1   # 0x0486
+        LD_PRED_LOCAL    1, 228   # 0x048a
+        MOV_P            R6, 0, R9, R0, R0   # 0x048e
+        MOVI48           R1, 1065353216   # 0x0492
+        C_ADD            R0, R1   # 0x0498
+        MOVI48           R1, 4294967169   # 0x049a
+        SETP_LT_NP       P0, R0, R1, R12   # 0x04a0
+        MOV_P            R6, 0, R0, R0, R0   # 0x04a4
+        LD_LOCAL         R0, 36   # 0x04a8
+        SHRI             R0, R0, 23   # 0x04ac
+        MOVI             R5, 24   # 0x04b0
+        LD_PRED_LOCAL    1, 232   # 0x04b4
+        SEL              R1, 0, R5, R9, R0   # 0x04b8
+        SUB              R0, R1, R0, R0   # 0x04bc
+        LD_LOCAL         R1, 40   # 0x04c0
+        SHRI             R1, R1, 23   # 0x04c4
+        LD_PRED_LOCAL    1, 236   # 0x04c8
+        SEL              R2, 0, R5, R9, R0   # 0x04cc
+        C_SUB            R1, R2   # 0x04d0
+        C_ADD            R0, R1   # 0x04d2
+        SHRI             R1, R14, 23   # 0x04d4
+        C_ADD            R1, R0   # 0x04d8
+        FFMA_F0          R2, R8, R14, R10   # 0x04da
+        MOVI             R4, 1   # 0x04de
+        SUB              R0, R4, R1, R0   # 0x04e2
+        SETP_LT_NP       P0, R0, R5, R0   # 0x04e6
+        ST_PRED_LOCAL    1, 228   # 0x04ea
+        MOV_P            R0, 0, R5, R0, R0   # 0x04ee
+        ADDI             R3, R0, -1   # 0x04f2
+        SHL              R3, R4, R3, R0   # 0x04f6
+        C_SHL            R4, R0   # 0x04fa
+        ADDI             R4, R4, -1   # 0x04fc
+        MOVI48           R5, 8388607   # 0x0500
+        C_AND            R5, R14   # 0x0506
+        MOVI48           R14, 1266679808   # 0x0508
+        OR               R8, R5, R13, R0   # 0x050e
+        C_AND            R4, R8   # 0x0512
+        SETP_LT_U_NP     P0, R0, R3, R4   # 0x0514
+        ST_PRED_LOCAL    1, 232   # 0x0518
+        SETP_EQ_NP       P2, R0, R4, R3   # 0x051c
+        SHR              R0, R8, R0, R0   # 0x0520
+        ANDI             R3, R0, 1   # 0x0524
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x0528
+        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x052c
+        PAND             P0, 1, 0   # 0x0530
+        SETP_LT_F_NP     P1, R0, R9, R2   # 0x0532
+        POR              P0, 1, 0   # 0x0536
+        PAND             P0, 2, 0   # 0x0538
+        ADDI             R1, R1, -127   # 0x053a
+        SHLI             R2, R1, 23   # 0x053e
+        C_OR             R2, R5   # 0x0542
+        LD_PRED_LOCAL    2, 228   # 0x0544
+        POR              P0, 1, 0   # 0x0548
+        ADDI_P           R0, 0, R0, 1   # 0x054a
+        LD_PRED_LOCAL    1, 228   # 0x054e
+        MOV_P            R0, 0, R9, R0, R0   # 0x0552
+        MOVI48           R3, 1065353216   # 0x0556
+        C_ADD            R2, R3   # 0x055c
+        MOVI48           R3, 4294967169   # 0x055e
+        SETP_LT_NP       P0, R0, R3, R1   # 0x0564
+        MOV_P            R0, 0, R2, R0, R0   # 0x0568
+        LD_LOCAL         R2, 164   # 0x056c
+        C_XOR            R2, R7   # 0x0570
+        MOVI             R3, 127   # 0x0572
+        SETP_LT_NP       P0, R0, R3, R12   # 0x0576
+        MOVI             R7, 127   # 0x057a
+        MOVI48           R12, 2139095040   # 0x057e
+        MOV_P            R6, 0, R12, R0, R0   # 0x0584
+        LD_LOCAL         R5, 12   # 0x0588
+        SETP_EQ_NP       P0, R0, R5, R12   # 0x058c
+        MOV_P            R6, 0, R9, R0, R0   # 0x0590
+        LD_LOCAL         R4, 20   # 0x0594
+        SETP_EQ_NPI      P1, R0, R4, 0   # 0x0598
+        MOV_P            R6, 1, R9, R0, R0   # 0x059c
+        SETP_EQ_NPI      P1, R0, R5, 0   # 0x05a0
+        MOV_P            R6, 1, R12, R0, R0   # 0x05a4
+        MOVI48           R3, 2147483648   # 0x05a8
+        C_AND            R2, R3   # 0x05ae
+        MOVI48           R8, 2147483648   # 0x05b0
+        SETP_EQ_NP       P1, R0, R4, R12   # 0x05b6
+        C_MOV            R3, R4   # 0x05ba
+        MOV_P            R6, 1, R12, R0, R0   # 0x05bc
+        OR               R4, R6, R2, R0   # 0x05c0
+        SEL              R2, 0, R11, R4, R0   # 0x05c4
+        MOV_P            R4, 1, R2, R0, R0   # 0x05c8
+        LD_LOCAL         R2, 168   # 0x05cc
+        LD_LOCAL         R6, 28   # 0x05d0
+        C_XOR            R2, R6   # 0x05d4
+        SETP_LT_NP       P0, R0, R7, R1   # 0x05d6
+        MOV_P            R0, 0, R12, R0, R0   # 0x05da
+        LD_LOCAL         R6, 16   # 0x05de
+        SETP_EQ_NP       P0, R0, R6, R12   # 0x05e2
+        MOV_P            R0, 0, R9, R0, R0   # 0x05e6
+        LD_LOCAL         R7, 24   # 0x05ea
+        SETP_EQ_NPI      P1, R0, R7, 0   # 0x05ee
+        MOV_P            R0, 1, R9, R0, R0   # 0x05f2
+        SETP_EQ_NPI      P1, R0, R6, 0   # 0x05f6
+        MOV_P            R0, 1, R12, R0, R0   # 0x05fa
+        AND              R1, R2, R8, R0   # 0x05fe
+        SETP_EQ_NP       P1, R0, R7, R12   # 0x0602
+        MOV_P            R0, 1, R12, R0, R0   # 0x0606
+        OR               R10, R0, R1, R0   # 0x060a
+        SEL              R0, 0, R11, R10, R0   # 0x060e
+        MOV_P            R10, 1, R0, R0, R0   # 0x0612
+        OR               R0, R3, R5, R0   # 0x0616
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x061a
+        MOV_P            R4, 0, R11, R0, R0   # 0x061e
+        OR               R0, R7, R6, R0   # 0x0622
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x0626
+        MOV_P            R10, 0, R11, R0, R0   # 0x062a
+        SETP_LT_U_NP     P0, R0, R12, R5   # 0x062e
+        MOV_P            R4, 0, R11, R0, R0   # 0x0632
+        SETP_LT_U_NP     P0, R0, R12, R6   # 0x0636
+        MOV_P            R10, 0, R11, R0, R0   # 0x063a
+        SETP_LT_U_NP     P0, R0, R12, R3   # 0x063e
+        MOV_P            R4, 0, R11, R0, R0   # 0x0642
+        SETP_LT_U_NP     P0, R0, R12, R7   # 0x0646
+        MOV_P            R10, 0, R11, R0, R0   # 0x064a
+        C_FADD           R10, R10   # 0x064e
+        MOVI48           R0, 3212836864   # 0x0650
+        C_FADD           R10, R0   # 0x0656
+        C_FADD           R4, R4   # 0x0658
+        MOVI48           R1, 1065353216   # 0x065a
+        FSUB             R2, R1, R4, R0   # 0x0660
+        MOVI48           R0, 1056964608   # 0x0664
+        C_FMUL           R2, R0   # 0x066a
+        ST_LOCAL         R2, 40   # 0x066c
+        C_FMUL           R10, R0   # 0x0670
+        MOVI48           R13, 1056964608   # 0x0672
+        FMUL             R0, R10, R10, R0   # 0x0678
+        FFMA_ACC_F0      R0, R2, R2   # 0x067c
+        C_FADD           R0, R1   # 0x067e
+        MOVI48           R4, 1065353216   # 0x0680
+        FMUL             R1, R0, R14, R0   # 0x0686
+        MOVI48           R8, 8388608   # 0x068a
+        SETP_LT_U_NP     P0, R0, R0, R8   # 0x0690
+        SEL              R1, 0, R1, R0, R0   # 0x0694
+        MOVI             R2, 24   # 0x0698
+        SEL              R2, 0, R2, R9, R0   # 0x069c
+        SHRI             R3, R1, 23   # 0x06a0
+        SUB              R2, R3, R2, R0   # 0x06a4
+        MOVI48           R7, 8388607   # 0x06a8
+        C_AND            R1, R7   # 0x06ae
+        ADDI             R2, R2, -127   # 0x06b0
+        ANDI             R3, R2, 1   # 0x06b4
+        SHLI             R3, R3, 23   # 0x06b8
+        C_OR             R1, R3   # 0x06bc
+        C_ADD            R1, R4   # 0x06be
+        RSQRT_F32        R3, R1, R0, R0   # 0x06c0
+        FMUL             R4, R1, R3, R0   # 0x06c4
+        C_FMUL           R3, R13   # 0x06c8
+        FNEG_F0          R5, R4, R0, R0   # 0x06ca
+        FFMA_F0          R5, R5, R3, R13   # 0x06ce
+        FFMA_ACC_F0      R4, R4, R5   # 0x06d2
+        FNEG_F0          R6, R4, R0, R0   # 0x06d4
+        FFMA_ACC_F0      R1, R6, R4   # 0x06d8
+        FFMA_ACC_F0      R3, R3, R5   # 0x06da
+        FFMA_F0          R1, R1, R3, R4   # 0x06dc
+        ANDI             R2, R2, 1022   # 0x06e0
+        SHLI             R2, R2, 22   # 0x06e4
+        C_ADD            R1, R2   # 0x06e8
+        SETP_EQ_NP       P0, R0, R0, R12   # 0x06ea
+        MOV_P            R1, 0, R0, R0, R0   # 0x06ee
+        AND              R2, R0, R11, R0   # 0x06f2
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x06f6
+        MOV_P            R1, 0, R0, R0, R0   # 0x06fa
+        SETP_LT_NPI      P0, R0, R0, 0   # 0x06fe
+        SEL              R0, 0, R11, R1, R0   # 0x0702
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x0706
+        MOV_P            R1, 0, R0, R0, R0   # 0x070a
+        SETP_LT_U_NP     P0, R0, R12, R2   # 0x070e
+        MOV_P            R1, 0, R11, R0, R0   # 0x0712
+        AND              R2, R1, R11, R0   # 0x0716
+        FMUL             R0, R2, R14, R0   # 0x071a
+        SETP_LT_U_NP     P0, R0, R2, R8   # 0x071e
+        SEL              R3, 0, R0, R2, R0   # 0x0722
+        AND              R0, R3, R7, R0   # 0x0726
+        MOVI48           R8, 1065353216   # 0x072a
+        OR               R4, R0, R8, R0   # 0x0730
+        RCP_F32          R5, R4, R0, R0   # 0x0734
+        FNEG_F0          R0, R4, R0, R0   # 0x0738
+        FFMA_F0          R6, R0, R5, R8   # 0x073c
+        FFMA_ACC_F0      R5, R5, R6   # 0x0740
+        FFMA_F0          R6, R0, R5, R8   # 0x0742
+        FFMA_ACC_F0      R5, R5, R6   # 0x0746
+        FFMA_F0          R6, R0, R5, R8   # 0x0748
+        FFMA_ACC_F0      R5, R6, R5   # 0x074c
+        ADDI             R6, R5, -1   # 0x074e
+        FSUB             R7, R5, R6, R0   # 0x0752
+        C_FMUL           R7, R13   # 0x0756
+        FFMA_ACC_F0      R8, R0, R5   # 0x0758
+        FFMA_F0          R4, R4, R7, R8   # 0x075a
+        ANDI             R7, R5, 1   # 0x075e
+        SETP_NE_NPI      P1, R0, R7, 0   # 0x0762
+        SEL              R7, 1, R6, R5, R0   # 0x0766
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x076a
+        SEL              R7, 2, R7, R5, R0   # 0x076e
+        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x0772
+        MOV_P            R7, 2, R6, R0, R0   # 0x0776
+        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x077a
+        SEL              R4, 2, R7, R5, R0   # 0x077e
+        ADDI             R6, R5, 1   # 0x0782
+        FSUB             R5, R6, R5, R0   # 0x0786
+        C_FMUL           R5, R13   # 0x078a
+        SEL              R7, 1, R6, R4, R0   # 0x078c
+        FFMA_F0          R5, R0, R5, R8   # 0x0790
+        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x0794
+        SEL              R7, 1, R7, R4, R0   # 0x0798
+        MOVI             R9, 0   # 0x079c
+        SETP_LT_F_NP     P1, R0, R9, R5   # 0x07a0
+        MOV_P            R7, 1, R6, R0, R0   # 0x07a4
+        SETP_LT_F_NP     P1, R0, R9, R8   # 0x07a8
+        MOV_P            R4, 1, R7, R0, R0   # 0x07ac
+        SHRI             R3, R3, 23   # 0x07b0
+        MOVI             R6, 24   # 0x07b4
+        SEL              R5, 0, R6, R9, R0   # 0x07b8
+        MOVI             R13, 0   # 0x07bc
+        SUB              R3, R5, R3, R0   # 0x07c0
+        SHRI             R5, R4, 23   # 0x07c4
+        C_ADD            R5, R3   # 0x07c8
+        MOVI48           R3, 4294967170   # 0x07ca
+        C_SUB            R3, R5   # 0x07d0
+        SETP_LT_NP       P0, R0, R6, R3   # 0x07d2
+        ST_PRED_LOCAL    1, 228   # 0x07d6
+        MOVI             R6, 24   # 0x07da
+        MOV_P            R3, 0, R6, R0, R0   # 0x07de
+        ADDI             R6, R3, -1   # 0x07e2
+        MOVI             R7, 1   # 0x07e6
+        SHL              R6, R7, R6, R0   # 0x07ea
+        C_SHL            R7, R3   # 0x07ee
+        MOVI48           R8, 8388607   # 0x07f0
+        C_AND            R8, R4   # 0x07f6
+        MOVI48           R9, 8388608   # 0x07f8
+        C_OR             R9, R8   # 0x07fe
+        SHR              R3, R9, R3, R0   # 0x0800
+        ADDI             R7, R7, -1   # 0x0804
+        C_AND            R7, R9   # 0x0808
+        SETP_LT_U_NP     P0, R0, R6, R7   # 0x080a
+        ST_PRED_LOCAL    1, 232   # 0x080e
+        SETP_EQ_NP       P2, R0, R7, R6   # 0x0812
+        SHLI             R6, R5, 23   # 0x0816
+        C_OR             R6, R8   # 0x081a
+        MOVI48           R7, 1065353216   # 0x081c
+        FFMA_F0          R0, R0, R4, R7   # 0x0822
+        ANDI             R4, R3, 1   # 0x0826
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x082a
+        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x082e
+        PAND             P0, 1, 0   # 0x0832
+        SETP_LT_F_NP     P1, R0, R13, R0   # 0x0834
+        POR              P0, 1, 0   # 0x0838
+        PAND             P0, 2, 0   # 0x083a
+        ADD              R0, R6, R7, R0   # 0x083c
+        LD_PRED_LOCAL    2, 228   # 0x0840
+        POR              P0, 1, 0   # 0x0844
+        ADDI_P           R3, 0, R3, 1   # 0x0846
+        LD_PRED_LOCAL    1, 228   # 0x084a
+        MOV_P            R3, 0, R13, R0, R0   # 0x084e
+        MOVI48           R4, 4294967169   # 0x0852
+        SETP_LT_NP       P0, R0, R4, R5   # 0x0858
+        MOV_P            R3, 0, R0, R0, R0   # 0x085c
+        MOVI             R0, 127   # 0x0860
+        SETP_LT_NP       P0, R0, R0, R5   # 0x0864
+        MOV_P            R3, 0, R12, R0, R0   # 0x0868
+        SETP_EQ_NP       P0, R0, R2, R12   # 0x086c
+        MOV_P            R3, 0, R13, R0, R0   # 0x0870
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x0874
+        MOV_P            R3, 0, R12, R0, R0   # 0x0878
+        SETP_LT_U_NP     P0, R0, R12, R2   # 0x087c
+        MOVI48           R0, 2147483648   # 0x0880
+        C_AND            R0, R1   # 0x0886
+        C_OR             R0, R3   # 0x0888
+        MOV_P            R0, 0, R11, R0, R0   # 0x088a
+        MOVI48           R1, 1080452710   # 0x088e
+        ST_LOCAL         R1, 24   # 0x0894
+        LD_LOCAL         R1, 40   # 0x0898
+        C_FMUL           R1, R0   # 0x089c
+        ST_LOCAL         R1, 40   # 0x089e
+        C_FMUL           R10, R0   # 0x08a2
+        ST_LOCAL         R10, 16   # 0x08a4
+        FNEG_F0          R4, R0, R0, R0   # 0x08a8
+        MOVI             R0, 0   # 0x08ac
+        ST_LOCAL         R0, 124   # 0x08b0
+        ST_LOCAL         R0, 128   # 0x08b4
+        ST_LOCAL         R0, 132   # 0x08b8
+        ST_LOCAL         R0, 28   # 0x08bc
+        ST_LOCAL         R0, 32   # 0x08c0
+        MOVI48           R0, 1065353216   # 0x08c4
+        ST_LOCAL         R0, 148   # 0x08ca
+        ST_LOCAL         R0, 152   # 0x08ce
+        ST_LOCAL         R0, 156   # 0x08d2
+        MOVI             R0, 0   # 0x08d6
+        ST_LOCAL         R0, 116   # 0x08da
+L08de:  ST_LOCAL         R4, 20   # 0x08de
+        FABS_F0          R1, R4, R0, R0   # 0x08e2
+        C_FMUL           R1, R14   # 0x08e6
+        AND              R2, R4, R11, R0   # 0x08e8
+        ST_LOCAL         R2, 80   # 0x08ec
+        MOVI48           R0, 8388608   # 0x08f0
+        SETP_LT_U_NP     P0, R0, R2, R0   # 0x08f6
+        ST_PRED_LOCAL    1, 232   # 0x08fa
+        MOVI48           R8, 8388608   # 0x08fe
+        ST_LOCAL         R1, 136   # 0x0904
+        SEL              R1, 0, R1, R2, R0   # 0x0908
+        ST_LOCAL         R1, 44   # 0x090c
+        MOVI48           R0, 8388607   # 0x0910
+        C_AND            R0, R1   # 0x0916
+        MOVI48           R3, 1065353216   # 0x0918
+        C_OR             R0, R3   # 0x091e
+        RCP_F32          R1, R0, R0, R0   # 0x0920
+        FNEG_F0          R4, R0, R0, R0   # 0x0924
+        FFMA_F0          R2, R4, R1, R3   # 0x0928
+        FFMA_ACC_F0      R1, R1, R2   # 0x092c
+        FFMA_F0          R2, R4, R1, R3   # 0x092e
+        FFMA_ACC_F0      R1, R1, R2   # 0x0932
+        FFMA_F0          R2, R4, R1, R3   # 0x0934
+        FFMA_ACC_F0      R1, R2, R1   # 0x0938
+        ADDI             R2, R1, -1   # 0x093a
+        FSUB             R5, R1, R2, R0   # 0x093e
+        MOVI48           R6, 1056964608   # 0x0942
+        C_FMUL           R5, R6   # 0x0948
+        MOVI48           R9, 1056964608   # 0x094a
+        FFMA_F0          R6, R4, R1, R3   # 0x0950
+        FFMA_F0          R0, R0, R5, R6   # 0x0954
+        ANDI             R5, R1, 1   # 0x0958
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x095c
+        SEL              R5, 0, R2, R1, R0   # 0x0960
+        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x0964
+        SEL              R5, 1, R5, R1, R0   # 0x0968
+        SETP_LT_F_NPI    P1, R0, R0, 0   # 0x096c
+        MOV_P            R5, 1, R2, R0, R0   # 0x0970
+        SETP_LT_F_NPI    P1, R0, R6, 0   # 0x0974
+        SEL              R5, 1, R5, R1, R0   # 0x0978
+        ADDI             R2, R1, 1   # 0x097c
+        FSUB             R0, R2, R1, R0   # 0x0980
+        SEL              R1, 0, R2, R5, R0   # 0x0984
+        C_FMUL           R0, R9   # 0x0988
+        MOVI48           R12, 1056964608   # 0x098a
+        FFMA_F0          R7, R4, R0, R6   # 0x0990
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x0994
+        SEL              R3, 0, R1, R5, R0   # 0x0998
+        MOVI             R0, 0   # 0x099c
+        SETP_LT_F_NP     P0, R0, R0, R7   # 0x09a0
+        MOV_P            R3, 0, R2, R0, R0   # 0x09a4
+        LD_LOCAL         R1, 16   # 0x09a8
+        ST_LOCAL         R1, 16   # 0x09ac
+        FABS_F0          R0, R1, R0, R0   # 0x09b0
+        C_FMUL           R0, R14   # 0x09b4
+        AND              R2, R1, R11, R0   # 0x09b6
+        ST_LOCAL         R2, 92   # 0x09ba
+        SETP_LT_U_NP     P0, R0, R2, R8   # 0x09be
+        ST_PRED_LOCAL    1, 228   # 0x09c2
+        MOVI48           R14, 1266679808   # 0x09c6
+        ST_LOCAL         R0, 144   # 0x09cc
+        SEL              R0, 0, R0, R2, R0   # 0x09d0
+        ST_LOCAL         R0, 36   # 0x09d4
+        MOVI48           R13, 8388607   # 0x09d8
+        AND              R1, R0, R13, R0   # 0x09de
+        MOVI48           R2, 1065353216   # 0x09e2
+        OR               R9, R1, R2, R0   # 0x09e8
+        RCP_F32          R7, R9, R0, R0   # 0x09ec
+        FNEG_F0          R1, R9, R0, R0   # 0x09f0
+        ST_LOCAL         R1, 12   # 0x09f4
+        FFMA_F0          R8, R1, R7, R2   # 0x09f8
+        FFMA_ACC_F0      R7, R7, R8   # 0x09fc
+        FFMA_F0          R8, R1, R7, R2   # 0x09fe
+        FFMA_ACC_F0      R7, R7, R8   # 0x0a02
+        FFMA_F0          R8, R1, R7, R2   # 0x0a04
+        FFMA_F0          R8, R8, R7, R7   # 0x0a08
+        ADDI             R10, R8, -1   # 0x0a0c
+        MOVI48           R0, 2147483647   # 0x0a10
+        FSUB             R11, R8, R10, R0   # 0x0a16
+        C_FMUL           R11, R12   # 0x0a1a
+        FFMA_F0          R7, R1, R8, R2   # 0x0a1c
+        FFMA_F0          R11, R9, R11, R7   # 0x0a20
+        ANDI             R9, R8, 1   # 0x0a24
+        SETP_NE_NPI      P1, R0, R9, 0   # 0x0a28
+        SEL              R9, 1, R10, R8, R0   # 0x0a2c
+        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x0a30
+        SEL              R9, 0, R9, R8, R0   # 0x0a34
+        SETP_LT_F_NPI    P0, R0, R11, 0   # 0x0a38
+        MOV_P            R9, 0, R10, R0, R0   # 0x0a3c
+        LD_LOCAL         R10, 40   # 0x0a40
+        ST_LOCAL         R10, 40   # 0x0a44
+        FABS_F0          R1, R10, R0, R0   # 0x0a48
+        C_FMUL           R1, R14   # 0x0a4c
+        C_AND            R0, R10   # 0x0a4e
+        ST_LOCAL         R0, 88   # 0x0a50
+        MOVI48           R10, 8388608   # 0x0a54
+        SETP_LT_U_NP     P0, R0, R0, R10   # 0x0a5a
+        ST_PRED_LOCAL    1, 236   # 0x0a5e
+        ST_LOCAL         R1, 140   # 0x0a62
+        SEL              R0, 0, R1, R0, R0   # 0x0a66
+        ST_LOCAL         R0, 48   # 0x0a6a
+        AND              R10, R0, R13, R0   # 0x0a6e
+        OR               R14, R10, R2, R0   # 0x0a72
+        RCP_F32          R11, R14, R0, R0   # 0x0a76
+        FNEG_F0          R10, R14, R0, R0   # 0x0a7a
+        MOVI             R12, 0   # 0x0a7e
+        FFMA_F0          R13, R10, R11, R2   # 0x0a82
+        FFMA_ACC_F0      R11, R11, R13   # 0x0a86
+        FFMA_F0          R13, R10, R11, R2   # 0x0a88
+        FFMA_ACC_F0      R11, R11, R13   # 0x0a8c
+        FFMA_F0          R13, R10, R11, R2   # 0x0a8e
+        FFMA_F0          R13, R13, R11, R11   # 0x0a92
+        ADDI             R1, R13, -1   # 0x0a96
+        FSUB             R0, R13, R1, R0   # 0x0a9a
+        MOVI48           R11, 1056964608   # 0x0a9e
+        C_FMUL           R0, R11   # 0x0aa4
+        FFMA_F0          R11, R10, R13, R2   # 0x0aa6
+        FFMA_F0          R0, R14, R0, R11   # 0x0aaa
+        ANDI             R14, R13, 1   # 0x0aae
+        SETP_NE_NPI      P0, R0, R14, 0   # 0x0ab2
+        SEL              R14, 0, R1, R13, R0   # 0x0ab6
+        SETP_EQ_F_NPI    P2, R0, R0, 0   # 0x0aba
+        SEL              R2, 2, R14, R13, R0   # 0x0abe
+        SETP_LT_F_NPI    P2, R0, R0, 0   # 0x0ac2
+        MOV_P            R2, 2, R1, R0, R0   # 0x0ac6
+        SETP_LT_F_NP     P2, R0, R12, R6   # 0x0aca
+        MOV_P            R5, 2, R3, R0, R0   # 0x0ace
+        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x0ad2
+        SEL              R9, 2, R9, R8, R0   # 0x0ad6
+        ADDI             R0, R8, 1   # 0x0ada
+        FSUB             R1, R0, R8, R0   # 0x0ade
+        SEL              R3, 1, R0, R9, R0   # 0x0ae2
+        MOVI48           R8, 1056964608   # 0x0ae6
+        C_FMUL           R1, R8   # 0x0aec
+        LD_LOCAL         R6, 12   # 0x0aee
+        FFMA_F0          R1, R6, R1, R7   # 0x0af2
+        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x0af6
+        SEL              R3, 1, R3, R9, R0   # 0x0afa
+        SETP_LT_F_NP     P1, R0, R12, R1   # 0x0afe
+        MOV_P            R3, 1, R0, R0, R0   # 0x0b02
+        SETP_LT_F_NPI    P1, R0, R11, 0   # 0x0b06
+        SEL              R14, 1, R2, R13, R0   # 0x0b0a
+        ADDI             R0, R13, 1   # 0x0b0e
+        FSUB             R1, R0, R13, R0   # 0x0b12
+        MOVI             R13, 0   # 0x0b16
+        C_FMUL           R1, R8   # 0x0b1a
+        SEL              R2, 0, R0, R14, R0   # 0x0b1c
+        FFMA_F0          R1, R10, R1, R11   # 0x0b20
+        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x0b24
+        SEL              R2, 0, R2, R14, R0   # 0x0b28
+        SETP_LT_F_NP     P0, R0, R13, R1   # 0x0b2c
+        MOV_P            R2, 0, R0, R0, R0   # 0x0b30
+        SETP_LT_F_NP     P0, R0, R13, R11   # 0x0b34
+        MOV_P            R14, 0, R2, R0, R0   # 0x0b38
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x0b3c
+        MOV_P            R9, 0, R3, R0, R0   # 0x0b40
+        LD_LOCAL         R0, 44   # 0x0b44
+        SHRI             R0, R0, 23   # 0x0b48
+        MOVI             R6, 0   # 0x0b4c
+        MOVI             R7, 24   # 0x0b50
+        LD_PRED_LOCAL    1, 232   # 0x0b54
+        SEL              R1, 0, R7, R6, R0   # 0x0b58
+        SUB              R0, R1, R0, R0   # 0x0b5c
+        SHRI             R1, R5, 23   # 0x0b60
+        ADD              R11, R1, R0, R0   # 0x0b64
+        MOVI48           R0, 4294967170   # 0x0b68
+        C_SUB            R0, R11   # 0x0b6e
+        SETP_LT_NP       P0, R0, R7, R0   # 0x0b70
+        ST_PRED_LOCAL    1, 232   # 0x0b74
+        MOV_P            R0, 0, R7, R0, R0   # 0x0b78
+        MOVI             R12, 1   # 0x0b7c
+        SHL              R1, R12, R0, R0   # 0x0b80
+        ADDI             R1, R1, -1   # 0x0b84
+        MOVI48           R8, 1065353216   # 0x0b88
+        FFMA_F0          R2, R4, R5, R8   # 0x0b8e
+        MOVI48           R3, 8388607   # 0x0b92
+        AND              R4, R5, R3, R0   # 0x0b98
+        MOVI48           R3, 8388608   # 0x0b9c
+        C_OR             R3, R4   # 0x0ba2
+        C_AND            R1, R3   # 0x0ba4
+        C_SHR            R3, R0   # 0x0ba6
+        ADDI             R0, R0, -1   # 0x0ba8
+        SHL              R0, R12, R0, R0   # 0x0bac
+        SETP_LT_U_NP     P0, R0, R0, R1   # 0x0bb0
+        ST_PRED_LOCAL    1, 240   # 0x0bb4
+        SETP_EQ_NP       P1, R0, R1, R0   # 0x0bb8
+        SHLI             R0, R11, 23   # 0x0bbc
+        C_OR             R0, R4   # 0x0bc0
+        ANDI             R1, R3, 1   # 0x0bc2
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x0bc6
+        SETP_EQ_F_NPI    P2, R0, R2, 0   # 0x0bca
+        PAND             P0, 2, 0   # 0x0bce
+        SETP_LT_F_NP     P2, R0, R13, R2   # 0x0bd0
+        POR              P0, 2, 0   # 0x0bd4
+        PAND             P0, 1, 0   # 0x0bd6
+        LD_PRED_LOCAL    2, 236   # 0x0bd8
+        POR              P0, 1, 0   # 0x0bdc
+        ADDI_P           R3, 0, R3, 1   # 0x0bde
+        LD_PRED_LOCAL    1, 232   # 0x0be2
+        MOV_P            R3, 0, R6, R0, R0   # 0x0be6
+        C_ADD            R0, R8   # 0x0bea
+        MOVI48           R2, 1065353216   # 0x0bec
+        MOVI48           R1, 4294967169   # 0x0bf2
+        SETP_LT_NP       P0, R0, R1, R11   # 0x0bf8
+        MOV_P            R3, 0, R0, R0, R0   # 0x0bfc
+        LD_LOCAL         R0, 48   # 0x0c00
+        SHRI             R0, R0, 23   # 0x0c04
+        LD_PRED_LOCAL    1, 236   # 0x0c08
+        SEL              R1, 0, R7, R6, R0   # 0x0c0c
+        SUB              R0, R1, R0, R0   # 0x0c10
+        SHRI             R1, R14, 23   # 0x0c14
+        ADD              R8, R1, R0, R0   # 0x0c18
+        MOVI48           R0, 4294967170   # 0x0c1c
+        C_SUB            R0, R8   # 0x0c22
+        SETP_LT_NP       P0, R0, R7, R0   # 0x0c24
+        ST_PRED_LOCAL    1, 232   # 0x0c28
+        MOV_P            R0, 0, R7, R0, R0   # 0x0c2c
+        SHL              R1, R12, R0, R0   # 0x0c30
+        ADDI             R1, R1, -1   # 0x0c34
+        FFMA_ACC_F0      R2, R10, R14   # 0x0c38
+        MOVI48           R4, 8388607   # 0x0c3a
+        C_AND            R4, R14   # 0x0c40
+        MOVI48           R5, 8388608   # 0x0c42
+        C_OR             R5, R4   # 0x0c48
+        C_AND            R1, R5   # 0x0c4a
+        C_SHR            R5, R0   # 0x0c4c
+        ADDI             R0, R0, -1   # 0x0c4e
+        SHL              R0, R12, R0, R0   # 0x0c52
+        SETP_LT_U_NP     P0, R0, R0, R1   # 0x0c56
+        ST_PRED_LOCAL    1, 236   # 0x0c5a
+        SETP_EQ_NP       P2, R0, R1, R0   # 0x0c5e
+        SHLI             R0, R8, 23   # 0x0c62
+        C_OR             R0, R4   # 0x0c66
+        ANDI             R1, R5, 1   # 0x0c68
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x0c6c
+        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x0c70
+        PAND             P0, 1, 0   # 0x0c74
+        SETP_LT_F_NP     P1, R0, R13, R2   # 0x0c76
+        POR              P0, 1, 0   # 0x0c7a
+        PAND             P0, 2, 0   # 0x0c7c
+        LD_PRED_LOCAL    2, 232   # 0x0c7e
+        POR              P0, 1, 0   # 0x0c82
+        ADDI_P           R5, 0, R5, 1   # 0x0c84
+        LD_PRED_LOCAL    1, 232   # 0x0c88
+        MOV_P            R5, 0, R6, R0, R0   # 0x0c8c
+        MOVI48           R4, 1065353216   # 0x0c90
+        C_ADD            R0, R4   # 0x0c96
+        MOVI48           R1, 4294967169   # 0x0c98
+        SETP_LT_NP       P0, R0, R1, R8   # 0x0c9e
+        MOV_P            R5, 0, R0, R0, R0   # 0x0ca2
+        LD_LOCAL         R0, 36   # 0x0ca6
+        SHRI             R0, R0, 23   # 0x0caa
+        LD_PRED_LOCAL    1, 228   # 0x0cae
+        SEL              R1, 0, R7, R6, R0   # 0x0cb2
+        SUB              R0, R1, R0, R0   # 0x0cb6
+        SHRI             R1, R9, 23   # 0x0cba
+        ADD              R2, R1, R0, R0   # 0x0cbe
+        MOVI48           R0, 4294967170   # 0x0cc2
+        SUB              R1, R0, R2, R0   # 0x0cc8
+        SETP_LT_NP       P0, R0, R7, R1   # 0x0ccc
+        ST_PRED_LOCAL    1, 228   # 0x0cd0
+        MOVI             R14, 24   # 0x0cd4
+        MOV_P            R1, 0, R7, R0, R0   # 0x0cd8
+        MOVI             R7, 1   # 0x0cdc
+        LD_LOCAL         R0, 12   # 0x0ce0
+        FFMA_ACC_F0      R4, R0, R9   # 0x0ce4
+        MOVI48           R0, 8388607   # 0x0ce6
+        C_AND            R9, R0   # 0x0cec
+        SHL              R0, R7, R1, R0   # 0x0cee
+        ADDI             R0, R0, -1   # 0x0cf2
+        MOVI48           R10, 8388608   # 0x0cf6
+        C_OR             R10, R9   # 0x0cfc
+        AND              R12, R10, R0, R0   # 0x0cfe
+        SHR              R0, R10, R1, R0   # 0x0d02
+        ADDI             R1, R1, -1   # 0x0d06
+        SHL              R1, R7, R1, R0   # 0x0d0a
+        SETP_LT_U_NP     P0, R0, R1, R12   # 0x0d0e
+        ST_PRED_LOCAL    1, 232   # 0x0d12
+        LD_LOCAL         R10, 40   # 0x0d16
+        SETP_EQ_NP       P0, R0, R12, R1   # 0x0d1a
+        ST_PRED_LOCAL    1, 236   # 0x0d1e
+        SHLI             R1, R2, 23   # 0x0d22
+        C_OR             R1, R9   # 0x0d26
+        ANDI             R9, R0, 1   # 0x0d28
+        SETP_NE_NPI      P0, R0, R9, 0   # 0x0d2c
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x0d30
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x0d34
+        PAND             P0, 2, 0   # 0x0d38
+        POR              P0, 1, 0   # 0x0d3a
+        LD_PRED_LOCAL    2, 232   # 0x0d3c
+        PAND             P0, 1, 0   # 0x0d40
+        MOVI48           R4, 1065353216   # 0x0d42
+        C_ADD            R1, R4   # 0x0d48
+        LD_PRED_LOCAL    2, 228   # 0x0d4a
+        POR              P0, 1, 0   # 0x0d4e
+        ADDI_P           R0, 0, R0, 1   # 0x0d50
+        LD_PRED_LOCAL    1, 228   # 0x0d54
+        MOV_P            R0, 0, R6, R0, R0   # 0x0d58
+        MOVI48           R4, 4294967169   # 0x0d5c
+        SETP_LT_NP       P0, R0, R4, R2   # 0x0d62
+        MOV_P            R0, 0, R1, R0, R0   # 0x0d66
+        MOVI             R4, 127   # 0x0d6a
+        SETP_LT_NP       P0, R0, R4, R11   # 0x0d6e
+        MOVI48           R13, 2147483647   # 0x0d72
+        SETP_LT_NP       P1, R0, R4, R8   # 0x0d78
+        SETP_LT_NP       P2, R0, R4, R2   # 0x0d7c
+        MOVI48           R2, 2139095040   # 0x0d80
+        MOV_P            R0, 2, R2, R0, R0   # 0x0d86
+        MOV_P            R5, 1, R2, R0, R0   # 0x0d8a
+        LD_LOCAL         R9, 88   # 0x0d8e
+        SETP_EQ_NP       P1, R0, R9, R2   # 0x0d92
+        MOV_P            R5, 1, R6, R0, R0   # 0x0d96
+        LD_LOCAL         R8, 92   # 0x0d9a
+        SETP_EQ_NP       P1, R0, R8, R2   # 0x0d9e
+        MOV_P            R0, 1, R6, R0, R0   # 0x0da2
+        MOV_P            R3, 0, R2, R0, R0   # 0x0da6
+        LD_LOCAL         R4, 80   # 0x0daa
+        SETP_EQ_NP       P0, R0, R4, R2   # 0x0dae
+        MOV_P            R3, 0, R6, R0, R0   # 0x0db2
+        SETP_EQ_NPI      P0, R0, R4, 0   # 0x0db6
+        MOV_P            R3, 0, R2, R0, R0   # 0x0dba
+        SETP_EQ_NPI      P0, R0, R8, 0   # 0x0dbe
+        MOV_P            R0, 0, R2, R0, R0   # 0x0dc2
+        SETP_EQ_NPI      P0, R0, R9, 0   # 0x0dc6
+        C_MOV            R1, R9   # 0x0dca
+        MOV_P            R5, 0, R2, R0, R0   # 0x0dcc
+        SETP_LT_U_NP     P0, R0, R2, R1   # 0x0dd0
+        SETP_LT_U_NP     P1, R0, R2, R8   # 0x0dd4
+        SETP_LT_U_NP     P2, R0, R2, R4   # 0x0dd8
+        MOVI48           R4, 2147483648   # 0x0ddc
+        LD_LOCAL         R1, 20   # 0x0de2
+        C_AND            R1, R4   # 0x0de6
+        LD_LOCAL         R2, 16   # 0x0de8
+        C_AND            R2, R4   # 0x0dec
+        C_AND            R4, R10   # 0x0dee
+        C_OR             R4, R5   # 0x0df0
+        C_OR             R2, R0   # 0x0df2
+        C_OR             R3, R1   # 0x0df4
+        MOV_P            R3, 2, R13, R0, R0   # 0x0df6
+        MOV_P            R2, 1, R13, R0, R0   # 0x0dfa
+        MOV_P            R4, 0, R13, R0, R0   # 0x0dfe
+        MOVI48           R1, 4294967295   # 0x0e02
+        MOVI48           R0, 4294967295   # 0x0e08
+        ST_LOCAL         R0, 36   # 0x0e0e
+        C_ST_GLOBAL      R1, R15   # 0x0e12
+        MOVI48           R0, 1900671690   # 0x0e14
+        ST_LOCAL         R0, 12   # 0x0e1a
+        LD_LOCAL         R0, 24   # 0x0e1e
+        FNEG_F0          R0, R0, R0, R0   # 0x0e22
+        ST_LOCAL         R3, 64   # 0x0e26
+        C_FMUL           R0, R3   # 0x0e2a
+        ST_LOCAL         R0, 68   # 0x0e2c
+        LD_LOCAL         R0, 28   # 0x0e30
+        FNEG_F0          R0, R0, R0, R0   # 0x0e34
+        ST_LOCAL         R4, 56   # 0x0e38
+        C_FMUL           R0, R4   # 0x0e3c
+        ST_LOCAL         R0, 72   # 0x0e3e
+        LD_LOCAL         R0, 32   # 0x0e42
+        FNEG_F0          R0, R0, R0, R0   # 0x0e46
+        ST_LOCAL         R2, 60   # 0x0e4a
+        C_FMUL           R0, R2   # 0x0e4e
+        ST_LOCAL         R0, 76   # 0x0e50
+        LD_LOCAL         R12, 84   # 0x0e54
+L0e58:  MOVI             R0, 32   # 0x0e58
+        C_SUB            R0, R6   # 0x0e5c
+        MOVI48           R2, 321332815   # 0x0e5e
+        SHL              R0, R2, R0, R0   # 0x0e64
+        MOVI48           R3, 642665631   # 0x0e68
+        SHR              R1, R3, R6, R0   # 0x0e6e
+        C_OR             R0, R1   # 0x0e72
+        ADDI             R1, R6, -32   # 0x0e74
+        SHR              R1, R2, R1, R0   # 0x0e78
+        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x0e7c
+        MOV_P            R1, 0, R0, R0, R0   # 0x0e80
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x0e84
+        MOV_P            R1, 0, R3, R0, R0   # 0x0e88
+        ANDI             R0, R1, 1   # 0x0e8c
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x0e90
+        BRA_PRED         4, L1042   # 0x0e94
+        MOVI             R0, 2   # 0x0e98
+        LD_GLOBAL        R2, R0, 28   # 0x0e9c
+        SHLI             R0, R6, 3   # 0x0ea0
+        ADDI             R0, R0, 2816   # 0x0ea4
+        LD_GLOBAL_IDX    R11, R2, R0, 0, 0   # 0x0ea8
+        ADDI             R3, R6, 1   # 0x0eac
+        ST_LOCAL         R3, 44   # 0x0eb0
+        MULI             R4, R11, 24   # 0x0eb4
+        ADDI             R0, R4, 3328   # 0x0eb8
+        LD_GLOBAL_IDX    R0, R2, R0, 0, 0   # 0x0ebc
+        ADDI             R1, R4, 3340   # 0x0ec0
+        LD_GLOBAL_IDX    R1, R2, R1, 0, 0   # 0x0ec4
+        MULI             R9, R3, 24   # 0x0ec8
+        ADDI             R6, R9, 3328   # 0x0ecc
+        LD_GLOBAL_IDX    R6, R2, R6, 0, 0   # 0x0ed0
+        ADDI             R10, R9, 3340   # 0x0ed4
+        LD_GLOBAL_IDX    R10, R2, R10, 0, 0   # 0x0ed8
+        LD_LOCAL         R5, 64   # 0x0edc
+        ST_LOCAL         R7, 48   # 0x0ee0
+        LD_LOCAL         R7, 68   # 0x0ee4
+        FFMA_F0          R3, R10, R5, R7   # 0x0ee8
+        ST_LOCAL         R3, 52   # 0x0eec
+        FFMA_F0          R6, R6, R5, R7   # 0x0ef0
+        FFMA_F0          R3, R1, R5, R7   # 0x0ef4
+        FFMA_F0          R8, R0, R5, R7   # 0x0ef8
+        ADDI             R10, R9, 3320   # 0x0efc
+        LD_GLOBAL_IDX    R13, R2, R10, 0, 0   # 0x0f00
+        ADDI             R10, R4, 3320   # 0x0f04
+        LD_GLOBAL_IDX    R10, R2, R10, 0, 0   # 0x0f08
+        ST_LOCAL         R12, 84   # 0x0f0c
+        ADDI             R14, R4, 3332   # 0x0f10
+        LD_GLOBAL_IDX    R12, R2, R14, 0, 0   # 0x0f14
+        ADDI             R14, R9, 3332   # 0x0f18
+        LD_GLOBAL_IDX    R14, R2, R14, 0, 0   # 0x0f1c
+        LD_LOCAL         R1, 60   # 0x0f20
+        LD_LOCAL         R0, 76   # 0x0f24
+        FFMA_F0          R14, R14, R1, R0   # 0x0f28
+        FFMA_F0          R12, R12, R1, R0   # 0x0f2c
+        FFMA_F0          R10, R10, R1, R0   # 0x0f30
+        FFMA_F0          R13, R13, R1, R0   # 0x0f34
+        ADDI             R5, R4, 3336   # 0x0f38
+        ADDI             R4, R4, 3324   # 0x0f3c
+        LD_GLOBAL_IDX    R7, R2, R4, 0, 0   # 0x0f40
+        LD_GLOBAL_IDX    R5, R2, R5, 0, 0   # 0x0f44
+        ADDI             R4, R9, 3324   # 0x0f48
+        LD_GLOBAL_IDX    R1, R2, R4, 0, 0   # 0x0f4c
+        ADDI             R4, R9, 3336   # 0x0f50
+        LD_GLOBAL_IDX    R2, R2, R4, 0, 0   # 0x0f54
+        LD_LOCAL         R9, 56   # 0x0f58
+        LD_LOCAL         R0, 72   # 0x0f5c
+        FFMA_F0          R4, R2, R9, R0   # 0x0f60
+        FFMA_F0          R2, R1, R9, R0   # 0x0f64
+        FFMA_F0          R1, R5, R9, R0   # 0x0f68
+        FFMA_F0          R5, R7, R9, R0   # 0x0f6c
+        FMAX             R7, R5, R1, R0   # 0x0f70
+        C_FMIN           R5, R1   # 0x0f74
+        FMAX             R1, R10, R12, R0   # 0x0f76
+        C_FMIN           R10, R12   # 0x0f7a
+        FMAX             R9, R2, R4, R0   # 0x0f7c
+        FMAX             R12, R13, R14, R0   # 0x0f80
+        C_FMIN           R12, R9   # 0x0f84
+        C_FMAX           R10, R5   # 0x0f86
+        C_FMIN           R1, R7   # 0x0f88
+        FMIN             R5, R8, R3, R0   # 0x0f8a
+        C_FMAX           R8, R3   # 0x0f8e
+        LD_LOCAL         R0, 52   # 0x0f90
+        FMAX             R3, R6, R0, R0   # 0x0f94
+        LD_LOCAL         R7, 12   # 0x0f98
+        C_FMIN           R3, R7   # 0x0f9c
+        C_FMIN           R8, R7   # 0x0f9e
+        C_FMIN           R8, R1   # 0x0fa0
+        MOVI             R1, 0   # 0x0fa2
+        C_FMAX           R5, R1   # 0x0fa6
+        C_FMAX           R5, R10   # 0x0fa8
+        LD_LOCAL         R10, 40   # 0x0faa
+        C_FMIN           R3, R12   # 0x0fae
+        C_FMIN           R2, R4   # 0x0fb0
+        C_FMIN           R13, R14   # 0x0fb2
+        LD_LOCAL         R12, 84   # 0x0fb4
+        C_FMAX           R13, R2   # 0x0fb8
+        C_FMIN           R6, R0   # 0x0fba
+        C_FMAX           R6, R1   # 0x0fbc
+        C_FMAX           R6, R13   # 0x0fbe
+        SETP_LE_F_NP     P1, R0, R6, R3   # 0x0fc0
+        SETP_LT_F_NP     P0, R0, R5, R6   # 0x0fc4
+        ST_PRED_LOCAL    1, 232   # 0x0fc8
+        SETP_LE_F_NP     P0, R0, R5, R8   # 0x0fcc
+        ST_PRED_LOCAL    1, 228   # 0x0fd0
+        PAND             P2, 1, 0   # 0x0fd4
+        MOVI             R2, 24   # 0x0fd6
+        LD_LOCAL         R4, 48   # 0x0fda
+        SEL              R0, 2, R4, R2, R0   # 0x0fde
+        LD_LOCAL         R3, 44   # 0x0fe2
+        LD_PRED_LOCAL    1, 232   # 0x0fe6
+        SEL              R1, 0, R3, R11, R0   # 0x0fea
+        ST_GLOBAL_IDX    R1, R15, R0, 1, 0   # 0x0fee
+        SEL              R0, 0, R11, R3, R0   # 0x0ff2
+        MOV_P            R11, 1, R3, R0, R0   # 0x0ff6
+        MOVI48           R13, 2147483647   # 0x0ffa
+        LD_PRED_LOCAL    1, 228   # 0x1000
+        POR              P1, 1, 0   # 0x1004
+        ADDI             R3, R4, -1   # 0x1006
+        SEL              R1, 1, R2, R3, R0   # 0x100a
+        MOVI             R14, 24   # 0x100e
+        MOV_P            R1, 2, R2, R0, R0   # 0x1012
+        LD_GLOBAL_IDX    R6, R15, R1, 1, 0   # 0x1016
+        MOV_P            R6, 1, R11, R0, R0   # 0x101a
+        MOV_P            R3, 1, R4, R0, R0   # 0x101e
+        ADDI             R1, R4, 1   # 0x1022
+        MOV_P            R3, 2, R1, R0, R0   # 0x1026
+        MOV_P            R6, 2, R0, R0, R0   # 0x102a
+        C_ADDI           R12, 1   # 0x102e
+        SETP_NE_NPI      P0, R0, R6, -1   # 0x1030
+        C_MOV            R7, R3   # 0x1034
+        BRA_PRED         0, L0e58   # 0x1036
+        MOVI48           R6, 4294967295   # 0x103a
+        C_BRA            L1044   # 0x1040
+L1042:  C_MOV            R3, R7   # 0x1042
+L1044:  SETP_EQ_NPI      P0, R0, R6, -1   # 0x1044
+        MOVI             R11, 0   # 0x1048
+        BRA_PRED         0, L1242   # 0x104c
+L1050:  MOVI             R0, 32   # 0x1050
+        C_SUB            R0, R6   # 0x1054
+        MOVI48           R4, 321332815   # 0x1056
+        SHL              R1, R4, R0, R0   # 0x105c
+        MOVI48           R7, 642665631   # 0x1060
+        SHR              R2, R7, R6, R0   # 0x1066
+        C_OR             R2, R1   # 0x106a
+        ADDI             R1, R6, -32   # 0x106c
+        C_SHR            R4, R1   # 0x1070
+        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x1072
+        MOV_P            R4, 0, R2, R0, R0   # 0x1076
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x107a
+        MOV_P            R4, 0, R7, R0, R0   # 0x107e
+        ANDI             R2, R4, 1   # 0x1082
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x1086
+        BRA_PRED         0, L1248   # 0x108a
+        MOVI48           R4, 1826150832   # 0x108e
+        SHL              R0, R4, R0, R0   # 0x1094
+        MOVI48           R5, 3652301664   # 0x1098
+        SHR              R2, R5, R6, R0   # 0x109e
+        C_OR             R0, R2   # 0x10a2
+        SHR              R1, R4, R1, R0   # 0x10a4
+        SETP_LT_U_NPI    P0, R0, R6, 32   # 0x10a8
+        MOV_P            R1, 0, R0, R0, R0   # 0x10ac
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x10b0
+        MOV_P            R1, 0, R5, R0, R0   # 0x10b4
+        MOVI             R0, 2   # 0x10b8
+        LD_GLOBAL        R2, R0, 28   # 0x10bc
+        C_SHLI           R6, 3   # 0x10c0
+        ADDI             R0, R6, 2820   # 0x10c2
+        LD_GLOBAL_IDX    R0, R2, R0, 0, 0   # 0x10c6
+        ADDI             R4, R6, 2816   # 0x10ca
+        LD_GLOBAL_IDX    R6, R2, R4, 0, 0   # 0x10ce
+        C_ANDI           R1, 1   # 0x10d2
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x10d4
+        BRA_PRED         4, L1230   # 0x10d8
+        ADD              R7, R6, R0, R0   # 0x10dc
+L10e0:  MULI             R1, R6, 40   # 0x10e0
+        MOVI             R0, 2   # 0x10e4
+        LD_GLOBAL        R2, R0, 28   # 0x10e8
+        LD_GLOBAL_IDX    R0, R2, R1, 0, 4   # 0x10ec
+        LD_LOCAL         R4, 28   # 0x10f0
+        FSUB             R4, R4, R0, R0   # 0x10f4
+        LD_GLOBAL_IDX    R0, R2, R1, 0, 0   # 0x10f8
+        LD_LOCAL         R5, 32   # 0x10fc
+        FSUB             R5, R5, R0, R0   # 0x1100
+        LD_LOCAL         R0, 16   # 0x1104
+        FMUL             R0, R0, R5, R0   # 0x1108
+        FFMA_ACC_F0      R0, R4, R10   # 0x110c
+        LD_GLOBAL_IDX    R8, R2, R1, 0, 8   # 0x110e
+        LD_LOCAL         R9, 24   # 0x1112
+        FSUB             R8, R9, R8, R0   # 0x1116
+        LD_LOCAL         R9, 20   # 0x111a
+        FFMA_ACC_F0      R0, R8, R9   # 0x111e
+        C_FMUL           R5, R5   # 0x1120
+        FFMA_F0          R4, R4, R4, R5   # 0x1122
+        FFMA_ACC_F0      R4, R8, R8   # 0x1126
+        LD_GLOBAL_IDX    R1, R2, R1, 0, 12   # 0x1128
+        FNEG_F0          R2, R1, R0, R0   # 0x112c
+        FFMA_F0          R1, R1, R2, R4   # 0x1130
+        FNEG_F0          R1, R1, R0, R0   # 0x1134
+        FFMA_ACC_F0      R1, R0, R0   # 0x1138
+        SETP_LT_F_NP     P0, R0, R11, R1   # 0x113a
+        BRA_PRED         4, L1226   # 0x113e
+        MOVI48           R2, 8388608   # 0x1142
+        SETP_LT_U_NP     P0, R0, R1, R2   # 0x1148
+        SEL              R2, 0, R14, R11, R0   # 0x114c
+        MOVI48           R4, 1266679808   # 0x1150
+        FMUL             R4, R1, R4, R0   # 0x1156
+        SEL              R4, 0, R4, R1, R0   # 0x115a
+        MOVI48           R5, 8388607   # 0x115e
+        C_AND            R5, R4   # 0x1164
+        SHRI             R4, R4, 23   # 0x1166
+        SUB              R2, R4, R2, R0   # 0x116a
+        ADDI             R2, R2, -127   # 0x116e
+        ANDI             R4, R2, 1   # 0x1172
+        SHLI             R4, R4, 23   # 0x1176
+        C_OR             R4, R5   # 0x117a
+        MOVI48           R5, 1065353216   # 0x117c
+        C_ADD            R4, R5   # 0x1182
+        RSQRT_F32        R5, R4, R0, R0   # 0x1184
+        FMUL             R8, R4, R5, R0   # 0x1188
+        MOVI48           R10, 1056964608   # 0x118c
+        C_FMUL           R5, R10   # 0x1192
+        FNEG_F0          R9, R8, R0, R0   # 0x1194
+        FFMA_F0          R9, R9, R5, R10   # 0x1198
+        FFMA_ACC_F0      R8, R8, R9   # 0x119c
+        FNEG_F0          R10, R8, R0, R0   # 0x119e
+        FFMA_ACC_F0      R4, R10, R8   # 0x11a2
+        LD_LOCAL         R10, 40   # 0x11a4
+        FFMA_ACC_F0      R5, R5, R9   # 0x11a8
+        FFMA_F0          R4, R4, R5, R8   # 0x11aa
+        ANDI             R2, R2, 1022   # 0x11ae
+        SHLI             R2, R2, 22   # 0x11b2
+        C_ADD            R2, R4   # 0x11b6
+        MOVI48           R8, 2139095040   # 0x11b8
+        SETP_EQ_NP       P0, R0, R1, R8   # 0x11be
+        MOV_P            R2, 0, R1, R0, R0   # 0x11c2
+        AND              R4, R1, R13, R0   # 0x11c6
+        SETP_EQ_NPI      P0, R0, R4, 0   # 0x11ca
+        MOV_P            R2, 0, R1, R0, R0   # 0x11ce
+        SETP_LT_NPI      P0, R0, R1, 0   # 0x11d2
+        SEL              R1, 0, R13, R2, R0   # 0x11d6
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x11da
+        MOV_P            R2, 0, R1, R0, R0   # 0x11de
+        SETP_LT_U_NP     P0, R0, R8, R4   # 0x11e2
+        MOV_P            R2, 0, R13, R0, R0   # 0x11e6
+        FNEG_F0          R1, R0, R0, R0   # 0x11ea
+        FSUB             R0, R2, R0, R0   # 0x11ee
+        FSUB             R1, R1, R2, R0   # 0x11f2
+        MOVI48           R4, 953267991   # 0x11f6
+        SETP_LE_F_NP     P0, R0, R1, R4   # 0x11fc
+        MOV_P            R1, 0, R0, R0, R0   # 0x1200
+        SETP_LT_F_NP     P0, R0, R4, R1   # 0x1204
+        LD_LOCAL         R2, 12   # 0x1208
+        SETP_LT_F_NP     P1, R0, R1, R2   # 0x120c
+        PAND             P0, 0, 1   # 0x1210
+        LD_LOCAL         R0, 36   # 0x1212
+        MOV_P            R0, 0, R6, R0, R0   # 0x1216
+        ST_LOCAL         R0, 36   # 0x121a
+        MOV_P            R2, 0, R1, R0, R0   # 0x121e
+        ST_LOCAL         R2, 12   # 0x1222
+L1226:  C_ADDI           R6, 1   # 0x1226
+        SETP_LT_NP       P0, R0, R6, R7   # 0x1228
+        BRA_PRED         0, L10e0   # 0x122c
+L1230:  C_ADDI           R12, 1   # 0x1230
+        ADDI             R3, R3, -1   # 0x1232
+        LD_GLOBAL_IDX    R6, R15, R3, 1, 0   # 0x1236
+        SETP_EQ_NPI      P0, R0, R6, -1   # 0x123a
+        BRA_PRED         4, L1050   # 0x123e
+L1242:  MOVI48           R6, 4294967295   # 0x1242
+L1248:  C_MOV            R7, R3   # 0x1248
+        SETP_NE_NPI      P0, R0, R6, -1   # 0x124a
+        BRA_PRED         0, L0e58   # 0x124e
+        LD_LOCAL         R0, 16   # 0x1252
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x1256
+        BRA_PRED         4, L1454   # 0x125a
+        MOVI48           R0, 3212836864   # 0x125e
+        LD_LOCAL         R1, 32   # 0x1264
+        FSUB             R8, R0, R1, R0   # 0x1268
+        ST_LOCAL         R8, 44   # 0x126c
+        MOVI48           R0, 8388608   # 0x1270
+        LD_LOCAL         R14, 92   # 0x1276
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x127a
+        ST_PRED_LOCAL    1, 228   # 0x127e
+        MOVI48           R10, 8388608   # 0x1282
+        LD_LOCAL         R0, 144   # 0x1288
+        SEL              R1, 0, R0, R14, R0   # 0x128c
+        MOVI48           R0, 8388607   # 0x1290
+        C_AND            R0, R1   # 0x1296
+        MOVI48           R11, 8388607   # 0x1298
+        MOVI48           R9, 1065353216   # 0x129e
+        OR               R5, R0, R9, R0   # 0x12a4
+        RCP_F32          R2, R5, R0, R0   # 0x12a8
+        FNEG_F0          R0, R5, R0, R0   # 0x12ac
+        FFMA_F0          R4, R0, R2, R9   # 0x12b0
+        FFMA_ACC_F0      R2, R2, R4   # 0x12b4
+        FABS_F0          R4, R8, R0, R0   # 0x12b6
+        MOVI48           R3, 1266679808   # 0x12ba
+        C_FMUL           R4, R3   # 0x12c0
+        FFMA_F0          R6, R0, R2, R9   # 0x12c2
+        FFMA_F0          R7, R2, R6, R2   # 0x12c6
+        AND              R2, R8, R13, R0   # 0x12ca
+        SETP_LT_U_NP     P1, R0, R2, R10   # 0x12ce
+        SEL              R6, 1, R4, R2, R0   # 0x12d2
+        AND              R4, R6, R11, R0   # 0x12d6
+        C_OR             R4, R9   # 0x12da
+        FMUL             R8, R4, R7, R0   # 0x12dc
+        FFMA_F0          R9, R0, R8, R4   # 0x12e0
+        FFMA_F0          R7, R9, R7, R8   # 0x12e4
+        ADDI             R8, R7, -1   # 0x12e8
+        FSUB             R9, R7, R8, R0   # 0x12ec
+        MOVI48           R3, 1056964608   # 0x12f0
+        C_FMUL           R9, R3   # 0x12f6
+        FFMA_F0          R10, R0, R7, R4   # 0x12f8
+        FFMA_F0          R5, R5, R9, R10   # 0x12fc
+        ANDI             R9, R7, 1   # 0x1300
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x1304
+        SEL              R9, 2, R8, R7, R0   # 0x1308
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x130c
+        SEL              R9, 0, R9, R7, R0   # 0x1310
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1314
+        MOV_P            R9, 0, R8, R0, R0   # 0x1318
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x131c
+        SEL              R5, 0, R9, R7, R0   # 0x1320
+        ADDI             R8, R7, 1   # 0x1324
+        FSUB             R7, R8, R7, R0   # 0x1328
+        C_FMUL           R7, R3   # 0x132c
+        SEL              R9, 2, R8, R5, R0   # 0x132e
+        FFMA_F0          R7, R0, R7, R10   # 0x1332
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1336
+        MOVI48           R11, 2147483647   # 0x133a
+        SEL              R9, 0, R9, R5, R0   # 0x1340
+        MOVI             R13, 0   # 0x1344
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x1348
+        MOV_P            R9, 0, R8, R0, R0   # 0x134c
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x1350
+        MOV_P            R5, 0, R9, R0, R0   # 0x1354
+        SHRI             R7, R1, 23   # 0x1358
+        MOVI             R1, 0   # 0x135c
+        MOVI             R3, 24   # 0x1360
+        LD_PRED_LOCAL    1, 228   # 0x1364
+        SEL              R8, 0, R3, R1, R0   # 0x1368
+        SUB              R7, R8, R7, R0   # 0x136c
+        SHRI             R6, R6, 23   # 0x1370
+        SEL              R8, 1, R3, R1, R0   # 0x1374
+        C_SUB            R6, R8   # 0x1378
+        C_ADD            R6, R7   # 0x137a
+        SHRI             R7, R5, 23   # 0x137c
+        C_ADD            R6, R7   # 0x1380
+        MOVI             R9, 1   # 0x1382
+        SUB              R7, R9, R6, R0   # 0x1386
+        SETP_LT_NP       P0, R0, R3, R7   # 0x138a
+        ST_PRED_LOCAL    1, 228   # 0x138e
+        MOV_P            R7, 0, R3, R0, R0   # 0x1392
+        FFMA_ACC_F0      R4, R0, R5   # 0x1396
+        MOVI48           R0, 8388607   # 0x1398
+        C_AND            R5, R0   # 0x139e
+        ADDI             R0, R7, -1   # 0x13a0
+        SHL              R0, R9, R0, R0   # 0x13a4
+        SHL              R8, R9, R7, R0   # 0x13a8
+        ADDI             R8, R8, -1   # 0x13ac
+        MOVI48           R3, 8388608   # 0x13b0
+        OR               R9, R5, R3, R0   # 0x13b6
+        C_AND            R8, R9   # 0x13ba
+        SETP_LT_U_NP     P0, R0, R0, R8   # 0x13bc
+        ST_PRED_LOCAL    1, 232   # 0x13c0
+        SETP_EQ_NP       P0, R0, R8, R0   # 0x13c4
+        ST_PRED_LOCAL    1, 236   # 0x13c8
+        SHR              R0, R9, R7, R0   # 0x13cc
+        ANDI             R7, R0, 1   # 0x13d0
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x13d4
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x13d8
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x13dc
+        PAND             P0, 2, 0   # 0x13e0
+        POR              P0, 1, 0   # 0x13e2
+        LD_PRED_LOCAL    2, 232   # 0x13e4
+        PAND             P0, 1, 0   # 0x13e8
+        ADDI             R4, R6, -127   # 0x13ea
+        SHLI             R6, R4, 23   # 0x13ee
+        C_OR             R5, R6   # 0x13f2
+        LD_PRED_LOCAL    2, 228   # 0x13f4
+        POR              P0, 1, 0   # 0x13f8
+        MOVI48           R3, 1065353216   # 0x13fa
+        C_ADD            R5, R3   # 0x1400
+        ADDI_P           R0, 0, R0, 1   # 0x1402
+        LD_PRED_LOCAL    1, 228   # 0x1406
+        MOV_P            R0, 0, R1, R0, R0   # 0x140a
+        MOVI48           R3, 4294967169   # 0x140e
+        SETP_LT_NP       P0, R0, R3, R4   # 0x1414
+        MOV_P            R0, 0, R5, R0, R0   # 0x1418
+        LD_LOCAL         R3, 16   # 0x141c
+        LD_LOCAL         R5, 44   # 0x1420
+        C_XOR            R3, R5   # 0x1424
+        MOVI48           R5, 2147483648   # 0x1426
+        C_AND            R3, R5   # 0x142c
+        MOVI             R5, 127   # 0x142e
+        SETP_LT_NP       P0, R0, R5, R4   # 0x1432
+        MOVI48           R5, 2139095040   # 0x1436
+        MOV_P            R0, 0, R5, R0, R0   # 0x143c
+        SETP_EQ_NP       P0, R0, R14, R5   # 0x1440
+        MOV_P            R0, 0, R1, R0, R0   # 0x1444
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x1448
+        MOV_P            R0, 1, R1, R0, R0   # 0x144c
+        BRA              L163c   # 0x1450
+L1454:  MOVI48           R0, 8388608   # 0x1454
+        LD_LOCAL         R14, 92   # 0x145a
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x145e
+        ST_PRED_LOCAL    1, 228   # 0x1462
+        MOVI48           R10, 8388608   # 0x1466
+        LD_LOCAL         R0, 144   # 0x146c
+        SEL              R1, 0, R0, R14, R0   # 0x1470
+        MOVI48           R0, 8388607   # 0x1474
+        C_AND            R0, R1   # 0x147a
+        MOVI48           R11, 8388607   # 0x147c
+        MOVI48           R9, 1065353216   # 0x1482
+        OR               R5, R0, R9, R0   # 0x1488
+        RCP_F32          R2, R5, R0, R0   # 0x148c
+        FNEG_F0          R0, R5, R0, R0   # 0x1490
+        FFMA_F0          R3, R0, R2, R9   # 0x1494
+        FFMA_ACC_F0      R2, R2, R3   # 0x1498
+        LD_LOCAL         R3, 32   # 0x149a
+        FSUB             R8, R9, R3, R0   # 0x149e
+        ST_LOCAL         R8, 44   # 0x14a2
+        FABS_F0          R4, R8, R0, R0   # 0x14a6
+        MOVI48           R3, 1266679808   # 0x14aa
+        C_FMUL           R4, R3   # 0x14b0
+        FFMA_F0          R6, R0, R2, R9   # 0x14b2
+        FFMA_F0          R7, R2, R6, R2   # 0x14b6
+        AND              R2, R8, R13, R0   # 0x14ba
+        SETP_LT_U_NP     P1, R0, R2, R10   # 0x14be
+        SEL              R6, 1, R4, R2, R0   # 0x14c2
+        AND              R4, R6, R11, R0   # 0x14c6
+        C_OR             R4, R9   # 0x14ca
+        FMUL             R8, R4, R7, R0   # 0x14cc
+        FFMA_F0          R9, R0, R8, R4   # 0x14d0
+        FFMA_F0          R7, R9, R7, R8   # 0x14d4
+        ADDI             R8, R7, -1   # 0x14d8
+        FSUB             R9, R7, R8, R0   # 0x14dc
+        MOVI48           R3, 1056964608   # 0x14e0
+        C_FMUL           R9, R3   # 0x14e6
+        FFMA_F0          R10, R0, R7, R4   # 0x14e8
+        FFMA_F0          R5, R5, R9, R10   # 0x14ec
+        ANDI             R9, R7, 1   # 0x14f0
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x14f4
+        SEL              R9, 2, R8, R7, R0   # 0x14f8
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x14fc
+        SEL              R9, 0, R9, R7, R0   # 0x1500
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1504
+        MOV_P            R9, 0, R8, R0, R0   # 0x1508
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x150c
+        SEL              R5, 0, R9, R7, R0   # 0x1510
+        ADDI             R8, R7, 1   # 0x1514
+        FSUB             R7, R8, R7, R0   # 0x1518
+        C_FMUL           R7, R3   # 0x151c
+        SEL              R9, 2, R8, R5, R0   # 0x151e
+        FFMA_F0          R7, R0, R7, R10   # 0x1522
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1526
+        MOVI48           R11, 2147483647   # 0x152a
+        SEL              R9, 0, R9, R5, R0   # 0x1530
+        MOVI             R13, 0   # 0x1534
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x1538
+        MOV_P            R9, 0, R8, R0, R0   # 0x153c
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x1540
+        MOV_P            R5, 0, R9, R0, R0   # 0x1544
+        SHRI             R1, R1, 23   # 0x1548
+        MOVI             R3, 24   # 0x154c
+        LD_PRED_LOCAL    1, 228   # 0x1550
+        SEL              R7, 0, R3, R13, R0   # 0x1554
+        SUB              R1, R7, R1, R0   # 0x1558
+        SHRI             R6, R6, 23   # 0x155c
+        SEL              R7, 1, R3, R13, R0   # 0x1560
+        C_SUB            R6, R7   # 0x1564
+        C_ADD            R1, R6   # 0x1566
+        SHRI             R6, R5, 23   # 0x1568
+        C_ADD            R6, R1   # 0x156c
+        MOVI             R1, 1   # 0x156e
+        SUB              R7, R1, R6, R0   # 0x1572
+        SETP_LT_NP       P0, R0, R3, R7   # 0x1576
+        ST_PRED_LOCAL    1, 228   # 0x157a
+        MOV_P            R7, 0, R3, R0, R0   # 0x157e
+        FFMA_ACC_F0      R4, R0, R5   # 0x1582
+        MOVI48           R0, 8388607   # 0x1584
+        C_AND            R5, R0   # 0x158a
+        ADDI             R0, R7, -1   # 0x158c
+        SHL              R0, R1, R0, R0   # 0x1590
+        SHL              R8, R1, R7, R0   # 0x1594
+        ADDI             R8, R8, -1   # 0x1598
+        MOVI48           R3, 8388608   # 0x159c
+        OR               R9, R5, R3, R0   # 0x15a2
+        C_AND            R8, R9   # 0x15a6
+        SETP_LT_U_NP     P0, R0, R0, R8   # 0x15a8
+        ST_PRED_LOCAL    1, 232   # 0x15ac
+        SETP_EQ_NP       P0, R0, R8, R0   # 0x15b0
+        ST_PRED_LOCAL    1, 236   # 0x15b4
+        SHR              R0, R9, R7, R0   # 0x15b8
+        ANDI             R7, R0, 1   # 0x15bc
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x15c0
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x15c4
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x15c8
+        PAND             P0, 2, 0   # 0x15cc
+        POR              P0, 1, 0   # 0x15ce
+        LD_PRED_LOCAL    2, 232   # 0x15d0
+        PAND             P0, 1, 0   # 0x15d4
+        ADDI             R4, R6, -127   # 0x15d6
+        SHLI             R6, R4, 23   # 0x15da
+        C_OR             R5, R6   # 0x15de
+        LD_PRED_LOCAL    2, 228   # 0x15e0
+        POR              P0, 1, 0   # 0x15e4
+        MOVI48           R3, 1065353216   # 0x15e6
+        C_ADD            R5, R3   # 0x15ec
+        ADDI_P           R0, 0, R0, 1   # 0x15ee
+        LD_PRED_LOCAL    1, 228   # 0x15f2
+        MOV_P            R0, 0, R13, R0, R0   # 0x15f6
+        MOVI48           R3, 4294967169   # 0x15fa
+        SETP_LT_NP       P0, R0, R3, R4   # 0x1600
+        MOV_P            R0, 0, R5, R0, R0   # 0x1604
+        MOVI             R3, 127   # 0x1608
+        SETP_LT_NP       P0, R0, R3, R4   # 0x160c
+        MOVI48           R5, 2139095040   # 0x1610
+        MOV_P            R0, 0, R5, R0, R0   # 0x1616
+        SETP_EQ_NP       P0, R0, R14, R5   # 0x161a
+        MOV_P            R0, 0, R13, R0, R0   # 0x161e
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x1622
+        MOV_P            R0, 1, R13, R0, R0   # 0x1626
+        LD_LOCAL         R3, 16   # 0x162a
+        LD_LOCAL         R4, 44   # 0x162e
+        C_XOR            R3, R4   # 0x1632
+        MOVI48           R4, 2147483648   # 0x1634
+        C_AND            R3, R4   # 0x163a
+L163c:  SETP_EQ_NPI      P1, R0, R14, 0   # 0x163c
+        MOV_P            R0, 1, R5, R0, R0   # 0x1640
+        SETP_EQ_NP       P1, R0, R2, R5   # 0x1644
+        MOV_P            R0, 1, R5, R0, R0   # 0x1648
+        C_OR             R0, R3   # 0x164c
+        SEL              R3, 0, R11, R0, R0   # 0x164e
+        MOV_P            R0, 1, R3, R0, R0   # 0x1652
+        OR               R3, R2, R14, R0   # 0x1656
+        SETP_LT_U_NP     P0, R0, R5, R2   # 0x165a
+        SETP_LT_U_NP     P1, R0, R5, R14   # 0x165e
+        SETP_EQ_NPI      P2, R0, R3, 0   # 0x1662
+        MOV_P            R0, 2, R11, R0, R0   # 0x1666
+        MOV_P            R0, 1, R11, R0, R0   # 0x166a
+        MOV_P            R0, 0, R11, R0, R0   # 0x166e
+        MOVI48           R3, 4294967295   # 0x1672
+        LD_LOCAL         R2, 12   # 0x1678
+        SETP_LT_F_NP     P0, R0, R0, R2   # 0x167c
+        BRA_PRED         4, L168a   # 0x1680
+        ST_LOCAL         R0, 12   # 0x1684
+        C_MOV            R3, R1   # 0x1688
+L168a:  ST_LOCAL         R3, 44   # 0x168a
+        LD_LOCAL         R0, 40   # 0x168e
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x1692
+        BRA_PRED         4, L18c6   # 0x1696
+        MOVI48           R0, 3212836864   # 0x169a
+        LD_LOCAL         R1, 28   # 0x16a0
+        FSUB             R8, R0, R1, R0   # 0x16a4
+        ST_LOCAL         R8, 48   # 0x16a8
+        MOVI48           R0, 8388608   # 0x16ac
+        LD_LOCAL         R14, 88   # 0x16b2
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x16b6
+        ST_PRED_LOCAL    1, 228   # 0x16ba
+        MOVI48           R10, 8388608   # 0x16be
+        LD_LOCAL         R0, 140   # 0x16c4
+        SEL              R3, 0, R0, R14, R0   # 0x16c8
+        MOVI48           R0, 8388607   # 0x16cc
+        C_AND            R0, R3   # 0x16d2
+        MOVI48           R13, 8388607   # 0x16d4
+        MOVI48           R9, 1065353216   # 0x16da
+        OR               R5, R0, R9, R0   # 0x16e0
+        RCP_F32          R2, R5, R0, R0   # 0x16e4
+        FNEG_F0          R0, R5, R0, R0   # 0x16e8
+        FFMA_F0          R4, R0, R2, R9   # 0x16ec
+        FFMA_ACC_F0      R2, R2, R4   # 0x16f0
+        FABS_F0          R4, R8, R0, R0   # 0x16f2
+        MOVI48           R1, 1266679808   # 0x16f6
+        C_FMUL           R4, R1   # 0x16fc
+        FFMA_F0          R6, R0, R2, R9   # 0x16fe
+        FFMA_F0          R7, R2, R6, R2   # 0x1702
+        AND              R2, R8, R11, R0   # 0x1706
+        SETP_LT_U_NP     P1, R0, R2, R10   # 0x170a
+        SEL              R6, 1, R4, R2, R0   # 0x170e
+        AND              R4, R6, R13, R0   # 0x1712
+        C_OR             R4, R9   # 0x1716
+        FMUL             R8, R4, R7, R0   # 0x1718
+        FFMA_F0          R9, R0, R8, R4   # 0x171c
+        FFMA_F0          R7, R9, R7, R8   # 0x1720
+        ADDI             R8, R7, -1   # 0x1724
+        FSUB             R9, R7, R8, R0   # 0x1728
+        MOVI48           R1, 1056964608   # 0x172c
+        C_FMUL           R9, R1   # 0x1732
+        FFMA_F0          R10, R0, R7, R4   # 0x1734
+        FFMA_F0          R5, R5, R9, R10   # 0x1738
+        ANDI             R9, R7, 1   # 0x173c
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x1740
+        SEL              R9, 2, R8, R7, R0   # 0x1744
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x1748
+        SEL              R9, 0, R9, R7, R0   # 0x174c
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1750
+        MOV_P            R9, 0, R8, R0, R0   # 0x1754
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1758
+        SEL              R5, 0, R9, R7, R0   # 0x175c
+        ADDI             R8, R7, 1   # 0x1760
+        FSUB             R7, R8, R7, R0   # 0x1764
+        C_FMUL           R7, R1   # 0x1768
+        SEL              R9, 2, R8, R5, R0   # 0x176a
+        FFMA_F0          R7, R0, R7, R10   # 0x176e
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1772
+        MOVI48           R11, 2147483647   # 0x1776
+        SEL              R9, 0, R9, R5, R0   # 0x177c
+        MOVI             R13, 0   # 0x1780
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x1784
+        MOV_P            R9, 0, R8, R0, R0   # 0x1788
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x178c
+        MOV_P            R5, 0, R9, R0, R0   # 0x1790
+        SHRI             R3, R3, 23   # 0x1794
+        MOVI             R1, 24   # 0x1798
+        LD_PRED_LOCAL    1, 228   # 0x179c
+        SEL              R7, 0, R1, R13, R0   # 0x17a0
+        SUB              R3, R7, R3, R0   # 0x17a4
+        SHRI             R6, R6, 23   # 0x17a8
+        SEL              R7, 1, R1, R13, R0   # 0x17ac
+        C_SUB            R6, R7   # 0x17b0
+        C_ADD            R3, R6   # 0x17b2
+        SHRI             R6, R5, 23   # 0x17b4
+        C_ADD            R3, R6   # 0x17b8
+        MOVI             R8, 1   # 0x17ba
+        SUB              R6, R8, R3, R0   # 0x17be
+        SETP_LT_NP       P0, R0, R1, R6   # 0x17c2
+        ST_PRED_LOCAL    1, 228   # 0x17c6
+        MOV_P            R6, 0, R1, R0, R0   # 0x17ca
+        FFMA_ACC_F0      R4, R0, R5   # 0x17ce
+        MOVI48           R0, 8388607   # 0x17d0
+        C_AND            R5, R0   # 0x17d6
+        ADDI             R0, R6, -1   # 0x17d8
+        SHL              R0, R8, R0, R0   # 0x17dc
+        SHL              R7, R8, R6, R0   # 0x17e0
+        ADDI             R7, R7, -1   # 0x17e4
+        MOVI48           R1, 8388608   # 0x17e8
+        OR               R8, R5, R1, R0   # 0x17ee
+        C_AND            R7, R8   # 0x17f2
+        SETP_LT_U_NP     P0, R0, R0, R7   # 0x17f4
+        ST_PRED_LOCAL    1, 232   # 0x17f8
+        SETP_EQ_NP       P0, R0, R7, R0   # 0x17fc
+        ST_PRED_LOCAL    1, 236   # 0x1800
+        SHR              R0, R8, R6, R0   # 0x1804
+        ANDI             R6, R0, 1   # 0x1808
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x180c
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x1810
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x1814
+        PAND             P0, 2, 0   # 0x1818
+        POR              P0, 1, 0   # 0x181a
+        LD_PRED_LOCAL    2, 232   # 0x181c
+        PAND             P0, 1, 0   # 0x1820
+        ADDI             R3, R3, -127   # 0x1822
+        SHLI             R4, R3, 23   # 0x1826
+        C_OR             R4, R5   # 0x182a
+        LD_PRED_LOCAL    2, 228   # 0x182c
+        POR              P0, 1, 0   # 0x1830
+        MOVI48           R1, 1065353216   # 0x1832
+        C_ADD            R4, R1   # 0x1838
+        ADDI_P           R0, 0, R0, 1   # 0x183a
+        LD_PRED_LOCAL    1, 228   # 0x183e
+        MOV_P            R0, 0, R13, R0, R0   # 0x1842
+        MOVI48           R1, 4294967169   # 0x1846
+        SETP_LT_NP       P0, R0, R1, R3   # 0x184c
+        MOV_P            R0, 0, R4, R0, R0   # 0x1850
+        MOVI             R1, 127   # 0x1854
+        SETP_LT_NP       P0, R0, R1, R3   # 0x1858
+        MOVI48           R4, 2139095040   # 0x185c
+        MOV_P            R0, 0, R4, R0, R0   # 0x1862
+        SETP_EQ_NP       P0, R0, R14, R4   # 0x1866
+        MOV_P            R0, 0, R13, R0, R0   # 0x186a
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x186e
+        MOV_P            R0, 1, R13, R0, R0   # 0x1872
+        LD_LOCAL         R1, 40   # 0x1876
+        LD_LOCAL         R3, 48   # 0x187a
+        C_XOR            R1, R3   # 0x187e
+        MOVI48           R3, 2147483648   # 0x1880
+        C_AND            R1, R3   # 0x1886
+        SETP_EQ_NPI      P1, R0, R14, 0   # 0x1888
+        MOV_P            R0, 1, R4, R0, R0   # 0x188c
+        SETP_EQ_NP       P1, R0, R2, R4   # 0x1890
+        MOV_P            R0, 1, R4, R0, R0   # 0x1894
+        C_OR             R0, R1   # 0x1898
+        SEL              R1, 0, R11, R0, R0   # 0x189a
+        MOV_P            R0, 1, R1, R0, R0   # 0x189e
+        OR               R1, R2, R14, R0   # 0x18a2
+        SETP_LT_U_NP     P0, R0, R4, R2   # 0x18a6
+        SETP_LT_U_NP     P1, R0, R4, R14   # 0x18aa
+        SETP_EQ_NPI      P2, R0, R1, 0   # 0x18ae
+        MOV_P            R0, 2, R11, R0, R0   # 0x18b2
+        MOV_P            R0, 1, R11, R0, R0   # 0x18b6
+        MOV_P            R0, 0, R11, R0, R0   # 0x18ba
+        MOVI             R1, 2   # 0x18be
+        BRA              L1ae8   # 0x18c2
+L18c6:  MOVI48           R0, 8388608   # 0x18c6
+        LD_LOCAL         R14, 88   # 0x18cc
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x18d0
+        ST_PRED_LOCAL    1, 228   # 0x18d4
+        MOVI48           R10, 8388608   # 0x18d8
+        LD_LOCAL         R0, 140   # 0x18de
+        SEL              R3, 0, R0, R14, R0   # 0x18e2
+        MOVI48           R0, 8388607   # 0x18e6
+        C_AND            R0, R3   # 0x18ec
+        MOVI48           R13, 8388607   # 0x18ee
+        MOVI48           R9, 1065353216   # 0x18f4
+        OR               R5, R0, R9, R0   # 0x18fa
+        RCP_F32          R1, R5, R0, R0   # 0x18fe
+        FNEG_F0          R0, R5, R0, R0   # 0x1902
+        FFMA_F0          R2, R0, R1, R9   # 0x1906
+        FFMA_ACC_F0      R1, R1, R2   # 0x190a
+        LD_LOCAL         R2, 28   # 0x190c
+        FSUB             R8, R9, R2, R0   # 0x1910
+        ST_LOCAL         R8, 48   # 0x1914
+        FABS_F0          R4, R8, R0, R0   # 0x1918
+        MOVI48           R2, 1266679808   # 0x191c
+        C_FMUL           R4, R2   # 0x1922
+        FFMA_F0          R6, R0, R1, R9   # 0x1924
+        FFMA_F0          R7, R1, R6, R1   # 0x1928
+        AND              R1, R8, R11, R0   # 0x192c
+        SETP_LT_U_NP     P1, R0, R1, R10   # 0x1930
+        SEL              R6, 1, R4, R1, R0   # 0x1934
+        AND              R4, R6, R13, R0   # 0x1938
+        C_OR             R4, R9   # 0x193c
+        FMUL             R8, R4, R7, R0   # 0x193e
+        FFMA_F0          R9, R0, R8, R4   # 0x1942
+        FFMA_F0          R7, R9, R7, R8   # 0x1946
+        ADDI             R8, R7, -1   # 0x194a
+        FSUB             R9, R7, R8, R0   # 0x194e
+        MOVI48           R2, 1056964608   # 0x1952
+        C_FMUL           R9, R2   # 0x1958
+        FFMA_F0          R10, R0, R7, R4   # 0x195a
+        FFMA_F0          R5, R5, R9, R10   # 0x195e
+        ANDI             R9, R7, 1   # 0x1962
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x1966
+        SEL              R9, 2, R8, R7, R0   # 0x196a
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x196e
+        SEL              R9, 0, R9, R7, R0   # 0x1972
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1976
+        MOV_P            R9, 0, R8, R0, R0   # 0x197a
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x197e
+        SEL              R5, 0, R9, R7, R0   # 0x1982
+        ADDI             R8, R7, 1   # 0x1986
+        FSUB             R7, R8, R7, R0   # 0x198a
+        C_FMUL           R7, R2   # 0x198e
+        SEL              R9, 2, R8, R5, R0   # 0x1990
+        FFMA_F0          R7, R0, R7, R10   # 0x1994
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1998
+        MOVI48           R11, 2147483647   # 0x199c
+        SEL              R9, 0, R9, R5, R0   # 0x19a2
+        MOVI             R13, 0   # 0x19a6
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x19aa
+        MOV_P            R9, 0, R8, R0, R0   # 0x19ae
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x19b2
+        MOV_P            R5, 0, R9, R0, R0   # 0x19b6
+        SHRI             R3, R3, 23   # 0x19ba
+        MOVI             R2, 24   # 0x19be
+        LD_PRED_LOCAL    1, 228   # 0x19c2
+        SEL              R7, 0, R2, R13, R0   # 0x19c6
+        SUB              R3, R7, R3, R0   # 0x19ca
+        SHRI             R6, R6, 23   # 0x19ce
+        SEL              R7, 1, R2, R13, R0   # 0x19d2
+        C_SUB            R6, R7   # 0x19d6
+        C_ADD            R3, R6   # 0x19d8
+        SHRI             R6, R5, 23   # 0x19da
+        C_ADD            R3, R6   # 0x19de
+        MOVI             R8, 1   # 0x19e0
+        SUB              R6, R8, R3, R0   # 0x19e4
+        SETP_LT_NP       P0, R0, R2, R6   # 0x19e8
+        ST_PRED_LOCAL    1, 228   # 0x19ec
+        MOV_P            R6, 0, R2, R0, R0   # 0x19f0
+        FFMA_ACC_F0      R4, R0, R5   # 0x19f4
+        MOVI48           R0, 8388607   # 0x19f6
+        C_AND            R5, R0   # 0x19fc
+        ADDI             R0, R6, -1   # 0x19fe
+        SHL              R0, R8, R0, R0   # 0x1a02
+        SHL              R7, R8, R6, R0   # 0x1a06
+        ADDI             R7, R7, -1   # 0x1a0a
+        MOVI48           R2, 8388608   # 0x1a0e
+        OR               R8, R5, R2, R0   # 0x1a14
+        C_AND            R7, R8   # 0x1a18
+        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1a1a
+        ST_PRED_LOCAL    1, 232   # 0x1a1e
+        SETP_EQ_NP       P0, R0, R7, R0   # 0x1a22
+        ST_PRED_LOCAL    1, 236   # 0x1a26
+        SHR              R0, R8, R6, R0   # 0x1a2a
+        ANDI             R6, R0, 1   # 0x1a2e
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x1a32
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x1a36
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x1a3a
+        PAND             P0, 2, 0   # 0x1a3e
+        POR              P0, 1, 0   # 0x1a40
+        LD_PRED_LOCAL    2, 232   # 0x1a42
+        PAND             P0, 1, 0   # 0x1a46
+        ADDI             R3, R3, -127   # 0x1a48
+        SHLI             R4, R3, 23   # 0x1a4c
+        C_OR             R4, R5   # 0x1a50
+        LD_PRED_LOCAL    2, 228   # 0x1a52
+        POR              P0, 1, 0   # 0x1a56
+        MOVI48           R2, 1065353216   # 0x1a58
+        C_ADD            R4, R2   # 0x1a5e
+        ADDI_P           R0, 0, R0, 1   # 0x1a60
+        LD_PRED_LOCAL    1, 228   # 0x1a64
+        MOV_P            R0, 0, R13, R0, R0   # 0x1a68
+        MOVI48           R2, 4294967169   # 0x1a6c
+        SETP_LT_NP       P0, R0, R2, R3   # 0x1a72
+        MOV_P            R0, 0, R4, R0, R0   # 0x1a76
+        MOVI             R2, 127   # 0x1a7a
+        SETP_LT_NP       P0, R0, R2, R3   # 0x1a7e
+        MOVI48           R4, 2139095040   # 0x1a82
+        MOV_P            R0, 0, R4, R0, R0   # 0x1a88
+        SETP_EQ_NP       P0, R0, R14, R4   # 0x1a8c
+        MOV_P            R0, 0, R13, R0, R0   # 0x1a90
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x1a94
+        MOV_P            R0, 1, R13, R0, R0   # 0x1a98
+        LD_LOCAL         R2, 40   # 0x1a9c
+        LD_LOCAL         R3, 48   # 0x1aa0
+        C_XOR            R2, R3   # 0x1aa4
+        MOVI48           R3, 2147483648   # 0x1aa6
+        C_AND            R2, R3   # 0x1aac
+        SETP_EQ_NPI      P1, R0, R14, 0   # 0x1aae
+        MOV_P            R0, 1, R4, R0, R0   # 0x1ab2
+        SETP_EQ_NP       P1, R0, R1, R4   # 0x1ab6
+        MOV_P            R0, 1, R4, R0, R0   # 0x1aba
+        C_OR             R0, R2   # 0x1abe
+        SEL              R2, 0, R11, R0, R0   # 0x1ac0
+        MOV_P            R0, 1, R2, R0, R0   # 0x1ac4
+        OR               R2, R1, R14, R0   # 0x1ac8
+        SETP_LT_U_NP     P0, R0, R4, R1   # 0x1acc
+        SETP_LT_U_NP     P1, R0, R4, R14   # 0x1ad0
+        SETP_EQ_NPI      P2, R0, R2, 0   # 0x1ad4
+        MOV_P            R0, 2, R11, R0, R0   # 0x1ad8
+        MOV_P            R0, 1, R11, R0, R0   # 0x1adc
+        MOV_P            R0, 0, R11, R0, R0   # 0x1ae0
+        MOVI             R1, 3   # 0x1ae4
+L1ae8:  LD_LOCAL         R2, 12   # 0x1ae8
+        SETP_LT_F_NP     P0, R0, R0, R2   # 0x1aec
+        BRA_PRED         4, L1afc   # 0x1af0
+        ST_LOCAL         R0, 12   # 0x1af4
+        ST_LOCAL         R1, 44   # 0x1af8
+L1afc:  LD_LOCAL         R0, 20   # 0x1afc
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x1b00
+        LD_LOCAL         R0, 16   # 0x1b04
+        BRA_PRED         4, L1d38   # 0x1b08
+        MOVI48           R0, 3212836864   # 0x1b0c
+        LD_LOCAL         R1, 24   # 0x1b12
+        FSUB             R8, R0, R1, R0   # 0x1b16
+        ST_LOCAL         R8, 48   # 0x1b1a
+        MOVI48           R0, 8388608   # 0x1b1e
+        LD_LOCAL         R14, 80   # 0x1b24
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x1b28
+        ST_PRED_LOCAL    1, 228   # 0x1b2c
+        MOVI48           R10, 8388608   # 0x1b30
+        LD_LOCAL         R0, 136   # 0x1b36
+        SEL              R3, 0, R0, R14, R0   # 0x1b3a
+        MOVI48           R0, 8388607   # 0x1b3e
+        C_AND            R0, R3   # 0x1b44
+        MOVI48           R13, 8388607   # 0x1b46
+        MOVI48           R9, 1065353216   # 0x1b4c
+        OR               R5, R0, R9, R0   # 0x1b52
+        RCP_F32          R2, R5, R0, R0   # 0x1b56
+        FNEG_F0          R0, R5, R0, R0   # 0x1b5a
+        FFMA_F0          R4, R0, R2, R9   # 0x1b5e
+        FFMA_ACC_F0      R2, R2, R4   # 0x1b62
+        FABS_F0          R4, R8, R0, R0   # 0x1b64
+        MOVI48           R1, 1266679808   # 0x1b68
+        C_FMUL           R4, R1   # 0x1b6e
+        FFMA_F0          R6, R0, R2, R9   # 0x1b70
+        FFMA_F0          R7, R2, R6, R2   # 0x1b74
+        AND              R2, R8, R11, R0   # 0x1b78
+        SETP_LT_U_NP     P1, R0, R2, R10   # 0x1b7c
+        SEL              R6, 1, R4, R2, R0   # 0x1b80
+        AND              R4, R6, R13, R0   # 0x1b84
+        C_OR             R4, R9   # 0x1b88
+        FMUL             R8, R4, R7, R0   # 0x1b8a
+        FFMA_F0          R9, R0, R8, R4   # 0x1b8e
+        FFMA_F0          R7, R9, R7, R8   # 0x1b92
+        ADDI             R8, R7, -1   # 0x1b96
+        FSUB             R9, R7, R8, R0   # 0x1b9a
+        MOVI48           R1, 1056964608   # 0x1b9e
+        C_FMUL           R9, R1   # 0x1ba4
+        FFMA_F0          R10, R0, R7, R4   # 0x1ba6
+        FFMA_F0          R5, R5, R9, R10   # 0x1baa
+        ANDI             R9, R7, 1   # 0x1bae
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x1bb2
+        SEL              R9, 2, R8, R7, R0   # 0x1bb6
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x1bba
+        SEL              R9, 0, R9, R7, R0   # 0x1bbe
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1bc2
+        MOV_P            R9, 0, R8, R0, R0   # 0x1bc6
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1bca
+        SEL              R5, 0, R9, R7, R0   # 0x1bce
+        ADDI             R8, R7, 1   # 0x1bd2
+        FSUB             R7, R8, R7, R0   # 0x1bd6
+        C_FMUL           R7, R1   # 0x1bda
+        SEL              R9, 2, R8, R5, R0   # 0x1bdc
+        FFMA_F0          R7, R0, R7, R10   # 0x1be0
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1be4
+        MOVI48           R11, 2147483647   # 0x1be8
+        SEL              R9, 0, R9, R5, R0   # 0x1bee
+        MOVI             R13, 0   # 0x1bf2
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x1bf6
+        MOV_P            R9, 0, R8, R0, R0   # 0x1bfa
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x1bfe
+        MOV_P            R5, 0, R9, R0, R0   # 0x1c02
+        SHRI             R3, R3, 23   # 0x1c06
+        MOVI             R1, 24   # 0x1c0a
+        LD_PRED_LOCAL    1, 228   # 0x1c0e
+        SEL              R7, 0, R1, R13, R0   # 0x1c12
+        SUB              R3, R7, R3, R0   # 0x1c16
+        SHRI             R6, R6, 23   # 0x1c1a
+        SEL              R7, 1, R1, R13, R0   # 0x1c1e
+        C_SUB            R6, R7   # 0x1c22
+        C_ADD            R3, R6   # 0x1c24
+        SHRI             R6, R5, 23   # 0x1c26
+        C_ADD            R3, R6   # 0x1c2a
+        MOVI             R8, 1   # 0x1c2c
+        SUB              R6, R8, R3, R0   # 0x1c30
+        SETP_LT_NP       P0, R0, R1, R6   # 0x1c34
+        ST_PRED_LOCAL    1, 228   # 0x1c38
+        MOV_P            R6, 0, R1, R0, R0   # 0x1c3c
+        FFMA_ACC_F0      R4, R0, R5   # 0x1c40
+        MOVI48           R0, 8388607   # 0x1c42
+        C_AND            R5, R0   # 0x1c48
+        ADDI             R0, R6, -1   # 0x1c4a
+        SHL              R0, R8, R0, R0   # 0x1c4e
+        SHL              R7, R8, R6, R0   # 0x1c52
+        ADDI             R7, R7, -1   # 0x1c56
+        MOVI48           R1, 8388608   # 0x1c5a
+        OR               R8, R5, R1, R0   # 0x1c60
+        C_AND            R7, R8   # 0x1c64
+        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1c66
+        ST_PRED_LOCAL    1, 232   # 0x1c6a
+        SETP_EQ_NP       P0, R0, R7, R0   # 0x1c6e
+        ST_PRED_LOCAL    1, 236   # 0x1c72
+        SHR              R0, R8, R6, R0   # 0x1c76
+        ANDI             R6, R0, 1   # 0x1c7a
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x1c7e
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x1c82
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x1c86
+        PAND             P0, 2, 0   # 0x1c8a
+        POR              P0, 1, 0   # 0x1c8c
+        LD_PRED_LOCAL    2, 232   # 0x1c8e
+        PAND             P0, 1, 0   # 0x1c92
+        ADDI             R3, R3, -127   # 0x1c94
+        SHLI             R4, R3, 23   # 0x1c98
+        C_OR             R4, R5   # 0x1c9c
+        LD_PRED_LOCAL    2, 228   # 0x1c9e
+        POR              P0, 1, 0   # 0x1ca2
+        MOVI48           R1, 1065353216   # 0x1ca4
+        C_ADD            R4, R1   # 0x1caa
+        ADDI_P           R0, 0, R0, 1   # 0x1cac
+        LD_PRED_LOCAL    1, 228   # 0x1cb0
+        MOV_P            R0, 0, R13, R0, R0   # 0x1cb4
+        MOVI48           R1, 4294967169   # 0x1cb8
+        SETP_LT_NP       P0, R0, R1, R3   # 0x1cbe
+        MOV_P            R0, 0, R4, R0, R0   # 0x1cc2
+        MOVI             R1, 127   # 0x1cc6
+        SETP_LT_NP       P0, R0, R1, R3   # 0x1cca
+        MOVI48           R4, 2139095040   # 0x1cce
+        MOV_P            R0, 0, R4, R0, R0   # 0x1cd4
+        SETP_EQ_NP       P0, R0, R14, R4   # 0x1cd8
+        MOV_P            R0, 0, R13, R0, R0   # 0x1cdc
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x1ce0
+        MOV_P            R0, 1, R13, R0, R0   # 0x1ce4
+        LD_LOCAL         R1, 20   # 0x1ce8
+        LD_LOCAL         R3, 48   # 0x1cec
+        C_XOR            R1, R3   # 0x1cf0
+        MOVI48           R3, 2147483648   # 0x1cf2
+        C_AND            R1, R3   # 0x1cf8
+        SETP_EQ_NPI      P1, R0, R14, 0   # 0x1cfa
         MOV_P            R0, 1, R4, R0, R0   # 0x1cfe
-        C_OR             R0, R1   # 0x1d02
-        SEL              R1, 0, R10, R0, R0   # 0x1d04
-        MOV_P            R0, 1, R1, R0, R0   # 0x1d08
-        OR               R1, R3, R6, R0   # 0x1d0c
-        SETP_LT_U_NP     P0, R0, R4, R3   # 0x1d10
-        SETP_LT_U_NP     P1, R0, R4, R6   # 0x1d14
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1d18
-        MOV_P            R0, 2, R10, R0, R0   # 0x1d1c
-        MOV_P            R0, 1, R10, R0, R0   # 0x1d20
-        MOV_P            R0, 0, R10, R0, R0   # 0x1d24
-        MOVI             R2, 4   # 0x1d28
-        BRA              L1f46   # 0x1d2c
-L1d30:  MOVI48           R0, 1082130432   # 0x1d30
-        LD_LOCAL         R1, 24   # 0x1d36
-        FSUB             R2, R0, R1, R0   # 0x1d3a
-        ST_LOCAL         R2, 48   # 0x1d3e
-        LD_LOCAL         R1, 96   # 0x1d42
-        SETP_LT_U_NP     P0, R0, R1, R11   # 0x1d46
-        ST_PRED_LOCAL    1, 228   # 0x1d4a
-        LD_LOCAL         R0, 136   # 0x1d4e
-        SEL              R4, 0, R0, R1, R0   # 0x1d52
-        MOVI48           R0, 8388607   # 0x1d56
-        C_AND            R0, R4   # 0x1d5c
-        MOVI48           R9, 8388607   # 0x1d5e
-        MOVI48           R8, 1065353216   # 0x1d64
-        OR               R1, R0, R8, R0   # 0x1d6a
-        RCP_F32          R3, R1, R0, R0   # 0x1d6e
-        FNEG_F0          R0, R1, R0, R0   # 0x1d72
-        FFMA_F0          R5, R0, R3, R8   # 0x1d76
-        FFMA_ACC_F0      R3, R3, R5   # 0x1d7a
-        FABS_F0          R5, R2, R0, R0   # 0x1d7c
-        C_FMUL           R5, R13   # 0x1d80
-        FFMA_F0          R6, R0, R3, R8   # 0x1d82
-        FFMA_F0          R7, R3, R6, R3   # 0x1d86
-        AND              R3, R2, R10, R0   # 0x1d8a
-        SETP_LT_U_NP     P1, R0, R3, R11   # 0x1d8e
-        SEL              R6, 1, R5, R3, R0   # 0x1d92
-        AND              R5, R6, R9, R0   # 0x1d96
-        C_OR             R5, R8   # 0x1d9a
-        FMUL             R8, R5, R7, R0   # 0x1d9c
-        FFMA_F0          R9, R0, R8, R5   # 0x1da0
-        FFMA_F0          R7, R9, R7, R8   # 0x1da4
-        ADDI             R8, R7, -1   # 0x1da8
-        FSUB             R9, R7, R8, R0   # 0x1dac
-        MOVI48           R2, 1056964608   # 0x1db0
-        C_FMUL           R9, R2   # 0x1db6
-        FFMA_F0          R10, R0, R7, R5   # 0x1db8
-        FFMA_F0          R1, R1, R9, R10   # 0x1dbc
-        ANDI             R9, R7, 1   # 0x1dc0
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x1dc4
-        SEL              R9, 2, R8, R7, R0   # 0x1dc8
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x1dcc
-        SEL              R9, 0, R9, R7, R0   # 0x1dd0
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x1dd4
-        MOV_P            R9, 0, R8, R0, R0   # 0x1dd8
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1ddc
-        SEL              R1, 0, R9, R7, R0   # 0x1de0
-        ADDI             R8, R7, 1   # 0x1de4
-        FSUB             R7, R8, R7, R0   # 0x1de8
-        C_FMUL           R7, R2   # 0x1dec
-        SEL              R9, 2, R8, R1, R0   # 0x1dee
-        FFMA_F0          R7, R0, R7, R10   # 0x1df2
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1df6
-        MOVI48           R11, 8388608   # 0x1dfa
-        SEL              R9, 0, R9, R1, R0   # 0x1e00
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x1e04
-        MOV_P            R9, 0, R8, R0, R0   # 0x1e08
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x1e0c
-        MOVI48           R10, 2147483647   # 0x1e10
-        MOV_P            R1, 0, R9, R0, R0   # 0x1e16
-        SHRI             R4, R4, 23   # 0x1e1a
-        MOVI             R2, 24   # 0x1e1e
-        LD_PRED_LOCAL    1, 228   # 0x1e22
-        SEL              R7, 0, R2, R12, R0   # 0x1e26
-        SUB              R4, R7, R4, R0   # 0x1e2a
-        SHRI             R6, R6, 23   # 0x1e2e
-        SEL              R7, 1, R2, R12, R0   # 0x1e32
-        C_SUB            R6, R7   # 0x1e36
-        C_ADD            R4, R6   # 0x1e38
-        SHRI             R6, R1, 23   # 0x1e3a
-        C_ADD            R4, R6   # 0x1e3e
-        MOVI             R8, 1   # 0x1e40
-        SUB              R6, R8, R4, R0   # 0x1e44
-        SETP_LT_NP       P0, R0, R2, R6   # 0x1e48
-        ST_PRED_LOCAL    1, 228   # 0x1e4c
-        MOV_P            R6, 0, R2, R0, R0   # 0x1e50
-        FFMA_ACC_F0      R5, R0, R1   # 0x1e54
-        MOVI48           R0, 8388607   # 0x1e56
-        C_AND            R1, R0   # 0x1e5c
-        ADDI             R0, R6, -1   # 0x1e5e
-        SHL              R0, R8, R0, R0   # 0x1e62
-        SHL              R7, R8, R6, R0   # 0x1e66
-        ADDI             R7, R7, -1   # 0x1e6a
-        OR               R8, R1, R11, R0   # 0x1e6e
-        C_AND            R7, R8   # 0x1e72
-        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1e74
-        ST_PRED_LOCAL    1, 232   # 0x1e78
-        SETP_EQ_NP       P0, R0, R7, R0   # 0x1e7c
-        ST_PRED_LOCAL    1, 236   # 0x1e80
-        SHR              R0, R8, R6, R0   # 0x1e84
-        ANDI             R6, R0, 1   # 0x1e88
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x1e8c
-        SETP_LT_F_NP     P1, R0, R12, R5   # 0x1e90
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x1e94
-        PAND             P0, 2, 0   # 0x1e98
-        POR              P0, 1, 0   # 0x1e9a
-        LD_PRED_LOCAL    2, 232   # 0x1e9c
-        PAND             P0, 1, 0   # 0x1ea0
-        ADDI             R4, R4, -127   # 0x1ea2
-        SHLI             R5, R4, 23   # 0x1ea6
-        C_OR             R1, R5   # 0x1eaa
-        LD_PRED_LOCAL    2, 228   # 0x1eac
-        POR              P0, 1, 0   # 0x1eb0
-        MOVI48           R2, 1065353216   # 0x1eb2
-        C_ADD            R1, R2   # 0x1eb8
-        ADDI_P           R0, 0, R0, 1   # 0x1eba
-        LD_PRED_LOCAL    1, 228   # 0x1ebe
-        MOV_P            R0, 0, R12, R0, R0   # 0x1ec2
-        MOVI48           R2, 4294967169   # 0x1ec6
-        SETP_LT_NP       P0, R0, R2, R4   # 0x1ecc
-        MOV_P            R0, 0, R1, R0, R0   # 0x1ed0
-        MOVI             R1, 127   # 0x1ed4
-        SETP_LT_NP       P0, R0, R1, R4   # 0x1ed8
-        MOVI48           R4, 2139095040   # 0x1edc
-        MOV_P            R0, 0, R4, R0, R0   # 0x1ee2
-        LD_LOCAL         R6, 96   # 0x1ee6
-        SETP_EQ_NP       P0, R0, R6, R4   # 0x1eea
-        MOV_P            R0, 0, R12, R0, R0   # 0x1eee
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x1ef2
-        MOV_P            R0, 1, R12, R0, R0   # 0x1ef6
-        LD_LOCAL         R5, 20   # 0x1efa
-        LD_LOCAL         R1, 48   # 0x1efe
-        C_XOR            R1, R5   # 0x1f02
-        MOVI48           R2, 2147483648   # 0x1f04
-        C_AND            R1, R2   # 0x1f0a
-        SETP_EQ_NPI      P1, R0, R6, 0   # 0x1f0c
-        MOV_P            R0, 1, R4, R0, R0   # 0x1f10
-        SETP_EQ_NP       P1, R0, R3, R4   # 0x1f14
-        MOV_P            R0, 1, R4, R0, R0   # 0x1f18
-        C_OR             R0, R1   # 0x1f1c
-        SEL              R1, 0, R10, R0, R0   # 0x1f1e
-        MOV_P            R0, 1, R1, R0, R0   # 0x1f22
-        OR               R1, R3, R6, R0   # 0x1f26
-        SETP_LT_U_NP     P0, R0, R4, R3   # 0x1f2a
-        SETP_LT_U_NP     P1, R0, R4, R6   # 0x1f2e
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1f32
-        MOV_P            R0, 2, R10, R0, R0   # 0x1f36
-        MOV_P            R0, 1, R10, R0, R0   # 0x1f3a
-        MOV_P            R0, 0, R10, R0, R0   # 0x1f3e
-        MOVI             R2, 5   # 0x1f42
-L1f46:  LD_LOCAL         R1, 12   # 0x1f46
-        SETP_LT_F_NP     P0, R0, R0, R1   # 0x1f4a
-        C_MOV            R1, R5   # 0x1f4e
-        LD_LOCAL         R3, 44   # 0x1f50
-        BRA_PRED         4, L1f5e   # 0x1f54
-        ST_LOCAL         R0, 12   # 0x1f58
-        C_MOV            R3, R2   # 0x1f5c
-L1f5e:  MOVI             R0, 2   # 0x1f5e
-        SETP_LT_NP       P0, R0, R0, R3   # 0x1f62
-        LD_LOCAL         R4, 108   # 0x1f66
-        LD_LOCAL         R5, 112   # 0x1f6a
-        LD_LOCAL         R6, 120   # 0x1f6e
-        LD_LOCAL         R9, 88   # 0x1f72
-        LD_LOCAL         R7, 92   # 0x1f76
-        LD_LOCAL         R8, 80   # 0x1f7a
-        ST_LOCAL         R3, 44   # 0x1f7e
-        BRA_PRED         0, L1faa   # 0x1f82
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x1f86
-        LD_LOCAL         R11, 16   # 0x1f8a
-        BRA_PRED         0, L1fe2   # 0x1f8e
-        SETP_EQ_NPI      P0, R0, R3, 1   # 0x1f92
-        BRA_PRED         0, L2018   # 0x1f96
-        SETP_EQ_NPI      P0, R0, R3, 2   # 0x1f9a
-        BRA_PRED         4, L205a   # 0x1f9e
-        MOVI48           R4, 1065353216   # 0x1fa2
-        C_BRA            L2000   # 0x1fa8
-L1faa:  SETP_EQ_NPI      P0, R0, R3, 3   # 0x1faa
-        LD_LOCAL         R11, 16   # 0x1fae
-        BRA_PRED         0, L1ffa   # 0x1fb2
-        SETP_EQ_NPI      P0, R0, R3, 4   # 0x1fb6
-        BRA_PRED         0, L203a   # 0x1fba
-        SETP_EQ_NPI      P0, R0, R3, 5   # 0x1fbe
-        BRA_PRED         4, L205a   # 0x1fc2
-        MOVI48           R5, 3212836864   # 0x1fc6
-        MOVI             R9, 0   # 0x1fcc
-        MOVI             R7, 0   # 0x1fd0
-        MOVI             R8, 0   # 0x1fd4
-        MOVI             R6, 0   # 0x1fd8
-        MOVI             R4, 0   # 0x1fdc
-        C_BRA            L205a   # 0x1fe0
-L1fe2:  MOVI             R4, 0   # 0x1fe2
-        MOVI48           R6, 1065353216   # 0x1fe6
-        MOVI48           R7, 1048576000   # 0x1fec
-        MOVI48           R9, 1061158912   # 0x1ff2
-        C_BRA            L202e   # 0x1ff8
-L1ffa:  MOVI48           R4, 3212836864   # 0x1ffa
-L2000:  MOVI             R6, 0   # 0x2000
-        MOVI48           R9, 1061158912   # 0x2004
-        MOVI48           R7, 1061158912   # 0x200a
-        MOVI48           R8, 1061158912   # 0x2010
-        C_BRA            L2034   # 0x2016
-L2018:  MOVI             R4, 0   # 0x2018
-        MOVI48           R6, 3212836864   # 0x201c
-        MOVI48           R7, 1061158912   # 0x2022
-        MOVI48           R9, 1048576000   # 0x2028
-L202e:  MOVI48           R8, 1048576000   # 0x202e
-L2034:  MOVI             R5, 0   # 0x2034
-        C_BRA            L205a   # 0x2038
-L203a:  MOVI48           R5, 1065353216   # 0x203a
-        MOVI             R6, 0   # 0x2040
-        MOVI48           R9, 1061158912   # 0x2044
-        MOVI48           R7, 1061158912   # 0x204a
-        MOVI48           R8, 1061158912   # 0x2050
-        MOVI             R4, 0   # 0x2056
-L205a:  ST_LOCAL         R8, 80   # 0x205a
-        C_MOV            R2, R7   # 0x205e
-        LD_LOCAL         R0, 24   # 0x2060
-        LD_LOCAL         R3, 12   # 0x2064
-        FFMA_F0          R7, R1, R3, R0   # 0x2068
-        LD_LOCAL         R0, 28   # 0x206c
-        LD_LOCAL         R1, 40   # 0x2070
-        FFMA_F0          R8, R1, R3, R0   # 0x2074
-        LD_LOCAL         R0, 32   # 0x2078
-        FFMA_F0          R11, R11, R3, R0   # 0x207c
-        MOVI48           R0, 4294967295   # 0x2080
-        LD_LOCAL         R1, 44   # 0x2086
-        SETP_LT_NP       P0, R0, R0, R1   # 0x208a
-        ST_LOCAL         R11, 52   # 0x208e
-        ST_LOCAL         R8, 56   # 0x2092
-        ST_LOCAL         R7, 48   # 0x2096
-        BRA_PRED         4, L20b6   # 0x209a
-        MOVI             R3, 0   # 0x209e
-        MOVI             R0, 0   # 0x20a2
-        MOVI             R11, 0   # 0x20a6
-        MOVI             R10, 0   # 0x20aa
-        C_MOV            R8, R2   # 0x20ae
-        C_MOV            R2, R9   # 0x20b0
-        BRA              L237c   # 0x20b2
-L20b6:  MOVI             R0, 2   # 0x20b6
-        LD_GLOBAL        R1, R0, 28   # 0x20ba
-        LD_LOCAL         R0, 36   # 0x20be
-        ST_LOCAL         R0, 36   # 0x20c2
-        MULI             R3, R0, 40   # 0x20c6
-        LD_GLOBAL_IDX    R0, R1, R3, 0, 8   # 0x20ca
-        FSUB             R4, R7, R0, R0   # 0x20ce
-        ST_LOCAL         R4, 112   # 0x20d2
-        LD_GLOBAL_IDX    R0, R1, R3, 0, 4   # 0x20d6
-        FSUB             R2, R8, R0, R0   # 0x20da
-        ST_LOCAL         R2, 108   # 0x20de
-        LD_GLOBAL_IDX    R0, R1, R3, 0, 0   # 0x20e2
-        FSUB             R0, R11, R0, R0   # 0x20e6
-        ST_LOCAL         R0, 12   # 0x20ea
-        FMUL             R0, R0, R0, R0   # 0x20ee
-        FFMA_ACC_F0      R0, R2, R2   # 0x20f2
-        FFMA_ACC_F0      R0, R4, R4   # 0x20f4
-        FMUL             R4, R0, R13, R0   # 0x20f6
-        MOVI48           R11, 8388608   # 0x20fa
-        SETP_LT_U_NP     P0, R0, R0, R11   # 0x2100
-        SEL              R4, 0, R4, R0, R0   # 0x2104
-        MOVI             R2, 24   # 0x2108
-        SEL              R5, 0, R2, R12, R0   # 0x210c
-        SHRI             R6, R4, 23   # 0x2110
-        SUB              R5, R6, R5, R0   # 0x2114
-        MOVI48           R2, 8388607   # 0x2118
-        C_AND            R4, R2   # 0x211e
-        MOVI48           R12, 8388607   # 0x2120
-        ADDI             R5, R5, -127   # 0x2126
-        ANDI             R6, R5, 1   # 0x212a
-        SHLI             R6, R6, 23   # 0x212e
-        C_OR             R4, R6   # 0x2132
-        MOVI48           R2, 1065353216   # 0x2134
-        C_ADD            R4, R2   # 0x213a
-        RSQRT_F32        R6, R4, R0, R0   # 0x213c
-        FMUL             R7, R4, R6, R0   # 0x2140
-        MOVI48           R9, 1056964608   # 0x2144
-        C_FMUL           R6, R9   # 0x214a
-        FNEG_F0          R8, R7, R0, R0   # 0x214c
-        FFMA_F0          R8, R8, R6, R9   # 0x2150
-        FFMA_ACC_F0      R7, R7, R8   # 0x2154
-        FNEG_F0          R9, R7, R0, R0   # 0x2156
-        FFMA_ACC_F0      R4, R9, R7   # 0x215a
-        FFMA_ACC_F0      R6, R6, R8   # 0x215c
-        FFMA_F0          R4, R4, R6, R7   # 0x215e
-        ANDI             R5, R5, 1022   # 0x2162
-        SHLI             R5, R5, 22   # 0x2166
-        C_ADD            R4, R5   # 0x216a
-        MOVI48           R7, 2139095040   # 0x216c
-        SETP_EQ_NP       P0, R0, R0, R7   # 0x2172
-        MOV_P            R4, 0, R0, R0, R0   # 0x2176
-        AND              R5, R0, R10, R0   # 0x217a
-        SETP_EQ_NPI      P0, R0, R5, 0   # 0x217e
-        MOV_P            R4, 0, R0, R0, R0   # 0x2182
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x2186
-        SEL              R0, 0, R10, R4, R0   # 0x218a
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x218e
-        MOV_P            R4, 0, R0, R0, R0   # 0x2192
-        SETP_LT_U_NP     P0, R0, R7, R5   # 0x2196
-        MOV_P            R4, 0, R10, R0, R0   # 0x219a
-        AND              R5, R4, R10, R0   # 0x219e
-        FMUL             R0, R5, R13, R0   # 0x21a2
-        SETP_LT_U_NP     P0, R0, R5, R11   # 0x21a6
-        SEL              R6, 0, R0, R5, R0   # 0x21aa
-        AND              R0, R6, R12, R0   # 0x21ae
-        MOVI48           R11, 1065353216   # 0x21b2
-        OR               R7, R0, R11, R0   # 0x21b8
-        RCP_F32          R8, R7, R0, R0   # 0x21bc
-        FNEG_F0          R0, R7, R0, R0   # 0x21c0
-        FFMA_F0          R9, R0, R8, R11   # 0x21c4
-        FFMA_ACC_F0      R8, R8, R9   # 0x21c8
-        FFMA_F0          R9, R0, R8, R11   # 0x21ca
-        FFMA_ACC_F0      R8, R8, R9   # 0x21ce
-        FFMA_F0          R9, R0, R8, R11   # 0x21d0
-        FFMA_ACC_F0      R8, R9, R8   # 0x21d4
-        ADDI             R9, R8, -1   # 0x21d6
-        FSUB             R10, R8, R9, R0   # 0x21da
-        MOVI48           R2, 1056964608   # 0x21de
-        C_FMUL           R10, R2   # 0x21e4
-        FFMA_ACC_F0      R11, R0, R8   # 0x21e6
-        FFMA_F0          R7, R7, R10, R11   # 0x21e8
-        ANDI             R10, R8, 1   # 0x21ec
-        SETP_NE_NPI      P1, R0, R10, 0   # 0x21f0
-        SEL              R10, 1, R9, R8, R0   # 0x21f4
-        MOVI             R13, 0   # 0x21f8
-        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x21fc
-        SEL              R10, 2, R10, R8, R0   # 0x2200
-        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x2204
-        MOV_P            R10, 2, R9, R0, R0   # 0x2208
-        SETP_LT_F_NPI    P2, R0, R11, 0   # 0x220c
-        SEL              R7, 2, R10, R8, R0   # 0x2210
-        ADDI             R9, R8, 1   # 0x2214
-        FSUB             R8, R9, R8, R0   # 0x2218
-        C_FMUL           R8, R2   # 0x221c
-        SEL              R10, 1, R9, R7, R0   # 0x221e
-        FFMA_F0          R8, R0, R8, R11   # 0x2222
-        SETP_EQ_F_NPI    P1, R0, R8, 0   # 0x2226
-        SEL              R10, 1, R10, R7, R0   # 0x222a
-        SETP_LT_F_NP     P1, R0, R13, R8   # 0x222e
-        MOV_P            R10, 1, R9, R0, R0   # 0x2232
-        SETP_LT_F_NP     P1, R0, R13, R11   # 0x2236
-        MOV_P            R7, 1, R10, R0, R0   # 0x223a
-        SHRI             R6, R6, 23   # 0x223e
-        MOVI             R9, 24   # 0x2242
-        SEL              R8, 0, R9, R13, R0   # 0x2246
-        MOVI48           R13, 1266679808   # 0x224a
-        SUB              R6, R8, R6, R0   # 0x2250
-        SHRI             R8, R7, 23   # 0x2254
-        C_ADD            R6, R8   # 0x2258
-        MOVI48           R8, 4294967170   # 0x225a
-        C_SUB            R8, R6   # 0x2260
-        SETP_LT_NP       P0, R0, R9, R8   # 0x2262
-        ST_PRED_LOCAL    1, 228   # 0x2266
-        MOVI             R9, 24   # 0x226a
-        MOV_P            R8, 0, R9, R0, R0   # 0x226e
-        MOVI48           R2, 1065353216   # 0x2272
-        FFMA_F0          R9, R0, R7, R2   # 0x2278
-        MOVI48           R0, 8388607   # 0x227c
-        C_AND            R7, R0   # 0x2282
-        ADDI             R0, R8, -1   # 0x2284
-        MOVI             R11, 1   # 0x2288
-        SHL              R10, R11, R0, R0   # 0x228c
-        C_SHL            R11, R8   # 0x2290
-        MOVI48           R0, 8388608   # 0x2292
-        OR               R12, R7, R0, R0   # 0x2298
-        SHR              R0, R12, R8, R0   # 0x229c
-        ADDI             R8, R11, -1   # 0x22a0
-        C_AND            R8, R12   # 0x22a4
-        MOVI             R12, 0   # 0x22a6
-        SETP_LT_U_NP     P0, R0, R10, R8   # 0x22aa
-        ST_PRED_LOCAL    1, 232   # 0x22ae
-        LD_LOCAL         R11, 20   # 0x22b2
-        SETP_EQ_NP       P0, R0, R8, R10   # 0x22b6
-        ST_PRED_LOCAL    1, 236   # 0x22ba
-        MOVI48           R10, 2147483647   # 0x22be
-        SHLI             R8, R6, 23   # 0x22c4
-        C_OR             R7, R8   # 0x22c8
-        ANDI             R8, R0, 1   # 0x22ca
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x22ce
-        SETP_LT_F_NP     P1, R0, R12, R9   # 0x22d2
-        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x22d6
-        PAND             P0, 2, 0   # 0x22da
-        POR              P0, 1, 0   # 0x22dc
-        LD_PRED_LOCAL    2, 232   # 0x22de
-        PAND             P0, 1, 0   # 0x22e2
-        C_ADD            R7, R2   # 0x22e4
-        LD_PRED_LOCAL    2, 228   # 0x22e6
-        POR              P0, 1, 0   # 0x22ea
-        ADDI_P           R0, 0, R0, 1   # 0x22ec
-        LD_PRED_LOCAL    1, 228   # 0x22f0
-        MOV_P            R0, 0, R12, R0, R0   # 0x22f4
-        MOVI48           R2, 4294967169   # 0x22f8
-        SETP_LT_NP       P0, R0, R2, R6   # 0x22fe
-        MOV_P            R0, 0, R7, R0, R0   # 0x2302
-        MOVI48           R7, 2147483648   # 0x2306
-        MOVI             R2, 127   # 0x230c
-        SETP_LT_NP       P0, R0, R2, R6   # 0x2310
-        LD_LOCAL         R2, 16   # 0x2314
-        MOVI48           R2, 2139095040   # 0x2318
-        MOV_P            R0, 0, R2, R0, R0   # 0x231e
-        SETP_EQ_NP       P0, R0, R5, R2   # 0x2322
-        MOV_P            R0, 0, R12, R0, R0   # 0x2326
-        SETP_EQ_NPI      P0, R0, R5, 0   # 0x232a
-        MOV_P            R0, 0, R2, R0, R0   # 0x232e
-        SETP_LT_U_NP     P0, R0, R2, R5   # 0x2332
-        LD_LOCAL         R5, 112   # 0x2336
-        C_AND            R4, R7   # 0x233a
-        OR               R6, R0, R4, R0   # 0x233c
-        MOV_P            R6, 0, R10, R0, R0   # 0x2340
-        LD_LOCAL         R0, 36   # 0x2344
-        C_SHLI           R0, 2   # 0x2348
-        ADDI             R4, R0, 2560   # 0x234a
-        LD_GLOBAL_IDX    R10, R1, R3, 0, 36   # 0x234e
-        LD_GLOBAL_IDX    R11, R1, R3, 0, 32   # 0x2352
-        LD_GLOBAL_IDX    R0, R1, R3, 0, 28   # 0x2356
-        LD_GLOBAL_IDX    R2, R1, R3, 0, 24   # 0x235a
-        ST_LOCAL         R2, 80   # 0x235e
-        LD_GLOBAL_IDX    R8, R1, R3, 0, 20   # 0x2362
-        LD_GLOBAL_IDX    R2, R1, R3, 0, 16   # 0x2366
-        LD_GLOBAL_IDX    R3, R1, R4, 0, 0   # 0x236a
-        LD_LOCAL         R4, 108   # 0x236e
-        C_FMUL           R5, R6   # 0x2372
-        C_FMUL           R4, R6   # 0x2374
-        LD_LOCAL         R1, 12   # 0x2376
-        C_FMUL           R6, R1   # 0x237a
-L237c:  LD_LOCAL         R1, 152   # 0x237c
-        C_FMUL           R11, R1   # 0x2380
-        ST_LOCAL         R11, 12   # 0x2382
-        LD_LOCAL         R1, 156   # 0x2386
-        FMUL             R11, R1, R0, R0   # 0x238a
-        LD_LOCAL         R1, 148   # 0x238e
-        C_FMUL           R10, R1   # 0x2392
-        SETP_LT_F_NP     P0, R0, R12, R0   # 0x2394
-        MOVI             R9, 2   # 0x2398
-        ST_LOCAL         R4, 108   # 0x239c
-        ST_LOCAL         R5, 112   # 0x23a0
-        ST_LOCAL         R6, 120   # 0x23a4
-        C_MOV            R1, R10   # 0x23a8
-        ST_LOCAL         R14, 84   # 0x23aa
-        BRA_PRED         4, L23d0   # 0x23ae
-        LD_LOCAL         R3, 124   # 0x23b2
-        LD_LOCAL         R4, 128   # 0x23b6
-        LD_LOCAL         R5, 132   # 0x23ba
-        MOVI48           R10, 8388608   # 0x23be
-        LD_LOCAL         R0, 12   # 0x23c4
-        LD_LOCAL         R7, 20   # 0x23c8
-        BRA              L3850   # 0x23cc
-L23d0:  ST_LOCAL         R2, 88   # 0x23d0
-        ST_LOCAL         R8, 92   # 0x23d4
-        ST_LOCAL         R1, 44   # 0x23d8
-        LD_LOCAL         R0, 16   # 0x23dc
-        FMUL             R0, R0, R6, R0   # 0x23e0
-        LD_LOCAL         R1, 40   # 0x23e4
-        FFMA_ACC_F0      R0, R4, R1   # 0x23e8
-        LD_LOCAL         R7, 20   # 0x23ea
-        FFMA_ACC_F0      R0, R5, R7   # 0x23ee
-        ST_LOCAL         R0, 68   # 0x23f0
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x23f4
-        FNEG_F0          R8, R5, R0, R0   # 0x23f8
-        MOV_P            R8, 0, R5, R0, R0   # 0x23fc
-        FNEG_F0          R1, R4, R0, R0   # 0x2400
-        MOV_P            R1, 0, R4, R0, R0   # 0x2404
-        FNEG_F0          R0, R6, R0, R0   # 0x2408
-        MOV_P            R0, 0, R6, R0, R0   # 0x240c
+        SETP_EQ_NP       P1, R0, R2, R4   # 0x1d02
+        MOV_P            R0, 1, R4, R0, R0   # 0x1d06
+        C_OR             R0, R1   # 0x1d0a
+        SEL              R1, 0, R11, R0, R0   # 0x1d0c
+        MOV_P            R0, 1, R1, R0, R0   # 0x1d10
+        OR               R1, R2, R14, R0   # 0x1d14
+        SETP_LT_U_NP     P0, R0, R4, R2   # 0x1d18
+        SETP_LT_U_NP     P1, R0, R4, R14   # 0x1d1c
+        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1d20
+        MOV_P            R0, 2, R11, R0, R0   # 0x1d24
+        MOV_P            R0, 1, R11, R0, R0   # 0x1d28
+        MOV_P            R0, 0, R11, R0, R0   # 0x1d2c
+        MOVI             R1, 4   # 0x1d30
+        BRA              L1f60   # 0x1d34
+L1d38:  MOVI48           R0, 1082130432   # 0x1d38
+        LD_LOCAL         R1, 24   # 0x1d3e
+        FSUB             R8, R0, R1, R0   # 0x1d42
+        ST_LOCAL         R8, 48   # 0x1d46
+        MOVI48           R0, 8388608   # 0x1d4a
+        LD_LOCAL         R14, 80   # 0x1d50
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x1d54
+        ST_PRED_LOCAL    1, 228   # 0x1d58
+        MOVI48           R10, 8388608   # 0x1d5c
+        LD_LOCAL         R0, 136   # 0x1d62
+        SEL              R3, 0, R0, R14, R0   # 0x1d66
+        MOVI48           R0, 8388607   # 0x1d6a
+        C_AND            R0, R3   # 0x1d70
+        MOVI48           R13, 8388607   # 0x1d72
+        MOVI48           R9, 1065353216   # 0x1d78
+        OR               R5, R0, R9, R0   # 0x1d7e
+        RCP_F32          R2, R5, R0, R0   # 0x1d82
+        FNEG_F0          R0, R5, R0, R0   # 0x1d86
+        FFMA_F0          R4, R0, R2, R9   # 0x1d8a
+        FFMA_ACC_F0      R2, R2, R4   # 0x1d8e
+        FABS_F0          R4, R8, R0, R0   # 0x1d90
+        MOVI48           R1, 1266679808   # 0x1d94
+        C_FMUL           R4, R1   # 0x1d9a
+        FFMA_F0          R6, R0, R2, R9   # 0x1d9c
+        FFMA_F0          R7, R2, R6, R2   # 0x1da0
+        AND              R2, R8, R11, R0   # 0x1da4
+        SETP_LT_U_NP     P1, R0, R2, R10   # 0x1da8
+        SEL              R6, 1, R4, R2, R0   # 0x1dac
+        AND              R4, R6, R13, R0   # 0x1db0
+        C_OR             R4, R9   # 0x1db4
+        FMUL             R8, R4, R7, R0   # 0x1db6
+        FFMA_F0          R9, R0, R8, R4   # 0x1dba
+        FFMA_F0          R7, R9, R7, R8   # 0x1dbe
+        ADDI             R8, R7, -1   # 0x1dc2
+        FSUB             R9, R7, R8, R0   # 0x1dc6
+        MOVI48           R1, 1056964608   # 0x1dca
+        C_FMUL           R9, R1   # 0x1dd0
+        FFMA_F0          R10, R0, R7, R4   # 0x1dd2
+        FFMA_F0          R5, R5, R9, R10   # 0x1dd6
+        ANDI             R9, R7, 1   # 0x1dda
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x1dde
+        SEL              R9, 2, R8, R7, R0   # 0x1de2
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x1de6
+        SEL              R9, 0, R9, R7, R0   # 0x1dea
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x1dee
+        MOV_P            R9, 0, R8, R0, R0   # 0x1df2
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x1df6
+        SEL              R5, 0, R9, R7, R0   # 0x1dfa
+        ADDI             R8, R7, 1   # 0x1dfe
+        FSUB             R7, R8, R7, R0   # 0x1e02
+        C_FMUL           R7, R1   # 0x1e06
+        SEL              R9, 2, R8, R5, R0   # 0x1e08
+        FFMA_F0          R7, R0, R7, R10   # 0x1e0c
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x1e10
+        MOVI48           R11, 2147483647   # 0x1e14
+        SEL              R9, 0, R9, R5, R0   # 0x1e1a
+        MOVI             R13, 0   # 0x1e1e
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x1e22
+        MOV_P            R9, 0, R8, R0, R0   # 0x1e26
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x1e2a
+        MOV_P            R5, 0, R9, R0, R0   # 0x1e2e
+        SHRI             R3, R3, 23   # 0x1e32
+        MOVI             R1, 24   # 0x1e36
+        LD_PRED_LOCAL    1, 228   # 0x1e3a
+        SEL              R7, 0, R1, R13, R0   # 0x1e3e
+        SUB              R3, R7, R3, R0   # 0x1e42
+        SHRI             R6, R6, 23   # 0x1e46
+        SEL              R7, 1, R1, R13, R0   # 0x1e4a
+        C_SUB            R6, R7   # 0x1e4e
+        C_ADD            R3, R6   # 0x1e50
+        SHRI             R6, R5, 23   # 0x1e52
+        C_ADD            R3, R6   # 0x1e56
+        MOVI             R8, 1   # 0x1e58
+        SUB              R6, R8, R3, R0   # 0x1e5c
+        SETP_LT_NP       P0, R0, R1, R6   # 0x1e60
+        ST_PRED_LOCAL    1, 228   # 0x1e64
+        MOV_P            R6, 0, R1, R0, R0   # 0x1e68
+        FFMA_ACC_F0      R4, R0, R5   # 0x1e6c
+        MOVI48           R0, 8388607   # 0x1e6e
+        C_AND            R5, R0   # 0x1e74
+        ADDI             R0, R6, -1   # 0x1e76
+        SHL              R0, R8, R0, R0   # 0x1e7a
+        SHL              R7, R8, R6, R0   # 0x1e7e
+        ADDI             R7, R7, -1   # 0x1e82
+        MOVI48           R1, 8388608   # 0x1e86
+        OR               R8, R5, R1, R0   # 0x1e8c
+        C_AND            R7, R8   # 0x1e90
+        SETP_LT_U_NP     P0, R0, R0, R7   # 0x1e92
+        ST_PRED_LOCAL    1, 232   # 0x1e96
+        SETP_EQ_NP       P0, R0, R7, R0   # 0x1e9a
+        ST_PRED_LOCAL    1, 236   # 0x1e9e
+        SHR              R0, R8, R6, R0   # 0x1ea2
+        ANDI             R6, R0, 1   # 0x1ea6
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x1eaa
+        SETP_LT_F_NP     P1, R0, R13, R4   # 0x1eae
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x1eb2
+        PAND             P0, 2, 0   # 0x1eb6
+        POR              P0, 1, 0   # 0x1eb8
+        LD_PRED_LOCAL    2, 232   # 0x1eba
+        PAND             P0, 1, 0   # 0x1ebe
+        ADDI             R3, R3, -127   # 0x1ec0
+        SHLI             R4, R3, 23   # 0x1ec4
+        C_OR             R4, R5   # 0x1ec8
+        LD_PRED_LOCAL    2, 228   # 0x1eca
+        POR              P0, 1, 0   # 0x1ece
+        MOVI48           R1, 1065353216   # 0x1ed0
+        C_ADD            R4, R1   # 0x1ed6
+        ADDI_P           R0, 0, R0, 1   # 0x1ed8
+        LD_PRED_LOCAL    1, 228   # 0x1edc
+        MOV_P            R0, 0, R13, R0, R0   # 0x1ee0
+        MOVI48           R1, 4294967169   # 0x1ee4
+        SETP_LT_NP       P0, R0, R1, R3   # 0x1eea
+        MOV_P            R0, 0, R4, R0, R0   # 0x1eee
+        MOVI             R1, 127   # 0x1ef2
+        SETP_LT_NP       P0, R0, R1, R3   # 0x1ef6
+        MOVI48           R4, 2139095040   # 0x1efa
+        MOV_P            R0, 0, R4, R0, R0   # 0x1f00
+        SETP_EQ_NP       P0, R0, R14, R4   # 0x1f04
+        MOV_P            R0, 0, R13, R0, R0   # 0x1f08
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x1f0c
+        MOV_P            R0, 1, R13, R0, R0   # 0x1f10
+        LD_LOCAL         R1, 20   # 0x1f14
+        LD_LOCAL         R3, 48   # 0x1f18
+        C_XOR            R1, R3   # 0x1f1c
+        MOVI48           R3, 2147483648   # 0x1f1e
+        C_AND            R1, R3   # 0x1f24
+        SETP_EQ_NPI      P1, R0, R14, 0   # 0x1f26
+        MOV_P            R0, 1, R4, R0, R0   # 0x1f2a
+        SETP_EQ_NP       P1, R0, R2, R4   # 0x1f2e
+        MOV_P            R0, 1, R4, R0, R0   # 0x1f32
+        C_OR             R0, R1   # 0x1f36
+        SEL              R1, 0, R11, R0, R0   # 0x1f38
+        MOV_P            R0, 1, R1, R0, R0   # 0x1f3c
+        OR               R1, R2, R14, R0   # 0x1f40
+        SETP_LT_U_NP     P0, R0, R4, R2   # 0x1f44
+        SETP_LT_U_NP     P1, R0, R4, R14   # 0x1f48
+        SETP_EQ_NPI      P2, R0, R1, 0   # 0x1f4c
+        MOV_P            R0, 2, R11, R0, R0   # 0x1f50
+        MOV_P            R0, 1, R11, R0, R0   # 0x1f54
+        MOV_P            R0, 0, R11, R0, R0   # 0x1f58
+        MOVI             R1, 5   # 0x1f5c
+L1f60:  LD_LOCAL         R2, 12   # 0x1f60
+        SETP_LT_F_NP     P0, R0, R0, R2   # 0x1f64
+        LD_LOCAL         R2, 44   # 0x1f68
+        BRA_PRED         4, L1f76   # 0x1f6c
+        ST_LOCAL         R0, 12   # 0x1f70
+        C_MOV            R2, R1   # 0x1f74
+L1f76:  MOVI             R0, 2   # 0x1f76
+        SETP_LT_NP       P0, R0, R0, R2   # 0x1f7a
+        LD_LOCAL         R5, 96   # 0x1f7e
+        LD_LOCAL         R6, 100   # 0x1f82
+        LD_LOCAL         R4, 120   # 0x1f86
+        LD_LOCAL         R9, 104   # 0x1f8a
+        LD_LOCAL         R8, 108   # 0x1f8e
+        LD_LOCAL         R10, 112   # 0x1f92
+        BRA_PRED         0, L1fc0   # 0x1f96
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x1f9a
+        LD_LOCAL         R0, 20   # 0x1f9e
+        BRA_PRED         0, L1ffa   # 0x1fa2
+        SETP_EQ_NPI      P0, R0, R2, 1   # 0x1fa6
+        BRA_PRED         0, L2034   # 0x1faa
+        C_MOV            R7, R2   # 0x1fae
+        SETP_EQ_NPI      P0, R0, R2, 2   # 0x1fb0
+        BRA_PRED         4, L207a   # 0x1fb4
+        MOVI48           R5, 1065353216   # 0x1fb8
+        C_BRA            L201c   # 0x1fbe
+L1fc0:  SETP_EQ_NPI      P0, R0, R2, 3   # 0x1fc0
+        LD_LOCAL         R0, 20   # 0x1fc4
+        BRA_PRED         0, L2014   # 0x1fc8
+        SETP_EQ_NPI      P0, R0, R2, 4   # 0x1fcc
+        BRA_PRED         0, L2058   # 0x1fd0
+        C_MOV            R7, R2   # 0x1fd4
+        SETP_EQ_NPI      P0, R0, R2, 5   # 0x1fd6
+        BRA_PRED         4, L207a   # 0x1fda
+        MOVI48           R6, 3212836864   # 0x1fde
+        MOVI             R9, 0   # 0x1fe4
+        MOVI             R8, 0   # 0x1fe8
+        MOVI             R10, 0   # 0x1fec
+        MOVI             R4, 0   # 0x1ff0
+        MOVI             R5, 0   # 0x1ff4
+        C_BRA            L207a   # 0x1ff8
+L1ffa:  C_MOV            R7, R2   # 0x1ffa
+        MOVI             R5, 0   # 0x1ffc
+        MOVI48           R4, 1065353216   # 0x2000
+        MOVI48           R8, 1048576000   # 0x2006
+        MOVI48           R9, 1061158912   # 0x200c
+        C_BRA            L204c   # 0x2012
+L2014:  C_MOV            R7, R2   # 0x2014
+        MOVI48           R5, 3212836864   # 0x2016
+L201c:  MOVI             R4, 0   # 0x201c
+        MOVI48           R9, 1061158912   # 0x2020
+        MOVI48           R8, 1061158912   # 0x2026
+        MOVI48           R10, 1061158912   # 0x202c
+        C_BRA            L2052   # 0x2032
+L2034:  C_MOV            R7, R2   # 0x2034
+        MOVI             R5, 0   # 0x2036
+        MOVI48           R4, 3212836864   # 0x203a
+        MOVI48           R8, 1061158912   # 0x2040
+        MOVI48           R9, 1048576000   # 0x2046
+L204c:  MOVI48           R10, 1048576000   # 0x204c
+L2052:  MOVI             R6, 0   # 0x2052
+        C_BRA            L207a   # 0x2056
+L2058:  C_MOV            R7, R2   # 0x2058
+        MOVI48           R6, 1065353216   # 0x205a
+        MOVI             R4, 0   # 0x2060
+        MOVI48           R9, 1061158912   # 0x2064
+        MOVI48           R8, 1061158912   # 0x206a
+        MOVI48           R10, 1061158912   # 0x2070
+        MOVI             R5, 0   # 0x2076
+L207a:  LD_LOCAL         R0, 24   # 0x207a
+        LD_LOCAL         R2, 12   # 0x207e
+        LD_LOCAL         R1, 20   # 0x2082
+        FFMA_F0          R14, R1, R2, R0   # 0x2086
+        LD_LOCAL         R0, 28   # 0x208a
+        LD_LOCAL         R1, 40   # 0x208e
+        FFMA_F0          R11, R1, R2, R0   # 0x2092
+        LD_LOCAL         R0, 32   # 0x2096
+        LD_LOCAL         R1, 16   # 0x209a
+        FFMA_F0          R3, R1, R2, R0   # 0x209e
+        MOVI48           R0, 4294967295   # 0x20a2
+        SETP_LT_NP       P0, R0, R0, R7   # 0x20a8
+        ST_LOCAL         R12, 84   # 0x20ac
+        ST_LOCAL         R3, 44   # 0x20b0
+        ST_LOCAL         R11, 48   # 0x20b4
+        ST_LOCAL         R14, 52   # 0x20b8
+        BRA_PRED         4, L20e8   # 0x20bc
+        MOVI             R2, 0   # 0x20c0
+        MOVI             R0, 0   # 0x20c4
+        MOVI             R3, 0   # 0x20c8
+        MOVI             R12, 0   # 0x20cc
+        MOVI48           R11, 2147483647   # 0x20d0
+        C_MOV            R7, R9   # 0x20d6
+        C_MOV            R9, R10   # 0x20d8
+        C_MOV            R10, R4   # 0x20da
+        LD_LOCAL         R4, 20   # 0x20dc
+        MOVI             R14, 0   # 0x20e0
+        BRA              L23aa   # 0x20e4
+L20e8:  MOVI             R0, 2   # 0x20e8
+        LD_GLOBAL        R1, R0, 28   # 0x20ec
+        LD_LOCAL         R0, 36   # 0x20f0
+        ST_LOCAL         R0, 36   # 0x20f4
+        MULI             R2, R0, 40   # 0x20f8
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 8   # 0x20fc
+        FSUB             R4, R14, R0, R0   # 0x2100
+        ST_LOCAL         R4, 100   # 0x2104
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 4   # 0x2108
+        FSUB             R5, R11, R0, R0   # 0x210c
+        ST_LOCAL         R5, 96   # 0x2110
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 0   # 0x2114
+        FSUB             R0, R3, R0, R0   # 0x2118
+        ST_LOCAL         R0, 12   # 0x211c
+        FMUL             R0, R0, R0, R0   # 0x2120
+        FFMA_ACC_F0      R0, R5, R5   # 0x2124
+        FFMA_ACC_F0      R0, R4, R4   # 0x2126
+        MOVI48           R10, 1266679808   # 0x2128
+        FMUL             R4, R0, R10, R0   # 0x212e
+        MOVI48           R3, 8388608   # 0x2132
+        SETP_LT_U_NP     P0, R0, R0, R3   # 0x2138
+        MOVI48           R11, 8388608   # 0x213c
+        SEL              R4, 0, R4, R0, R0   # 0x2142
+        MOVI             R3, 24   # 0x2146
+        MOVI             R14, 0   # 0x214a
+        SEL              R5, 0, R3, R14, R0   # 0x214e
+        SHRI             R6, R4, 23   # 0x2152
+        SUB              R5, R6, R5, R0   # 0x2156
+        MOVI48           R3, 8388607   # 0x215a
+        C_AND            R4, R3   # 0x2160
+        MOVI48           R12, 8388607   # 0x2162
+        ADDI             R5, R5, -127   # 0x2168
+        ANDI             R6, R5, 1   # 0x216c
+        SHLI             R6, R6, 23   # 0x2170
+        C_OR             R4, R6   # 0x2174
+        MOVI48           R3, 1065353216   # 0x2176
+        C_ADD            R4, R3   # 0x217c
+        RSQRT_F32        R6, R4, R0, R0   # 0x217e
+        FMUL             R7, R4, R6, R0   # 0x2182
+        MOVI48           R9, 1056964608   # 0x2186
+        C_FMUL           R6, R9   # 0x218c
+        FNEG_F0          R8, R7, R0, R0   # 0x218e
+        FFMA_F0          R8, R8, R6, R9   # 0x2192
+        FFMA_ACC_F0      R7, R7, R8   # 0x2196
+        FNEG_F0          R9, R7, R0, R0   # 0x2198
+        FFMA_ACC_F0      R4, R9, R7   # 0x219c
+        FFMA_ACC_F0      R6, R6, R8   # 0x219e
+        FFMA_F0          R4, R4, R6, R7   # 0x21a0
+        ANDI             R5, R5, 1022   # 0x21a4
+        SHLI             R5, R5, 22   # 0x21a8
+        C_ADD            R4, R5   # 0x21ac
+        MOVI48           R8, 2139095040   # 0x21ae
+        SETP_EQ_NP       P0, R0, R0, R8   # 0x21b4
+        MOV_P            R4, 0, R0, R0, R0   # 0x21b8
+        MOVI48           R7, 2147483647   # 0x21bc
+        AND              R5, R0, R7, R0   # 0x21c2
+        SETP_EQ_NPI      P0, R0, R5, 0   # 0x21c6
+        MOV_P            R4, 0, R0, R0, R0   # 0x21ca
+        SETP_LT_NPI      P0, R0, R0, 0   # 0x21ce
+        SEL              R0, 0, R7, R4, R0   # 0x21d2
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x21d6
+        MOV_P            R4, 0, R0, R0, R0   # 0x21da
+        SETP_LT_U_NP     P0, R0, R8, R5   # 0x21de
+        MOV_P            R4, 0, R7, R0, R0   # 0x21e2
+        AND              R5, R4, R7, R0   # 0x21e6
+        FMUL             R0, R5, R10, R0   # 0x21ea
+        SETP_LT_U_NP     P0, R0, R5, R11   # 0x21ee
+        SEL              R6, 0, R0, R5, R0   # 0x21f2
+        AND              R0, R6, R12, R0   # 0x21f6
+        OR               R7, R0, R3, R0   # 0x21fa
+        RCP_F32          R8, R7, R0, R0   # 0x21fe
+        FNEG_F0          R0, R7, R0, R0   # 0x2202
+        FFMA_F0          R9, R0, R8, R3   # 0x2206
+        FFMA_ACC_F0      R8, R8, R9   # 0x220a
+        FFMA_F0          R9, R0, R8, R3   # 0x220c
+        FFMA_ACC_F0      R8, R8, R9   # 0x2210
+        FFMA_F0          R9, R0, R8, R3   # 0x2212
+        FFMA_ACC_F0      R8, R9, R8   # 0x2216
+        ADDI             R9, R8, -1   # 0x2218
+        FSUB             R10, R8, R9, R0   # 0x221c
+        MOVI48           R11, 1056964608   # 0x2220
+        C_FMUL           R10, R11   # 0x2226
+        MOVI48           R13, 1056964608   # 0x2228
+        FFMA_F0          R11, R0, R8, R3   # 0x222e
+        FFMA_F0          R7, R7, R10, R11   # 0x2232
+        ANDI             R10, R8, 1   # 0x2236
+        SETP_NE_NPI      P1, R0, R10, 0   # 0x223a
+        SEL              R10, 1, R9, R8, R0   # 0x223e
+        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x2242
+        SEL              R10, 2, R10, R8, R0   # 0x2246
+        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x224a
+        MOV_P            R10, 2, R9, R0, R0   # 0x224e
+        SETP_LT_F_NPI    P2, R0, R11, 0   # 0x2252
+        SEL              R7, 2, R10, R8, R0   # 0x2256
+        ADDI             R9, R8, 1   # 0x225a
+        FSUB             R8, R9, R8, R0   # 0x225e
+        C_FMUL           R8, R13   # 0x2262
+        SEL              R10, 1, R9, R7, R0   # 0x2264
+        FFMA_F0          R8, R0, R8, R11   # 0x2268
+        SETP_EQ_F_NPI    P1, R0, R8, 0   # 0x226c
+        SEL              R10, 1, R10, R7, R0   # 0x2270
+        SETP_LT_F_NP     P1, R0, R14, R8   # 0x2274
+        MOV_P            R10, 1, R9, R0, R0   # 0x2278
+        SETP_LT_F_NP     P1, R0, R14, R11   # 0x227c
+        MOV_P            R7, 1, R10, R0, R0   # 0x2280
+        SHRI             R6, R6, 23   # 0x2284
+        MOVI             R9, 24   # 0x2288
+        SEL              R8, 0, R9, R14, R0   # 0x228c
+        SUB              R6, R8, R6, R0   # 0x2290
+        SHRI             R8, R7, 23   # 0x2294
+        C_ADD            R6, R8   # 0x2298
+        MOVI48           R8, 4294967170   # 0x229a
+        C_SUB            R8, R6   # 0x22a0
+        SETP_LT_NP       P0, R0, R9, R8   # 0x22a2
+        ST_PRED_LOCAL    1, 228   # 0x22a6
+        MOVI             R9, 24   # 0x22aa
+        MOV_P            R8, 0, R9, R0, R0   # 0x22ae
+        FFMA_F0          R9, R0, R7, R3   # 0x22b2
+        MOVI48           R0, 8388607   # 0x22b6
+        C_AND            R7, R0   # 0x22bc
+        ADDI             R0, R8, -1   # 0x22be
+        MOVI             R11, 1   # 0x22c2
+        SHL              R10, R11, R0, R0   # 0x22c6
+        C_SHL            R11, R8   # 0x22ca
+        MOVI48           R0, 8388608   # 0x22cc
+        OR               R12, R7, R0, R0   # 0x22d2
+        SHR              R0, R12, R8, R0   # 0x22d6
+        ADDI             R8, R11, -1   # 0x22da
+        C_AND            R8, R12   # 0x22de
+        SETP_LT_U_NP     P0, R0, R10, R8   # 0x22e0
+        ST_PRED_LOCAL    1, 232   # 0x22e4
+        MOVI48           R11, 2147483647   # 0x22e8
+        SETP_EQ_NP       P0, R0, R8, R10   # 0x22ee
+        ST_PRED_LOCAL    1, 236   # 0x22f2
+        SHLI             R8, R6, 23   # 0x22f6
+        C_OR             R7, R8   # 0x22fa
+        ANDI             R8, R0, 1   # 0x22fc
+        SETP_NE_NPI      P0, R0, R8, 0   # 0x2300
+        SETP_LT_F_NP     P1, R0, R14, R9   # 0x2304
+        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x2308
+        PAND             P0, 2, 0   # 0x230c
+        POR              P0, 1, 0   # 0x230e
+        LD_PRED_LOCAL    2, 232   # 0x2310
+        PAND             P0, 1, 0   # 0x2314
+        C_ADD            R7, R3   # 0x2316
+        LD_PRED_LOCAL    2, 228   # 0x2318
+        POR              P0, 1, 0   # 0x231c
+        ADDI_P           R0, 0, R0, 1   # 0x231e
+        LD_PRED_LOCAL    1, 228   # 0x2322
+        MOV_P            R0, 0, R14, R0, R0   # 0x2326
+        MOVI48           R3, 4294967169   # 0x232a
+        SETP_LT_NP       P0, R0, R3, R6   # 0x2330
+        MOV_P            R0, 0, R7, R0, R0   # 0x2334
+        MOVI             R3, 127   # 0x2338
+        SETP_LT_NP       P0, R0, R3, R6   # 0x233c
+        MOVI48           R3, 2139095040   # 0x2340
+        MOV_P            R0, 0, R3, R0, R0   # 0x2346
+        SETP_EQ_NP       P0, R0, R5, R3   # 0x234a
+        MOV_P            R0, 0, R14, R0, R0   # 0x234e
+        SETP_EQ_NPI      P0, R0, R5, 0   # 0x2352
+        LD_LOCAL         R6, 100   # 0x2356
+        MOV_P            R0, 0, R3, R0, R0   # 0x235a
+        SETP_LT_U_NP     P0, R0, R3, R5   # 0x235e
+        LD_LOCAL         R5, 96   # 0x2362
+        MOVI48           R3, 2147483648   # 0x2366
+        C_AND            R4, R3   # 0x236c
+        OR               R10, R0, R4, R0   # 0x236e
+        MOV_P            R10, 0, R11, R0, R0   # 0x2372
+        LD_LOCAL         R0, 36   # 0x2376
+        C_SHLI           R0, 2   # 0x237a
+        ADDI             R4, R0, 2560   # 0x237c
+        LD_GLOBAL_IDX    R12, R1, R2, 0, 36   # 0x2380
+        LD_GLOBAL_IDX    R3, R1, R2, 0, 32   # 0x2384
+        LD_GLOBAL_IDX    R0, R1, R2, 0, 28   # 0x2388
+        LD_GLOBAL_IDX    R9, R1, R2, 0, 24   # 0x238c
+        LD_GLOBAL_IDX    R8, R1, R2, 0, 20   # 0x2390
+        LD_GLOBAL_IDX    R7, R1, R2, 0, 16   # 0x2394
+        LD_GLOBAL_IDX    R2, R1, R4, 0, 0   # 0x2398
+        LD_LOCAL         R4, 20   # 0x239c
+        C_FMUL           R6, R10   # 0x23a0
+        C_FMUL           R5, R10   # 0x23a2
+        LD_LOCAL         R1, 12   # 0x23a4
+        C_FMUL           R10, R1   # 0x23a8
+L23aa:  LD_LOCAL         R1, 152   # 0x23aa
+        C_FMUL           R3, R1   # 0x23ae
+        LD_LOCAL         R1, 156   # 0x23b0
+        FMUL             R1, R1, R0, R0   # 0x23b4
+        ST_LOCAL         R1, 12   # 0x23b8
+        LD_LOCAL         R1, 148   # 0x23bc
+        C_FMUL           R12, R1   # 0x23c0
+        SETP_LT_F_NP     P0, R0, R14, R0   # 0x23c2
+        MOVI             R14, 2   # 0x23c6
+        ST_LOCAL         R5, 96   # 0x23ca
+        ST_LOCAL         R6, 100   # 0x23ce
+        ST_LOCAL         R10, 120   # 0x23d2
+        BRA_PRED         0, L2dc6   # 0x23d6
+        LD_LOCAL         R0, 16   # 0x23da
+        FMUL             R0, R0, R10, R0   # 0x23de
+        LD_LOCAL         R1, 40   # 0x23e2
+        FFMA_ACC_F0      R0, R5, R1   # 0x23e6
+        FFMA_F0          R1, R6, R4, R0   # 0x23e8
+        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x23ec
+        FNEG_F0          R0, R6, R0, R0   # 0x23f0
+        MOV_P            R0, 0, R6, R0, R0   # 0x23f4
+        ST_LOCAL         R0, 60   # 0x23f8
+        FNEG_F0          R0, R5, R0, R0   # 0x23fc
+        MOV_P            R0, 0, R5, R0, R0   # 0x2400
+        ST_LOCAL         R0, 56   # 0x2404
+        FNEG_F0          R0, R10, R0, R0   # 0x2408
+        MOV_P            R0, 0, R10, R0, R0   # 0x240c
         ST_LOCAL         R0, 36   # 0x2410
         LD_LOCAL         R0, 116   # 0x2414
         SETP_LT_U_NPI    P0, R0, R0, 3   # 0x2418
-        ST_LOCAL         R1, 60   # 0x241c
-        ST_LOCAL         R8, 64   # 0x2420
-        BRA_PRED         0, L268a   # 0x2424
-        LD_LOCAL         R8, 92   # 0x2428
-        LD_LOCAL         R10, 80   # 0x242c
-        SETP_LT_F_NP     P0, R0, R10, R8   # 0x2430
-        SEL              R4, 0, R8, R10, R0   # 0x2434
-        LD_LOCAL         R2, 88   # 0x2438
-        SETP_LT_F_NP     P0, R0, R10, R2   # 0x243c
-        SEL              R0, 0, R2, R4, R0   # 0x2440
-        SETP_LT_F_NP     P0, R0, R8, R2   # 0x2444
-        MOV_P            R4, 0, R0, R0, R0   # 0x2448
-        LD_LOCAL         R1, 160   # 0x244c
-        SHLI             R0, R1, 13   # 0x2450
-        C_XOR            R0, R1   # 0x2454
-        SHRI             R5, R0, 17   # 0x2456
-        C_XOR            R0, R5   # 0x245a
-        SHLI             R5, R0, 5   # 0x245c
-        C_XOR            R0, R5   # 0x2460
-        ST_LOCAL         R0, 160   # 0x2462
-        SHRI             R0, R0, 8   # 0x2466
-        CVT_F32_U32      R5, R0, R0, R0   # 0x246a
-        MOVI48           R0, 864026624   # 0x246e
-        C_FMUL           R5, R0   # 0x2474
-        SETP_LE_F_NP     P0, R0, R4, R5   # 0x2476
-        BRA_PRED         0, L266e   # 0x247a
-        FABS_F0          R0, R4, R0, R0   # 0x247e
-        C_FMUL           R0, R13   # 0x2482
-        MOVI48           R1, 2147483647   # 0x2484
-        AND              R6, R4, R1, R0   # 0x248a
-        MOVI48           R1, 8388608   # 0x248e
-        SETP_LT_U_NP     P0, R0, R6, R1   # 0x2494
-        SEL              R7, 0, R0, R6, R0   # 0x2498
-        MOVI48           R0, 8388607   # 0x249c
-        C_AND            R0, R7   # 0x24a2
-        MOVI48           R1, 1065353216   # 0x24a4
-        OR               R8, R0, R1, R0   # 0x24aa
-        ST_LOCAL         R10, 80   # 0x24ae
-        RCP_F32          R9, R8, R0, R0   # 0x24b2
-        FNEG_F0          R0, R8, R0, R0   # 0x24b6
-        FFMA_F0          R10, R0, R9, R1   # 0x24ba
-        FFMA_ACC_F0      R9, R9, R10   # 0x24be
-        FFMA_F0          R10, R0, R9, R1   # 0x24c0
-        FFMA_ACC_F0      R9, R9, R10   # 0x24c4
-        FFMA_F0          R10, R0, R9, R1   # 0x24c6
-        FFMA_ACC_F0      R9, R10, R9   # 0x24ca
-        ADDI             R10, R9, -1   # 0x24cc
-        ST_LOCAL         R11, 72   # 0x24d0
-        FSUB             R11, R9, R10, R0   # 0x24d4
-        MOVI48           R12, 1056964608   # 0x24d8
-        C_FMUL           R11, R12   # 0x24de
-        MOVI48           R2, 1056964608   # 0x24e0
-        FFMA_F0          R12, R0, R9, R1   # 0x24e6
-        FFMA_F0          R8, R8, R11, R12   # 0x24ea
-        ANDI             R11, R9, 1   # 0x24ee
-        SETP_NE_NPI      P1, R0, R11, 0   # 0x24f2
-        SEL              R11, 1, R10, R9, R0   # 0x24f6
-        SETP_EQ_F_NPI    P2, R0, R8, 0   # 0x24fa
-        SEL              R11, 2, R11, R9, R0   # 0x24fe
-        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x2502
-        MOV_P            R11, 2, R10, R0, R0   # 0x2506
-        SETP_LT_F_NPI    P2, R0, R12, 0   # 0x250a
-        SEL              R8, 2, R11, R9, R0   # 0x250e
-        ADDI             R10, R9, 1   # 0x2512
-        FSUB             R9, R10, R9, R0   # 0x2516
-        C_FMUL           R9, R2   # 0x251a
-        SEL              R11, 1, R10, R8, R0   # 0x251c
-        FFMA_F0          R9, R0, R9, R12   # 0x2520
-        SETP_EQ_F_NPI    P1, R0, R9, 0   # 0x2524
-        SEL              R11, 1, R11, R8, R0   # 0x2528
-        MOVI             R13, 0   # 0x252c
-        SETP_LT_F_NP     P1, R0, R13, R9   # 0x2530
-        MOV_P            R11, 1, R10, R0, R0   # 0x2534
-        MOVI             R9, 0   # 0x2538
-        SETP_LT_F_NP     P1, R0, R9, R12   # 0x253c
-        MOV_P            R8, 1, R11, R0, R0   # 0x2540
-        SHRI             R7, R7, 23   # 0x2544
-        MOVI             R9, 0   # 0x2548
-        MOVI             R11, 24   # 0x254c
-        SEL              R9, 0, R11, R9, R0   # 0x2550
-        SUB              R7, R9, R7, R0   # 0x2554
-        SHRI             R9, R8, 23   # 0x2558
-        C_ADD            R7, R9   # 0x255c
-        MOVI48           R9, 4294967170   # 0x255e
-        C_SUB            R9, R7   # 0x2564
-        SETP_LT_NP       P0, R0, R11, R9   # 0x2566
-        ST_PRED_LOCAL    1, 228   # 0x256a
-        MOV_P            R9, 0, R11, R0, R0   # 0x256e
-        FFMA_F0          R10, R0, R8, R1   # 0x2572
-        MOVI48           R0, 8388607   # 0x2576
-        C_AND            R8, R0   # 0x257c
-        ADDI             R0, R9, -1   # 0x257e
-        MOVI             R12, 1   # 0x2582
-        SHL              R11, R12, R0, R0   # 0x2586
-        C_SHL            R12, R9   # 0x258a
-        MOVI48           R0, 8388608   # 0x258c
-        OR               R13, R8, R0, R0   # 0x2592
-        SHR              R0, R13, R9, R0   # 0x2596
-        ADDI             R9, R12, -1   # 0x259a
-        C_AND            R9, R13   # 0x259e
-        MOVI48           R13, 1266679808   # 0x25a0
-        SETP_LT_U_NP     P0, R0, R11, R9   # 0x25a6
-        ST_PRED_LOCAL    1, 232   # 0x25aa
-        MOVI             R12, 0   # 0x25ae
-        SETP_EQ_NP       P0, R0, R9, R11   # 0x25b2
-        ST_PRED_LOCAL    1, 236   # 0x25b6
-        LD_LOCAL         R11, 72   # 0x25ba
-        LD_LOCAL         R2, 20   # 0x25be
-        SHLI             R9, R7, 23   # 0x25c2
-        C_OR             R8, R9   # 0x25c6
-        ANDI             R9, R0, 1   # 0x25c8
-        SETP_NE_NPI      P0, R0, R9, 0   # 0x25cc
-        SETP_LT_F_NP     P1, R0, R12, R10   # 0x25d0
-        SETP_EQ_F_NPI    P2, R0, R10, 0   # 0x25d4
-        MOVI48           R10, 2147483647   # 0x25d8
-        PAND             P0, 2, 0   # 0x25de
-        POR              P0, 1, 0   # 0x25e0
-        LD_PRED_LOCAL    2, 232   # 0x25e2
-        PAND             P0, 1, 0   # 0x25e6
-        C_ADD            R8, R1   # 0x25e8
-        LD_PRED_LOCAL    2, 228   # 0x25ea
-        POR              P0, 1, 0   # 0x25ee
-        ADDI_P           R0, 0, R0, 1   # 0x25f0
-        MOVI             R1, 0   # 0x25f4
-        LD_PRED_LOCAL    1, 228   # 0x25f8
-        MOV_P            R0, 0, R1, R0, R0   # 0x25fc
-        MOVI48           R1, 4294967169   # 0x2600
-        SETP_LT_NP       P0, R0, R1, R7   # 0x2606
-        MOVI             R9, 0   # 0x260a
-        LD_LOCAL         R2, 80   # 0x260e
-        MOV_P            R0, 0, R8, R0, R0   # 0x2612
-        LD_LOCAL         R8, 92   # 0x2616
-        MOVI             R1, 127   # 0x261a
-        SETP_LT_NP       P0, R0, R1, R7   # 0x261e
-        MOVI48           R1, 2139095040   # 0x2622
-        MOV_P            R0, 0, R1, R0, R0   # 0x2628
-        SETP_EQ_NP       P0, R0, R6, R1   # 0x262c
-        MOV_P            R0, 0, R9, R0, R0   # 0x2630
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2634
-        MOVI48           R7, 2147483648   # 0x2638
-        MOV_P            R0, 0, R1, R0, R0   # 0x263e
-        SETP_LT_U_NP     P0, R0, R1, R6   # 0x2642
-        AND              R6, R4, R7, R0   # 0x2646
-        LD_LOCAL         R7, 20   # 0x264a
-        LD_LOCAL         R1, 88   # 0x264e
-        C_OR             R0, R6   # 0x2652
-        LD_LOCAL         R6, 120   # 0x2654
-        MOV_P            R0, 0, R10, R0, R0   # 0x2658
-        C_FMUL           R1, R0   # 0x265c
-        ST_LOCAL         R1, 88   # 0x265e
-        C_FMUL           R8, R0   # 0x2662
-        ST_LOCAL         R8, 92   # 0x2664
-        C_FMUL           R2, R0   # 0x2668
-        ST_LOCAL         R2, 80   # 0x266a
-L266e:  LD_LOCAL         R1, 44   # 0x266e
-        LD_LOCAL         R8, 48   # 0x2672
-        SETP_LE_F_NP     P0, R0, R4, R5   # 0x2676
-        LD_LOCAL         R4, 108   # 0x267a
-        LD_LOCAL         R5, 112   # 0x267e
-        BRA_PRED         4, L268e   # 0x2682
-        BRA              L2e1e   # 0x2686
-L268a:  LD_LOCAL         R8, 48   # 0x268a
-L268e:  LD_LOCAL         R0, 148   # 0x268e
-        LD_LOCAL         R2, 80   # 0x2692
-        C_FMUL           R0, R2   # 0x2696
-        ST_LOCAL         R0, 148   # 0x2698
-        LD_LOCAL         R0, 152   # 0x269c
-        LD_LOCAL         R1, 92   # 0x26a0
-        C_FMUL           R0, R1   # 0x26a4
-        ST_LOCAL         R0, 152   # 0x26a6
-        LD_LOCAL         R0, 156   # 0x26aa
-        LD_LOCAL         R1, 88   # 0x26ae
-        C_FMUL           R0, R1   # 0x26b2
-        ST_LOCAL         R0, 156   # 0x26b4
-        SETP_EQ_NPI      P0, R0, R3, 1   # 0x26b8
-        BRA_PRED         0, L2dc4   # 0x26bc
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x26c0
-        ST_LOCAL         R11, 72   # 0x26c4
-        BRA_PRED         0, L2e34   # 0x26c8
-        ST_LOCAL         R2, 80   # 0x26cc
-        LD_LOCAL         R0, 92   # 0x26d0
-        ST_LOCAL         R0, 92   # 0x26d4
-        LD_LOCAL         R0, 88   # 0x26d8
-        ST_LOCAL         R0, 88   # 0x26dc
-        MOVI48           R1, 1065353216   # 0x26e0
-        MOVI48           R5, 864026624   # 0x26e6
-        MOVI             R8, 24   # 0x26ec
-        MOVI48           R6, 3212836864   # 0x26f0
-        LD_LOCAL         R7, 160   # 0x26f6
-L26fa:  SHLI             R0, R7, 13   # 0x26fa
-        C_XOR            R0, R7   # 0x26fe
-        SHRI             R2, R0, 17   # 0x2700
-        C_XOR            R0, R2   # 0x2704
-        SHLI             R2, R0, 5   # 0x2706
-        C_XOR            R2, R0   # 0x270a
-        SHLI             R0, R2, 13   # 0x270c
-        C_XOR            R0, R2   # 0x2710
-        SHRI             R3, R0, 17   # 0x2712
-        C_XOR            R0, R3   # 0x2716
-        SHLI             R3, R0, 5   # 0x2718
-        XOR              R7, R3, R0, R0   # 0x271c
-        C_SHRI           R2, 8   # 0x2720
-        SHRI             R0, R7, 8   # 0x2722
-        CVT_F32_U32      R0, R0, R0, R0   # 0x2726
-        CVT_F32_U32      R2, R2, R0, R0   # 0x272a
-        C_FMUL           R0, R5   # 0x272e
-        C_FMUL           R2, R5   # 0x2730
-        C_FADD           R0, R0   # 0x2732
-        C_FADD           R2, R2   # 0x2734
-        C_FADD           R0, R6   # 0x2736
-        C_FADD           R2, R6   # 0x2738
-        FMUL             R3, R0, R0, R0   # 0x273a
-        FFMA_ACC_F0      R3, R2, R2   # 0x273e
-        SETP_LE_F_NP     P0, R0, R1, R3   # 0x2740
-        BRA_PRED         0, L26fa   # 0x2744
-        ST_LOCAL         R7, 160   # 0x2748
-        FSUB             R7, R1, R3, R0   # 0x274c
-        FMUL             R3, R7, R13, R0   # 0x2750
-        MOVI48           R4, 8388608   # 0x2754
-        SETP_LT_U_NP     P0, R0, R7, R4   # 0x275a
-        SEL              R3, 0, R3, R7, R0   # 0x275e
-        MOVI             R4, 0   # 0x2762
-        SEL              R4, 0, R8, R4, R0   # 0x2766
-        SHRI             R5, R3, 23   # 0x276a
-        SUB              R4, R5, R4, R0   # 0x276e
-        MOVI48           R5, 8388607   # 0x2772
-        C_AND            R3, R5   # 0x2778
-        ADDI             R6, R4, -127   # 0x277a
-        ANDI             R4, R6, 1   # 0x277e
-        SHLI             R4, R4, 23   # 0x2782
-        C_OR             R3, R4   # 0x2786
-        C_ADD            R3, R1   # 0x2788
-        RSQRT_F32        R4, R3, R0, R0   # 0x278a
-        FMUL             R5, R3, R4, R0   # 0x278e
-        MOVI48           R9, 1056964608   # 0x2792
-        C_FMUL           R4, R9   # 0x2798
-        MOVI             R14, 24   # 0x279a
-        FNEG_F0          R8, R5, R0, R0   # 0x279e
-        FFMA_F0          R8, R8, R4, R9   # 0x27a2
-        FFMA_ACC_F0      R5, R5, R8   # 0x27a6
-        FNEG_F0          R9, R5, R0, R0   # 0x27a8
-        FFMA_ACC_F0      R3, R9, R5   # 0x27ac
-        FFMA_ACC_F0      R4, R4, R8   # 0x27ae
-        FFMA_F0          R9, R3, R4, R5   # 0x27b0
-        LD_LOCAL         R3, 120   # 0x27b4
-        FABS_F0          R3, R3, R0, R0   # 0x27b8
-        MOVI48           R4, 1036831949   # 0x27bc
-        SETP_LT_F_NP     P0, R0, R4, R3   # 0x27c2
-        SEL              R4, 0, R12, R1, R0   # 0x27c6
-        SEL              R5, 0, R1, R12, R0   # 0x27ca
-        LD_LOCAL         R1, 36   # 0x27ce
-        FMUL             R3, R5, R1, R0   # 0x27d2
-        LD_LOCAL         R11, 60   # 0x27d6
-        FMUL             R8, R4, R11, R0   # 0x27da
-        FSUB             R3, R8, R3, R0   # 0x27de
-        ST_LOCAL         R3, 20   # 0x27e2
-        LD_LOCAL         R10, 64   # 0x27e6
-        C_FMUL           R4, R10   # 0x27ea
-        FMUL             R8, R1, R12, R0   # 0x27ec
-        FSUB             R4, R8, R4, R0   # 0x27f0
-        C_FMUL           R5, R10   # 0x27f4
-        FMUL             R8, R11, R12, R0   # 0x27f6
-        FSUB             R1, R5, R8, R0   # 0x27fa
-        ST_LOCAL         R1, 16   # 0x27fe
-        FMUL             R8, R1, R1, R0   # 0x2802
-        FFMA_ACC_F0      R8, R4, R4   # 0x2806
-        FFMA_ACC_F0      R8, R3, R3   # 0x2808
-        MOVI48           R5, 1065353216   # 0x280a
-        FMUL             R10, R8, R13, R0   # 0x2810
-        MOVI48           R1, 8388608   # 0x2814
-        SETP_LT_U_NP     P0, R0, R8, R1   # 0x281a
-        SEL              R10, 0, R10, R8, R0   # 0x281e
-        MOVI             R1, 0   # 0x2822
-        SEL              R11, 0, R14, R1, R0   # 0x2826
-        SHRI             R12, R10, 23   # 0x282a
-        SUB              R11, R12, R11, R0   # 0x282e
-        MOVI48           R3, 8388607   # 0x2832
-        AND              R12, R10, R3, R0   # 0x2838
-        ADDI             R10, R11, -127   # 0x283c
-        ANDI             R11, R10, 1   # 0x2840
-        SHLI             R11, R11, 23   # 0x2844
-        C_OR             R11, R12   # 0x2848
-        C_ADD            R11, R5   # 0x284a
-        RSQRT_F32        R12, R11, R0, R0   # 0x284c
-        MOVI48           R14, 1266679808   # 0x2850
-        FMUL             R13, R11, R12, R0   # 0x2856
-        MOVI48           R1, 1056964608   # 0x285a
-        C_FMUL           R12, R1   # 0x2860
-        FNEG_F0          R5, R13, R0, R0   # 0x2862
-        FFMA_F0          R5, R5, R12, R1   # 0x2866
-        FFMA_ACC_F0      R13, R13, R5   # 0x286a
-        FNEG_F0          R1, R13, R0, R0   # 0x286c
-        FFMA_F0          R1, R1, R13, R11   # 0x2870
-        FFMA_F0          R5, R12, R5, R12   # 0x2874
-        FFMA_F0          R1, R1, R5, R13   # 0x2878
-        ANDI             R5, R6, 1022   # 0x287c
-        SHLI             R5, R5, 22   # 0x2880
-        ADD              R6, R9, R5, R0   # 0x2884
-        MOVI48           R9, 2139095040   # 0x2888
-        SETP_EQ_NP       P0, R0, R7, R9   # 0x288e
-        MOV_P            R6, 0, R7, R0, R0   # 0x2892
-        MOVI48           R11, 2147483647   # 0x2896
-        AND              R12, R7, R11, R0   # 0x289c
-        ST_LOCAL         R12, 40   # 0x28a0
-        SETP_EQ_NPI      P0, R0, R12, 0   # 0x28a4
-        MOV_P            R6, 0, R7, R0, R0   # 0x28a8
-        SETP_LT_NPI      P0, R0, R7, 0   # 0x28ac
-        SEL              R5, 0, R11, R6, R0   # 0x28b0
-        SETP_NE_NPI      P0, R0, R12, 0   # 0x28b4
-        MOV_P            R6, 0, R5, R0, R0   # 0x28b8
-        ANDI             R5, R10, 1022   # 0x28bc
-        SHLI             R5, R5, 22   # 0x28c0
-        ADD              R7, R1, R5, R0   # 0x28c4
-        SETP_EQ_NP       P0, R0, R8, R9   # 0x28c8
-        MOV_P            R7, 0, R8, R0, R0   # 0x28cc
-        AND              R1, R8, R11, R0   # 0x28d0
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x28d4
-        MOV_P            R7, 0, R8, R0, R0   # 0x28d8
-        SETP_LT_NPI      P0, R0, R8, 0   # 0x28dc
-        SEL              R5, 0, R11, R7, R0   # 0x28e0
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x28e4
-        MOV_P            R7, 0, R5, R0, R0   # 0x28e8
-        SETP_LT_U_NP     P0, R0, R9, R1   # 0x28ec
-        MOV_P            R7, 0, R11, R0, R0   # 0x28f0
-        AND              R8, R7, R11, R0   # 0x28f4
-        FMUL             R1, R8, R14, R0   # 0x28f8
-        MOVI48           R5, 8388608   # 0x28fc
-        SETP_LT_U_NP     P0, R0, R8, R5   # 0x2902
-        SEL              R11, 0, R1, R8, R0   # 0x2906
-        AND              R1, R11, R3, R0   # 0x290a
-        MOVI48           R9, 1065353216   # 0x290e
-        C_OR             R1, R9   # 0x2914
-        RCP_F32          R5, R1, R0, R0   # 0x2916
-        FNEG_F0          R10, R1, R0, R0   # 0x291a
-        FFMA_F0          R12, R10, R5, R9   # 0x291e
-        FFMA_ACC_F0      R5, R5, R12   # 0x2922
-        FFMA_F0          R12, R10, R5, R9   # 0x2924
-        FFMA_ACC_F0      R5, R5, R12   # 0x2928
-        FFMA_F0          R12, R10, R5, R9   # 0x292a
-        FFMA_ACC_F0      R5, R12, R5   # 0x292e
-        ADDI             R12, R5, -1   # 0x2930
-        FSUB             R13, R5, R12, R0   # 0x2934
-        MOVI48           R3, 1056964608   # 0x2938
-        C_FMUL           R13, R3   # 0x293e
-        FFMA_F0          R14, R10, R5, R9   # 0x2940
-        FFMA_F0          R1, R1, R13, R14   # 0x2944
-        ANDI             R13, R5, 1   # 0x2948
-        SETP_NE_NPI      P1, R0, R13, 0   # 0x294c
-        SEL              R13, 1, R12, R5, R0   # 0x2950
-        SETP_EQ_F_NPI    P2, R0, R1, 0   # 0x2954
-        SEL              R9, 2, R13, R5, R0   # 0x2958
-        SETP_LT_F_NPI    P2, R0, R1, 0   # 0x295c
-        MOV_P            R9, 2, R12, R0, R0   # 0x2960
-        SETP_LT_F_NPI    P2, R0, R14, 0   # 0x2964
-        SEL              R1, 2, R9, R5, R0   # 0x2968
-        ADDI             R9, R5, 1   # 0x296c
-        FSUB             R5, R9, R5, R0   # 0x2970
-        SEL              R12, 1, R9, R1, R0   # 0x2974
-        C_FMUL           R5, R3   # 0x2978
-        FFMA_F0          R5, R10, R5, R14   # 0x297a
-        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x297e
-        SEL              R12, 1, R12, R1, R0   # 0x2982
-        MOVI             R13, 0   # 0x2986
-        SETP_LT_F_NP     P1, R0, R13, R5   # 0x298a
-        MOV_P            R12, 1, R9, R0, R0   # 0x298e
-        MOVI             R5, 0   # 0x2992
-        SETP_LT_F_NP     P1, R0, R5, R14   # 0x2996
-        MOV_P            R1, 1, R12, R0, R0   # 0x299a
-        SHRI             R5, R11, 23   # 0x299e
-        MOVI             R12, 24   # 0x29a2
-        MOVI             R9, 0   # 0x29a6
-        SEL              R9, 0, R12, R9, R0   # 0x29aa
-        SUB              R5, R9, R5, R0   # 0x29ae
-        SHRI             R9, R1, 23   # 0x29b2
-        ADD              R11, R9, R5, R0   # 0x29b6
-        MOVI48           R5, 4294967170   # 0x29ba
-        C_SUB            R5, R11   # 0x29c0
-        SETP_LT_NP       P0, R0, R12, R5   # 0x29c2
-        ST_PRED_LOCAL    1, 228   # 0x29c6
-        MOV_P            R5, 0, R12, R0, R0   # 0x29ca
-        MOVI             R13, 1   # 0x29ce
-        SHL              R9, R13, R5, R0   # 0x29d2
-        ADDI             R9, R9, -1   # 0x29d6
-        MOVI48           R14, 1065353216   # 0x29da
-        FFMA_F0          R12, R10, R1, R14   # 0x29e0
-        MOVI48           R3, 8388607   # 0x29e4
-        C_AND            R1, R3   # 0x29ea
-        MOVI48           R10, 8388608   # 0x29ec
-        C_OR             R10, R1   # 0x29f2
-        C_AND            R9, R10   # 0x29f4
-        C_SHR            R10, R5   # 0x29f6
-        ADDI             R5, R5, -1   # 0x29f8
-        SHL              R5, R13, R5, R0   # 0x29fc
-        SETP_LT_U_NP     P0, R0, R5, R9   # 0x2a00
-        ST_PRED_LOCAL    1, 232   # 0x2a04
-        MOVI48           R13, 1266679808   # 0x2a08
-        SETP_EQ_NP       P2, R0, R9, R5   # 0x2a0e
-        SHLI             R5, R11, 23   # 0x2a12
-        C_OR             R1, R5   # 0x2a16
-        ANDI             R5, R10, 1   # 0x2a18
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x2a1c
-        SETP_EQ_F_NPI    P1, R0, R12, 0   # 0x2a20
-        PAND             P0, 1, 0   # 0x2a24
-        MOVI             R5, 0   # 0x2a26
-        SETP_LT_F_NP     P1, R0, R5, R12   # 0x2a2a
-        MOVI             R12, 0   # 0x2a2e
-        POR              P0, 1, 0   # 0x2a32
-        PAND             P0, 2, 0   # 0x2a34
-        LD_PRED_LOCAL    2, 228   # 0x2a36
-        POR              P0, 1, 0   # 0x2a3a
-        ADDI_P           R10, 0, R10, 1   # 0x2a3c
-        MOVI             R9, 0   # 0x2a40
-        LD_PRED_LOCAL    1, 228   # 0x2a44
-        MOV_P            R10, 0, R9, R0, R0   # 0x2a48
-        C_ADD            R1, R14   # 0x2a4c
-        MOVI48           R5, 4294967169   # 0x2a4e
-        SETP_LT_NP       P0, R0, R5, R11   # 0x2a54
-        MOV_P            R10, 0, R1, R0, R0   # 0x2a58
-        MOVI             R1, 127   # 0x2a5c
-        SETP_LT_NP       P0, R0, R1, R11   # 0x2a60
-        MOVI48           R5, 2139095040   # 0x2a64
-        MOV_P            R10, 0, R5, R0, R0   # 0x2a6a
-        SETP_EQ_NP       P0, R0, R8, R5   # 0x2a6e
-        MOV_P            R10, 0, R9, R0, R0   # 0x2a72
-        SETP_EQ_NPI      P0, R0, R8, 0   # 0x2a76
-        MOV_P            R10, 0, R5, R0, R0   # 0x2a7a
-        MOVI48           R1, 2147483648   # 0x2a7e
-        C_AND            R1, R7   # 0x2a84
-        C_OR             R1, R10   # 0x2a86
-        SETP_LT_U_NP     P0, R0, R5, R8   # 0x2a88
-        MOVI48           R3, 2147483647   # 0x2a8c
-        MOV_P            R1, 0, R3, R0, R0   # 0x2a92
-        LD_LOCAL         R14, 20   # 0x2a96
-        C_FMUL           R14, R1   # 0x2a9a
-        C_FMUL           R4, R1   # 0x2a9c
-        LD_LOCAL         R3, 16   # 0x2a9e
-        C_FMUL           R1, R3   # 0x2aa2
-        LD_LOCAL         R11, 60   # 0x2aa4
-        FMUL             R5, R11, R1, R0   # 0x2aa8
-        LD_LOCAL         R8, 36   # 0x2aac
-        FMUL             R7, R8, R4, R0   # 0x2ab0
-        FSUB             R3, R7, R5, R0   # 0x2ab4
-        FMUL             R7, R8, R14, R0   # 0x2ab8
-        C_MOV            R10, R8   # 0x2abc
-        LD_LOCAL         R5, 64   # 0x2abe
-        FMUL             R8, R5, R1, R0   # 0x2ac2
-        FSUB             R7, R8, R7, R0   # 0x2ac6
-        FMUL             R8, R5, R4, R0   # 0x2aca
-        FMUL             R9, R11, R14, R0   # 0x2ace
-        FSUB             R8, R9, R8, R0   # 0x2ad2
-        C_FMUL           R14, R2   # 0x2ad6
-        C_FMUL           R4, R2   # 0x2ad8
-        C_FMUL           R1, R2   # 0x2ada
-        FFMA_ACC_F0      R1, R8, R0   # 0x2adc
-        FFMA_F0          R2, R7, R0, R4   # 0x2ade
-        FFMA_F0          R0, R3, R0, R14   # 0x2ae2
-        MOVI48           R3, 953267991   # 0x2ae6
-        LD_LOCAL         R4, 48   # 0x2aec
-        FFMA_ACC_F0      R4, R5, R3   # 0x2af0
-        ST_LOCAL         R4, 24   # 0x2af2
-        LD_LOCAL         R4, 56   # 0x2af6
-        FFMA_ACC_F0      R4, R11, R3   # 0x2afa
-        ST_LOCAL         R4, 28   # 0x2afc
-        LD_LOCAL         R4, 52   # 0x2b00
-        FFMA_F0          R3, R10, R3, R4   # 0x2b04
-        ST_LOCAL         R3, 32   # 0x2b08
-        LD_LOCAL         R3, 40   # 0x2b0c
-        MOVI48           R4, 2139095040   # 0x2b10
-        SETP_LT_U_NP     P0, R0, R4, R3   # 0x2b16
-        MOVI48           R3, 2147483647   # 0x2b1a
-        MOV_P            R6, 0, R3, R0, R0   # 0x2b20
-        FFMA_F0          R3, R5, R6, R0   # 0x2b24
-        ST_LOCAL         R3, 20   # 0x2b28
-        FFMA_F0          R14, R11, R6, R2   # 0x2b2c
-        FFMA_F0          R0, R10, R6, R1   # 0x2b30
-        ST_LOCAL         R0, 16   # 0x2b34
-        FMUL             R0, R0, R0, R0   # 0x2b38
-        FFMA_ACC_F0      R0, R14, R14   # 0x2b3c
-        FFMA_ACC_F0      R0, R3, R3   # 0x2b3e
-        FMUL             R2, R0, R13, R0   # 0x2b40
-        MOVI48           R9, 8388608   # 0x2b44
-        SETP_LT_U_NP     P0, R0, R0, R9   # 0x2b4a
-        SEL              R2, 0, R2, R0, R0   # 0x2b4e
-        MOVI             R1, 0   # 0x2b52
-        MOVI             R3, 24   # 0x2b56
-        SEL              R3, 0, R3, R1, R0   # 0x2b5a
-        SHRI             R4, R2, 23   # 0x2b5e
-        SUB              R3, R4, R3, R0   # 0x2b62
-        MOVI48           R8, 8388607   # 0x2b66
-        C_AND            R2, R8   # 0x2b6c
-        ADDI             R3, R3, -127   # 0x2b6e
-        ANDI             R4, R3, 1   # 0x2b72
-        SHLI             R4, R4, 23   # 0x2b76
-        C_OR             R2, R4   # 0x2b7a
-        MOVI48           R1, 1065353216   # 0x2b7c
-        C_ADD            R2, R1   # 0x2b82
-        RSQRT_F32        R4, R2, R0, R0   # 0x2b84
-        FMUL             R5, R2, R4, R0   # 0x2b88
-        MOVI48           R1, 1056964608   # 0x2b8c
-        C_FMUL           R4, R1   # 0x2b92
-        FNEG_F0          R6, R5, R0, R0   # 0x2b94
-        FFMA_F0          R6, R6, R4, R1   # 0x2b98
-        MOVI48           R10, 1056964608   # 0x2b9c
-        FFMA_ACC_F0      R5, R5, R6   # 0x2ba2
-        FNEG_F0          R7, R5, R0, R0   # 0x2ba4
-        FFMA_ACC_F0      R2, R7, R5   # 0x2ba8
-        FFMA_ACC_F0      R4, R4, R6   # 0x2baa
-        FFMA_F0          R2, R2, R4, R5   # 0x2bac
-        ANDI             R3, R3, 1022   # 0x2bb0
-        SHLI             R3, R3, 22   # 0x2bb4
-        C_ADD            R2, R3   # 0x2bb8
-        MOVI48           R5, 2139095040   # 0x2bba
-        SETP_EQ_NP       P0, R0, R0, R5   # 0x2bc0
-        MOV_P            R2, 0, R0, R0, R0   # 0x2bc4
-        MOVI48           R1, 2147483647   # 0x2bc8
-        AND              R3, R0, R1, R0   # 0x2bce
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2bd2
-        MOV_P            R2, 0, R0, R0, R0   # 0x2bd6
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x2bda
-        SEL              R0, 0, R1, R2, R0   # 0x2bde
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x2be2
-        MOV_P            R2, 0, R0, R0, R0   # 0x2be6
-        SETP_LT_U_NP     P0, R0, R5, R3   # 0x2bea
-        MOV_P            R2, 0, R1, R0, R0   # 0x2bee
-        AND              R3, R2, R1, R0   # 0x2bf2
-        FMUL             R0, R3, R13, R0   # 0x2bf6
-        SETP_LT_U_NP     P0, R0, R3, R9   # 0x2bfa
-        SEL              R4, 0, R0, R3, R0   # 0x2bfe
-        AND              R0, R4, R8, R0   # 0x2c02
-        MOVI48           R1, 1065353216   # 0x2c06
-        OR               R5, R0, R1, R0   # 0x2c0c
-        RCP_F32          R6, R5, R0, R0   # 0x2c10
-        FNEG_F0          R0, R5, R0, R0   # 0x2c14
-        FFMA_F0          R7, R0, R6, R1   # 0x2c18
-        FFMA_ACC_F0      R6, R6, R7   # 0x2c1c
-        FFMA_F0          R7, R0, R6, R1   # 0x2c1e
-        FFMA_ACC_F0      R6, R6, R7   # 0x2c22
-        FFMA_F0          R7, R0, R6, R1   # 0x2c24
-        FFMA_ACC_F0      R6, R7, R6   # 0x2c28
-        ADDI             R7, R6, -1   # 0x2c2a
-        FSUB             R8, R6, R7, R0   # 0x2c2e
-        C_FMUL           R8, R10   # 0x2c32
-        MOVI48           R11, 1056964608   # 0x2c34
-        FFMA_F0          R9, R0, R6, R1   # 0x2c3a
-        FFMA_F0          R5, R5, R8, R9   # 0x2c3e
-        ANDI             R8, R6, 1   # 0x2c42
-        SETP_NE_NPI      P1, R0, R8, 0   # 0x2c46
-        SEL              R8, 1, R7, R6, R0   # 0x2c4a
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x2c4e
-        SEL              R8, 2, R8, R6, R0   # 0x2c52
-        SETP_LT_F_NPI    P2, R0, R5, 0   # 0x2c56
-        MOV_P            R8, 2, R7, R0, R0   # 0x2c5a
-        SETP_LT_F_NPI    P2, R0, R9, 0   # 0x2c5e
-        SEL              R5, 2, R8, R6, R0   # 0x2c62
-        ADDI             R7, R6, 1   # 0x2c66
-        FSUB             R6, R7, R6, R0   # 0x2c6a
-        C_FMUL           R6, R11   # 0x2c6e
-        SEL              R8, 1, R7, R5, R0   # 0x2c70
-        FFMA_F0          R6, R0, R6, R9   # 0x2c74
-        SETP_EQ_F_NPI    P1, R0, R6, 0   # 0x2c78
-        SEL              R8, 1, R8, R5, R0   # 0x2c7c
-        SETP_LT_F_NP     P1, R0, R12, R6   # 0x2c80
-        MOV_P            R8, 1, R7, R0, R0   # 0x2c84
-        SETP_LT_F_NP     P1, R0, R12, R9   # 0x2c88
-        MOV_P            R5, 1, R8, R0, R0   # 0x2c8c
-        SHRI             R4, R4, 23   # 0x2c90
-        MOVI             R7, 24   # 0x2c94
-        MOVI             R6, 0   # 0x2c98
-        SEL              R6, 0, R7, R6, R0   # 0x2c9c
-        SUB              R4, R6, R4, R0   # 0x2ca0
-        SHRI             R6, R5, 23   # 0x2ca4
-        C_ADD            R4, R6   # 0x2ca8
-        MOVI48           R6, 4294967170   # 0x2caa
-        C_SUB            R6, R4   # 0x2cb0
-        SETP_LT_NP       P0, R0, R7, R6   # 0x2cb2
-        ST_PRED_LOCAL    1, 228   # 0x2cb6
-        MOVI             R7, 24   # 0x2cba
-        MOV_P            R6, 0, R7, R0, R0   # 0x2cbe
-        FFMA_F0          R7, R0, R5, R1   # 0x2cc2
-        MOVI48           R0, 8388607   # 0x2cc6
-        C_AND            R5, R0   # 0x2ccc
-        ADDI             R0, R6, -1   # 0x2cce
-        MOVI             R9, 1   # 0x2cd2
-        SHL              R8, R9, R0, R0   # 0x2cd6
-        C_SHL            R9, R6   # 0x2cda
-        MOVI48           R0, 8388608   # 0x2cdc
-        OR               R10, R5, R0, R0   # 0x2ce2
-        SHR              R0, R10, R6, R0   # 0x2ce6
-        ADDI             R6, R9, -1   # 0x2cea
-        C_AND            R6, R10   # 0x2cee
-        MOVI48           R10, 2147483647   # 0x2cf0
-        SETP_LT_U_NP     P0, R0, R8, R6   # 0x2cf6
-        ST_PRED_LOCAL    1, 232   # 0x2cfa
-        MOVI             R9, 0   # 0x2cfe
-        SETP_EQ_NP       P0, R0, R6, R8   # 0x2d02
-        ST_PRED_LOCAL    1, 236   # 0x2d06
-        SHLI             R6, R4, 23   # 0x2d0a
-        C_OR             R5, R6   # 0x2d0e
-        ANDI             R6, R0, 1   # 0x2d10
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x2d14
-        SETP_LT_F_NP     P1, R0, R12, R7   # 0x2d18
-        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x2d1c
-        LD_LOCAL         R7, 20   # 0x2d20
-        PAND             P0, 2, 0   # 0x2d24
-        POR              P0, 1, 0   # 0x2d26
-        LD_PRED_LOCAL    2, 232   # 0x2d28
-        PAND             P0, 1, 0   # 0x2d2c
-        C_ADD            R5, R1   # 0x2d2e
-        LD_PRED_LOCAL    2, 228   # 0x2d30
-        POR              P0, 1, 0   # 0x2d34
-        ADDI_P           R0, 0, R0, 1   # 0x2d36
-        LD_PRED_LOCAL    1, 228   # 0x2d3a
-        MOV_P            R0, 0, R9, R0, R0   # 0x2d3e
-        MOVI48           R1, 4294967169   # 0x2d42
-        SETP_LT_NP       P0, R0, R1, R4   # 0x2d48
-        MOV_P            R0, 0, R5, R0, R0   # 0x2d4c
-        MOVI             R1, 127   # 0x2d50
-        SETP_LT_NP       P0, R0, R1, R4   # 0x2d54
-        MOVI48           R1, 2139095040   # 0x2d58
-        MOV_P            R0, 0, R1, R0, R0   # 0x2d5e
-        SETP_EQ_NP       P0, R0, R3, R1   # 0x2d62
-        MOV_P            R0, 0, R9, R0, R0   # 0x2d66
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2d6a
-        MOV_P            R0, 0, R1, R0, R0   # 0x2d6e
-        SETP_LT_U_NP     P0, R0, R1, R3   # 0x2d72
-        MOVI48           R1, 2147483648   # 0x2d76
-        C_AND            R2, R1   # 0x2d7c
-        C_OR             R0, R2   # 0x2d7e
-        MOV_P            R0, 0, R10, R0, R0   # 0x2d80
-        C_FMUL           R7, R0   # 0x2d84
-        C_FMUL           R14, R0   # 0x2d86
-        ST_LOCAL         R14, 40   # 0x2d88
-        MOVI48           R10, 8388608   # 0x2d8c
-        LD_LOCAL         R1, 16   # 0x2d92
-        C_FMUL           R0, R1   # 0x2d96
-        ST_LOCAL         R0, 16   # 0x2d98
-        LD_LOCAL         R3, 124   # 0x2d9c
-        LD_LOCAL         R4, 128   # 0x2da0
-        LD_LOCAL         R5, 132   # 0x2da4
-        LD_LOCAL         R2, 88   # 0x2da8
-        LD_LOCAL         R8, 92   # 0x2dac
-        LD_LOCAL         R0, 80   # 0x2db0
-        LD_LOCAL         R1, 44   # 0x2db4
-        LD_LOCAL         R0, 12   # 0x2db8
-        LD_LOCAL         R11, 72   # 0x2dbc
-        BRA              L3850   # 0x2dc0
-L2dc4:  MOVI48           R0, 953267991   # 0x2dc4
-        LD_LOCAL         R1, 64   # 0x2dca
-        FFMA_F0          R1, R1, R0, R8   # 0x2dce
-        ST_LOCAL         R1, 24   # 0x2dd2
-        LD_LOCAL         R1, 56   # 0x2dd6
-        LD_LOCAL         R3, 60   # 0x2dda
-        FFMA_ACC_F0      R1, R3, R0   # 0x2dde
-        ST_LOCAL         R1, 28   # 0x2de0
-        LD_LOCAL         R1, 44   # 0x2de4
-        LD_LOCAL         R3, 52   # 0x2de8
-        LD_LOCAL         R8, 36   # 0x2dec
-        FFMA_F0          R0, R8, R0, R3   # 0x2df0
-        ST_LOCAL         R0, 32   # 0x2df4
-        MOVI48           R0, 3221225472   # 0x2df8
-        LD_LOCAL         R2, 68   # 0x2dfe
-        C_FMUL           R2, R0   # 0x2e02
-        FFMA_ACC_F0      R7, R5, R2   # 0x2e04
-        LD_LOCAL         R0, 40   # 0x2e06
-        FFMA_ACC_F0      R0, R4, R2   # 0x2e0a
-        ST_LOCAL         R0, 40   # 0x2e0c
-        LD_LOCAL         R0, 16   # 0x2e10
-        FFMA_ACC_F0      R0, R6, R2   # 0x2e14
-        ST_LOCAL         R0, 16   # 0x2e16
-        MOVI             R9, 0   # 0x2e1a
-L2e1e:  LD_LOCAL         R3, 124   # 0x2e1e
-        LD_LOCAL         R4, 128   # 0x2e22
-        LD_LOCAL         R5, 132   # 0x2e26
-        MOVI48           R10, 8388608   # 0x2e2a
-        BRA              L3844   # 0x2e30
-L2e34:  LD_LOCAL         R10, 68   # 0x2e34
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x2e38
-        MOVI48           R0, 1055100474   # 0x2e3c
-        MOVI48           R1, 1074790400   # 0x2e42
-        SEL              R0, 0, R0, R1, R0   # 0x2e48
-        C_MOV            R9, R7   # 0x2e4c
-        LD_LOCAL         R14, 16   # 0x2e4e
-        LD_LOCAL         R1, 36   # 0x2e52
-        FMUL             R1, R14, R1, R0   # 0x2e56
-        LD_LOCAL         R11, 40   # 0x2e5a
-        LD_LOCAL         R7, 60   # 0x2e5e
-        FFMA_ACC_F0      R1, R11, R7   # 0x2e62
-        LD_LOCAL         R3, 64   # 0x2e64
-        FFMA_F0          R2, R9, R3, R1   # 0x2e68
-        MOVI48           R1, 3221225472   # 0x2e6c
-        FMUL             R1, R10, R1, R0   # 0x2e72
-        FFMA_ACC_F0      R9, R5, R1   # 0x2e76
-        ST_LOCAL         R9, 96   # 0x2e78
-        FFMA_F0          R9, R4, R1, R11   # 0x2e7c
-        ST_LOCAL         R9, 100   # 0x2e80
-        FFMA_F0          R1, R6, R1, R14   # 0x2e84
-        ST_LOCAL         R1, 104   # 0x2e88
-        ST_LOCAL         R2, 24   # 0x2e8c
-        FMUL             R1, R2, R2, R0   # 0x2e90
-        MOVI48           R9, 1065353216   # 0x2e94
-        FSUB             R1, R9, R1, R0   # 0x2e9a
-        C_FMUL           R1, R0   # 0x2e9e
-        FSUB             R1, R9, R1, R0   # 0x2ea0
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x2ea4
-        MOVI             R14, 24   # 0x2ea8
-        ST_LOCAL         R1, 76   # 0x2eac
-        BRA_PRED         0, L3518   # 0x2eb0
-        LD_LOCAL         R0, 80   # 0x2eb4
-        ST_LOCAL         R0, 80   # 0x2eb8
-        LD_LOCAL         R0, 92   # 0x2ebc
-        ST_LOCAL         R0, 92   # 0x2ec0
-        LD_LOCAL         R0, 88   # 0x2ec4
-        ST_LOCAL         R0, 88   # 0x2ec8
-        FMUL             R0, R1, R13, R0   # 0x2ecc
-        MOVI48           R2, 8388608   # 0x2ed0
-        C_MOV            R3, R1   # 0x2ed6
-        SETP_LT_U_NP     P0, R0, R3, R2   # 0x2ed8
-        SEL              R0, 0, R0, R3, R0   # 0x2edc
-        SEL              R1, 0, R14, R12, R0   # 0x2ee0
-        C_MOV            R10, R4   # 0x2ee4
-        SHRI             R4, R0, 23   # 0x2ee6
-        SUB              R1, R4, R1, R0   # 0x2eea
-        MOVI48           R11, 8388607   # 0x2eee
-        C_AND            R0, R11   # 0x2ef4
-        ADDI             R1, R1, -127   # 0x2ef6
-        ANDI             R4, R1, 1   # 0x2efa
-        SHLI             R4, R4, 23   # 0x2efe
-        C_OR             R0, R4   # 0x2f02
-        MOVI48           R4, 1065353216   # 0x2f04
-        C_ADD            R0, R4   # 0x2f0a
-        RSQRT_F32        R4, R0, R0, R0   # 0x2f0c
-        C_MOV            R9, R6   # 0x2f10
-        FMUL             R6, R0, R4, R0   # 0x2f12
-        MOVI48           R2, 1056964608   # 0x2f16
-        C_FMUL           R4, R2   # 0x2f1c
-        FNEG_F0          R7, R6, R0, R0   # 0x2f1e
-        FFMA_F0          R7, R7, R4, R2   # 0x2f22
-        FFMA_ACC_F0      R6, R6, R7   # 0x2f26
-        FNEG_F0          R8, R6, R0, R0   # 0x2f28
-        FFMA_ACC_F0      R0, R8, R6   # 0x2f2c
-        FFMA_ACC_F0      R4, R4, R7   # 0x2f2e
-        FFMA_F0          R0, R0, R4, R6   # 0x2f30
-        ANDI             R1, R1, 1022   # 0x2f34
-        SHLI             R1, R1, 22   # 0x2f38
-        C_ADD            R0, R1   # 0x2f3c
-        MOVI48           R1, 2139095040   # 0x2f3e
-        SETP_EQ_NP       P0, R0, R3, R1   # 0x2f44
-        MOVI48           R8, 2139095040   # 0x2f48
-        MOV_P            R0, 0, R3, R0, R0   # 0x2f4e
-        MOVI48           R7, 2147483647   # 0x2f52
-        AND              R1, R3, R7, R0   # 0x2f58
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x2f5c
-        MOV_P            R0, 0, R3, R0, R0   # 0x2f60
-        SETP_LT_NPI      P0, R0, R3, 0   # 0x2f64
-        SEL              R4, 0, R7, R0, R0   # 0x2f68
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x2f6c
-        MOV_P            R0, 0, R4, R0, R0   # 0x2f70
-        LD_LOCAL         R2, 68   # 0x2f74
-        SETP_LT_F_NPI    P0, R0, R2, 0   # 0x2f78
-        MOVI48           R2, 1059760811   # 0x2f7c
-        MOVI48           R4, 1069547520   # 0x2f82
-        SEL              R2, 0, R2, R4, R0   # 0x2f88
-        POR              P1, 0, 0   # 0x2f8c
-        ST_PRED_LOCAL    2, 224   # 0x2f8e
-        SETP_LT_U_NP     P0, R0, R8, R1   # 0x2f92
-        MOV_P            R0, 0, R7, R0, R0   # 0x2f96
-        LD_LOCAL         R4, 16   # 0x2f9a
-        C_FMUL           R4, R2   # 0x2f9e
-        LD_LOCAL         R6, 40   # 0x2fa0
-        C_FMUL           R6, R2   # 0x2fa4
-        LD_LOCAL         R3, 20   # 0x2fa6
-        C_FMUL           R3, R2   # 0x2faa
-        LD_LOCAL         R1, 24   # 0x2fac
-        C_FMUL           R2, R1   # 0x2fb0
-        C_FADD           R2, R0   # 0x2fb2
-        FNEG_F0          R1, R2, R0, R0   # 0x2fb4
-        MOV_P            R1, 1, R2, R0, R0   # 0x2fb8
-        FMUL             R0, R5, R1, R0   # 0x2fbc
-        FSUB             R3, R3, R0, R0   # 0x2fc0
-        ST_LOCAL         R3, 16   # 0x2fc4
-        FMUL             R0, R10, R1, R0   # 0x2fc8
-        FSUB             R6, R6, R0, R0   # 0x2fcc
-        C_FMUL           R1, R9   # 0x2fd0
-        FSUB             R2, R4, R1, R0   # 0x2fd2
-        FMUL             R1, R2, R2, R0   # 0x2fd6
-        FFMA_ACC_F0      R1, R6, R6   # 0x2fda
-        FFMA_F0          R7, R3, R3, R1   # 0x2fdc
-        FMUL             R1, R7, R13, R0   # 0x2fe0
-        MOVI48           R0, 8388608   # 0x2fe4
-        SETP_LT_U_NP     P0, R0, R7, R0   # 0x2fea
-        SEL              R1, 0, R1, R7, R0   # 0x2fee
-        SEL              R4, 0, R14, R12, R0   # 0x2ff2
-        SHRI             R8, R1, 23   # 0x2ff6
-        SUB              R4, R8, R4, R0   # 0x2ffa
-        C_AND            R1, R11   # 0x2ffe
-        ADDI             R4, R4, -127   # 0x3000
-        ANDI             R8, R4, 1   # 0x3004
-        SHLI             R8, R8, 23   # 0x3008
-        C_OR             R1, R8   # 0x300c
-        MOVI48           R0, 1065353216   # 0x300e
-        C_ADD            R1, R0   # 0x3014
-        RSQRT_F32        R8, R1, R0, R0   # 0x3016
-        FMUL             R9, R1, R8, R0   # 0x301a
-        MOVI48           R3, 1056964608   # 0x301e
-        C_FMUL           R8, R3   # 0x3024
-        MOVI48           R0, 2147483647   # 0x3026
-        FNEG_F0          R10, R9, R0, R0   # 0x302c
-        FFMA_F0          R10, R10, R8, R3   # 0x3030
-        MOVI48           R14, 1056964608   # 0x3034
-        FFMA_ACC_F0      R9, R9, R10   # 0x303a
-        MOVI48           R3, 8388608   # 0x303c
-        FNEG_F0          R11, R9, R0, R0   # 0x3042
-        FFMA_ACC_F0      R1, R11, R9   # 0x3046
-        FFMA_ACC_F0      R8, R8, R10   # 0x3048
-        FFMA_F0          R1, R1, R8, R9   # 0x304a
-        ANDI             R4, R4, 1022   # 0x304e
-        SHLI             R4, R4, 22   # 0x3052
-        C_ADD            R4, R1   # 0x3056
-        MOVI48           R5, 2139095040   # 0x3058
-        SETP_EQ_NP       P0, R0, R7, R5   # 0x305e
-        MOV_P            R4, 0, R7, R0, R0   # 0x3062
-        AND              R1, R7, R0, R0   # 0x3066
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x306a
-        MOV_P            R4, 0, R7, R0, R0   # 0x306e
-        SETP_LT_NPI      P0, R0, R7, 0   # 0x3072
-        SEL              R7, 0, R0, R4, R0   # 0x3076
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x307a
-        MOV_P            R4, 0, R7, R0, R0   # 0x307e
-        SETP_LT_U_NP     P0, R0, R5, R1   # 0x3082
-        MOV_P            R4, 0, R0, R0, R0   # 0x3086
-        AND              R7, R4, R0, R0   # 0x308a
-        MOVI48           R0, 8388607   # 0x308e
-        FMUL             R1, R7, R13, R0   # 0x3094
-        SETP_LT_U_NP     P1, R0, R7, R3   # 0x3098
-        SEL              R9, 1, R1, R7, R0   # 0x309c
-        AND              R1, R9, R0, R0   # 0x30a0
-        MOVI48           R3, 1065353216   # 0x30a4
-        C_OR             R1, R3   # 0x30aa
-        RCP_F32          R10, R1, R0, R0   # 0x30ac
-        FNEG_F0          R8, R1, R0, R0   # 0x30b0
-        FFMA_F0          R11, R8, R10, R3   # 0x30b4
-        FFMA_ACC_F0      R10, R10, R11   # 0x30b8
-        FFMA_F0          R11, R8, R10, R3   # 0x30ba
-        FFMA_ACC_F0      R10, R10, R11   # 0x30be
-        FFMA_F0          R11, R8, R10, R3   # 0x30c0
-        FFMA_F0          R11, R11, R10, R10   # 0x30c4
-        ADDI             R10, R11, -1   # 0x30c8
-        MOVI             R0, 0   # 0x30cc
-        FSUB             R12, R11, R10, R0   # 0x30d0
-        C_FMUL           R12, R14   # 0x30d4
-        MOVI48           R5, 1056964608   # 0x30d6
-        FFMA_F0          R13, R8, R11, R3   # 0x30dc
-        FFMA_F0          R1, R1, R12, R13   # 0x30e0
-        ANDI             R12, R11, 1   # 0x30e4
-        SETP_NE_NPI      P2, R0, R12, 0   # 0x30e8
-        SEL              R12, 2, R10, R11, R0   # 0x30ec
-        MOVI             R3, 24   # 0x30f0
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x30f4
-        SEL              R12, 0, R12, R11, R0   # 0x30f8
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x30fc
-        MOV_P            R12, 0, R10, R0, R0   # 0x3100
-        SETP_LT_F_NPI    P0, R0, R13, 0   # 0x3104
-        SEL              R10, 0, R12, R11, R0   # 0x3108
-        ADDI             R1, R11, 1   # 0x310c
-        FSUB             R11, R1, R11, R0   # 0x3110
-        SEL              R12, 2, R1, R10, R0   # 0x3114
-        C_FMUL           R11, R5   # 0x3118
-        FFMA_F0          R11, R8, R11, R13   # 0x311a
-        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x311e
-        SEL              R12, 0, R12, R10, R0   # 0x3122
-        SETP_LT_F_NP     P0, R0, R0, R11   # 0x3126
-        MOV_P            R12, 0, R1, R0, R0   # 0x312a
-        SETP_LT_F_NP     P0, R0, R0, R13   # 0x312e
-        MOV_P            R10, 0, R12, R0, R0   # 0x3132
-        SHRI             R1, R9, 23   # 0x3136
-        SEL              R9, 1, R3, R0, R0   # 0x313a
-        SUB              R1, R9, R1, R0   # 0x313e
-        SHRI             R9, R10, 23   # 0x3142
-        ADD              R11, R9, R1, R0   # 0x3146
-        MOVI48           R1, 4294967170   # 0x314a
-        C_SUB            R1, R11   # 0x3150
-        SETP_LT_NP       P0, R0, R3, R1   # 0x3152
-        ST_PRED_LOCAL    1, 232   # 0x3156
-        MOV_P            R1, 0, R3, R0, R0   # 0x315a
-        ADDI             R9, R1, -1   # 0x315e
-        MOVI             R3, 1   # 0x3162
-        SHL              R12, R3, R9, R0   # 0x3166
-        SHL              R13, R3, R1, R0   # 0x316a
-        MOVI48           R3, 8388607   # 0x316e
-        AND              R14, R10, R3, R0   # 0x3174
-        MOVI48           R3, 8388608   # 0x3178
-        OR               R5, R14, R3, R0   # 0x317e
-        SHR              R9, R5, R1, R0   # 0x3182
-        ADDI             R1, R13, -1   # 0x3186
-        MOVI48           R13, 1056964608   # 0x318a
-        C_AND            R1, R5   # 0x3190
-        SETP_LT_U_NP     P0, R0, R12, R1   # 0x3192
-        ST_PRED_LOCAL    1, 236   # 0x3196
-        SETP_EQ_NP       P0, R0, R1, R12   # 0x319a
-        ST_PRED_LOCAL    1, 240   # 0x319e
-        SHLI             R1, R11, 23   # 0x31a2
-        C_OR             R1, R14   # 0x31a6
-        MOVI48           R3, 1065353216   # 0x31a8
-        FFMA_F0          R5, R8, R10, R3   # 0x31ae
-        MOVI48           R10, 2147483647   # 0x31b2
-        ANDI             R8, R9, 1   # 0x31b8
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x31bc
-        SETP_LT_F_NP     P1, R0, R0, R5   # 0x31c0
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x31c4
-        PAND             P0, 2, 0   # 0x31c8
-        POR              P0, 1, 0   # 0x31ca
-        LD_PRED_LOCAL    2, 236   # 0x31cc
-        PAND             P0, 1, 0   # 0x31d0
-        C_ADD            R1, R3   # 0x31d2
-        LD_PRED_LOCAL    2, 232   # 0x31d4
-        POR              P0, 1, 0   # 0x31d8
-        ADDI_P           R9, 0, R9, 1   # 0x31da
-        LD_PRED_LOCAL    1, 232   # 0x31de
-        MOV_P            R9, 0, R0, R0, R0   # 0x31e2
-        MOVI48           R3, 4294967169   # 0x31e6
-        SETP_LT_NP       P0, R0, R3, R11   # 0x31ec
-        MOV_P            R9, 0, R1, R0, R0   # 0x31f0
-        MOVI             R1, 127   # 0x31f4
-        SETP_LT_NP       P0, R0, R1, R11   # 0x31f8
-        MOVI48           R3, 2139095040   # 0x31fc
-        MOV_P            R9, 0, R3, R0, R0   # 0x3202
-        SETP_EQ_NP       P0, R0, R7, R3   # 0x3206
-        MOV_P            R9, 0, R0, R0, R0   # 0x320a
-        SETP_EQ_NPI      P0, R0, R7, 0   # 0x320e
-        MOV_P            R9, 0, R3, R0, R0   # 0x3212
-        SETP_LT_U_NP     P0, R0, R3, R7   # 0x3216
-        MOVI48           R0, 2147483648   # 0x321a
-        AND              R1, R4, R0, R0   # 0x3220
-        OR               R4, R9, R1, R0   # 0x3224
-        MOVI48           R9, 1065353216   # 0x3228
-        MOV_P            R4, 0, R10, R0, R0   # 0x322e
-        C_FMUL           R6, R4   # 0x3232
-        C_FMUL           R2, R4   # 0x3234
-        ST_LOCAL         R2, 40   # 0x3236
-        LD_LOCAL         R0, 120   # 0x323a
-        FMUL             R1, R0, R2, R0   # 0x323e
-        ST_LOCAL         R6, 20   # 0x3242
-        LD_LOCAL         R0, 108   # 0x3246
-        FFMA_ACC_F0      R1, R6, R0   # 0x324a
-        LD_LOCAL         R0, 16   # 0x324c
-        C_FMUL           R4, R0   # 0x3250
-        LD_LOCAL         R0, 112   # 0x3252
-        FFMA_ACC_F0      R1, R4, R0   # 0x3256
-        LD_LOCAL         R0, 24   # 0x3258
-        FNEG_F0          R3, R0, R0, R0   # 0x325c
-        LD_PRED_LOCAL    1, 228   # 0x3260
-        MOV_P            R1, 0, R3, R0, R0   # 0x3264
-        LD_LOCAL         R5, 160   # 0x3268
-        SHLI             R3, R5, 13   # 0x326c
-        C_XOR            R3, R5   # 0x3270
-        SHRI             R5, R3, 17   # 0x3272
-        C_XOR            R3, R5   # 0x3276
-        SHLI             R5, R3, 5   # 0x3278
-        C_XOR            R3, R5   # 0x327c
-        ST_LOCAL         R3, 160   # 0x327e
-        SHRI             R3, R3, 8   # 0x3282
-        CVT_F32_U32      R5, R3, R0, R0   # 0x3286
-        MOVI48           R3, 864026624   # 0x328a
-        C_FMUL           R5, R3   # 0x3290
-        FSUB             R1, R9, R1, R0   # 0x3292
-        FMUL             R3, R1, R1, R0   # 0x3296
-        MOVI48           R6, 1064682127   # 0x329a
-        FMUL             R6, R3, R6, R0   # 0x32a0
-        C_FMUL           R3, R6   # 0x32a4
-        C_FMUL           R3, R1   # 0x32a6
-        MOVI48           R1, 1025758986   # 0x32a8
-        C_FADD           R3, R1   # 0x32ae
-        FMUL             R6, R3, R13, R0   # 0x32b0
-        MOVI48           R1, 1048576000   # 0x32b4
-        C_FADD           R6, R1   # 0x32ba
-        SETP_LT_F_NP     P0, R0, R5, R6   # 0x32bc
-        BRA_PRED         4, L356e   # 0x32c0
-        MOVI48           R0, 953267991   # 0x32c4
-        LD_LOCAL         R1, 48   # 0x32ca
-        LD_LOCAL         R2, 64   # 0x32ce
-        FFMA_ACC_F0      R1, R2, R0   # 0x32d2
-        ST_LOCAL         R1, 24   # 0x32d4
-        LD_LOCAL         R1, 56   # 0x32d8
-        LD_LOCAL         R2, 60   # 0x32dc
-        FFMA_ACC_F0      R1, R2, R0   # 0x32e0
-        ST_LOCAL         R1, 28   # 0x32e2
-        LD_LOCAL         R1, 52   # 0x32e6
-        LD_LOCAL         R2, 36   # 0x32ea
-        FFMA_F0          R0, R2, R0, R1   # 0x32ee
-        ST_LOCAL         R0, 32   # 0x32f2
-        FABS_F0          R1, R6, R0, R0   # 0x32f6
-        MOVI48           R8, 1266679808   # 0x32fa
-        C_FMUL           R1, R8   # 0x3300
-        MOVI48           R5, 8388607   # 0x3302
-        AND              R0, R6, R10, R0   # 0x3308
-        MOVI48           R2, 8388608   # 0x330c
-        SETP_LT_U_NP     P0, R0, R0, R2   # 0x3312
-        ST_PRED_LOCAL    1, 228   # 0x3316
-        MOVI48           R12, 8388608   # 0x331a
-        SEL              R4, 0, R1, R0, R0   # 0x3320
-        AND              R1, R4, R5, R0   # 0x3324
-        MOVI48           R14, 8388607   # 0x3328
-        OR               R5, R1, R9, R0   # 0x332e
-        RCP_F32          R1, R5, R0, R0   # 0x3332
-        FNEG_F0          R2, R5, R0, R0   # 0x3336
-        FFMA_F0          R7, R2, R1, R9   # 0x333a
-        FFMA_ACC_F0      R1, R1, R7   # 0x333e
-        FABS_F0          R7, R3, R0, R0   # 0x3340
-        C_FMUL           R7, R8   # 0x3344
-        FFMA_F0          R8, R2, R1, R9   # 0x3346
-        MOVI48           R11, 1065353216   # 0x334a
-        FFMA_F0          R9, R1, R8, R1   # 0x3350
-        AND              R1, R3, R10, R0   # 0x3354
-        SETP_LT_U_NP     P1, R0, R1, R12   # 0x3358
-        SEL              R8, 1, R7, R1, R0   # 0x335c
-        AND              R7, R8, R14, R0   # 0x3360
-        C_OR             R7, R11   # 0x3364
-        FMUL             R10, R7, R9, R0   # 0x3366
-        FFMA_F0          R11, R2, R10, R7   # 0x336a
-        FFMA_F0          R9, R11, R9, R10   # 0x336e
-        ADDI             R10, R9, -1   # 0x3372
-        FSUB             R11, R9, R10, R0   # 0x3376
-        C_FMUL           R11, R13   # 0x337a
-        FFMA_F0          R12, R2, R9, R7   # 0x337c
-        FFMA_F0          R5, R5, R11, R12   # 0x3380
-        ANDI             R11, R9, 1   # 0x3384
-        SETP_NE_NPI      P2, R0, R11, 0   # 0x3388
-        SEL              R11, 2, R10, R9, R0   # 0x338c
-        MOVI48           R14, 1056964608   # 0x3390
-        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x3396
-        SEL              R11, 0, R11, R9, R0   # 0x339a
-        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x339e
-        MOV_P            R11, 0, R10, R0, R0   # 0x33a2
-        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x33a6
-        SEL              R5, 0, R11, R9, R0   # 0x33aa
-        ADDI             R10, R9, 1   # 0x33ae
-        FSUB             R9, R10, R9, R0   # 0x33b2
-        C_FMUL           R9, R14   # 0x33b6
-        SEL              R11, 2, R10, R5, R0   # 0x33b8
-        FFMA_F0          R9, R2, R9, R12   # 0x33bc
-        SETP_EQ_F_NPI    P0, R0, R9, 0   # 0x33c0
-        SEL              R11, 0, R11, R5, R0   # 0x33c4
-        MOVI             R13, 0   # 0x33c8
-        SETP_LT_F_NP     P0, R0, R13, R9   # 0x33cc
-        MOV_P            R11, 0, R10, R0, R0   # 0x33d0
-        SETP_LT_F_NP     P0, R0, R13, R12   # 0x33d4
-        MOV_P            R5, 0, R11, R0, R0   # 0x33d8
-        SHRI             R4, R4, 23   # 0x33dc
-        MOVI             R10, 24   # 0x33e0
-        LD_PRED_LOCAL    1, 228   # 0x33e4
-        SEL              R9, 0, R10, R13, R0   # 0x33e8
-        SUB              R4, R9, R4, R0   # 0x33ec
-        SHRI             R8, R8, 23   # 0x33f0
-        SEL              R9, 1, R10, R13, R0   # 0x33f4
-        C_SUB            R8, R9   # 0x33f8
-        C_ADD            R4, R8   # 0x33fa
-        SHRI             R8, R5, 23   # 0x33fc
-        C_ADD            R4, R8   # 0x3400
-        MOVI             R11, 1   # 0x3402
-        SUB              R8, R11, R4, R0   # 0x3406
-        SETP_LT_NP       P0, R0, R10, R8   # 0x340a
-        ST_PRED_LOCAL    1, 228   # 0x340e
-        MOV_P            R8, 0, R10, R0, R0   # 0x3412
-        FFMA_ACC_F0      R7, R2, R5   # 0x3416
-        MOVI48           R2, 8388607   # 0x3418
-        C_AND            R5, R2   # 0x341e
-        ADDI             R2, R8, -1   # 0x3420
-        SHL              R2, R11, R2, R0   # 0x3424
-        SHL              R9, R11, R8, R0   # 0x3428
-        ADDI             R9, R9, -1   # 0x342c
-        MOVI48           R10, 8388608   # 0x3430
-        C_OR             R10, R5   # 0x3436
-        C_AND            R9, R10   # 0x3438
-        SETP_LT_U_NP     P0, R0, R2, R9   # 0x343a
-        ST_PRED_LOCAL    1, 232   # 0x343e
-        SETP_EQ_NP       P0, R0, R9, R2   # 0x3442
-        ST_PRED_LOCAL    1, 236   # 0x3446
-        SHR              R2, R10, R8, R0   # 0x344a
-        MOVI48           R9, 2147483647   # 0x344e
-        ANDI             R8, R2, 1   # 0x3454
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x3458
-        SETP_LT_F_NP     P1, R0, R13, R7   # 0x345c
-        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x3460
-        PAND             P0, 2, 0   # 0x3464
-        POR              P0, 1, 0   # 0x3466
-        LD_PRED_LOCAL    2, 232   # 0x3468
-        PAND             P0, 1, 0   # 0x346c
-        ADDI             R4, R4, -127   # 0x346e
-        SHLI             R7, R4, 23   # 0x3472
-        C_OR             R5, R7   # 0x3476
-        LD_PRED_LOCAL    2, 228   # 0x3478
-        POR              P0, 1, 0   # 0x347c
-        MOVI48           R7, 1065353216   # 0x347e
-        C_ADD            R5, R7   # 0x3484
-        ADDI_P           R2, 0, R2, 1   # 0x3486
-        LD_PRED_LOCAL    1, 228   # 0x348a
-        MOV_P            R2, 0, R13, R0, R0   # 0x348e
-        MOVI48           R7, 4294967169   # 0x3492
-        SETP_LT_NP       P0, R0, R7, R4   # 0x3498
-        MOV_P            R2, 0, R5, R0, R0   # 0x349c
-        MOVI             R5, 127   # 0x34a0
-        SETP_LT_NP       P0, R0, R5, R4   # 0x34a4
-        MOVI48           R5, 2139095040   # 0x34a8
-        MOV_P            R2, 0, R5, R0, R0   # 0x34ae
-        SETP_EQ_NP       P0, R0, R0, R5   # 0x34b2
-        MOV_P            R2, 0, R13, R0, R0   # 0x34b6
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x34ba
-        MOV_P            R2, 1, R13, R0, R0   # 0x34be
-        C_XOR            R3, R6   # 0x34c2
-        MOVI48           R4, 2147483648   # 0x34c4
-        C_AND            R3, R4   # 0x34ca
-        SETP_EQ_NPI      P1, R0, R0, 0   # 0x34cc
-        MOV_P            R2, 1, R5, R0, R0   # 0x34d0
-        SETP_EQ_NP       P1, R0, R1, R5   # 0x34d4
-        MOV_P            R2, 1, R5, R0, R0   # 0x34d8
-        OR               R6, R2, R3, R0   # 0x34dc
-        SEL              R2, 0, R9, R6, R0   # 0x34e0
-        MOV_P            R6, 1, R2, R0, R0   # 0x34e4
-        OR               R2, R1, R0, R0   # 0x34e8
-        SETP_LT_U_NP     P0, R0, R5, R1   # 0x34ec
-        SETP_LT_U_NP     P1, R0, R5, R0   # 0x34f0
-        SETP_EQ_NPI      P2, R0, R2, 0   # 0x34f4
-        MOV_P            R6, 2, R9, R0, R0   # 0x34f8
-        MOV_P            R6, 1, R9, R0, R0   # 0x34fc
-        MOV_P            R6, 0, R9, R0, R0   # 0x3500
-        MOVI             R12, 0   # 0x3504
-        LD_LOCAL         R2, 96   # 0x3508
-        LD_LOCAL         R7, 100   # 0x350c
-        LD_LOCAL         R8, 104   # 0x3510
-        BRA              L37dc   # 0x3514
-L3518:  MOVI48           R0, 953267991   # 0x3518
-        FFMA_F0          R1, R3, R0, R8   # 0x351e
-        ST_LOCAL         R1, 24   # 0x3522
-        LD_LOCAL         R1, 56   # 0x3526
-        FFMA_ACC_F0      R1, R7, R0   # 0x352a
-        ST_LOCAL         R1, 28   # 0x352c
-        LD_LOCAL         R1, 52   # 0x3530
-        LD_LOCAL         R2, 36   # 0x3534
-        FFMA_F0          R0, R2, R0, R1   # 0x3538
-        ST_LOCAL         R0, 32   # 0x353c
-        MOVI             R9, 4   # 0x3540
-        LD_LOCAL         R3, 124   # 0x3544
-        LD_LOCAL         R4, 128   # 0x3548
-        LD_LOCAL         R5, 132   # 0x354c
-        MOVI48           R10, 8388608   # 0x3550
-        LD_LOCAL         R1, 44   # 0x3556
-        LD_LOCAL         R11, 72   # 0x355a
-        LD_LOCAL         R2, 96   # 0x355e
-        LD_LOCAL         R7, 100   # 0x3562
-        LD_LOCAL         R8, 104   # 0x3566
-        BRA              L382a   # 0x356a
-L356e:  MOVI48           R1, 3100751639   # 0x356e
-        LD_LOCAL         R5, 48   # 0x3574
-        LD_LOCAL         R7, 64   # 0x3578
-        FFMA_ACC_F0      R5, R7, R1   # 0x357c
-        ST_LOCAL         R5, 24   # 0x357e
-        LD_LOCAL         R5, 56   # 0x3582
-        LD_LOCAL         R7, 60   # 0x3586
-        FFMA_ACC_F0      R5, R7, R1   # 0x358a
-        ST_LOCAL         R5, 28   # 0x358c
-        LD_LOCAL         R5, 52   # 0x3590
-        LD_LOCAL         R7, 36   # 0x3594
-        FFMA_F0          R1, R7, R1, R5   # 0x3598
-        ST_LOCAL         R1, 32   # 0x359c
-        FSUB             R0, R9, R6, R0   # 0x35a0
-        ST_LOCAL         R0, 16   # 0x35a4
-        FABS_F0          R6, R0, R0, R0   # 0x35a8
-        MOVI48           R5, 1266679808   # 0x35ac
-        C_FMUL           R6, R5   # 0x35b2
-        AND              R1, R0, R10, R0   # 0x35b4
-        MOVI48           R0, 8388608   # 0x35b8
-        SETP_LT_U_NP     P0, R0, R1, R0   # 0x35be
-        MOVI48           R2, 8388608   # 0x35c2
-        ST_PRED_LOCAL    1, 228   # 0x35c8
-        SEL              R8, 0, R6, R1, R0   # 0x35cc
-        MOVI48           R0, 8388607   # 0x35d0
-        AND              R6, R8, R0, R0   # 0x35d6
-        OR               R11, R6, R9, R0   # 0x35da
-        RCP_F32          R6, R11, R0, R0   # 0x35de
-        FNEG_F0          R7, R11, R0, R0   # 0x35e2
-        MOVI48           R13, 1065353216   # 0x35e6
-        FFMA_F0          R9, R7, R6, R13   # 0x35ec
-        FFMA_F0          R9, R6, R9, R6   # 0x35f0
-        FSUB             R6, R13, R3, R0   # 0x35f4
-        MOVI48           R14, 8388607   # 0x35f8
-        MOVI48           R0, 2147483647   # 0x35fe
-        FABS_F0          R10, R6, R0, R0   # 0x3604
-        C_FMUL           R10, R5   # 0x3608
-        FFMA_F0          R3, R7, R9, R13   # 0x360a
-        FFMA_F0          R12, R9, R3, R9   # 0x360e
-        AND              R3, R6, R0, R0   # 0x3612
-        SETP_LT_U_NP     P1, R0, R3, R2   # 0x3616
-        SEL              R10, 1, R10, R3, R0   # 0x361a
-        AND              R9, R10, R14, R0   # 0x361e
-        C_OR             R9, R13   # 0x3622
-        MOVI48           R0, 1056964608   # 0x3624
-        FMUL             R13, R9, R12, R0   # 0x362a
-        FFMA_F0          R14, R7, R13, R9   # 0x362e
-        FFMA_F0          R12, R14, R12, R13   # 0x3632
-        ADDI             R13, R12, -1   # 0x3636
-        FSUB             R14, R12, R13, R0   # 0x363a
-        C_FMUL           R14, R0   # 0x363e
-        MOVI48           R2, 1056964608   # 0x3640
-        FFMA_F0          R0, R7, R12, R9   # 0x3646
-        FFMA_F0          R11, R11, R14, R0   # 0x364a
-        ANDI             R14, R12, 1   # 0x364e
-        SETP_NE_NPI      P2, R0, R14, 0   # 0x3652
-        SEL              R14, 2, R13, R12, R0   # 0x3656
-        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x365a
-        SEL              R5, 0, R14, R12, R0   # 0x365e
-        SETP_LT_F_NPI    P0, R0, R11, 0   # 0x3662
-        MOV_P            R5, 0, R13, R0, R0   # 0x3666
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x366a
-        SEL              R5, 0, R5, R12, R0   # 0x366e
-        ADDI             R11, R12, 1   # 0x3672
-        FSUB             R12, R11, R12, R0   # 0x3676
-        C_FMUL           R12, R2   # 0x367a
-        SEL              R13, 2, R11, R5, R0   # 0x367c
-        FFMA_F0          R12, R7, R12, R0   # 0x3680
-        SETP_EQ_F_NPI    P0, R0, R12, 0   # 0x3684
-        SEL              R13, 0, R13, R5, R0   # 0x3688
-        MOVI             R14, 0   # 0x368c
-        SETP_LT_F_NP     P0, R0, R14, R12   # 0x3690
-        MOV_P            R13, 0, R11, R0, R0   # 0x3694
-        SETP_LT_F_NP     P0, R0, R14, R0   # 0x3698
-        MOV_P            R5, 0, R13, R0, R0   # 0x369c
-        SHRI             R0, R8, 23   # 0x36a0
-        MOVI             R11, 24   # 0x36a4
-        LD_PRED_LOCAL    1, 228   # 0x36a8
-        SEL              R8, 0, R11, R14, R0   # 0x36ac
-        SUB              R0, R8, R0, R0   # 0x36b0
-        SHRI             R8, R10, 23   # 0x36b4
-        SEL              R10, 1, R11, R14, R0   # 0x36b8
-        C_SUB            R8, R10   # 0x36bc
-        C_ADD            R0, R8   # 0x36be
-        SHRI             R8, R5, 23   # 0x36c0
-        C_ADD            R0, R8   # 0x36c4
-        MOVI             R12, 1   # 0x36c6
-        SUB              R8, R12, R0, R0   # 0x36ca
-        SETP_LT_NP       P0, R0, R11, R8   # 0x36ce
-        ST_PRED_LOCAL    1, 228   # 0x36d2
-        MOV_P            R8, 0, R11, R0, R0   # 0x36d6
-        FFMA_ACC_F0      R9, R7, R5   # 0x36da
-        MOVI48           R7, 8388607   # 0x36dc
-        C_AND            R5, R7   # 0x36e2
-        ADDI             R7, R8, -1   # 0x36e4
-        SHL              R7, R12, R7, R0   # 0x36e8
-        SHL              R10, R12, R8, R0   # 0x36ec
-        ADDI             R10, R10, -1   # 0x36f0
-        MOVI48           R2, 8388608   # 0x36f4
-        OR               R11, R5, R2, R0   # 0x36fa
-        C_AND            R10, R11   # 0x36fe
-        SETP_LT_U_NP     P0, R0, R7, R10   # 0x3700
-        ST_PRED_LOCAL    1, 232   # 0x3704
-        SETP_EQ_NP       P0, R0, R10, R7   # 0x3708
-        ST_PRED_LOCAL    1, 236   # 0x370c
-        MOVI48           R10, 2147483647   # 0x3710
-        SHR              R7, R11, R8, R0   # 0x3716
-        ANDI             R8, R7, 1   # 0x371a
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x371e
-        SETP_LT_F_NP     P1, R0, R14, R9   # 0x3722
-        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x3726
-        PAND             P0, 2, 0   # 0x372a
-        POR              P0, 1, 0   # 0x372c
-        LD_PRED_LOCAL    2, 232   # 0x372e
-        PAND             P0, 1, 0   # 0x3732
-        ADDI             R0, R0, -127   # 0x3734
-        SHLI             R8, R0, 23   # 0x3738
-        C_OR             R5, R8   # 0x373c
-        LD_PRED_LOCAL    2, 228   # 0x373e
-        POR              P0, 1, 0   # 0x3742
-        MOVI48           R2, 1065353216   # 0x3744
-        C_ADD            R5, R2   # 0x374a
-        ADDI_P           R7, 0, R7, 1   # 0x374c
-        LD_PRED_LOCAL    1, 228   # 0x3750
-        MOV_P            R7, 0, R14, R0, R0   # 0x3754
-        MOVI48           R2, 4294967169   # 0x3758
-        SETP_LT_NP       P0, R0, R2, R0   # 0x375e
-        MOV_P            R7, 0, R5, R0, R0   # 0x3762
-        MOVI             R2, 127   # 0x3766
-        SETP_LT_NP       P0, R0, R2, R0   # 0x376a
-        MOVI48           R8, 2139095040   # 0x376e
-        MOV_P            R7, 0, R8, R0, R0   # 0x3774
-        SETP_EQ_NP       P0, R0, R1, R8   # 0x3778
-        MOV_P            R7, 0, R14, R0, R0   # 0x377c
-        SETP_EQ_NPI      P1, R0, R3, 0   # 0x3780
-        MOV_P            R7, 1, R14, R0, R0   # 0x3784
-        LD_LOCAL         R0, 16   # 0x3788
-        C_XOR            R0, R6   # 0x378c
-        MOVI48           R2, 2147483648   # 0x378e
-        C_AND            R0, R2   # 0x3794
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x3796
-        MOV_P            R7, 1, R8, R0, R0   # 0x379a
-        SETP_EQ_NP       P1, R0, R3, R8   # 0x379e
-        MOV_P            R7, 1, R8, R0, R0   # 0x37a2
-        OR               R6, R7, R0, R0   # 0x37a6
-        SEL              R0, 0, R10, R6, R0   # 0x37aa
-        MOV_P            R6, 1, R0, R0, R0   # 0x37ae
-        OR               R0, R3, R1, R0   # 0x37b2
-        SETP_LT_U_NP     P0, R0, R8, R3   # 0x37b6
-        SETP_LT_U_NP     P1, R0, R8, R1   # 0x37ba
-        SETP_EQ_NPI      P2, R0, R0, 0   # 0x37be
-        MOV_P            R6, 2, R10, R0, R0   # 0x37c2
-        MOV_P            R6, 1, R10, R0, R0   # 0x37c6
-        MOV_P            R6, 0, R10, R0, R0   # 0x37ca
-        LD_LOCAL         R8, 40   # 0x37ce
-        LD_LOCAL         R7, 20   # 0x37d2
-        C_MOV            R2, R4   # 0x37d6
-        MOVI             R12, 0   # 0x37d8
-L37dc:  LD_LOCAL         R0, 156   # 0x37dc
-        C_FMUL           R0, R6   # 0x37e0
-        ST_LOCAL         R0, 156   # 0x37e2
-        LD_LOCAL         R0, 152   # 0x37e6
-        C_FMUL           R0, R6   # 0x37ea
-        ST_LOCAL         R0, 152   # 0x37ec
-        LD_LOCAL         R0, 148   # 0x37f0
-        C_FMUL           R0, R6   # 0x37f4
-        ST_LOCAL         R0, 148   # 0x37f6
-        MOVI             R9, 0   # 0x37fa
-        MOVI48           R13, 1266679808   # 0x37fe
-        MOVI48           R10, 8388608   # 0x3804
-        LD_LOCAL         R3, 124   # 0x380a
-        LD_LOCAL         R4, 128   # 0x380e
-        LD_LOCAL         R5, 132   # 0x3812
-        LD_LOCAL         R0, 88   # 0x3816
-        LD_LOCAL         R0, 92   # 0x381a
-        LD_LOCAL         R0, 80   # 0x381e
-        LD_LOCAL         R1, 44   # 0x3822
-        LD_LOCAL         R11, 72   # 0x3826
-L382a:  LD_LOCAL         R0, 76   # 0x382a
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x382e
-        BRA_PRED         0, L383a   # 0x3832
-        MOVI             R9, 0   # 0x3836
-L383a:  ST_LOCAL         R8, 16   # 0x383a
-        ST_LOCAL         R7, 40   # 0x383e
-        C_MOV            R7, R2   # 0x3842
-L3844:  LD_LOCAL         R0, 12   # 0x3844
-        LD_LOCAL         R8, 92   # 0x3848
-        LD_LOCAL         R2, 88   # 0x384c
-L3850:  LD_LOCAL         R6, 80   # 0x3850
-        ST_LOCAL         R6, 80   # 0x3854
-        ST_LOCAL         R8, 92   # 0x3858
-        ST_LOCAL         R2, 88   # 0x385c
-        C_FADD           R5, R11   # 0x3860
-        C_FADD           R4, R0   # 0x3862
-        C_FADD           R3, R1   # 0x3864
-        ORI              R0, R9, 4   # 0x3866
-        SETP_EQ_NPI      P0, R0, R0, 4   # 0x386a
-        BRA_PRED         4, L3884   # 0x386e
-        LD_LOCAL         R0, 116   # 0x3872
-        C_ADDI           R0, 1   # 0x3876
-        ST_LOCAL         R0, 116   # 0x3878
-        SETP_NE_NPI      P0, R0, R0, 8   # 0x387c
-        BRA_PRED         0, L0916   # 0x3880
-L3884:  MOVI             R0, 2   # 0x3884
-        LD_GLOBAL        R0, R0, 36   # 0x3888
-        MOVI             R1, 12   # 0x388c
-        LD_LOCAL         R2, 176   # 0x3890
-        MAD_ACC          R0, R2, R1   # 0x3894
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x3896
-        C_FADD           R5, R1   # 0x389a
-        ST_GLOBAL_SLOT   R5, 0, R0, 0, 0   # 0x389c
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 4   # 0x38a0
-        C_FADD           R4, R1   # 0x38a4
-        ST_GLOBAL_SLOT   R4, 0, R0, 0, 4   # 0x38a6
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 8   # 0x38aa
-        C_FADD           R3, R1   # 0x38ae
-        ST_GLOBAL_SLOT   R3, 0, R0, 0, 8   # 0x38b0
-        LD_LOCAL         R7, 172   # 0x38b4
-        LD_LOCAL         R0, 192   # 0x38b8
-        C_ADD            R7, R0   # 0x38bc
-        LD_LOCAL         R0, 184   # 0x38be
-        SETP_LT_NP       P0, R0, R7, R0   # 0x38c2
-        LD_LOCAL         R4, 188   # 0x38c6
-        MOVI             R8, 1   # 0x38ca
-        BRA_PRED         0, L00e4   # 0x38ce
-L38d2:  LD_LOCAL         R0, 220   # 0x38d2
-        SETP_LT_NPI      P0, R0, R0, 2   # 0x38d6
-        BRA_PRED         0, L716e   # 0x38da
-        LD_LOCAL         R2, 224   # 0x38de
-        SRAI             R0, R2, 5   # 0x38e2
-        ST_LOCAL         R0, 216   # 0x38e6
-        LD_LOCAL         R0, 196   # 0x38ea
-        C_SRAI           R0, 5   # 0x38ee
-        ST_LOCAL         R0, 196   # 0x38f0
-        LD_LOCAL         R1, 208   # 0x38f4
-        SRAI             R0, R1, 31   # 0x38f8
-        SHRI             R0, R0, 30   # 0x38fc
-        C_ADD            R0, R1   # 0x3900
-        CVT_F32_S32      R1, R1, R0, R0   # 0x3902
-        ST_LOCAL         R1, 168   # 0x3906
-        SRAI             R1, R4, 31   # 0x390a
-        SHRI             R1, R1, 29   # 0x390e
-        ADD              R3, R4, R1, R0   # 0x3912
-        CVT_F32_S32      R1, R4, R0, R0   # 0x3916
-        ST_LOCAL         R1, 172   # 0x391a
-        ANDI             R1, R2, 7   # 0x391e
-        ST_LOCAL         R1, 204   # 0x3922
-        SHRI             R1, R2, 3   # 0x3926
-        C_ANDI           R1, 3   # 0x392a
-        ST_LOCAL         R1, 208   # 0x392c
-        C_SRAI           R3, 3   # 0x3930
-        C_SRAI           R0, 2   # 0x3932
-        ST_LOCAL         R3, 200   # 0x3934
-        C_MUL_LO         R0, R3   # 0x3938
-        ST_LOCAL         R0, 184   # 0x393a
-        MOVI48           R13, 1266679808   # 0x393e
-        MOVI48           R11, 2147483647   # 0x3944
-        MOVI48           R14, 8388607   # 0x394a
-        MOVI48           R8, 1065353216   # 0x3950
-        MOVI48           R10, 864026624   # 0x3956
-        MOVI             R0, 1   # 0x395c
-        ST_LOCAL         R0, 212   # 0x3960
-        LD_LOCAL         R2, 84   # 0x3964
-L3968:  ST_LOCAL         R2, 84   # 0x3968
-        LD_LOCAL         R0, 216   # 0x396c
-        LD_LOCAL         R1, 184   # 0x3970
-        SETP_LE_NP       P0, R0, R1, R0   # 0x3974
-        MOVI             R0, 0   # 0x3978
-        ST_LOCAL         R0, 44   # 0x397c
-        BRA_PRED         0, L714a   # 0x3980
-        MOVI             R0, 6271   # 0x3984
-        LD_LOCAL         R1, 212   # 0x3988
-        C_MUL_LO         R0, R1   # 0x398c
-        C_ADDI           R0, 1   # 0x398e
-        ST_LOCAL         R0, 192   # 0x3990
-        LD_LOCAL         R7, 216   # 0x3994
-        MOVI             R0, 0   # 0x3998
-        ST_LOCAL         R0, 44   # 0x399c
-L39a0:  LD_LOCAL         R5, 200   # 0x39a0
-        SRAI             R0, R5, 31   # 0x39a4
-        XOR              R1, R5, R0, R0   # 0x39a8
-        SUB              R0, R1, R0, R0   # 0x39ac
-        SRAI             R1, R7, 31   # 0x39b0
-        XOR              R2, R7, R1, R0   # 0x39b4
-        C_SUB            R2, R1   # 0x39b8
-        RCP_U32          R1, R0, R0, R0   # 0x39ba
-        MUL_LO           R3, R1, R0, R0   # 0x39be
-        C_NEG            R3, R3   # 0x39c2
-        MUL_HI_U         R3, R1, R3, R0   # 0x39c4
-        C_ADD            R1, R3   # 0x39c8
-        MUL_HI_U         R1, R2, R1, R0   # 0x39ca
-        MUL_LO           R3, R1, R0, R0   # 0x39ce
-        C_SUB            R2, R3   # 0x39d2
-        SETP_LE_U_NP     P0, R0, R0, R2   # 0x39d4
-        ADDI             R3, R1, 1   # 0x39d8
-        MOV_P            R1, 0, R3, R0, R0   # 0x39dc
-        SUB              R3, R2, R0, R0   # 0x39e0
-        MOV_P            R2, 0, R3, R0, R0   # 0x39e4
-        SETP_LE_U_NP     P0, R0, R0, R2   # 0x39e8
-        ADDI             R0, R1, 1   # 0x39ec
-        MOV_P            R1, 0, R0, R0, R0   # 0x39f0
-        XOR              R0, R7, R5, R0   # 0x39f4
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x39f8
-        C_NEG            R0, R1   # 0x39fc
-        MOV_P            R1, 0, R0, R0, R0   # 0x39fe
-        LD_LOCAL         R2, 168   # 0x3a02
-        FABS_F0          R0, R2, R0, R0   # 0x3a06
-        C_FMUL           R0, R13   # 0x3a0a
-        AND              R3, R2, R11, R0   # 0x3a0c
-        ST_LOCAL         R3, 12   # 0x3a10
-        MOVI48           R2, 8388608   # 0x3a14
-        SETP_LT_U_NP     P0, R0, R3, R2   # 0x3a1a
-        ST_PRED_LOCAL    1, 228   # 0x3a1e
-        SEL              R0, 0, R0, R3, R0   # 0x3a22
-        ST_LOCAL         R0, 32   # 0x3a26
-        C_AND            R0, R14   # 0x3a2a
-        OR               R14, R0, R8, R0   # 0x3a2c
-        RCP_F32          R0, R14, R0, R0   # 0x3a30
-        FNEG_F0          R6, R14, R0, R0   # 0x3a34
-        MOVI48           R3, 1065353216   # 0x3a38
-        FFMA_F0          R2, R6, R0, R3   # 0x3a3e
-        FFMA_ACC_F0      R0, R0, R2   # 0x3a42
-        FFMA_F0          R2, R6, R0, R3   # 0x3a44
-        FFMA_ACC_F0      R0, R0, R2   # 0x3a48
-        SHLI             R2, R1, 2   # 0x3a4a
-        LD_LOCAL         R3, 208   # 0x3a4e
-        C_OR             R2, R3   # 0x3a52
-        C_MUL_LO         R1, R5   # 0x3a54
-        ST_LOCAL         R7, 176   # 0x3a56
-        SUB              R1, R7, R1, R0   # 0x3a5a
-        C_SHLI           R1, 3   # 0x3a5e
-        LD_LOCAL         R3, 204   # 0x3a60
-        C_OR             R3, R1   # 0x3a64
-        MADLO            R5, R2, R4, R3   # 0x3a66
-        MOVI             R1, 9781   # 0x3a6a
-        LD_LOCAL         R4, 192   # 0x3a6e
-        ST_LOCAL         R5, 180   # 0x3a72
-        MADLO            R1, R5, R1, R4   # 0x3a76
-        SHRI             R4, R1, 16   # 0x3a7a
-        C_XOR            R1, R4   # 0x3a7e
-        XORI             R1, R1, 61   # 0x3a80
-        MULI             R1, R1, 9   # 0x3a84
-        SHRI             R4, R1, 4   # 0x3a88
-        C_XOR            R1, R4   # 0x3a8c
-        MOVI48           R4, 668265261   # 0x3a8e
-        C_MUL_LO         R1, R4   # 0x3a94
-        SHRI             R4, R1, 15   # 0x3a96
-        C_XOR            R1, R4   # 0x3a9a
-        MOVI             R5, 1   # 0x3a9c
-        SETP_LT_U_NP     P0, R0, R5, R1   # 0x3aa0
-        SEL              R1, 0, R1, R5, R0   # 0x3aa4
-        SHLI             R4, R1, 13   # 0x3aa8
-        C_XOR            R1, R4   # 0x3aac
-        SHRI             R4, R1, 17   # 0x3aae
-        C_XOR            R1, R4   # 0x3ab2
-        SHLI             R4, R1, 5   # 0x3ab4
-        XOR              R9, R4, R1, R0   # 0x3ab8
-        SHLI             R1, R9, 13   # 0x3abc
-        C_XOR            R1, R9   # 0x3ac0
-        SHRI             R4, R1, 17   # 0x3ac2
-        C_XOR            R1, R4   # 0x3ac6
-        SHLI             R4, R1, 5   # 0x3ac8
-        C_XOR            R4, R1   # 0x3acc
-        CVT_F32_S32      R1, R2, R0, R0   # 0x3ace
-        ST_LOCAL         R4, 164   # 0x3ad2
-        SHRI             R2, R4, 8   # 0x3ad6
-        CVT_F32_U32      R7, R2, R0, R0   # 0x3ada
-        C_FMUL           R7, R10   # 0x3ade
-        C_FADD           R7, R1   # 0x3ae0
-        FABS_F0          R1, R7, R0, R0   # 0x3ae2
-        C_FMUL           R1, R13   # 0x3ae6
-        AND              R5, R7, R11, R0   # 0x3ae8
-        ST_LOCAL         R5, 20   # 0x3aec
-        MOVI48           R4, 8388608   # 0x3af0
-        SETP_LT_U_NP     P0, R0, R5, R4   # 0x3af6
-        ST_PRED_LOCAL    1, 240   # 0x3afa
-        SEL              R2, 0, R1, R5, R0   # 0x3afe
-        ST_LOCAL         R2, 48   # 0x3b02
-        MOVI48           R1, 8388607   # 0x3b06
-        C_AND            R1, R2   # 0x3b0c
-        OR               R12, R1, R8, R0   # 0x3b0e
-        FMUL             R1, R12, R0, R0   # 0x3b12
-        FFMA_F0          R2, R6, R1, R12   # 0x3b16
-        FFMA_F0          R5, R2, R0, R1   # 0x3b1a
-        LD_LOCAL         R1, 172   # 0x3b1e
-        FABS_F0          R0, R1, R0, R0   # 0x3b22
-        C_FMUL           R0, R13   # 0x3b26
-        C_AND            R1, R11   # 0x3b28
-        ST_LOCAL         R1, 16   # 0x3b2a
-        SETP_LT_U_NP     P0, R0, R1, R4   # 0x3b2e
-        ST_PRED_LOCAL    1, 232   # 0x3b32
-        SEL              R1, 0, R0, R1, R0   # 0x3b36
-        ST_LOCAL         R1, 36   # 0x3b3a
-        MOVI48           R0, 8388607   # 0x3b3e
-        C_AND            R0, R1   # 0x3b44
-        OR               R2, R0, R8, R0   # 0x3b46
-        RCP_F32          R0, R2, R0, R0   # 0x3b4a
-        FNEG_F0          R8, R2, R0, R0   # 0x3b4e
-        MOVI48           R1, 1065353216   # 0x3b52
-        FFMA_F0          R4, R8, R0, R1   # 0x3b58
-        FFMA_ACC_F0      R0, R0, R4   # 0x3b5c
-        FFMA_F0          R4, R8, R0, R1   # 0x3b5e
-        FFMA_ACC_F0      R0, R0, R4   # 0x3b62
-        C_SHRI           R9, 8   # 0x3b64
-        CVT_F32_U32      R4, R9, R0, R0   # 0x3b66
-        C_FMUL           R4, R10   # 0x3b6a
-        CVT_F32_S32      R1, R3, R0, R0   # 0x3b6c
-        C_FADD           R1, R4   # 0x3b70
-        ST_LOCAL         R1, 28   # 0x3b72
-        FABS_F0          R3, R1, R0, R0   # 0x3b76
-        C_FMUL           R3, R13   # 0x3b7a
-        C_AND            R1, R11   # 0x3b7c
-        ST_LOCAL         R1, 24   # 0x3b7e
-        MOVI48           R4, 8388608   # 0x3b82
-        SETP_LT_U_NP     P0, R0, R1, R4   # 0x3b88
-        ST_PRED_LOCAL    1, 236   # 0x3b8c
-        SEL              R3, 0, R3, R1, R0   # 0x3b90
-        ST_LOCAL         R3, 40   # 0x3b94
-        MOVI48           R1, 8388607   # 0x3b98
-        C_AND            R3, R1   # 0x3b9e
-        MOVI48           R1, 1065353216   # 0x3ba0
-        OR               R10, R3, R1, R0   # 0x3ba6
-        FMUL             R3, R10, R0, R0   # 0x3baa
-        FFMA_F0          R4, R8, R3, R10   # 0x3bae
-        FFMA_F0          R0, R4, R0, R3   # 0x3bb2
-        ADDI             R3, R5, -1   # 0x3bb6
-        FSUB             R1, R5, R3, R0   # 0x3bba
-        MOVI48           R9, 1056964608   # 0x3bbe
-        C_FMUL           R1, R9   # 0x3bc4
-        FFMA_F0          R4, R6, R5, R12   # 0x3bc6
-        FFMA_F0          R1, R14, R1, R4   # 0x3bca
-        ANDI             R14, R5, 1   # 0x3bce
-        SETP_NE_NPI      P1, R0, R14, 0   # 0x3bd2
-        SEL              R14, 1, R3, R5, R0   # 0x3bd6
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x3bda
-        SEL              R13, 0, R14, R5, R0   # 0x3bde
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x3be2
-        MOV_P            R13, 0, R3, R0, R0   # 0x3be6
-        ADDI             R1, R0, -1   # 0x3bea
-        FSUB             R14, R0, R1, R0   # 0x3bee
-        C_FMUL           R14, R9   # 0x3bf2
-        FFMA_F0          R3, R8, R0, R10   # 0x3bf4
-        FFMA_F0          R2, R2, R14, R3   # 0x3bf8
-        ANDI             R14, R0, 1   # 0x3bfc
-        SETP_NE_NPI      P0, R0, R14, 0   # 0x3c00
-        SEL              R14, 0, R1, R0, R0   # 0x3c04
-        SETP_EQ_F_NPI    P2, R0, R2, 0   # 0x3c08
-        SEL              R11, 2, R14, R0, R0   # 0x3c0c
-        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x3c10
-        MOV_P            R11, 2, R1, R0, R0   # 0x3c14
-        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x3c18
-        SEL              R2, 2, R13, R5, R0   # 0x3c1c
-        ADDI             R1, R5, 1   # 0x3c20
-        FSUB             R5, R1, R5, R0   # 0x3c24
-        SEL              R13, 1, R1, R2, R0   # 0x3c28
-        C_FMUL           R5, R9   # 0x3c2c
-        FFMA_F0          R5, R6, R5, R4   # 0x3c2e
-        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x3c32
-        SEL              R13, 1, R13, R2, R0   # 0x3c36
-        MOVI             R14, 0   # 0x3c3a
-        SETP_LT_F_NP     P1, R0, R14, R5   # 0x3c3e
-        MOV_P            R13, 1, R1, R0, R0   # 0x3c42
-        SETP_LT_F_NPI    P1, R0, R3, 0   # 0x3c46
-        SEL              R14, 1, R11, R0, R0   # 0x3c4a
-        ADDI             R1, R0, 1   # 0x3c4e
-        FSUB             R0, R1, R0, R0   # 0x3c52
-        SEL              R5, 0, R1, R14, R0   # 0x3c56
-        C_FMUL           R0, R9   # 0x3c5a
-        FFMA_F0          R0, R8, R0, R3   # 0x3c5c
-        SETP_EQ_F_NPI    P0, R0, R0, 0   # 0x3c60
-        SEL              R5, 0, R5, R14, R0   # 0x3c64
-        MOVI             R11, 0   # 0x3c68
-        SETP_LT_F_NP     P0, R0, R11, R0   # 0x3c6c
-        MOV_P            R5, 0, R1, R0, R0   # 0x3c70
-        SETP_LT_F_NP     P0, R0, R11, R4   # 0x3c74
-        MOV_P            R2, 0, R13, R0, R0   # 0x3c78
-        MOVI48           R13, 1266679808   # 0x3c7c
-        SETP_LT_F_NP     P0, R0, R11, R3   # 0x3c82
-        MOV_P            R14, 0, R5, R0, R0   # 0x3c86
-        LD_LOCAL         R0, 32   # 0x3c8a
-        SHRI             R0, R0, 23   # 0x3c8e
-        MOVI             R5, 24   # 0x3c92
-        LD_PRED_LOCAL    1, 228   # 0x3c96
-        SEL              R1, 0, R5, R11, R0   # 0x3c9a
-        SUB              R0, R1, R0, R0   # 0x3c9e
-        LD_LOCAL         R1, 48   # 0x3ca2
-        SHRI             R1, R1, 23   # 0x3ca6
-        LD_PRED_LOCAL    1, 240   # 0x3caa
-        SEL              R3, 0, R5, R11, R0   # 0x3cae
-        MOVI             R9, 0   # 0x3cb2
-        C_SUB            R1, R3   # 0x3cb6
-        C_ADD            R0, R1   # 0x3cb8
-        SHRI             R1, R2, 23   # 0x3cba
-        C_ADD            R0, R1   # 0x3cbe
-        FFMA_F0          R1, R6, R2, R12   # 0x3cc0
-        MOVI             R6, 1   # 0x3cc4
-        SUB              R3, R6, R0, R0   # 0x3cc8
-        SETP_LT_NP       P0, R0, R5, R3   # 0x3ccc
-        ST_PRED_LOCAL    1, 228   # 0x3cd0
-        MOV_P            R3, 0, R5, R0, R0   # 0x3cd4
-        ADDI             R4, R3, -1   # 0x3cd8
-        SHL              R4, R6, R4, R0   # 0x3cdc
-        SHL              R5, R6, R3, R0   # 0x3ce0
-        ADDI             R5, R5, -1   # 0x3ce4
-        MOVI48           R6, 8388607   # 0x3ce8
-        C_AND            R2, R6   # 0x3cee
-        MOVI48           R6, 8388608   # 0x3cf0
-        C_OR             R6, R2   # 0x3cf6
-        C_AND            R5, R6   # 0x3cf8
-        SETP_LT_U_NP     P0, R0, R4, R5   # 0x3cfa
-        ST_PRED_LOCAL    1, 240   # 0x3cfe
-        MOVI48           R11, 2147483647   # 0x3d02
-        SETP_EQ_NP       P2, R0, R5, R4   # 0x3d08
-        C_SHR            R6, R3   # 0x3d0c
-        ANDI             R3, R6, 1   # 0x3d0e
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x3d12
-        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x3d16
-        PAND             P0, 1, 0   # 0x3d1a
-        SETP_LT_F_NP     P1, R0, R9, R1   # 0x3d1c
-        POR              P0, 1, 0   # 0x3d20
-        PAND             P0, 2, 0   # 0x3d22
-        ADDI             R12, R0, -127   # 0x3d24
-        SHLI             R0, R12, 23   # 0x3d28
-        C_OR             R0, R2   # 0x3d2c
-        LD_PRED_LOCAL    2, 236   # 0x3d2e
-        POR              P0, 1, 0   # 0x3d32
-        ADDI_P           R6, 0, R6, 1   # 0x3d34
-        LD_PRED_LOCAL    1, 228   # 0x3d38
-        MOV_P            R6, 0, R9, R0, R0   # 0x3d3c
-        MOVI48           R1, 1065353216   # 0x3d40
-        C_ADD            R0, R1   # 0x3d46
-        MOVI48           R1, 4294967169   # 0x3d48
-        SETP_LT_NP       P0, R0, R1, R12   # 0x3d4e
-        MOV_P            R6, 0, R0, R0, R0   # 0x3d52
-        LD_LOCAL         R0, 36   # 0x3d56
-        SHRI             R0, R0, 23   # 0x3d5a
-        MOVI             R4, 24   # 0x3d5e
-        LD_PRED_LOCAL    1, 232   # 0x3d62
-        SEL              R1, 0, R4, R9, R0   # 0x3d66
-        SUB              R0, R1, R0, R0   # 0x3d6a
-        LD_LOCAL         R1, 40   # 0x3d6e
-        SHRI             R1, R1, 23   # 0x3d72
-        LD_PRED_LOCAL    1, 236   # 0x3d76
-        SEL              R2, 0, R4, R9, R0   # 0x3d7a
-        C_SUB            R1, R2   # 0x3d7e
-        C_ADD            R0, R1   # 0x3d80
-        SHRI             R1, R14, 23   # 0x3d82
-        C_ADD            R1, R0   # 0x3d86
-        FFMA_F0          R2, R8, R14, R10   # 0x3d88
-        MOVI             R5, 1   # 0x3d8c
-        SUB              R0, R5, R1, R0   # 0x3d90
-        SETP_LT_NP       P0, R0, R4, R0   # 0x3d94
-        ST_PRED_LOCAL    1, 228   # 0x3d98
-        MOV_P            R0, 0, R4, R0, R0   # 0x3d9c
-        ADDI             R3, R0, -1   # 0x3da0
-        SHL              R3, R5, R3, R0   # 0x3da4
-        SHL              R4, R5, R0, R0   # 0x3da8
-        ADDI             R4, R4, -1   # 0x3dac
-        MOVI48           R5, 8388607   # 0x3db0
-        C_AND            R5, R14   # 0x3db6
-        MOVI48           R14, 8388607   # 0x3db8
-        MOVI48           R8, 8388608   # 0x3dbe
-        C_OR             R8, R5   # 0x3dc4
-        C_AND            R4, R8   # 0x3dc6
-        SETP_LT_U_NP     P0, R0, R3, R4   # 0x3dc8
-        ST_PRED_LOCAL    1, 232   # 0x3dcc
-        SETP_EQ_NP       P2, R0, R4, R3   # 0x3dd0
-        SHR              R0, R8, R0, R0   # 0x3dd4
-        ANDI             R3, R0, 1   # 0x3dd8
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x3ddc
-        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x3de0
-        PAND             P0, 1, 0   # 0x3de4
-        SETP_LT_F_NP     P1, R0, R9, R2   # 0x3de6
-        POR              P0, 1, 0   # 0x3dea
-        PAND             P0, 2, 0   # 0x3dec
-        ADDI             R1, R1, -127   # 0x3dee
-        SHLI             R2, R1, 23   # 0x3df2
-        C_OR             R2, R5   # 0x3df6
-        LD_PRED_LOCAL    2, 228   # 0x3df8
-        POR              P0, 1, 0   # 0x3dfc
-        ADDI_P           R0, 0, R0, 1   # 0x3dfe
-        LD_PRED_LOCAL    1, 228   # 0x3e02
-        MOV_P            R0, 0, R9, R0, R0   # 0x3e06
-        MOVI48           R3, 1065353216   # 0x3e0a
-        C_ADD            R2, R3   # 0x3e10
-        MOVI48           R3, 4294967169   # 0x3e12
-        SETP_LT_NP       P0, R0, R3, R1   # 0x3e18
-        MOV_P            R0, 0, R2, R0, R0   # 0x3e1c
-        LD_LOCAL         R2, 168   # 0x3e20
-        C_XOR            R2, R7   # 0x3e24
-        MOVI             R3, 127   # 0x3e26
-        SETP_LT_NP       P0, R0, R3, R12   # 0x3e2a
-        MOVI             R7, 127   # 0x3e2e
-        MOVI48           R12, 2139095040   # 0x3e32
-        MOV_P            R6, 0, R12, R0, R0   # 0x3e38
-        LD_LOCAL         R5, 12   # 0x3e3c
-        SETP_EQ_NP       P0, R0, R5, R12   # 0x3e40
-        MOV_P            R6, 0, R9, R0, R0   # 0x3e44
-        LD_LOCAL         R4, 20   # 0x3e48
-        SETP_EQ_NPI      P1, R0, R4, 0   # 0x3e4c
-        MOV_P            R6, 1, R9, R0, R0   # 0x3e50
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x3e54
-        MOV_P            R6, 1, R12, R0, R0   # 0x3e58
-        MOVI48           R3, 2147483648   # 0x3e5c
-        C_AND            R2, R3   # 0x3e62
-        MOVI48           R8, 2147483648   # 0x3e64
-        SETP_EQ_NP       P1, R0, R4, R12   # 0x3e6a
-        C_MOV            R3, R4   # 0x3e6e
-        MOV_P            R6, 1, R12, R0, R0   # 0x3e70
-        OR               R4, R6, R2, R0   # 0x3e74
-        SEL              R2, 0, R11, R4, R0   # 0x3e78
-        MOV_P            R4, 1, R2, R0, R0   # 0x3e7c
-        LD_LOCAL         R2, 172   # 0x3e80
-        LD_LOCAL         R6, 28   # 0x3e84
-        C_XOR            R2, R6   # 0x3e88
-        SETP_LT_NP       P0, R0, R7, R1   # 0x3e8a
-        MOV_P            R0, 0, R12, R0, R0   # 0x3e8e
-        LD_LOCAL         R6, 16   # 0x3e92
-        SETP_EQ_NP       P0, R0, R6, R12   # 0x3e96
-        MOV_P            R0, 0, R9, R0, R0   # 0x3e9a
-        LD_LOCAL         R7, 24   # 0x3e9e
-        SETP_EQ_NPI      P1, R0, R7, 0   # 0x3ea2
-        MOV_P            R0, 1, R9, R0, R0   # 0x3ea6
-        SETP_EQ_NPI      P1, R0, R6, 0   # 0x3eaa
-        MOV_P            R0, 1, R12, R0, R0   # 0x3eae
-        AND              R1, R2, R8, R0   # 0x3eb2
-        SETP_EQ_NP       P1, R0, R7, R12   # 0x3eb6
-        MOV_P            R0, 1, R12, R0, R0   # 0x3eba
-        OR               R10, R0, R1, R0   # 0x3ebe
-        SEL              R0, 0, R11, R10, R0   # 0x3ec2
-        MOV_P            R10, 1, R0, R0, R0   # 0x3ec6
-        OR               R0, R3, R5, R0   # 0x3eca
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x3ece
-        MOV_P            R4, 0, R11, R0, R0   # 0x3ed2
-        OR               R0, R7, R6, R0   # 0x3ed6
-        SETP_EQ_NPI      P0, R0, R0, 0   # 0x3eda
-        MOV_P            R10, 0, R11, R0, R0   # 0x3ede
-        SETP_LT_U_NP     P0, R0, R12, R5   # 0x3ee2
-        MOV_P            R4, 0, R11, R0, R0   # 0x3ee6
-        SETP_LT_U_NP     P0, R0, R12, R6   # 0x3eea
-        MOV_P            R10, 0, R11, R0, R0   # 0x3eee
-        SETP_LT_U_NP     P0, R0, R12, R3   # 0x3ef2
-        MOV_P            R4, 0, R11, R0, R0   # 0x3ef6
-        SETP_LT_U_NP     P0, R0, R12, R7   # 0x3efa
-        MOV_P            R10, 0, R11, R0, R0   # 0x3efe
-        C_FADD           R10, R10   # 0x3f02
-        MOVI48           R0, 3212836864   # 0x3f04
-        C_FADD           R10, R0   # 0x3f0a
-        C_FADD           R4, R4   # 0x3f0c
-        MOVI48           R2, 1065353216   # 0x3f0e
-        FSUB             R1, R2, R4, R0   # 0x3f14
-        MOVI48           R0, 1056964608   # 0x3f18
-        C_FMUL           R1, R0   # 0x3f1e
-        ST_LOCAL         R1, 16   # 0x3f20
-        C_FMUL           R10, R0   # 0x3f24
-        MOVI48           R6, 1056964608   # 0x3f26
-        FMUL             R0, R10, R10, R0   # 0x3f2c
-        FFMA_F0          R1, R1, R1, R0   # 0x3f30
-        C_FADD           R1, R2   # 0x3f34
-        FMUL             R0, R1, R13, R0   # 0x3f36
-        MOVI48           R7, 8388608   # 0x3f3a
-        SETP_LT_U_NP     P0, R0, R1, R7   # 0x3f40
-        SEL              R0, 0, R0, R1, R0   # 0x3f44
-        MOVI             R2, 24   # 0x3f48
-        SEL              R2, 0, R2, R9, R0   # 0x3f4c
-        SHRI             R3, R0, 23   # 0x3f50
-        SUB              R2, R3, R2, R0   # 0x3f54
-        C_AND            R0, R14   # 0x3f58
-        ADDI             R2, R2, -127   # 0x3f5a
-        ANDI             R3, R2, 1   # 0x3f5e
-        SHLI             R3, R3, 23   # 0x3f62
-        C_OR             R0, R3   # 0x3f66
-        MOVI48           R3, 1065353216   # 0x3f68
-        C_ADD            R0, R3   # 0x3f6e
-        RSQRT_F32        R3, R0, R0, R0   # 0x3f70
-        FMUL             R4, R0, R3, R0   # 0x3f74
-        C_FMUL           R3, R6   # 0x3f78
-        FNEG_F0          R5, R4, R0, R0   # 0x3f7a
-        FFMA_F0          R5, R5, R3, R6   # 0x3f7e
-        MOVI48           R9, 1056964608   # 0x3f82
-        FFMA_ACC_F0      R4, R4, R5   # 0x3f88
-        FNEG_F0          R6, R4, R0, R0   # 0x3f8a
-        FFMA_ACC_F0      R0, R6, R4   # 0x3f8e
-        FFMA_ACC_F0      R3, R3, R5   # 0x3f90
-        FFMA_F0          R0, R0, R3, R4   # 0x3f92
-        ANDI             R2, R2, 1022   # 0x3f96
-        SHLI             R2, R2, 22   # 0x3f9a
-        C_ADD            R0, R2   # 0x3f9e
-        SETP_EQ_NP       P0, R0, R1, R12   # 0x3fa0
-        MOV_P            R0, 0, R1, R0, R0   # 0x3fa4
-        AND              R2, R1, R11, R0   # 0x3fa8
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x3fac
-        MOV_P            R0, 0, R1, R0, R0   # 0x3fb0
-        SETP_LT_NPI      P0, R0, R1, 0   # 0x3fb4
-        SEL              R1, 0, R11, R0, R0   # 0x3fb8
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x3fbc
-        MOV_P            R0, 0, R1, R0, R0   # 0x3fc0
-        SETP_LT_U_NP     P0, R0, R12, R2   # 0x3fc4
-        MOV_P            R0, 0, R11, R0, R0   # 0x3fc8
-        AND              R1, R0, R11, R0   # 0x3fcc
-        FMUL             R2, R1, R13, R0   # 0x3fd0
-        SETP_LT_U_NP     P0, R0, R1, R7   # 0x3fd4
-        SEL              R3, 0, R2, R1, R0   # 0x3fd8
-        AND              R2, R3, R14, R0   # 0x3fdc
-        MOVI48           R4, 1065353216   # 0x3fe0
-        C_OR             R4, R2   # 0x3fe6
-        RCP_F32          R5, R4, R0, R0   # 0x3fe8
-        FNEG_F0          R2, R4, R0, R0   # 0x3fec
-        MOVI48           R8, 1065353216   # 0x3ff0
-        FFMA_F0          R6, R2, R5, R8   # 0x3ff6
-        FFMA_ACC_F0      R5, R5, R6   # 0x3ffa
-        FFMA_F0          R6, R2, R5, R8   # 0x3ffc
-        FFMA_ACC_F0      R5, R5, R6   # 0x4000
-        FFMA_F0          R6, R2, R5, R8   # 0x4002
-        FFMA_ACC_F0      R5, R6, R5   # 0x4006
-        ADDI             R6, R5, -1   # 0x4008
-        FSUB             R7, R5, R6, R0   # 0x400c
-        C_FMUL           R7, R9   # 0x4010
-        FFMA_ACC_F0      R8, R2, R5   # 0x4012
-        FFMA_F0          R4, R4, R7, R8   # 0x4014
-        ANDI             R7, R5, 1   # 0x4018
-        SETP_NE_NPI      P1, R0, R7, 0   # 0x401c
-        SEL              R7, 1, R6, R5, R0   # 0x4020
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x4024
-        SEL              R7, 2, R7, R5, R0   # 0x4028
-        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x402c
-        MOV_P            R7, 2, R6, R0, R0   # 0x4030
-        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x4034
-        SEL              R4, 2, R7, R5, R0   # 0x4038
-        ADDI             R6, R5, 1   # 0x403c
-        FSUB             R5, R6, R5, R0   # 0x4040
-        MOVI48           R7, 1056964608   # 0x4044
-        C_FMUL           R5, R7   # 0x404a
-        SEL              R7, 1, R6, R4, R0   # 0x404c
-        FFMA_F0          R5, R2, R5, R8   # 0x4050
-        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x4054
-        SEL              R7, 1, R7, R4, R0   # 0x4058
-        MOVI             R9, 0   # 0x405c
-        SETP_LT_F_NP     P1, R0, R9, R5   # 0x4060
-        MOV_P            R7, 1, R6, R0, R0   # 0x4064
-        SETP_LT_F_NP     P1, R0, R9, R8   # 0x4068
-        MOV_P            R4, 1, R7, R0, R0   # 0x406c
-        SHRI             R3, R3, 23   # 0x4070
-        MOVI             R6, 24   # 0x4074
-        SEL              R5, 0, R6, R9, R0   # 0x4078
-        SUB              R3, R5, R3, R0   # 0x407c
-        SHRI             R5, R4, 23   # 0x4080
-        C_ADD            R5, R3   # 0x4084
-        MOVI48           R3, 4294967170   # 0x4086
-        C_SUB            R3, R5   # 0x408c
-        SETP_LT_NP       P0, R0, R6, R3   # 0x408e
-        ST_PRED_LOCAL    1, 228   # 0x4092
-        MOVI             R6, 24   # 0x4096
-        MOV_P            R3, 0, R6, R0, R0   # 0x409a
-        ADDI             R6, R3, -1   # 0x409e
-        MOVI             R7, 1   # 0x40a2
-        SHL              R6, R7, R6, R0   # 0x40a6
-        C_SHL            R7, R3   # 0x40aa
-        AND              R8, R4, R14, R0   # 0x40ac
-        MOVI48           R9, 8388608   # 0x40b0
-        C_OR             R9, R8   # 0x40b6
-        SHR              R3, R9, R3, R0   # 0x40b8
-        ADDI             R7, R7, -1   # 0x40bc
-        C_AND            R7, R9   # 0x40c0
-        SETP_LT_U_NP     P0, R0, R6, R7   # 0x40c2
-        ST_PRED_LOCAL    1, 232   # 0x40c6
-        SETP_EQ_NP       P2, R0, R7, R6   # 0x40ca
-        SHLI             R6, R5, 23   # 0x40ce
-        C_OR             R6, R8   # 0x40d2
-        MOVI48           R8, 1065353216   # 0x40d4
-        MOVI48           R7, 1065353216   # 0x40da
-        ST_LOCAL         R7, 152   # 0x40e0
-        FFMA_F0          R2, R2, R4, R7   # 0x40e4
-        ANDI             R4, R3, 1   # 0x40e8
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x40ec
-        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x40f0
-        PAND             P0, 1, 0   # 0x40f4
-        MOVI             R4, 0   # 0x40f6
-        SETP_LT_F_NP     P1, R0, R4, R2   # 0x40fa
-        POR              P0, 1, 0   # 0x40fe
-        PAND             P0, 2, 0   # 0x4100
-        ADD              R2, R6, R8, R0   # 0x4102
-        LD_PRED_LOCAL    2, 228   # 0x4106
-        POR              P0, 1, 0   # 0x410a
-        ADDI_P           R3, 0, R3, 1   # 0x410c
-        LD_PRED_LOCAL    1, 228   # 0x4110
-        MOV_P            R3, 0, R4, R0, R0   # 0x4114
-        MOVI             R6, 0   # 0x4118
-        MOVI48           R4, 4294967169   # 0x411c
-        SETP_LT_NP       P0, R0, R4, R5   # 0x4122
-        MOV_P            R3, 0, R2, R0, R0   # 0x4126
-        MOVI             R2, 127   # 0x412a
-        SETP_LT_NP       P0, R0, R2, R5   # 0x412e
-        MOV_P            R3, 0, R12, R0, R0   # 0x4132
-        SETP_EQ_NP       P0, R0, R1, R12   # 0x4136
-        MOV_P            R3, 0, R6, R0, R0   # 0x413a
-        SETP_EQ_NPI      P0, R0, R1, 0   # 0x413e
-        MOV_P            R3, 0, R12, R0, R0   # 0x4142
-        SETP_LT_U_NP     P0, R0, R12, R1   # 0x4146
-        MOVI48           R1, 2147483648   # 0x414a
-        C_AND            R0, R1   # 0x4150
-        C_OR             R0, R3   # 0x4152
-        MOV_P            R0, 0, R11, R0, R0   # 0x4154
-        MOVI48           R1, 1080452710   # 0x4158
-        ST_LOCAL         R1, 28   # 0x415e
-        C_MOV            R1, R10   # 0x4162
-        LD_LOCAL         R2, 16   # 0x4164
-        C_FMUL           R2, R0   # 0x4168
-        ST_LOCAL         R2, 16   # 0x416a
-        C_FMUL           R1, R0   # 0x416e
-        FNEG_F0          R0, R0, R0, R0   # 0x4170
-        ST_LOCAL         R0, 20   # 0x4174
-        MOVI             R3, 0   # 0x4178
-        MOVI             R4, 0   # 0x417c
-        MOVI             R5, 0   # 0x4180
-        MOVI             R0, 0   # 0x4184
-        ST_LOCAL         R0, 32   # 0x4188
-        ST_LOCAL         R0, 36   # 0x418c
-        MOVI48           R0, 1065353216   # 0x4190
-        ST_LOCAL         R0, 156   # 0x4196
-        ST_LOCAL         R0, 160   # 0x419a
-        MOVI             R0, 0   # 0x419e
-        ST_LOCAL         R0, 116   # 0x41a2
-L41a6:  ST_LOCAL         R1, 24   # 0x41a6
-        ST_LOCAL         R5, 132   # 0x41aa
-        ST_LOCAL         R4, 128   # 0x41ae
-        ST_LOCAL         R3, 124   # 0x41b2
-        LD_LOCAL         R0, 20   # 0x41b6
-        ST_LOCAL         R0, 20   # 0x41ba
-        FABS_F0          R2, R0, R0, R0   # 0x41be
-        C_FMUL           R2, R13   # 0x41c2
-        AND              R3, R0, R11, R0   # 0x41c4
-        ST_LOCAL         R3, 104   # 0x41c8
-        MOVI48           R0, 8388608   # 0x41cc
-        SETP_LT_U_NP     P0, R0, R3, R0   # 0x41d2
-        ST_PRED_LOCAL    1, 232   # 0x41d6
-        ST_LOCAL         R2, 136   # 0x41da
-        SEL              R0, 0, R2, R3, R0   # 0x41de
-        ST_LOCAL         R0, 40   # 0x41e2
-        C_AND            R0, R14   # 0x41e6
-        C_OR             R0, R8   # 0x41e8
-        RCP_F32          R2, R0, R0, R0   # 0x41ea
-        FNEG_F0          R5, R0, R0, R0   # 0x41ee
-        FFMA_F0          R3, R5, R2, R8   # 0x41f2
-        FFMA_ACC_F0      R2, R2, R3   # 0x41f6
-        FFMA_F0          R3, R5, R2, R8   # 0x41f8
-        FFMA_ACC_F0      R2, R2, R3   # 0x41fc
-        FFMA_F0          R3, R5, R2, R8   # 0x41fe
-        FFMA_ACC_F0      R2, R3, R2   # 0x4202
-        ADDI             R3, R2, -1   # 0x4204
-        FSUB             R4, R2, R3, R0   # 0x4208
-        MOVI48           R6, 1056964608   # 0x420c
-        C_FMUL           R4, R6   # 0x4212
-        MOVI48           R9, 1056964608   # 0x4214
-        FFMA_F0          R7, R5, R2, R8   # 0x421a
-        FFMA_F0          R0, R0, R4, R7   # 0x421e
-        ANDI             R4, R2, 1   # 0x4222
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x4226
-        SEL              R4, 0, R3, R2, R0   # 0x422a
-        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x422e
-        SEL              R4, 1, R4, R2, R0   # 0x4232
-        SETP_LT_F_NPI    P1, R0, R0, 0   # 0x4236
-        MOV_P            R4, 1, R3, R0, R0   # 0x423a
-        SETP_LT_F_NPI    P1, R0, R7, 0   # 0x423e
-        SEL              R6, 1, R4, R2, R0   # 0x4242
-        ADDI             R0, R2, 1   # 0x4246
-        FSUB             R2, R0, R2, R0   # 0x424a
-        SEL              R3, 0, R0, R6, R0   # 0x424e
-        C_FMUL           R2, R9   # 0x4252
-        FFMA_F0          R2, R5, R2, R7   # 0x4254
-        SETP_EQ_F_NPI    P0, R0, R2, 0   # 0x4258
-        SEL              R9, 0, R3, R6, R0   # 0x425c
-        MOVI             R3, 0   # 0x4260
-        SETP_LT_F_NP     P0, R0, R3, R2   # 0x4264
-        MOV_P            R9, 0, R0, R0, R0   # 0x4268
-        FABS_F0          R2, R1, R0, R0   # 0x426c
-        C_FMUL           R2, R13   # 0x4270
-        C_AND            R1, R11   # 0x4272
-        ST_LOCAL         R1, 108   # 0x4274
-        MOVI48           R0, 8388608   # 0x4278
-        SETP_LT_U_NP     P0, R0, R1, R0   # 0x427e
-        ST_PRED_LOCAL    1, 228   # 0x4282
-        ST_LOCAL         R2, 144   # 0x4286
-        SEL              R0, 0, R2, R1, R0   # 0x428a
-        ST_LOCAL         R0, 12   # 0x428e
-        C_AND            R0, R14   # 0x4292
-        OR               R2, R0, R8, R0   # 0x4294
-        RCP_F32          R3, R2, R0, R0   # 0x4298
-        FNEG_F0          R4, R2, R0, R0   # 0x429c
-        MOVI48           R0, 1065353216   # 0x42a0
-        FFMA_F0          R8, R4, R3, R0   # 0x42a6
-        FFMA_ACC_F0      R3, R3, R8   # 0x42aa
-        FFMA_F0          R8, R4, R3, R0   # 0x42ac
-        FFMA_ACC_F0      R3, R3, R8   # 0x42b0
-        FFMA_F0          R8, R4, R3, R0   # 0x42b2
-        FFMA_ACC_F0      R3, R8, R3   # 0x42b6
-        ADDI             R10, R3, -1   # 0x42b8
-        MOVI48           R0, 2147483647   # 0x42bc
-        FSUB             R11, R3, R10, R0   # 0x42c2
-        MOVI48           R1, 1056964608   # 0x42c6
-        C_FMUL           R11, R1   # 0x42cc
-        MOVI48           R1, 1065353216   # 0x42ce
-        FFMA_F0          R8, R4, R3, R1   # 0x42d4
-        ST_LOCAL         R4, 48   # 0x42d8
-        FFMA_F0          R2, R2, R11, R8   # 0x42dc
-        ANDI             R11, R3, 1   # 0x42e0
-        SETP_NE_NPI      P1, R0, R11, 0   # 0x42e4
-        SEL              R11, 1, R10, R3, R0   # 0x42e8
-        SETP_EQ_F_NPI    P0, R0, R2, 0   # 0x42ec
-        SEL              R12, 0, R11, R3, R0   # 0x42f0
-        SETP_LT_F_NPI    P0, R0, R2, 0   # 0x42f4
-        MOV_P            R12, 0, R10, R0, R0   # 0x42f8
-        LD_LOCAL         R2, 16   # 0x42fc
-        ST_LOCAL         R2, 16   # 0x4300
-        FABS_F0          R1, R2, R0, R0   # 0x4304
-        C_FMUL           R1, R13   # 0x4308
-        C_AND            R0, R2   # 0x430a
-        ST_LOCAL         R0, 92   # 0x430c
-        MOVI48           R2, 8388608   # 0x4310
-        SETP_LT_U_NP     P0, R0, R0, R2   # 0x4316
-        ST_PRED_LOCAL    1, 236   # 0x431a
-        ST_LOCAL         R1, 140   # 0x431e
-        SEL              R0, 0, R1, R0, R0   # 0x4322
-        ST_LOCAL         R0, 52   # 0x4326
-        AND              R10, R0, R14, R0   # 0x432a
-        MOVI48           R0, 1065353216   # 0x432e
-        OR               R14, R10, R0, R0   # 0x4334
-        RCP_F32          R11, R14, R0, R0   # 0x4338
-        FNEG_F0          R10, R14, R0, R0   # 0x433c
-        FFMA_F0          R13, R10, R11, R0   # 0x4340
-        FFMA_ACC_F0      R11, R11, R13   # 0x4344
-        FFMA_F0          R13, R10, R11, R0   # 0x4346
-        FFMA_ACC_F0      R11, R11, R13   # 0x434a
-        FFMA_F0          R13, R10, R11, R0   # 0x434c
-        FFMA_F0          R13, R13, R11, R11   # 0x4350
-        ADDI             R1, R13, -1   # 0x4354
-        FSUB             R0, R13, R1, R0   # 0x4358
-        MOVI48           R2, 1056964608   # 0x435c
-        C_FMUL           R0, R2   # 0x4362
-        MOVI48           R2, 1065353216   # 0x4364
-        FFMA_F0          R11, R10, R13, R2   # 0x436a
-        FFMA_F0          R0, R14, R0, R11   # 0x436e
-        ANDI             R14, R13, 1   # 0x4372
-        SETP_NE_NPI      P0, R0, R14, 0   # 0x4376
-        SEL              R14, 0, R1, R13, R0   # 0x437a
-        SETP_EQ_F_NPI    P2, R0, R0, 0   # 0x437e
-        SEL              R2, 2, R14, R13, R0   # 0x4382
-        MOVI48           R14, 8388607   # 0x4386
-        SETP_LT_F_NPI    P2, R0, R0, 0   # 0x438c
-        MOV_P            R2, 2, R1, R0, R0   # 0x4390
-        MOVI             R0, 0   # 0x4394
-        SETP_LT_F_NP     P2, R0, R0, R7   # 0x4398
-        MOV_P            R6, 2, R9, R0, R0   # 0x439c
-        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x43a0
-        SEL              R7, 2, R12, R3, R0   # 0x43a4
-        ADDI             R0, R3, 1   # 0x43a8
-        FSUB             R1, R0, R3, R0   # 0x43ac
-        SEL              R3, 1, R0, R7, R0   # 0x43b0
-        MOVI48           R9, 1056964608   # 0x43b4
-        C_FMUL           R1, R9   # 0x43ba
-        MOVI48           R12, 1056964608   # 0x43bc
-        FFMA_F0          R1, R4, R1, R8   # 0x43c2
-        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x43c6
-        SEL              R3, 1, R3, R7, R0   # 0x43ca
-        MOVI             R4, 0   # 0x43ce
-        SETP_LT_F_NP     P1, R0, R4, R1   # 0x43d2
-        MOV_P            R3, 1, R0, R0, R0   # 0x43d6
-        SETP_LT_F_NPI    P1, R0, R11, 0   # 0x43da
-        SEL              R9, 1, R2, R13, R0   # 0x43de
-        ADDI             R0, R13, 1   # 0x43e2
-        FSUB             R1, R0, R13, R0   # 0x43e6
-        MOVI48           R13, 1266679808   # 0x43ea
-        C_FMUL           R1, R12   # 0x43f0
-        SEL              R2, 0, R0, R9, R0   # 0x43f2
-        FFMA_F0          R1, R10, R1, R11   # 0x43f6
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x43fa
-        SEL              R2, 0, R2, R9, R0   # 0x43fe
-        SETP_LT_F_NP     P0, R0, R4, R1   # 0x4402
-        MOV_P            R2, 0, R0, R0, R0   # 0x4406
-        SETP_LT_F_NP     P0, R0, R4, R11   # 0x440a
-        MOV_P            R9, 0, R2, R0, R0   # 0x440e
-        SETP_LT_F_NP     P0, R0, R4, R8   # 0x4412
-        MOV_P            R7, 0, R3, R0, R0   # 0x4416
-        LD_LOCAL         R0, 40   # 0x441a
-        SHRI             R0, R0, 23   # 0x441e
-        MOVI             R12, 0   # 0x4422
-        MOVI             R4, 24   # 0x4426
-        LD_PRED_LOCAL    1, 232   # 0x442a
-        SEL              R1, 0, R4, R12, R0   # 0x442e
-        SUB              R0, R1, R0, R0   # 0x4432
-        SHRI             R1, R6, 23   # 0x4436
-        C_ADD            R1, R0   # 0x443a
-        MOVI48           R0, 4294967170   # 0x443c
-        C_SUB            R0, R1   # 0x4442
-        C_MOV            R8, R1   # 0x4444
-        SETP_LT_NP       P0, R0, R4, R0   # 0x4446
-        ST_PRED_LOCAL    1, 232   # 0x444a
-        MOV_P            R0, 0, R4, R0, R0   # 0x444e
-        MOVI             R11, 1   # 0x4452
-        SHL              R2, R11, R0, R0   # 0x4456
-        ADDI             R2, R2, -1   # 0x445a
-        MOVI48           R1, 1065353216   # 0x445e
-        FFMA_F0          R3, R5, R6, R1   # 0x4464
-        AND              R5, R6, R14, R0   # 0x4468
-        MOVI48           R1, 8388608   # 0x446c
-        OR               R6, R5, R1, R0   # 0x4472
-        C_AND            R2, R6   # 0x4476
-        C_SHR            R6, R0   # 0x4478
-        ADDI             R0, R0, -1   # 0x447a
-        SHL              R0, R11, R0, R0   # 0x447e
-        SETP_LT_U_NP     P0, R0, R0, R2   # 0x4482
-        ST_PRED_LOCAL    1, 240   # 0x4486
-        SETP_EQ_NP       P1, R0, R2, R0   # 0x448a
-        ST_LOCAL         R8, 40   # 0x448e
-        SHLI             R0, R8, 23   # 0x4492
-        C_OR             R0, R5   # 0x4496
-        ANDI             R2, R6, 1   # 0x4498
-        SETP_NE_NPI      P0, R0, R2, 0   # 0x449c
-        SETP_EQ_F_NPI    P2, R0, R3, 0   # 0x44a0
-        PAND             P0, 2, 0   # 0x44a4
-        MOVI             R1, 0   # 0x44a6
-        SETP_LT_F_NP     P2, R0, R1, R3   # 0x44aa
-        POR              P0, 2, 0   # 0x44ae
-        PAND             P0, 1, 0   # 0x44b0
-        LD_PRED_LOCAL    2, 236   # 0x44b2
-        POR              P0, 1, 0   # 0x44b6
-        ADDI_P           R6, 0, R6, 1   # 0x44b8
-        LD_PRED_LOCAL    1, 232   # 0x44bc
-        MOV_P            R6, 0, R12, R0, R0   # 0x44c0
-        MOVI48           R1, 1065353216   # 0x44c4
-        C_ADD            R0, R1   # 0x44ca
-        MOVI48           R1, 4294967169   # 0x44cc
-        SETP_LT_NP       P0, R0, R1, R8   # 0x44d2
-        MOV_P            R6, 0, R0, R0, R0   # 0x44d6
-        LD_LOCAL         R0, 52   # 0x44da
-        SHRI             R0, R0, 23   # 0x44de
-        LD_PRED_LOCAL    1, 236   # 0x44e2
-        SEL              R2, 0, R4, R12, R0   # 0x44e6
-        SUB              R0, R2, R0, R0   # 0x44ea
-        SHRI             R2, R9, 23   # 0x44ee
-        ADD              R5, R2, R0, R0   # 0x44f2
-        MOVI48           R0, 4294967170   # 0x44f6
-        C_SUB            R0, R5   # 0x44fc
-        SETP_LT_NP       P0, R0, R4, R0   # 0x44fe
-        ST_PRED_LOCAL    1, 232   # 0x4502
-        MOV_P            R0, 0, R4, R0, R0   # 0x4506
-        MOVI             R8, 1   # 0x450a
-        SHL              R2, R8, R0, R0   # 0x450e
-        ADDI             R2, R2, -1   # 0x4512
-        MOVI48           R1, 1065353216   # 0x4516
-        FFMA_F0          R3, R10, R9, R1   # 0x451c
-        C_AND            R9, R14   # 0x4520
-        MOVI48           R1, 8388608   # 0x4522
-        OR               R10, R9, R1, R0   # 0x4528
-        AND              R11, R10, R2, R0   # 0x452c
-        SHR              R2, R10, R0, R0   # 0x4530
-        ADDI             R0, R0, -1   # 0x4534
-        SHL              R0, R8, R0, R0   # 0x4538
-        SETP_LT_U_NP     P0, R0, R0, R11   # 0x453c
-        ST_PRED_LOCAL    1, 236   # 0x4540
-        SETP_EQ_NP       P2, R0, R11, R0   # 0x4544
-        SHLI             R0, R5, 23   # 0x4548
-        C_OR             R0, R9   # 0x454c
-        ANDI             R9, R2, 1   # 0x454e
-        SETP_NE_NPI      P0, R0, R9, 0   # 0x4552
-        SETP_EQ_F_NPI    P1, R0, R3, 0   # 0x4556
-        PAND             P0, 1, 0   # 0x455a
-        MOVI             R1, 0   # 0x455c
-        SETP_LT_F_NP     P1, R0, R1, R3   # 0x4560
-        POR              P0, 1, 0   # 0x4564
-        PAND             P0, 2, 0   # 0x4566
-        LD_PRED_LOCAL    2, 232   # 0x4568
-        POR              P0, 1, 0   # 0x456c
-        ADDI_P           R2, 0, R2, 1   # 0x456e
-        LD_PRED_LOCAL    1, 232   # 0x4572
-        MOV_P            R2, 0, R12, R0, R0   # 0x4576
-        MOVI48           R1, 1065353216   # 0x457a
-        C_ADD            R0, R1   # 0x4580
-        MOVI48           R1, 4294967169   # 0x4582
-        SETP_LT_NP       P0, R0, R1, R5   # 0x4588
-        MOV_P            R2, 0, R0, R0, R0   # 0x458c
-        LD_LOCAL         R0, 12   # 0x4590
-        SHRI             R0, R0, 23   # 0x4594
-        LD_PRED_LOCAL    1, 228   # 0x4598
-        SEL              R3, 0, R4, R12, R0   # 0x459c
-        SUB              R0, R3, R0, R0   # 0x45a0
-        SHRI             R3, R7, 23   # 0x45a4
-        C_ADD            R3, R0   # 0x45a8
-        MOVI48           R0, 4294967170   # 0x45aa
-        SUB              R9, R0, R3, R0   # 0x45b0
-        SETP_LT_NP       P0, R0, R4, R9   # 0x45b4
-        ST_PRED_LOCAL    1, 228   # 0x45b8
-        MOV_P            R9, 0, R4, R0, R0   # 0x45bc
-        MOVI48           R0, 1065353216   # 0x45c0
-        LD_LOCAL         R1, 48   # 0x45c6
-        FFMA_F0          R4, R1, R7, R0   # 0x45ca
-        C_AND            R7, R14   # 0x45ce
-        MOVI             R0, 1   # 0x45d0
-        C_SHL            R0, R9   # 0x45d4
-        ADDI             R0, R0, -1   # 0x45d6
-        MOVI48           R1, 8388608   # 0x45da
-        OR               R10, R7, R1, R0   # 0x45e0
-        AND              R11, R10, R0, R0   # 0x45e4
-        SHR              R0, R10, R9, R0   # 0x45e8
-        ADDI             R9, R9, -1   # 0x45ec
-        MOVI             R1, 1   # 0x45f0
-        ST_LOCAL         R1, 48   # 0x45f4
-        SHL              R9, R8, R9, R0   # 0x45f8
-        SETP_LT_U_NP     P0, R0, R9, R11   # 0x45fc
-        ST_PRED_LOCAL    1, 232   # 0x4600
-        SETP_EQ_NP       P0, R0, R11, R9   # 0x4604
-        ST_PRED_LOCAL    1, 236   # 0x4608
-        MOVI48           R11, 8388608   # 0x460c
-        MOVI48           R10, 2147483647   # 0x4612
-        SHLI             R9, R3, 23   # 0x4618
-        C_OR             R7, R9   # 0x461c
-        ANDI             R9, R0, 1   # 0x461e
-        SETP_NE_NPI      P0, R0, R9, 0   # 0x4622
-        MOVI             R1, 0   # 0x4626
-        SETP_LT_F_NP     P1, R0, R1, R4   # 0x462a
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x462e
-        PAND             P0, 2, 0   # 0x4632
-        POR              P0, 1, 0   # 0x4634
-        LD_PRED_LOCAL    2, 232   # 0x4636
-        PAND             P0, 1, 0   # 0x463a
-        MOVI48           R1, 1065353216   # 0x463c
-        ADD              R4, R7, R1, R0   # 0x4642
-        LD_PRED_LOCAL    2, 228   # 0x4646
-        POR              P0, 1, 0   # 0x464a
-        ADDI_P           R0, 0, R0, 1   # 0x464c
-        LD_PRED_LOCAL    1, 228   # 0x4650
-        MOV_P            R0, 0, R12, R0, R0   # 0x4654
-        MOVI48           R1, 4294967169   # 0x4658
-        SETP_LT_NP       P0, R0, R1, R3   # 0x465e
-        MOV_P            R0, 0, R4, R0, R0   # 0x4662
-        MOVI             R1, 127   # 0x4666
-        LD_LOCAL         R4, 40   # 0x466a
-        SETP_LT_NP       P0, R0, R1, R4   # 0x466e
-        MOVI48           R8, 1065353216   # 0x4672
-        SETP_LT_NP       P1, R0, R1, R5   # 0x4678
-        SETP_LT_NP       P2, R0, R1, R3   # 0x467c
-        MOVI48           R1, 2139095040   # 0x4680
-        MOV_P            R0, 2, R1, R0, R0   # 0x4686
-        MOV_P            R2, 1, R1, R0, R0   # 0x468a
-        LD_LOCAL         R7, 92   # 0x468e
-        SETP_EQ_NP       P1, R0, R7, R1   # 0x4692
-        MOV_P            R2, 1, R12, R0, R0   # 0x4696
-        LD_LOCAL         R5, 108   # 0x469a
-        SETP_EQ_NP       P1, R0, R5, R1   # 0x469e
-        MOV_P            R0, 1, R12, R0, R0   # 0x46a2
-        MOV_P            R6, 0, R1, R0, R0   # 0x46a6
-        LD_LOCAL         R4, 104   # 0x46aa
-        SETP_EQ_NP       P0, R0, R4, R1   # 0x46ae
-        MOV_P            R6, 0, R12, R0, R0   # 0x46b2
-        SETP_EQ_NPI      P0, R0, R4, 0   # 0x46b6
-        MOV_P            R6, 0, R1, R0, R0   # 0x46ba
-        SETP_EQ_NPI      P0, R0, R5, 0   # 0x46be
-        MOV_P            R0, 0, R1, R0, R0   # 0x46c2
-        SETP_EQ_NPI      P0, R0, R7, 0   # 0x46c6
-        C_MOV            R3, R7   # 0x46ca
-        MOV_P            R2, 0, R1, R0, R0   # 0x46cc
-        SETP_LT_U_NP     P0, R0, R1, R3   # 0x46d0
-        SETP_LT_U_NP     P1, R0, R1, R5   # 0x46d4
-        SETP_LT_U_NP     P2, R0, R1, R4   # 0x46d8
-        MOVI48           R1, 2147483648   # 0x46dc
-        LD_LOCAL         R3, 20   # 0x46e2
-        C_AND            R3, R1   # 0x46e6
-        LD_LOCAL         R4, 24   # 0x46e8
-        C_AND            R4, R1   # 0x46ec
-        LD_LOCAL         R5, 16   # 0x46ee
-        C_AND            R5, R1   # 0x46f2
-        C_OR             R2, R5   # 0x46f4
-        C_OR             R4, R0   # 0x46f6
-        C_OR             R3, R6   # 0x46f8
-        MOVI             R6, 0   # 0x46fa
-        MOV_P            R3, 2, R10, R0, R0   # 0x46fe
-        MOV_P            R4, 1, R10, R0, R0   # 0x4702
-        MOV_P            R2, 0, R10, R0, R0   # 0x4706
-        MOVI48           R1, 4294967295   # 0x470a
-        MOVI48           R0, 4294967295   # 0x4710
-        ST_LOCAL         R0, 40   # 0x4716
-        ST_GLOBAL        R1, R15, 96   # 0x471a
-        MOVI48           R0, 1900671690   # 0x471e
-        ST_LOCAL         R0, 12   # 0x4724
-        LD_LOCAL         R0, 28   # 0x4728
-        FNEG_F0          R0, R0, R0, R0   # 0x472c
-        ST_LOCAL         R3, 68   # 0x4730
-        C_FMUL           R0, R3   # 0x4734
-        ST_LOCAL         R0, 72   # 0x4736
-        LD_LOCAL         R0, 32   # 0x473a
-        FNEG_F0          R0, R0, R0, R0   # 0x473e
-        ST_LOCAL         R2, 60   # 0x4742
-        C_FMUL           R0, R2   # 0x4746
-        ST_LOCAL         R0, 76   # 0x4748
-        LD_LOCAL         R0, 36   # 0x474c
-        FNEG_F0          R0, R0, R0, R0   # 0x4750
-        ST_LOCAL         R4, 64   # 0x4754
-        C_FMUL           R0, R4   # 0x4758
-        ST_LOCAL         R0, 80   # 0x475a
-L475e:  MOVI             R0, 32   # 0x475e
-        C_SUB            R0, R12   # 0x4762
-        MOVI48           R1, 321332815   # 0x4764
-        SHL              R0, R1, R0, R0   # 0x476a
-        MOVI48           R4, 642665631   # 0x476e
-        SHR              R2, R4, R12, R0   # 0x4774
-        C_OR             R0, R2   # 0x4778
-        ADDI             R2, R12, -32   # 0x477a
-        SHR              R2, R1, R2, R0   # 0x477e
-        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x4782
-        MOV_P            R2, 0, R0, R0, R0   # 0x4786
-        SETP_EQ_NPI      P0, R0, R12, 0   # 0x478a
-        MOV_P            R2, 0, R4, R0, R0   # 0x478e
-        ANDI             R0, R2, 1   # 0x4792
-        SETP_NE_NPI      P0, R0, R0, 0   # 0x4796
-        BRA_PRED         4, L494c   # 0x479a
-        MOVI             R0, 2   # 0x479e
-        LD_GLOBAL        R5, R0, 28   # 0x47a2
-        SHLI             R0, R12, 3   # 0x47a6
-        ADDI             R0, R0, 2816   # 0x47aa
-        LD_GLOBAL_IDX    R13, R5, R0, 0, 0   # 0x47ae
-        ADDI             R1, R12, 1   # 0x47b2
-        MULI             R0, R13, 24   # 0x47b6
-        ADDI             R3, R0, 3328   # 0x47ba
-        LD_GLOBAL_IDX    R3, R5, R3, 0, 0   # 0x47be
-        ADDI             R7, R0, 3340   # 0x47c2
-        LD_GLOBAL_IDX    R7, R5, R7, 0, 0   # 0x47c6
-        ST_LOCAL         R1, 56   # 0x47ca
-        MULI             R11, R1, 24   # 0x47ce
-        ADDI             R8, R11, 3328   # 0x47d2
-        LD_GLOBAL_IDX    R8, R5, R8, 0, 0   # 0x47d6
-        ADDI             R10, R11, 3340   # 0x47da
-        LD_GLOBAL_IDX    R10, R5, R10, 0, 0   # 0x47de
-        LD_LOCAL         R1, 68   # 0x47e2
-        LD_LOCAL         R2, 72   # 0x47e6
-        FFMA_F0          R4, R10, R1, R2   # 0x47ea
-        ST_LOCAL         R4, 52   # 0x47ee
-        FFMA_F0          R12, R8, R1, R2   # 0x47f2
-        FFMA_F0          R7, R7, R1, R2   # 0x47f6
-        FFMA_F0          R14, R3, R1, R2   # 0x47fa
-        ADDI             R3, R11, 3320   # 0x47fe
-        LD_GLOBAL_IDX    R3, R5, R3, 0, 0   # 0x4802
-        ADDI             R8, R0, 3320   # 0x4806
-        LD_GLOBAL_IDX    R8, R5, R8, 0, 0   # 0x480a
-        ADDI             R10, R0, 3332   # 0x480e
-        LD_GLOBAL_IDX    R4, R5, R10, 0, 0   # 0x4812
-        ADDI             R10, R11, 3332   # 0x4816
-        LD_GLOBAL_IDX    R10, R5, R10, 0, 0   # 0x481a
-        LD_LOCAL         R1, 64   # 0x481e
-        LD_LOCAL         R2, 80   # 0x4822
-        FFMA_F0          R10, R10, R1, R2   # 0x4826
-        FFMA_F0          R4, R4, R1, R2   # 0x482a
-        FFMA_F0          R8, R8, R1, R2   # 0x482e
-        FFMA_F0          R3, R3, R1, R2   # 0x4832
-        ADDI             R1, R0, 3336   # 0x4836
-        ADDI             R0, R0, 3324   # 0x483a
-        LD_GLOBAL_IDX    R6, R5, R0, 0, 0   # 0x483e
-        LD_GLOBAL_IDX    R1, R5, R1, 0, 0   # 0x4842
-        ADDI             R0, R11, 3324   # 0x4846
-        LD_GLOBAL_IDX    R0, R5, R0, 0, 0   # 0x484a
-        ADDI             R11, R11, 3336   # 0x484e
-        LD_GLOBAL_IDX    R5, R5, R11, 0, 0   # 0x4852
-        LD_LOCAL         R2, 60   # 0x4856
-        LD_LOCAL         R9, 76   # 0x485a
-        FFMA_F0          R11, R5, R2, R9   # 0x485e
-        FFMA_F0          R0, R0, R2, R9   # 0x4862
-        FFMA_F0          R1, R1, R2, R9   # 0x4866
-        FFMA_F0          R5, R6, R2, R9   # 0x486a
-        FMAX             R6, R5, R1, R0   # 0x486e
-        C_FMIN           R5, R1   # 0x4872
-        FMAX             R1, R8, R4, R0   # 0x4874
-        C_FMIN           R8, R4   # 0x4878
-        FMAX             R4, R0, R11, R0   # 0x487a
-        FMAX             R2, R3, R10, R0   # 0x487e
-        C_FMIN           R2, R4   # 0x4882
-        C_FMAX           R8, R5   # 0x4884
-        C_FMIN           R1, R6   # 0x4886
-        MOVI             R6, 0   # 0x4888
-        FMIN             R5, R14, R7, R0   # 0x488c
-        C_FMAX           R14, R7   # 0x4890
-        LD_LOCAL         R9, 52   # 0x4892
-        FMAX             R7, R12, R9, R0   # 0x4896
-        LD_LOCAL         R4, 12   # 0x489a
-        C_FMIN           R7, R4   # 0x489e
-        C_FMIN           R14, R4   # 0x48a0
-        C_FMIN           R14, R1   # 0x48a2
-        C_FMAX           R5, R6   # 0x48a4
-        C_FMAX           R5, R8   # 0x48a6
-        C_FMIN           R7, R2   # 0x48a8
-        C_FMIN           R0, R11   # 0x48aa
-        C_FMIN           R3, R10   # 0x48ac
-        C_FMAX           R3, R0   # 0x48ae
-        C_FMIN           R12, R9   # 0x48b0
-        C_FMAX           R12, R6   # 0x48b2
-        C_FMAX           R12, R3   # 0x48b4
-        SETP_LE_F_NP     P0, R0, R12, R7   # 0x48b6
-        BRA_PRED         4, L48e6   # 0x48ba
-        SETP_LE_F_NP     P0, R0, R5, R14   # 0x48be
-        BRA_PRED         4, L48e6   # 0x48c2
-        SETP_LT_F_NP     P0, R0, R5, R12   # 0x48c6
-        LD_LOCAL         R0, 56   # 0x48ca
-        SEL              R12, 0, R13, R0, R0   # 0x48ce
-        MOV_P            R13, 0, R0, R0, R0   # 0x48d2
-        LD_LOCAL         R0, 48   # 0x48d6
-        ST_GLOBAL_IDX    R13, R15, R0, 1, 96   # 0x48da
-        C_ADDI           R0, 1   # 0x48de
-        ST_LOCAL         R0, 48   # 0x48e0
-        C_BRA            L4916   # 0x48e4
-L48e6:  SETP_LE_F_NP     P0, R0, R12, R7   # 0x48e6
-        BRA_PRED         0, L48f6   # 0x48ea
-        SETP_LE_F_NP     P0, R0, R5, R14   # 0x48ee
-        BRA_PRED         4, L4906   # 0x48f2
-L48f6:  SETP_LE_F_NP     P0, R0, R12, R7   # 0x48f6
-        LD_LOCAL         R0, 56   # 0x48fa
-        MOV_P            R13, 0, R0, R0, R0   # 0x48fe
-        C_MOV            R12, R13   # 0x4902
-        C_BRA            L4916   # 0x4904
-L4906:  LD_LOCAL         R0, 48   # 0x4906
-        ADDI             R0, R0, -1   # 0x490a
-        ST_LOCAL         R0, 48   # 0x490e
-        LD_GLOBAL_IDX    R12, R15, R0, 1, 96   # 0x4912
-L4916:  MOVI48           R13, 1266679808   # 0x4916
-        MOVI48           R10, 2147483647   # 0x491c
-        MOVI48           R11, 8388608   # 0x4922
-        MOVI48           R8, 1065353216   # 0x4928
-        LD_LOCAL         R0, 44   # 0x492e
-        C_ADDI           R0, 1   # 0x4932
-        ST_LOCAL         R0, 44   # 0x4934
-        SETP_NE_NPI      P0, R0, R12, -1   # 0x4938
-        MOVI48           R14, 8388607   # 0x493c
-        BRA_PRED         0, L475e   # 0x4942
-        MOVI48           R12, 4294967295   # 0x4946
-L494c:  SETP_EQ_NPI      P0, R0, R12, -1   # 0x494c
-        BRA_PRED         0, L4b44   # 0x4950
-        MOVI             R0, 32   # 0x4954
-        C_SUB            R0, R12   # 0x4958
-        MOVI48           R3, 321332815   # 0x495a
-        SHL              R1, R3, R0, R0   # 0x4960
-        MOVI48           R5, 642665631   # 0x4964
-        SHR              R2, R5, R12, R0   # 0x496a
-        C_OR             R1, R2   # 0x496e
-        ADDI             R2, R12, -32   # 0x4970
-        C_SHR            R3, R2   # 0x4974
-        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x4976
-        MOV_P            R3, 0, R1, R0, R0   # 0x497a
-        SETP_EQ_NPI      P0, R0, R12, 0   # 0x497e
-        MOV_P            R3, 0, R5, R0, R0   # 0x4982
-        ANDI             R1, R3, 1   # 0x4986
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x498a
-        BRA_PRED         0, L4b4a   # 0x498e
-        MOVI48           R3, 1826150832   # 0x4992
-        SHL              R0, R3, R0, R0   # 0x4998
-        MOVI48           R4, 3652301664   # 0x499c
-        SHR              R1, R4, R12, R0   # 0x49a2
-        C_OR             R0, R1   # 0x49a6
-        SHR              R1, R3, R2, R0   # 0x49a8
-        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x49ac
-        MOV_P            R1, 0, R0, R0, R0   # 0x49b0
-        SETP_EQ_NPI      P0, R0, R12, 0   # 0x49b4
-        MOV_P            R1, 0, R4, R0, R0   # 0x49b8
-        MOVI             R0, 2   # 0x49bc
-        LD_GLOBAL        R2, R0, 28   # 0x49c0
-        C_SHLI           R12, 3   # 0x49c4
-        ADDI             R0, R12, 2820   # 0x49c6
-        LD_GLOBAL_IDX    R0, R2, R0, 0, 0   # 0x49ca
-        ADDI             R3, R12, 2816   # 0x49ce
-        LD_GLOBAL_IDX    R12, R2, R3, 0, 0   # 0x49d2
-        C_ANDI           R1, 1   # 0x49d6
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x49d8
-        BRA_PRED         4, L4b26   # 0x49dc
-        ADD              R9, R12, R0, R0   # 0x49e0
-L49e4:  MULI             R0, R12, 40   # 0x49e4
-        MOVI             R1, 2   # 0x49e8
-        LD_GLOBAL        R1, R1, 28   # 0x49ec
-        LD_GLOBAL_IDX    R2, R1, R0, 0, 4   # 0x49f0
-        LD_LOCAL         R3, 32   # 0x49f4
-        FSUB             R3, R3, R2, R0   # 0x49f8
-        LD_GLOBAL_IDX    R2, R1, R0, 0, 0   # 0x49fc
-        LD_LOCAL         R4, 36   # 0x4a00
-        FSUB             R4, R4, R2, R0   # 0x4a04
-        LD_LOCAL         R2, 24   # 0x4a08
-        FMUL             R2, R2, R4, R0   # 0x4a0c
-        LD_LOCAL         R5, 16   # 0x4a10
-        FFMA_ACC_F0      R2, R3, R5   # 0x4a14
-        LD_GLOBAL_IDX    R5, R1, R0, 0, 8   # 0x4a16
-        LD_LOCAL         R7, 28   # 0x4a1a
-        FSUB             R5, R7, R5, R0   # 0x4a1e
-        LD_LOCAL         R7, 20   # 0x4a22
-        FFMA_ACC_F0      R2, R5, R7   # 0x4a26
-        C_FMUL           R4, R4   # 0x4a28
-        FFMA_F0          R3, R3, R3, R4   # 0x4a2a
-        FFMA_ACC_F0      R3, R5, R5   # 0x4a2e
-        LD_GLOBAL_IDX    R0, R1, R0, 0, 12   # 0x4a30
-        FNEG_F0          R1, R0, R0, R0   # 0x4a34
-        FFMA_F0          R0, R0, R1, R3   # 0x4a38
-        FNEG_F0          R0, R0, R0, R0   # 0x4a3c
-        FFMA_ACC_F0      R0, R2, R2   # 0x4a40
-        SETP_LT_F_NP     P0, R0, R6, R0   # 0x4a42
-        BRA_PRED         4, L4b1c   # 0x4a46
-        SETP_LT_U_NP     P0, R0, R0, R11   # 0x4a4a
-        MOVI             R1, 24   # 0x4a4e
-        SEL              R1, 0, R1, R6, R0   # 0x4a52
-        FMUL             R3, R0, R13, R0   # 0x4a56
-        SEL              R3, 0, R3, R0, R0   # 0x4a5a
-        AND              R4, R3, R14, R0   # 0x4a5e
-        SHRI             R3, R3, 23   # 0x4a62
-        SUB              R1, R3, R1, R0   # 0x4a66
-        ADDI             R1, R1, -127   # 0x4a6a
-        ANDI             R3, R1, 1   # 0x4a6e
-        SHLI             R3, R3, 23   # 0x4a72
-        C_OR             R3, R4   # 0x4a76
-        C_ADD            R3, R8   # 0x4a78
-        RSQRT_F32        R4, R3, R0, R0   # 0x4a7a
-        FMUL             R5, R3, R4, R0   # 0x4a7e
-        MOVI48           R7, 1056964608   # 0x4a82
-        C_FMUL           R4, R7   # 0x4a88
-        FNEG_F0          R6, R5, R0, R0   # 0x4a8a
-        FFMA_F0          R6, R6, R4, R7   # 0x4a8e
-        FFMA_ACC_F0      R5, R5, R6   # 0x4a92
-        FNEG_F0          R7, R5, R0, R0   # 0x4a94
-        FFMA_ACC_F0      R3, R7, R5   # 0x4a98
-        FFMA_ACC_F0      R4, R4, R6   # 0x4a9a
-        MOVI             R6, 0   # 0x4a9c
-        FFMA_F0          R3, R3, R4, R5   # 0x4aa0
-        ANDI             R1, R1, 1022   # 0x4aa4
-        SHLI             R1, R1, 22   # 0x4aa8
-        C_ADD            R1, R3   # 0x4aac
-        MOVI48           R5, 2139095040   # 0x4aae
-        SETP_EQ_NP       P0, R0, R0, R5   # 0x4ab4
-        MOV_P            R1, 0, R0, R0, R0   # 0x4ab8
-        AND              R3, R0, R10, R0   # 0x4abc
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x4ac0
-        MOV_P            R1, 0, R0, R0, R0   # 0x4ac4
-        SETP_LT_NPI      P0, R0, R0, 0   # 0x4ac8
-        SEL              R0, 0, R10, R1, R0   # 0x4acc
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x4ad0
-        MOV_P            R1, 0, R0, R0, R0   # 0x4ad4
-        SETP_LT_U_NP     P0, R0, R5, R3   # 0x4ad8
-        MOV_P            R1, 0, R10, R0, R0   # 0x4adc
-        FNEG_F0          R0, R2, R0, R0   # 0x4ae0
-        FSUB             R2, R1, R2, R0   # 0x4ae4
-        FSUB             R0, R0, R1, R0   # 0x4ae8
-        MOVI48           R3, 953267991   # 0x4aec
-        SETP_LE_F_NP     P0, R0, R0, R3   # 0x4af2
-        MOV_P            R0, 0, R2, R0, R0   # 0x4af6
-        SETP_LT_F_NP     P0, R0, R3, R0   # 0x4afa
-        LD_LOCAL         R2, 12   # 0x4afe
-        SETP_LT_F_NP     P1, R0, R0, R2   # 0x4b02
-        PAND             P0, 0, 1   # 0x4b06
-        LD_LOCAL         R1, 40   # 0x4b08
-        MOV_P            R1, 0, R12, R0, R0   # 0x4b0c
-        ST_LOCAL         R1, 40   # 0x4b10
-        MOV_P            R2, 0, R0, R0, R0   # 0x4b14
-        ST_LOCAL         R2, 12   # 0x4b18
-L4b1c:  C_ADDI           R12, 1   # 0x4b1c
-        SETP_LT_NP       P0, R0, R12, R9   # 0x4b1e
-        BRA_PRED         0, L49e4   # 0x4b22
-L4b26:  LD_LOCAL         R0, 44   # 0x4b26
-        C_ADDI           R0, 1   # 0x4b2a
-        ST_LOCAL         R0, 44   # 0x4b2c
-        LD_LOCAL         R0, 48   # 0x4b30
-        ADDI             R0, R0, -1   # 0x4b34
-        ST_LOCAL         R0, 48   # 0x4b38
-        LD_GLOBAL_IDX    R12, R15, R0, 1, 96   # 0x4b3c
-        BRA              L494c   # 0x4b40
-L4b44:  MOVI48           R12, 4294967295   # 0x4b44
-L4b4a:  SETP_NE_NPI      P0, R0, R12, -1   # 0x4b4a
-        BRA_PRED         0, L475e   # 0x4b4e
-        LD_LOCAL         R0, 24   # 0x4b52
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x4b56
-        BRA_PRED         4, L4d2e   # 0x4b5a
-        MOVI48           R0, 3212836864   # 0x4b5e
-        LD_LOCAL         R1, 36   # 0x4b64
-        FSUB             R2, R0, R1, R0   # 0x4b68
-        ST_LOCAL         R2, 48   # 0x4b6c
-        LD_LOCAL         R12, 108   # 0x4b70
-        SETP_LT_U_NP     P0, R0, R12, R11   # 0x4b74
-        ST_PRED_LOCAL    1, 228   # 0x4b78
-        LD_LOCAL         R0, 144   # 0x4b7c
-        SEL              R0, 0, R0, R12, R0   # 0x4b80
-        AND              R1, R0, R14, R0   # 0x4b84
-        OR               R6, R1, R8, R0   # 0x4b88
-        RCP_F32          R1, R6, R0, R0   # 0x4b8c
-        FNEG_F0          R4, R6, R0, R0   # 0x4b90
-        FFMA_F0          R3, R4, R1, R8   # 0x4b94
-        FFMA_ACC_F0      R1, R1, R3   # 0x4b98
-        FABS_F0          R3, R2, R0, R0   # 0x4b9a
-        C_FMUL           R3, R13   # 0x4b9e
-        FFMA_F0          R5, R4, R1, R8   # 0x4ba0
-        FFMA_F0          R7, R1, R5, R1   # 0x4ba4
-        AND              R1, R2, R10, R0   # 0x4ba8
-        SETP_LT_U_NP     P1, R0, R1, R11   # 0x4bac
-        SEL              R5, 1, R3, R1, R0   # 0x4bb0
-        AND              R3, R5, R14, R0   # 0x4bb4
-        C_OR             R3, R8   # 0x4bb8
-        FMUL             R8, R3, R7, R0   # 0x4bba
-        FFMA_F0          R9, R4, R8, R3   # 0x4bbe
-        FFMA_F0          R7, R9, R7, R8   # 0x4bc2
-        ADDI             R8, R7, -1   # 0x4bc6
-        FSUB             R9, R7, R8, R0   # 0x4bca
-        MOVI48           R2, 1056964608   # 0x4bce
-        C_FMUL           R9, R2   # 0x4bd4
-        FFMA_F0          R10, R4, R7, R3   # 0x4bd6
-        FFMA_F0          R6, R6, R9, R10   # 0x4bda
-        ANDI             R9, R7, 1   # 0x4bde
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x4be2
-        SEL              R9, 2, R8, R7, R0   # 0x4be6
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4bea
-        SEL              R9, 0, R9, R7, R0   # 0x4bee
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4bf2
-        MOV_P            R9, 0, R8, R0, R0   # 0x4bf6
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4bfa
-        SEL              R6, 0, R9, R7, R0   # 0x4bfe
-        ADDI             R8, R7, 1   # 0x4c02
-        FSUB             R7, R8, R7, R0   # 0x4c06
-        C_FMUL           R7, R2   # 0x4c0a
-        SEL              R9, 2, R8, R6, R0   # 0x4c0c
-        FFMA_F0          R7, R4, R7, R10   # 0x4c10
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x4c14
-        SEL              R9, 0, R9, R6, R0   # 0x4c18
-        MOVI             R11, 0   # 0x4c1c
-        SETP_LT_F_NP     P0, R0, R11, R7   # 0x4c20
-        MOV_P            R9, 0, R8, R0, R0   # 0x4c24
-        SETP_LT_F_NP     P0, R0, R11, R10   # 0x4c28
-        MOV_P            R6, 0, R9, R0, R0   # 0x4c2c
-        SHRI             R7, R0, 23   # 0x4c30
-        MOVI             R0, 0   # 0x4c34
-        MOVI             R2, 24   # 0x4c38
-        LD_PRED_LOCAL    1, 228   # 0x4c3c
-        SEL              R8, 0, R2, R0, R0   # 0x4c40
-        SUB              R7, R8, R7, R0   # 0x4c44
-        SHRI             R5, R5, 23   # 0x4c48
-        SEL              R8, 1, R2, R0, R0   # 0x4c4c
-        C_SUB            R5, R8   # 0x4c50
-        C_ADD            R5, R7   # 0x4c52
-        SHRI             R7, R6, 23   # 0x4c54
-        C_ADD            R5, R7   # 0x4c58
-        MOVI             R9, 1   # 0x4c5a
-        SUB              R7, R9, R5, R0   # 0x4c5e
-        SETP_LT_NP       P0, R0, R2, R7   # 0x4c62
-        ST_PRED_LOCAL    1, 228   # 0x4c66
-        MOV_P            R7, 0, R2, R0, R0   # 0x4c6a
-        FFMA_F0          R4, R4, R6, R3   # 0x4c6e
-        C_AND            R6, R14   # 0x4c72
-        ADDI             R3, R7, -1   # 0x4c74
-        SHL              R3, R9, R3, R0   # 0x4c78
-        SHL              R8, R9, R7, R0   # 0x4c7c
-        ADDI             R8, R8, -1   # 0x4c80
-        MOVI48           R2, 8388608   # 0x4c84
-        OR               R9, R6, R2, R0   # 0x4c8a
-        C_AND            R8, R9   # 0x4c8e
-        SETP_LT_U_NP     P0, R0, R3, R8   # 0x4c90
-        ST_PRED_LOCAL    1, 232   # 0x4c94
-        SETP_EQ_NP       P0, R0, R8, R3   # 0x4c98
-        ST_PRED_LOCAL    1, 236   # 0x4c9c
-        MOVI48           R8, 1065353216   # 0x4ca0
-        SHR              R3, R9, R7, R0   # 0x4ca6
-        MOVI48           R9, 2147483647   # 0x4caa
-        ANDI             R7, R3, 1   # 0x4cb0
-        SETP_NE_NPI      P0, R0, R7, 0   # 0x4cb4
-        SETP_LT_F_NP     P1, R0, R11, R4   # 0x4cb8
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x4cbc
-        PAND             P0, 2, 0   # 0x4cc0
-        POR              P0, 1, 0   # 0x4cc2
-        LD_PRED_LOCAL    2, 232   # 0x4cc4
-        PAND             P0, 1, 0   # 0x4cc8
-        ADDI             R4, R5, -127   # 0x4cca
-        SHLI             R5, R4, 23   # 0x4cce
-        C_OR             R5, R6   # 0x4cd2
-        LD_PRED_LOCAL    2, 228   # 0x4cd4
-        POR              P0, 1, 0   # 0x4cd8
-        C_ADD            R5, R8   # 0x4cda
-        ADDI_P           R3, 0, R3, 1   # 0x4cdc
-        LD_PRED_LOCAL    1, 228   # 0x4ce0
-        MOV_P            R3, 0, R0, R0, R0   # 0x4ce4
-        MOVI48           R2, 4294967169   # 0x4ce8
-        SETP_LT_NP       P0, R0, R2, R4   # 0x4cee
-        MOV_P            R3, 0, R5, R0, R0   # 0x4cf2
-        LD_LOCAL         R2, 24   # 0x4cf6
-        LD_LOCAL         R5, 48   # 0x4cfa
-        C_XOR            R2, R5   # 0x4cfe
-        MOVI48           R5, 2147483648   # 0x4d00
-        C_AND            R2, R5   # 0x4d06
-        MOVI             R5, 127   # 0x4d08
-        SETP_LT_NP       P0, R0, R5, R4   # 0x4d0c
-        MOVI48           R5, 2139095040   # 0x4d10
-        MOV_P            R3, 0, R5, R0, R0   # 0x4d16
-        SETP_EQ_NP       P0, R0, R12, R5   # 0x4d1a
-        MOV_P            R3, 0, R0, R0, R0   # 0x4d1e
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x4d22
-        MOV_P            R3, 1, R0, R0, R0   # 0x4d26
-        BRA              L4ef0   # 0x4d2a
-L4d2e:  LD_LOCAL         R12, 108   # 0x4d2e
-        SETP_LT_U_NP     P0, R0, R12, R11   # 0x4d32
-        ST_PRED_LOCAL    1, 228   # 0x4d36
-        LD_LOCAL         R0, 144   # 0x4d3a
-        SEL              R0, 0, R0, R12, R0   # 0x4d3e
-        AND              R1, R0, R14, R0   # 0x4d42
-        OR               R6, R1, R8, R0   # 0x4d46
-        RCP_F32          R1, R6, R0, R0   # 0x4d4a
-        FNEG_F0          R4, R6, R0, R0   # 0x4d4e
-        FFMA_F0          R2, R4, R1, R8   # 0x4d52
-        FFMA_ACC_F0      R1, R1, R2   # 0x4d56
-        LD_LOCAL         R2, 36   # 0x4d58
-        FSUB             R2, R8, R2, R0   # 0x4d5c
-        ST_LOCAL         R2, 48   # 0x4d60
-        FABS_F0          R3, R2, R0, R0   # 0x4d64
-        C_FMUL           R3, R13   # 0x4d68
-        FFMA_F0          R5, R4, R1, R8   # 0x4d6a
-        FFMA_F0          R7, R1, R5, R1   # 0x4d6e
-        AND              R1, R2, R10, R0   # 0x4d72
-        SETP_LT_U_NP     P1, R0, R1, R11   # 0x4d76
-        SEL              R5, 1, R3, R1, R0   # 0x4d7a
-        AND              R3, R5, R14, R0   # 0x4d7e
-        C_OR             R3, R8   # 0x4d82
-        FMUL             R8, R3, R7, R0   # 0x4d84
-        FFMA_F0          R9, R4, R8, R3   # 0x4d88
-        FFMA_F0          R7, R9, R7, R8   # 0x4d8c
-        ADDI             R8, R7, -1   # 0x4d90
-        FSUB             R9, R7, R8, R0   # 0x4d94
-        MOVI48           R2, 1056964608   # 0x4d98
-        C_FMUL           R9, R2   # 0x4d9e
-        FFMA_F0          R10, R4, R7, R3   # 0x4da0
-        FFMA_F0          R6, R6, R9, R10   # 0x4da4
-        ANDI             R9, R7, 1   # 0x4da8
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x4dac
-        SEL              R9, 2, R8, R7, R0   # 0x4db0
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4db4
-        SEL              R9, 0, R9, R7, R0   # 0x4db8
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4dbc
-        MOV_P            R9, 0, R8, R0, R0   # 0x4dc0
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4dc4
-        SEL              R6, 0, R9, R7, R0   # 0x4dc8
-        ADDI             R8, R7, 1   # 0x4dcc
-        FSUB             R7, R8, R7, R0   # 0x4dd0
-        C_FMUL           R7, R2   # 0x4dd4
-        SEL              R9, 2, R8, R6, R0   # 0x4dd6
-        FFMA_F0          R7, R4, R7, R10   # 0x4dda
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x4dde
-        SEL              R9, 0, R9, R6, R0   # 0x4de2
-        MOVI             R11, 0   # 0x4de6
-        SETP_LT_F_NP     P0, R0, R11, R7   # 0x4dea
-        MOV_P            R9, 0, R8, R0, R0   # 0x4dee
-        SETP_LT_F_NP     P0, R0, R11, R10   # 0x4df2
-        MOV_P            R6, 0, R9, R0, R0   # 0x4df6
-        SHRI             R0, R0, 23   # 0x4dfa
-        MOVI             R2, 24   # 0x4dfe
-        LD_PRED_LOCAL    1, 228   # 0x4e02
-        SEL              R7, 0, R2, R11, R0   # 0x4e06
-        SUB              R0, R7, R0, R0   # 0x4e0a
-        SHRI             R5, R5, 23   # 0x4e0e
-        SEL              R7, 1, R2, R11, R0   # 0x4e12
-        C_SUB            R5, R7   # 0x4e16
-        C_ADD            R0, R5   # 0x4e18
-        SHRI             R5, R6, 23   # 0x4e1a
-        C_ADD            R5, R0   # 0x4e1e
-        MOVI             R0, 1   # 0x4e20
-        SUB              R7, R0, R5, R0   # 0x4e24
-        SETP_LT_NP       P0, R0, R2, R7   # 0x4e28
-        ST_PRED_LOCAL    1, 228   # 0x4e2c
-        MOV_P            R7, 0, R2, R0, R0   # 0x4e30
-        FFMA_F0          R4, R4, R6, R3   # 0x4e34
-        C_AND            R6, R14   # 0x4e38
-        ADDI             R3, R7, -1   # 0x4e3a
-        SHL              R3, R0, R3, R0   # 0x4e3e
-        SHL              R8, R0, R7, R0   # 0x4e42
-        ADDI             R8, R8, -1   # 0x4e46
-        MOVI48           R2, 8388608   # 0x4e4a
-        OR               R9, R6, R2, R0   # 0x4e50
-        C_AND            R8, R9   # 0x4e54
-        SETP_LT_U_NP     P0, R0, R3, R8   # 0x4e56
-        ST_PRED_LOCAL    1, 232   # 0x4e5a
-        SETP_EQ_NP       P0, R0, R8, R3   # 0x4e5e
-        ST_PRED_LOCAL    1, 236   # 0x4e62
-        MOVI48           R8, 1065353216   # 0x4e66
-        SHR              R3, R9, R7, R0   # 0x4e6c
-        MOVI48           R9, 2147483647   # 0x4e70
-        ANDI             R7, R3, 1   # 0x4e76
-        SETP_NE_NPI      P0, R0, R7, 0   # 0x4e7a
-        SETP_LT_F_NP     P1, R0, R11, R4   # 0x4e7e
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x4e82
-        PAND             P0, 2, 0   # 0x4e86
-        POR              P0, 1, 0   # 0x4e88
-        LD_PRED_LOCAL    2, 232   # 0x4e8a
-        PAND             P0, 1, 0   # 0x4e8e
-        ADDI             R4, R5, -127   # 0x4e90
-        SHLI             R5, R4, 23   # 0x4e94
-        C_OR             R5, R6   # 0x4e98
-        LD_PRED_LOCAL    2, 228   # 0x4e9a
-        POR              P0, 1, 0   # 0x4e9e
-        C_ADD            R5, R8   # 0x4ea0
-        ADDI_P           R3, 0, R3, 1   # 0x4ea2
-        LD_PRED_LOCAL    1, 228   # 0x4ea6
-        MOV_P            R3, 0, R11, R0, R0   # 0x4eaa
-        MOVI48           R2, 4294967169   # 0x4eae
-        SETP_LT_NP       P0, R0, R2, R4   # 0x4eb4
-        MOV_P            R3, 0, R5, R0, R0   # 0x4eb8
-        MOVI             R2, 127   # 0x4ebc
-        SETP_LT_NP       P0, R0, R2, R4   # 0x4ec0
-        MOVI48           R5, 2139095040   # 0x4ec4
-        MOV_P            R3, 0, R5, R0, R0   # 0x4eca
-        SETP_EQ_NP       P0, R0, R12, R5   # 0x4ece
-        MOV_P            R3, 0, R11, R0, R0   # 0x4ed2
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x4ed6
-        MOV_P            R3, 1, R11, R0, R0   # 0x4eda
-        LD_LOCAL         R2, 24   # 0x4ede
-        LD_LOCAL         R4, 48   # 0x4ee2
-        C_XOR            R2, R4   # 0x4ee6
-        MOVI48           R4, 2147483648   # 0x4ee8
-        C_AND            R2, R4   # 0x4eee
-L4ef0:  SETP_EQ_NPI      P1, R0, R12, 0   # 0x4ef0
-        MOV_P            R3, 1, R5, R0, R0   # 0x4ef4
-        SETP_EQ_NP       P1, R0, R1, R5   # 0x4ef8
-        MOV_P            R3, 1, R5, R0, R0   # 0x4efc
-        C_OR             R2, R3   # 0x4f00
-        SEL              R3, 0, R9, R2, R0   # 0x4f02
-        MOV_P            R2, 1, R3, R0, R0   # 0x4f06
-        OR               R3, R1, R12, R0   # 0x4f0a
-        SETP_LT_U_NP     P0, R0, R5, R1   # 0x4f0e
-        SETP_LT_U_NP     P1, R0, R5, R12   # 0x4f12
-        SETP_EQ_NPI      P2, R0, R3, 0   # 0x4f16
-        MOV_P            R2, 2, R9, R0, R0   # 0x4f1a
-        MOV_P            R2, 1, R9, R0, R0   # 0x4f1e
-        MOV_P            R2, 0, R9, R0, R0   # 0x4f22
-        MOVI48           R3, 4294967295   # 0x4f26
-        LD_LOCAL         R1, 12   # 0x4f2c
-        SETP_LT_F_NP     P0, R0, R2, R1   # 0x4f30
-        BRA_PRED         4, L4f3e   # 0x4f34
-        ST_LOCAL         R2, 12   # 0x4f38
-        C_MOV            R3, R0   # 0x4f3c
-L4f3e:  ST_LOCAL         R3, 48   # 0x4f3e
-        LD_LOCAL         R0, 16   # 0x4f42
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x4f46
-        BRA_PRED         4, L5168   # 0x4f4a
-        MOVI48           R0, 3212836864   # 0x4f4e
-        LD_LOCAL         R1, 32   # 0x4f54
-        FSUB             R5, R0, R1, R0   # 0x4f58
-        MOVI48           R0, 8388608   # 0x4f5c
-        LD_LOCAL         R2, 92   # 0x4f62
-        SETP_LT_U_NP     P0, R0, R2, R0   # 0x4f66
-        ST_PRED_LOCAL    1, 228   # 0x4f6a
-        MOVI48           R10, 8388608   # 0x4f6e
-        LD_LOCAL         R0, 140   # 0x4f74
-        SEL              R3, 0, R0, R2, R0   # 0x4f78
-        AND              R1, R3, R14, R0   # 0x4f7c
-        OR               R6, R1, R8, R0   # 0x4f80
-        RCP_F32          R1, R6, R0, R0   # 0x4f84
-        FNEG_F0          R2, R6, R0, R0   # 0x4f88
-        FFMA_F0          R4, R2, R1, R8   # 0x4f8c
-        FFMA_ACC_F0      R1, R1, R4   # 0x4f90
-        C_MOV            R0, R5   # 0x4f92
-        ST_LOCAL         R0, 52   # 0x4f94
-        FABS_F0          R4, R0, R0, R0   # 0x4f98
-        C_FMUL           R4, R13   # 0x4f9c
-        FFMA_F0          R5, R2, R1, R8   # 0x4f9e
-        FFMA_F0          R7, R1, R5, R1   # 0x4fa2
-        AND              R1, R0, R9, R0   # 0x4fa6
-        SETP_LT_U_NP     P1, R0, R1, R10   # 0x4faa
-        SEL              R5, 1, R4, R1, R0   # 0x4fae
-        AND              R4, R5, R14, R0   # 0x4fb2
-        C_OR             R4, R8   # 0x4fb6
-        FMUL             R8, R4, R7, R0   # 0x4fb8
-        FFMA_F0          R9, R2, R8, R4   # 0x4fbc
-        FFMA_F0          R7, R9, R7, R8   # 0x4fc0
-        ADDI             R8, R7, -1   # 0x4fc4
-        FSUB             R9, R7, R8, R0   # 0x4fc8
-        MOVI48           R0, 1056964608   # 0x4fcc
-        C_FMUL           R9, R0   # 0x4fd2
-        FFMA_F0          R10, R2, R7, R4   # 0x4fd4
-        FFMA_F0          R6, R6, R9, R10   # 0x4fd8
-        ANDI             R9, R7, 1   # 0x4fdc
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x4fe0
-        SEL              R9, 2, R8, R7, R0   # 0x4fe4
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4fe8
-        SEL              R9, 0, R9, R7, R0   # 0x4fec
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4ff0
-        MOV_P            R9, 0, R8, R0, R0   # 0x4ff4
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4ff8
-        SEL              R6, 0, R9, R7, R0   # 0x4ffc
-        ADDI             R8, R7, 1   # 0x5000
-        FSUB             R7, R8, R7, R0   # 0x5004
-        C_FMUL           R7, R0   # 0x5008
-        SEL              R9, 2, R8, R6, R0   # 0x500a
-        FFMA_F0          R7, R2, R7, R10   # 0x500e
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x5012
-        MOVI48           R11, 2147483647   # 0x5016
-        SEL              R9, 0, R9, R6, R0   # 0x501c
-        MOVI             R12, 0   # 0x5020
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x5024
-        MOV_P            R9, 0, R8, R0, R0   # 0x5028
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x502c
-        MOV_P            R6, 0, R9, R0, R0   # 0x5030
-        SHRI             R3, R3, 23   # 0x5034
-        MOVI             R0, 24   # 0x5038
-        LD_PRED_LOCAL    1, 228   # 0x503c
-        SEL              R7, 0, R0, R12, R0   # 0x5040
-        SUB              R3, R7, R3, R0   # 0x5044
-        SHRI             R5, R5, 23   # 0x5048
-        SEL              R7, 1, R0, R12, R0   # 0x504c
-        C_SUB            R5, R7   # 0x5050
-        C_ADD            R3, R5   # 0x5052
-        SHRI             R5, R6, 23   # 0x5054
-        C_ADD            R3, R5   # 0x5058
-        MOVI             R8, 1   # 0x505a
-        SUB              R5, R8, R3, R0   # 0x505e
-        SETP_LT_NP       P0, R0, R0, R5   # 0x5062
-        ST_PRED_LOCAL    1, 228   # 0x5066
-        MOV_P            R5, 0, R0, R0, R0   # 0x506a
-        FFMA_ACC_F0      R4, R2, R6   # 0x506e
-        C_AND            R6, R14   # 0x5070
-        ADDI             R2, R5, -1   # 0x5072
-        SHL              R2, R8, R2, R0   # 0x5076
-        SHL              R7, R8, R5, R0   # 0x507a
-        ADDI             R7, R7, -1   # 0x507e
-        MOVI48           R0, 8388608   # 0x5082
-        OR               R8, R6, R0, R0   # 0x5088
-        C_AND            R7, R8   # 0x508c
-        SETP_LT_U_NP     P0, R0, R2, R7   # 0x508e
-        ST_PRED_LOCAL    1, 232   # 0x5092
-        SETP_EQ_NP       P0, R0, R7, R2   # 0x5096
-        ST_PRED_LOCAL    1, 236   # 0x509a
-        SHR              R2, R8, R5, R0   # 0x509e
-        MOVI48           R8, 1065353216   # 0x50a2
-        ANDI             R5, R2, 1   # 0x50a8
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x50ac
-        SETP_LT_F_NP     P1, R0, R12, R4   # 0x50b0
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x50b4
-        PAND             P0, 2, 0   # 0x50b8
-        POR              P0, 1, 0   # 0x50ba
-        LD_PRED_LOCAL    2, 232   # 0x50bc
-        PAND             P0, 1, 0   # 0x50c0
-        ADDI             R3, R3, -127   # 0x50c2
-        SHLI             R4, R3, 23   # 0x50c6
-        C_OR             R4, R6   # 0x50ca
-        MOVI             R6, 0   # 0x50cc
-        LD_PRED_LOCAL    2, 228   # 0x50d0
-        POR              P0, 1, 0   # 0x50d4
-        C_ADD            R4, R8   # 0x50d6
-        ADDI_P           R2, 0, R2, 1   # 0x50d8
-        LD_PRED_LOCAL    1, 228   # 0x50dc
-        MOV_P            R2, 0, R6, R0, R0   # 0x50e0
-        MOVI48           R0, 4294967169   # 0x50e4
-        SETP_LT_NP       P0, R0, R0, R3   # 0x50ea
-        MOV_P            R2, 0, R4, R0, R0   # 0x50ee
-        MOVI             R0, 127   # 0x50f2
-        SETP_LT_NP       P0, R0, R0, R3   # 0x50f6
-        MOVI48           R4, 2139095040   # 0x50fa
-        MOV_P            R2, 0, R4, R0, R0   # 0x5100
-        LD_LOCAL         R5, 92   # 0x5104
-        SETP_EQ_NP       P0, R0, R5, R4   # 0x5108
-        MOV_P            R2, 0, R6, R0, R0   # 0x510c
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x5110
-        MOV_P            R2, 1, R6, R0, R0   # 0x5114
-        LD_LOCAL         R0, 16   # 0x5118
-        LD_LOCAL         R3, 52   # 0x511c
-        C_XOR            R0, R3   # 0x5120
-        MOVI48           R3, 2147483648   # 0x5122
-        C_AND            R0, R3   # 0x5128
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x512a
-        MOV_P            R2, 1, R4, R0, R0   # 0x512e
-        SETP_EQ_NP       P1, R0, R1, R4   # 0x5132
-        MOV_P            R2, 1, R4, R0, R0   # 0x5136
-        C_OR             R2, R0   # 0x513a
-        SEL              R0, 0, R11, R2, R0   # 0x513c
-        MOV_P            R2, 1, R0, R0, R0   # 0x5140
-        OR               R0, R1, R5, R0   # 0x5144
-        SETP_LT_U_NP     P0, R0, R4, R1   # 0x5148
-        SETP_LT_U_NP     P1, R0, R4, R5   # 0x514c
-        SETP_EQ_NPI      P2, R0, R0, 0   # 0x5150
-        MOV_P            R2, 2, R11, R0, R0   # 0x5154
-        MOV_P            R2, 1, R11, R0, R0   # 0x5158
-        MOV_P            R2, 0, R11, R0, R0   # 0x515c
-        MOVI             R0, 2   # 0x5160
-        BRA              L5376   # 0x5164
-L5168:  MOVI48           R0, 8388608   # 0x5168
-        LD_LOCAL         R1, 92   # 0x516e
-        SETP_LT_U_NP     P0, R0, R1, R0   # 0x5172
-        ST_PRED_LOCAL    1, 228   # 0x5176
-        MOVI48           R10, 8388608   # 0x517a
-        LD_LOCAL         R0, 140   # 0x5180
-        SEL              R3, 0, R0, R1, R0   # 0x5184
-        AND              R0, R3, R14, R0   # 0x5188
-        OR               R6, R0, R8, R0   # 0x518c
-        RCP_F32          R0, R6, R0, R0   # 0x5190
-        FNEG_F0          R2, R6, R0, R0   # 0x5194
-        FFMA_F0          R1, R2, R0, R8   # 0x5198
-        FFMA_ACC_F0      R0, R0, R1   # 0x519c
-        LD_LOCAL         R1, 32   # 0x519e
-        FSUB             R1, R8, R1, R0   # 0x51a2
-        ST_LOCAL         R1, 52   # 0x51a6
-        FABS_F0          R4, R1, R0, R0   # 0x51aa
-        C_FMUL           R4, R13   # 0x51ae
-        FFMA_F0          R5, R2, R0, R8   # 0x51b0
-        FFMA_F0          R7, R0, R5, R0   # 0x51b4
-        AND              R0, R1, R9, R0   # 0x51b8
-        SETP_LT_U_NP     P1, R0, R0, R10   # 0x51bc
-        SEL              R5, 1, R4, R0, R0   # 0x51c0
-        AND              R4, R5, R14, R0   # 0x51c4
-        C_OR             R4, R8   # 0x51c8
-        FMUL             R8, R4, R7, R0   # 0x51ca
-        FFMA_F0          R9, R2, R8, R4   # 0x51ce
-        FFMA_F0          R7, R9, R7, R8   # 0x51d2
-        ADDI             R8, R7, -1   # 0x51d6
-        FSUB             R9, R7, R8, R0   # 0x51da
-        MOVI48           R1, 1056964608   # 0x51de
-        C_FMUL           R9, R1   # 0x51e4
-        FFMA_F0          R10, R2, R7, R4   # 0x51e6
-        FFMA_F0          R6, R6, R9, R10   # 0x51ea
-        ANDI             R9, R7, 1   # 0x51ee
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x51f2
-        SEL              R9, 2, R8, R7, R0   # 0x51f6
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x51fa
-        SEL              R9, 0, R9, R7, R0   # 0x51fe
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x5202
-        MOV_P            R9, 0, R8, R0, R0   # 0x5206
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x520a
-        SEL              R6, 0, R9, R7, R0   # 0x520e
-        ADDI             R8, R7, 1   # 0x5212
-        FSUB             R7, R8, R7, R0   # 0x5216
-        C_FMUL           R7, R1   # 0x521a
-        SEL              R9, 2, R8, R6, R0   # 0x521c
-        FFMA_F0          R7, R2, R7, R10   # 0x5220
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x5224
-        MOVI48           R11, 2147483647   # 0x5228
-        SEL              R9, 0, R9, R6, R0   # 0x522e
-        MOVI             R12, 0   # 0x5232
-        SETP_LT_F_NP     P0, R0, R12, R7   # 0x5236
-        MOV_P            R9, 0, R8, R0, R0   # 0x523a
-        SETP_LT_F_NP     P0, R0, R12, R10   # 0x523e
-        MOV_P            R6, 0, R9, R0, R0   # 0x5242
-        SHRI             R3, R3, 23   # 0x5246
-        MOVI             R1, 24   # 0x524a
-        LD_PRED_LOCAL    1, 228   # 0x524e
-        SEL              R7, 0, R1, R12, R0   # 0x5252
-        SUB              R3, R7, R3, R0   # 0x5256
-        SHRI             R5, R5, 23   # 0x525a
-        SEL              R7, 1, R1, R12, R0   # 0x525e
-        C_SUB            R5, R7   # 0x5262
-        C_ADD            R3, R5   # 0x5264
-        SHRI             R5, R6, 23   # 0x5266
-        C_ADD            R3, R5   # 0x526a
-        MOVI             R8, 1   # 0x526c
-        SUB              R5, R8, R3, R0   # 0x5270
-        SETP_LT_NP       P0, R0, R1, R5   # 0x5274
-        ST_PRED_LOCAL    1, 228   # 0x5278
-        MOV_P            R5, 0, R1, R0, R0   # 0x527c
-        FFMA_ACC_F0      R4, R2, R6   # 0x5280
-        C_AND            R6, R14   # 0x5282
-        ADDI             R2, R5, -1   # 0x5284
-        SHL              R2, R8, R2, R0   # 0x5288
-        SHL              R7, R8, R5, R0   # 0x528c
-        ADDI             R7, R7, -1   # 0x5290
-        MOVI48           R1, 8388608   # 0x5294
-        OR               R8, R6, R1, R0   # 0x529a
-        C_AND            R7, R8   # 0x529e
-        SETP_LT_U_NP     P0, R0, R2, R7   # 0x52a0
-        ST_PRED_LOCAL    1, 232   # 0x52a4
-        SETP_EQ_NP       P0, R0, R7, R2   # 0x52a8
-        ST_PRED_LOCAL    1, 236   # 0x52ac
-        SHR              R2, R8, R5, R0   # 0x52b0
-        MOVI48           R8, 1065353216   # 0x52b4
-        ANDI             R5, R2, 1   # 0x52ba
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x52be
-        SETP_LT_F_NP     P1, R0, R12, R4   # 0x52c2
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x52c6
-        PAND             P0, 2, 0   # 0x52ca
-        POR              P0, 1, 0   # 0x52cc
-        LD_PRED_LOCAL    2, 232   # 0x52ce
-        PAND             P0, 1, 0   # 0x52d2
-        ADDI             R3, R3, -127   # 0x52d4
-        SHLI             R4, R3, 23   # 0x52d8
-        C_OR             R4, R6   # 0x52dc
-        MOVI             R6, 0   # 0x52de
-        LD_PRED_LOCAL    2, 228   # 0x52e2
-        POR              P0, 1, 0   # 0x52e6
-        C_ADD            R4, R8   # 0x52e8
-        ADDI_P           R2, 0, R2, 1   # 0x52ea
-        LD_PRED_LOCAL    1, 228   # 0x52ee
-        MOV_P            R2, 0, R6, R0, R0   # 0x52f2
-        MOVI48           R1, 4294967169   # 0x52f6
-        SETP_LT_NP       P0, R0, R1, R3   # 0x52fc
-        MOV_P            R2, 0, R4, R0, R0   # 0x5300
-        MOVI             R1, 127   # 0x5304
-        SETP_LT_NP       P0, R0, R1, R3   # 0x5308
-        MOVI48           R4, 2139095040   # 0x530c
-        MOV_P            R2, 0, R4, R0, R0   # 0x5312
-        LD_LOCAL         R5, 92   # 0x5316
-        SETP_EQ_NP       P0, R0, R5, R4   # 0x531a
-        MOV_P            R2, 0, R6, R0, R0   # 0x531e
-        SETP_EQ_NPI      P1, R0, R0, 0   # 0x5322
-        MOV_P            R2, 1, R6, R0, R0   # 0x5326
-        LD_LOCAL         R1, 16   # 0x532a
-        LD_LOCAL         R3, 52   # 0x532e
-        C_XOR            R1, R3   # 0x5332
-        MOVI48           R3, 2147483648   # 0x5334
-        C_AND            R1, R3   # 0x533a
-        SETP_EQ_NPI      P1, R0, R5, 0   # 0x533c
-        MOV_P            R2, 1, R4, R0, R0   # 0x5340
-        SETP_EQ_NP       P1, R0, R0, R4   # 0x5344
-        MOV_P            R2, 1, R4, R0, R0   # 0x5348
-        C_OR             R2, R1   # 0x534c
-        SEL              R1, 0, R11, R2, R0   # 0x534e
-        MOV_P            R2, 1, R1, R0, R0   # 0x5352
-        OR               R1, R0, R5, R0   # 0x5356
-        SETP_LT_U_NP     P0, R0, R4, R0   # 0x535a
-        SETP_LT_U_NP     P1, R0, R4, R5   # 0x535e
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x5362
-        MOV_P            R2, 2, R11, R0, R0   # 0x5366
-        MOV_P            R2, 1, R11, R0, R0   # 0x536a
-        MOV_P            R2, 0, R11, R0, R0   # 0x536e
-        MOVI             R0, 3   # 0x5372
-L5376:  LD_LOCAL         R1, 12   # 0x5376
-        SETP_LT_F_NP     P0, R0, R2, R1   # 0x537a
-        BRA_PRED         4, L538a   # 0x537e
-        ST_LOCAL         R2, 12   # 0x5382
-        ST_LOCAL         R0, 48   # 0x5386
-L538a:  LD_LOCAL         R0, 20   # 0x538a
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x538e
-        BRA_PRED         4, L55aa   # 0x5392
-        MOVI48           R0, 3212836864   # 0x5396
-        LD_LOCAL         R1, 28   # 0x539c
-        FSUB             R5, R0, R1, R0   # 0x53a0
-        MOVI48           R0, 8388608   # 0x53a4
-        LD_LOCAL         R12, 104   # 0x53aa
-        SETP_LT_U_NP     P0, R0, R12, R0   # 0x53ae
-        ST_PRED_LOCAL    1, 228   # 0x53b2
-        MOVI48           R9, 8388608   # 0x53b6
-        LD_LOCAL         R0, 136   # 0x53bc
-        SEL              R3, 0, R0, R12, R0   # 0x53c0
-        AND              R1, R3, R14, R0   # 0x53c4
-        OR               R6, R1, R8, R0   # 0x53c8
-        RCP_F32          R1, R6, R0, R0   # 0x53cc
-        FNEG_F0          R2, R6, R0, R0   # 0x53d0
-        FFMA_F0          R4, R2, R1, R8   # 0x53d4
-        FFMA_ACC_F0      R1, R1, R4   # 0x53d8
-        C_MOV            R0, R5   # 0x53da
-        ST_LOCAL         R0, 52   # 0x53dc
-        FABS_F0          R4, R0, R0, R0   # 0x53e0
-        C_FMUL           R4, R13   # 0x53e4
-        FFMA_F0          R5, R2, R1, R8   # 0x53e6
-        FFMA_F0          R7, R1, R5, R1   # 0x53ea
-        AND              R1, R0, R11, R0   # 0x53ee
-        SETP_LT_U_NP     P1, R0, R1, R9   # 0x53f2
-        SEL              R5, 1, R4, R1, R0   # 0x53f6
-        AND              R4, R5, R14, R0   # 0x53fa
-        C_OR             R4, R8   # 0x53fe
-        FMUL             R8, R4, R7, R0   # 0x5400
-        FFMA_F0          R9, R2, R8, R4   # 0x5404
-        FFMA_F0          R7, R9, R7, R8   # 0x5408
-        ADDI             R8, R7, -1   # 0x540c
-        FSUB             R9, R7, R8, R0   # 0x5410
-        MOVI48           R0, 1056964608   # 0x5414
-        C_FMUL           R9, R0   # 0x541a
-        FFMA_F0          R10, R2, R7, R4   # 0x541c
-        FFMA_F0          R6, R6, R9, R10   # 0x5420
-        ANDI             R9, R7, 1   # 0x5424
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x5428
-        SEL              R9, 2, R8, R7, R0   # 0x542c
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x5430
-        SEL              R9, 0, R9, R7, R0   # 0x5434
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x5438
-        MOV_P            R9, 0, R8, R0, R0   # 0x543c
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x5440
-        SEL              R6, 0, R9, R7, R0   # 0x5444
-        ADDI             R8, R7, 1   # 0x5448
-        FSUB             R7, R8, R7, R0   # 0x544c
-        C_FMUL           R7, R0   # 0x5450
-        SEL              R9, 2, R8, R6, R0   # 0x5452
-        FFMA_F0          R7, R2, R7, R10   # 0x5456
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x545a
-        MOVI48           R11, 2147483647   # 0x545e
-        SEL              R9, 0, R9, R6, R0   # 0x5464
-        MOVI             R0, 0   # 0x5468
-        SETP_LT_F_NP     P0, R0, R0, R7   # 0x546c
-        MOV_P            R9, 0, R8, R0, R0   # 0x5470
-        SETP_LT_F_NP     P0, R0, R0, R10   # 0x5474
-        MOV_P            R6, 0, R9, R0, R0   # 0x5478
-        SHRI             R3, R3, 23   # 0x547c
-        MOVI             R10, 24   # 0x5480
-        LD_PRED_LOCAL    1, 228   # 0x5484
-        SEL              R7, 0, R10, R0, R0   # 0x5488
-        SUB              R3, R7, R3, R0   # 0x548c
-        SHRI             R5, R5, 23   # 0x5490
-        SEL              R7, 1, R10, R0, R0   # 0x5494
-        C_SUB            R5, R7   # 0x5498
-        C_ADD            R3, R5   # 0x549a
-        SHRI             R5, R6, 23   # 0x549c
-        C_ADD            R3, R5   # 0x54a0
-        MOVI             R8, 1   # 0x54a2
-        SUB              R5, R8, R3, R0   # 0x54a6
-        SETP_LT_NP       P0, R0, R10, R5   # 0x54aa
-        ST_PRED_LOCAL    1, 228   # 0x54ae
-        MOV_P            R5, 0, R10, R0, R0   # 0x54b2
-        FFMA_ACC_F0      R4, R2, R6   # 0x54b6
-        C_AND            R6, R14   # 0x54b8
-        ADDI             R2, R5, -1   # 0x54ba
-        SHL              R2, R8, R2, R0   # 0x54be
-        SHL              R7, R8, R5, R0   # 0x54c2
-        ADDI             R7, R7, -1   # 0x54c6
-        MOVI48           R8, 8388608   # 0x54ca
-        C_OR             R8, R6   # 0x54d0
-        C_AND            R7, R8   # 0x54d2
-        SETP_LT_U_NP     P0, R0, R2, R7   # 0x54d4
-        ST_PRED_LOCAL    1, 232   # 0x54d8
-        SETP_EQ_NP       P0, R0, R7, R2   # 0x54dc
-        ST_PRED_LOCAL    1, 236   # 0x54e0
-        SHR              R2, R8, R5, R0   # 0x54e4
-        MOVI48           R7, 1065353216   # 0x54e8
-        ANDI             R5, R2, 1   # 0x54ee
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x54f2
-        SETP_LT_F_NP     P1, R0, R0, R4   # 0x54f6
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x54fa
-        PAND             P0, 2, 0   # 0x54fe
-        POR              P0, 1, 0   # 0x5500
-        LD_PRED_LOCAL    2, 232   # 0x5502
-        PAND             P0, 1, 0   # 0x5506
-        ADDI             R3, R3, -127   # 0x5508
-        SHLI             R4, R3, 23   # 0x550c
-        C_OR             R4, R6   # 0x5510
-        MOVI             R6, 0   # 0x5512
-        LD_PRED_LOCAL    2, 228   # 0x5516
-        POR              P0, 1, 0   # 0x551a
-        C_ADD            R4, R7   # 0x551c
-        ADDI_P           R2, 0, R2, 1   # 0x551e
-        LD_PRED_LOCAL    1, 228   # 0x5522
-        MOV_P            R2, 0, R6, R0, R0   # 0x5526
-        MOVI48           R0, 4294967169   # 0x552a
-        SETP_LT_NP       P0, R0, R0, R3   # 0x5530
-        MOV_P            R2, 0, R4, R0, R0   # 0x5534
-        MOVI             R0, 127   # 0x5538
-        SETP_LT_NP       P0, R0, R0, R3   # 0x553c
-        MOVI48           R4, 2139095040   # 0x5540
-        MOV_P            R2, 0, R4, R0, R0   # 0x5546
-        SETP_EQ_NP       P0, R0, R12, R4   # 0x554a
-        MOV_P            R2, 0, R6, R0, R0   # 0x554e
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x5552
-        MOV_P            R2, 1, R6, R0, R0   # 0x5556
-        LD_LOCAL         R0, 20   # 0x555a
-        LD_LOCAL         R3, 52   # 0x555e
-        C_XOR            R0, R3   # 0x5562
-        MOVI48           R3, 2147483648   # 0x5564
-        C_AND            R0, R3   # 0x556a
-        SETP_EQ_NPI      P1, R0, R12, 0   # 0x556c
-        MOV_P            R2, 1, R4, R0, R0   # 0x5570
-        SETP_EQ_NP       P1, R0, R1, R4   # 0x5574
-        MOV_P            R2, 1, R4, R0, R0   # 0x5578
-        C_OR             R0, R2   # 0x557c
-        SEL              R2, 0, R11, R0, R0   # 0x557e
-        MOV_P            R0, 1, R2, R0, R0   # 0x5582
-        OR               R2, R1, R12, R0   # 0x5586
-        SETP_LT_U_NP     P0, R0, R4, R1   # 0x558a
-        SETP_LT_U_NP     P1, R0, R4, R12   # 0x558e
-        SETP_EQ_NPI      P2, R0, R2, 0   # 0x5592
-        MOV_P            R0, 2, R11, R0, R0   # 0x5596
-        MOV_P            R0, 1, R11, R0, R0   # 0x559a
-        MOV_P            R0, 0, R11, R0, R0   # 0x559e
-        MOVI             R1, 4   # 0x55a2
-        BRA              L57ba   # 0x55a6
-L55aa:  MOVI48           R0, 1082130432   # 0x55aa
-        LD_LOCAL         R1, 28   # 0x55b0
-        FSUB             R5, R0, R1, R0   # 0x55b4
-        MOVI48           R0, 8388608   # 0x55b8
-        LD_LOCAL         R12, 104   # 0x55be
-        SETP_LT_U_NP     P0, R0, R12, R0   # 0x55c2
-        ST_PRED_LOCAL    1, 228   # 0x55c6
-        MOVI48           R9, 8388608   # 0x55ca
-        LD_LOCAL         R0, 136   # 0x55d0
-        SEL              R3, 0, R0, R12, R0   # 0x55d4
-        AND              R1, R3, R14, R0   # 0x55d8
-        OR               R6, R1, R8, R0   # 0x55dc
-        RCP_F32          R1, R6, R0, R0   # 0x55e0
-        FNEG_F0          R2, R6, R0, R0   # 0x55e4
-        FFMA_F0          R4, R2, R1, R8   # 0x55e8
-        FFMA_ACC_F0      R1, R1, R4   # 0x55ec
-        C_MOV            R0, R5   # 0x55ee
-        ST_LOCAL         R0, 52   # 0x55f0
-        FABS_F0          R4, R0, R0, R0   # 0x55f4
-        C_FMUL           R4, R13   # 0x55f8
-        FFMA_F0          R5, R2, R1, R8   # 0x55fa
-        FFMA_F0          R7, R1, R5, R1   # 0x55fe
-        AND              R1, R0, R11, R0   # 0x5602
-        SETP_LT_U_NP     P1, R0, R1, R9   # 0x5606
-        SEL              R5, 1, R4, R1, R0   # 0x560a
-        AND              R4, R5, R14, R0   # 0x560e
-        C_OR             R4, R8   # 0x5612
-        FMUL             R8, R4, R7, R0   # 0x5614
-        FFMA_F0          R9, R2, R8, R4   # 0x5618
-        FFMA_F0          R7, R9, R7, R8   # 0x561c
-        ADDI             R8, R7, -1   # 0x5620
-        FSUB             R9, R7, R8, R0   # 0x5624
-        MOVI48           R0, 1056964608   # 0x5628
-        C_FMUL           R9, R0   # 0x562e
-        FFMA_F0          R10, R2, R7, R4   # 0x5630
-        FFMA_F0          R6, R6, R9, R10   # 0x5634
-        ANDI             R9, R7, 1   # 0x5638
-        SETP_NE_NPI      P2, R0, R9, 0   # 0x563c
-        SEL              R9, 2, R8, R7, R0   # 0x5640
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x5644
-        SEL              R9, 0, R9, R7, R0   # 0x5648
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x564c
-        MOV_P            R9, 0, R8, R0, R0   # 0x5650
-        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x5654
-        SEL              R6, 0, R9, R7, R0   # 0x5658
-        ADDI             R8, R7, 1   # 0x565c
-        FSUB             R7, R8, R7, R0   # 0x5660
-        C_FMUL           R7, R0   # 0x5664
-        SEL              R9, 2, R8, R6, R0   # 0x5666
-        FFMA_F0          R7, R2, R7, R10   # 0x566a
-        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x566e
-        MOVI48           R11, 2147483647   # 0x5672
-        SEL              R9, 0, R9, R6, R0   # 0x5678
-        MOVI             R0, 0   # 0x567c
-        SETP_LT_F_NP     P0, R0, R0, R7   # 0x5680
-        MOV_P            R9, 0, R8, R0, R0   # 0x5684
-        SETP_LT_F_NP     P0, R0, R0, R10   # 0x5688
-        MOV_P            R6, 0, R9, R0, R0   # 0x568c
-        SHRI             R3, R3, 23   # 0x5690
-        MOVI             R10, 24   # 0x5694
-        LD_PRED_LOCAL    1, 228   # 0x5698
-        SEL              R7, 0, R10, R0, R0   # 0x569c
-        SUB              R3, R7, R3, R0   # 0x56a0
-        SHRI             R5, R5, 23   # 0x56a4
-        SEL              R7, 1, R10, R0, R0   # 0x56a8
-        C_SUB            R5, R7   # 0x56ac
+        ST_LOCAL         R3, 64   # 0x241c
+        BRA_PRED         0, L2656   # 0x2420
+        SETP_LT_F_NP     P0, R0, R9, R8   # 0x2424
+        SEL              R3, 0, R8, R9, R0   # 0x2428
+        SETP_LT_F_NP     P0, R0, R9, R7   # 0x242c
+        SEL              R0, 0, R7, R3, R0   # 0x2430
+        SETP_LT_F_NP     P0, R0, R8, R7   # 0x2434
+        MOV_P            R3, 0, R0, R0, R0   # 0x2438
+        LD_LOCAL         R4, 160   # 0x243c
+        SHLI             R0, R4, 13   # 0x2440
+        C_XOR            R0, R4   # 0x2444
+        SHRI             R4, R0, 17   # 0x2446
+        C_XOR            R0, R4   # 0x244a
+        SHLI             R4, R0, 5   # 0x244c
+        C_XOR            R0, R4   # 0x2450
+        ST_LOCAL         R0, 160   # 0x2452
+        SHRI             R0, R0, 8   # 0x2456
+        CVT_F32_U32      R4, R0, R0, R0   # 0x245a
+        MOVI48           R0, 864026624   # 0x245e
+        C_FMUL           R4, R0   # 0x2464
+        SETP_LE_F_NP     P0, R0, R3, R4   # 0x2466
+        BRA_PRED         0, L2646   # 0x246a
+        FABS_F0          R0, R3, R0, R0   # 0x246e
+        MOVI48           R5, 1266679808   # 0x2472
+        C_FMUL           R0, R5   # 0x2478
+        AND              R6, R3, R11, R0   # 0x247a
+        MOVI48           R5, 8388608   # 0x247e
+        ST_LOCAL         R7, 104   # 0x2484
+        SETP_LT_U_NP     P0, R0, R6, R5   # 0x2488
+        SEL              R7, 0, R0, R6, R0   # 0x248c
+        MOVI48           R0, 8388607   # 0x2490
+        C_AND            R0, R7   # 0x2496
+        MOVI48           R5, 1065353216   # 0x2498
+        ST_LOCAL         R8, 108   # 0x249e
+        OR               R8, R0, R5, R0   # 0x24a2
+        ST_LOCAL         R9, 112   # 0x24a6
+        RCP_F32          R9, R8, R0, R0   # 0x24aa
+        FNEG_F0          R0, R8, R0, R0   # 0x24ae
+        FFMA_F0          R10, R0, R9, R5   # 0x24b2
+        FFMA_ACC_F0      R9, R9, R10   # 0x24b6
+        FFMA_F0          R10, R0, R9, R5   # 0x24b8
+        FFMA_ACC_F0      R9, R9, R10   # 0x24bc
+        FFMA_F0          R10, R0, R9, R5   # 0x24be
+        FFMA_ACC_F0      R9, R10, R9   # 0x24c2
+        ADDI             R10, R9, -1   # 0x24c4
+        FSUB             R11, R9, R10, R0   # 0x24c8
+        MOVI48           R14, 1056964608   # 0x24cc
+        C_FMUL           R11, R14   # 0x24d2
+        ST_LOCAL         R12, 68   # 0x24d4
+        FFMA_F0          R12, R0, R9, R5   # 0x24d8
+        FFMA_F0          R8, R8, R11, R12   # 0x24dc
+        ANDI             R11, R9, 1   # 0x24e0
+        SETP_NE_NPI      P1, R0, R11, 0   # 0x24e4
+        SEL              R11, 1, R10, R9, R0   # 0x24e8
+        SETP_EQ_F_NPI    P2, R0, R8, 0   # 0x24ec
+        SEL              R11, 2, R11, R9, R0   # 0x24f0
+        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x24f4
+        MOV_P            R11, 2, R10, R0, R0   # 0x24f8
+        SETP_LT_F_NPI    P2, R0, R12, 0   # 0x24fc
+        SEL              R8, 2, R11, R9, R0   # 0x2500
+        ADDI             R10, R9, 1   # 0x2504
+        FSUB             R9, R10, R9, R0   # 0x2508
+        C_FMUL           R9, R14   # 0x250c
+        SEL              R11, 1, R10, R8, R0   # 0x250e
+        FFMA_F0          R9, R0, R9, R12   # 0x2512
+        SETP_EQ_F_NPI    P1, R0, R9, 0   # 0x2516
+        SEL              R11, 1, R11, R8, R0   # 0x251a
+        MOVI             R13, 0   # 0x251e
+        SETP_LT_F_NP     P1, R0, R13, R9   # 0x2522
+        MOV_P            R11, 1, R10, R0, R0   # 0x2526
+        MOVI             R9, 0   # 0x252a
+        SETP_LT_F_NP     P1, R0, R9, R12   # 0x252e
+        MOV_P            R8, 1, R11, R0, R0   # 0x2532
+        SHRI             R7, R7, 23   # 0x2536
+        MOVI             R14, 0   # 0x253a
+        MOVI             R11, 24   # 0x253e
+        SEL              R9, 0, R11, R14, R0   # 0x2542
+        SUB              R7, R9, R7, R0   # 0x2546
+        SHRI             R9, R8, 23   # 0x254a
+        C_ADD            R7, R9   # 0x254e
+        MOVI48           R9, 4294967170   # 0x2550
+        C_SUB            R9, R7   # 0x2556
+        SETP_LT_NP       P0, R0, R11, R9   # 0x2558
+        ST_PRED_LOCAL    1, 228   # 0x255c
+        MOV_P            R9, 0, R11, R0, R0   # 0x2560
+        FFMA_F0          R10, R0, R8, R5   # 0x2564
+        MOVI48           R0, 8388607   # 0x2568
+        C_AND            R8, R0   # 0x256e
+        ADDI             R0, R9, -1   # 0x2570
+        MOVI             R12, 1   # 0x2574
+        SHL              R11, R12, R0, R0   # 0x2578
+        C_SHL            R12, R9   # 0x257c
+        MOVI48           R0, 8388608   # 0x257e
+        OR               R13, R8, R0, R0   # 0x2584
+        SHR              R0, R13, R9, R0   # 0x2588
+        ADDI             R9, R12, -1   # 0x258c
+        C_AND            R9, R13   # 0x2590
+        MOVI             R13, 0   # 0x2592
+        SETP_LT_U_NP     P0, R0, R11, R9   # 0x2596
+        ST_PRED_LOCAL    1, 232   # 0x259a
+        LD_LOCAL         R12, 68   # 0x259e
+        SETP_EQ_NP       P0, R0, R9, R11   # 0x25a2
+        ST_PRED_LOCAL    1, 236   # 0x25a6
+        MOVI48           R11, 2147483647   # 0x25aa
+        SHLI             R9, R7, 23   # 0x25b0
+        C_OR             R8, R9   # 0x25b4
+        ANDI             R9, R0, 1   # 0x25b6
+        SETP_NE_NPI      P0, R0, R9, 0   # 0x25ba
+        SETP_LT_F_NP     P1, R0, R13, R10   # 0x25be
+        SETP_EQ_F_NPI    P2, R0, R10, 0   # 0x25c2
+        LD_LOCAL         R10, 120   # 0x25c6
+        PAND             P0, 2, 0   # 0x25ca
+        POR              P0, 1, 0   # 0x25cc
+        LD_PRED_LOCAL    2, 232   # 0x25ce
+        PAND             P0, 1, 0   # 0x25d2
+        C_ADD            R8, R5   # 0x25d4
+        LD_PRED_LOCAL    2, 228   # 0x25d6
+        POR              P0, 1, 0   # 0x25da
+        ADDI_P           R0, 0, R0, 1   # 0x25dc
+        LD_PRED_LOCAL    1, 228   # 0x25e0
+        MOV_P            R0, 0, R14, R0, R0   # 0x25e4
+        MOVI48           R5, 4294967169   # 0x25e8
+        SETP_LT_NP       P0, R0, R5, R7   # 0x25ee
+        LD_LOCAL         R9, 112   # 0x25f2
+        MOV_P            R0, 0, R8, R0, R0   # 0x25f6
+        LD_LOCAL         R8, 108   # 0x25fa
+        MOVI             R5, 127   # 0x25fe
+        SETP_LT_NP       P0, R0, R5, R7   # 0x2602
+        MOVI48           R5, 2139095040   # 0x2606
+        MOV_P            R0, 0, R5, R0, R0   # 0x260c
+        SETP_EQ_NP       P0, R0, R6, R5   # 0x2610
+        MOV_P            R0, 0, R14, R0, R0   # 0x2614
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x2618
+        LD_LOCAL         R7, 104   # 0x261c
+        MOV_P            R0, 0, R5, R0, R0   # 0x2620
+        SETP_LT_U_NP     P0, R0, R5, R6   # 0x2624
+        MOVI48           R5, 2147483648   # 0x2628
+        AND              R6, R3, R5, R0   # 0x262e
+        LD_LOCAL         R5, 96   # 0x2632
+        C_OR             R0, R6   # 0x2636
+        LD_LOCAL         R6, 100   # 0x2638
+        MOV_P            R0, 0, R11, R0, R0   # 0x263c
+        C_FMUL           R7, R0   # 0x2640
+        C_FMUL           R8, R0   # 0x2642
+        C_FMUL           R9, R0   # 0x2644
+L2646:  SETP_LE_F_NP     P0, R0, R3, R4   # 0x2646
+        LD_LOCAL         R4, 20   # 0x264a
+        LD_LOCAL         R3, 64   # 0x264e
+        BRA_PRED         0, L2dc6   # 0x2652
+L2656:  LD_LOCAL         R0, 148   # 0x2656
+        C_FMUL           R0, R9   # 0x265a
+        ST_LOCAL         R0, 148   # 0x265c
+        LD_LOCAL         R0, 152   # 0x2660
+        C_FMUL           R0, R8   # 0x2664
+        ST_LOCAL         R0, 152   # 0x2666
+        LD_LOCAL         R0, 156   # 0x266a
+        C_FMUL           R0, R7   # 0x266e
+        ST_LOCAL         R0, 156   # 0x2670
+        SETP_EQ_NPI      P0, R0, R2, 1   # 0x2674
+        BRA_PRED         0, L2d6c   # 0x2678
+        ST_LOCAL         R12, 68   # 0x267c
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x2680
+        LD_LOCAL         R12, 16   # 0x2684
+        LD_LOCAL         R14, 36   # 0x2688
+        ST_LOCAL         R7, 104   # 0x268c
+        BRA_PRED         0, L2dda   # 0x2690
+        ST_LOCAL         R9, 112   # 0x2694
+        ST_LOCAL         R8, 108   # 0x2698
+        MOVI48           R4, 1266679808   # 0x269c
+        MOVI48           R5, 1065353216   # 0x26a2
+        MOVI48           R6, 864026624   # 0x26a8
+        MOVI48           R7, 3212836864   # 0x26ae
+        LD_LOCAL         R8, 160   # 0x26b4
+        LD_LOCAL         R11, 60   # 0x26b8
+L26bc:  SHLI             R0, R8, 13   # 0x26bc
+        C_XOR            R0, R8   # 0x26c0
+        SHRI             R1, R0, 17   # 0x26c2
+        C_XOR            R0, R1   # 0x26c6
+        SHLI             R1, R0, 5   # 0x26c8
+        C_XOR            R1, R0   # 0x26cc
+        SHLI             R0, R1, 13   # 0x26ce
+        C_XOR            R0, R1   # 0x26d2
+        SHRI             R2, R0, 17   # 0x26d4
+        C_XOR            R0, R2   # 0x26d8
+        SHLI             R2, R0, 5   # 0x26da
+        XOR              R8, R2, R0, R0   # 0x26de
+        C_SHRI           R1, 8   # 0x26e2
+        SHRI             R0, R8, 8   # 0x26e4
+        CVT_F32_U32      R0, R0, R0, R0   # 0x26e8
+        CVT_F32_U32      R1, R1, R0, R0   # 0x26ec
+        C_FMUL           R0, R6   # 0x26f0
+        C_FMUL           R1, R6   # 0x26f2
+        C_FADD           R0, R0   # 0x26f4
+        C_FADD           R1, R1   # 0x26f6
+        C_FADD           R0, R7   # 0x26f8
+        C_FADD           R1, R7   # 0x26fa
+        FMUL             R2, R0, R0, R0   # 0x26fc
+        FFMA_ACC_F0      R2, R1, R1   # 0x2700
+        SETP_LE_F_NP     P0, R0, R5, R2   # 0x2702
+        BRA_PRED         0, L26bc   # 0x2706
+        ST_LOCAL         R8, 160   # 0x270a
+        FSUB             R8, R5, R2, R0   # 0x270e
+        FMUL             R2, R8, R4, R0   # 0x2712
+        MOVI48           R3, 8388608   # 0x2716
+        SETP_LT_U_NP     P0, R0, R8, R3   # 0x271c
+        SEL              R2, 0, R2, R8, R0   # 0x2720
+        MOVI48           R12, 1266679808   # 0x2724
+        MOVI             R14, 0   # 0x272a
+        MOVI             R13, 24   # 0x272e
+        SEL              R3, 0, R13, R14, R0   # 0x2732
+        SHRI             R4, R2, 23   # 0x2736
+        SUB              R3, R4, R3, R0   # 0x273a
+        MOVI48           R4, 8388607   # 0x273e
+        C_AND            R2, R4   # 0x2744
+        ADDI             R6, R3, -127   # 0x2746
+        ANDI             R3, R6, 1   # 0x274a
+        SHLI             R3, R3, 23   # 0x274e
+        C_OR             R2, R3   # 0x2752
+        C_ADD            R2, R5   # 0x2754
+        RSQRT_F32        R3, R2, R0, R0   # 0x2756
+        FMUL             R4, R2, R3, R0   # 0x275a
+        MOVI48           R9, 1056964608   # 0x275e
+        C_FMUL           R3, R9   # 0x2764
+        FNEG_F0          R7, R4, R0, R0   # 0x2766
+        FFMA_F0          R7, R7, R3, R9   # 0x276a
+        FFMA_ACC_F0      R4, R4, R7   # 0x276e
+        FNEG_F0          R9, R4, R0, R0   # 0x2770
+        FFMA_ACC_F0      R2, R9, R4   # 0x2774
+        FFMA_ACC_F0      R3, R3, R7   # 0x2776
+        FFMA_F0          R2, R2, R3, R4   # 0x2778
+        ST_LOCAL         R2, 24   # 0x277c
+        FABS_F0          R2, R10, R0, R0   # 0x2780
+        MOVI48           R3, 1036831949   # 0x2784
+        SETP_LT_F_NP     P0, R0, R3, R2   # 0x278a
+        MOVI             R7, 0   # 0x278e
+        SEL              R3, 0, R7, R5, R0   # 0x2792
+        SEL              R4, 0, R5, R7, R0   # 0x2796
+        LD_LOCAL         R5, 36   # 0x279a
+        FMUL             R2, R4, R5, R0   # 0x279e
+        LD_LOCAL         R10, 56   # 0x27a2
+        FMUL             R9, R3, R10, R0   # 0x27a6
+        FSUB             R2, R9, R2, R0   # 0x27aa
+        ST_LOCAL         R2, 20   # 0x27ae
+        C_FMUL           R3, R11   # 0x27b2
+        FMUL             R9, R5, R7, R0   # 0x27b4
+        FSUB             R3, R9, R3, R0   # 0x27b8
+        C_FMUL           R4, R11   # 0x27bc
+        FMUL             R9, R10, R7, R0   # 0x27be
+        FSUB             R4, R4, R9, R0   # 0x27c2
+        ST_LOCAL         R4, 16   # 0x27c6
+        FMUL             R9, R4, R4, R0   # 0x27ca
+        FFMA_ACC_F0      R9, R3, R3   # 0x27ce
+        FFMA_ACC_F0      R9, R2, R2   # 0x27d0
+        FMUL             R10, R9, R12, R0   # 0x27d2
+        MOVI48           R2, 1065353216   # 0x27d6
+        MOVI48           R4, 8388608   # 0x27dc
+        SETP_LT_U_NP     P0, R0, R9, R4   # 0x27e2
+        SEL              R10, 0, R10, R9, R0   # 0x27e6
+        SEL              R11, 0, R13, R14, R0   # 0x27ea
+        SHRI             R12, R10, 23   # 0x27ee
+        SUB              R11, R12, R11, R0   # 0x27f2
+        MOVI48           R4, 8388607   # 0x27f6
+        AND              R12, R10, R4, R0   # 0x27fc
+        ADDI             R10, R11, -127   # 0x2800
+        ANDI             R11, R10, 1   # 0x2804
+        SHLI             R11, R11, 23   # 0x2808
+        C_OR             R11, R12   # 0x280c
+        C_ADD            R11, R2   # 0x280e
+        RSQRT_F32        R12, R11, R0, R0   # 0x2810
+        FMUL             R13, R11, R12, R0   # 0x2814
+        MOVI48           R2, 1056964608   # 0x2818
+        C_FMUL           R12, R2   # 0x281e
+        FNEG_F0          R4, R13, R0, R0   # 0x2820
+        FFMA_F0          R4, R4, R12, R2   # 0x2824
+        FFMA_ACC_F0      R13, R13, R4   # 0x2828
+        FNEG_F0          R5, R13, R0, R0   # 0x282a
+        FFMA_F0          R5, R5, R13, R11   # 0x282e
+        FFMA_F0          R4, R12, R4, R12   # 0x2832
+        FFMA_F0          R4, R5, R4, R13   # 0x2836
+        ANDI             R5, R6, 1022   # 0x283a
+        SHLI             R5, R5, 22   # 0x283e
+        LD_LOCAL         R2, 24   # 0x2842
+        ADD              R6, R2, R5, R0   # 0x2846
+        MOVI48           R7, 2139095040   # 0x284a
+        SETP_EQ_NP       P0, R0, R8, R7   # 0x2850
+        MOV_P            R6, 0, R8, R0, R0   # 0x2854
+        MOVI48           R2, 2147483647   # 0x2858
+        AND              R11, R8, R2, R0   # 0x285e
+        ST_LOCAL         R11, 40   # 0x2862
+        SETP_EQ_NPI      P0, R0, R11, 0   # 0x2866
+        MOV_P            R6, 0, R8, R0, R0   # 0x286a
+        SETP_LT_NPI      P0, R0, R8, 0   # 0x286e
+        SEL              R5, 0, R2, R6, R0   # 0x2872
+        SETP_NE_NPI      P0, R0, R11, 0   # 0x2876
+        MOV_P            R6, 0, R5, R0, R0   # 0x287a
+        ANDI             R5, R10, 1022   # 0x287e
+        SHLI             R5, R5, 22   # 0x2882
+        ADD              R8, R4, R5, R0   # 0x2886
+        SETP_EQ_NP       P0, R0, R9, R7   # 0x288a
+        MOV_P            R8, 0, R9, R0, R0   # 0x288e
+        AND              R4, R9, R2, R0   # 0x2892
+        SETP_EQ_NPI      P0, R0, R4, 0   # 0x2896
+        MOV_P            R8, 0, R9, R0, R0   # 0x289a
+        SETP_LT_NPI      P0, R0, R9, 0   # 0x289e
+        SEL              R5, 0, R2, R8, R0   # 0x28a2
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x28a6
+        MOV_P            R8, 0, R5, R0, R0   # 0x28aa
+        SETP_LT_U_NP     P0, R0, R7, R4   # 0x28ae
+        MOV_P            R8, 0, R2, R0, R0   # 0x28b2
+        AND              R9, R8, R2, R0   # 0x28b6
+        MOVI48           R2, 1266679808   # 0x28ba
+        FMUL             R4, R9, R2, R0   # 0x28c0
+        MOVI48           R2, 8388608   # 0x28c4
+        SETP_LT_U_NP     P0, R0, R9, R2   # 0x28ca
+        SEL              R11, 0, R4, R9, R0   # 0x28ce
+        MOVI48           R2, 8388607   # 0x28d2
+        AND              R4, R11, R2, R0   # 0x28d8
+        MOVI48           R2, 1065353216   # 0x28dc
+        C_OR             R4, R2   # 0x28e2
+        RCP_F32          R5, R4, R0, R0   # 0x28e4
+        FNEG_F0          R10, R4, R0, R0   # 0x28e8
+        FFMA_F0          R12, R10, R5, R2   # 0x28ec
+        FFMA_ACC_F0      R5, R5, R12   # 0x28f0
+        FFMA_F0          R12, R10, R5, R2   # 0x28f2
+        FFMA_ACC_F0      R5, R5, R12   # 0x28f6
+        FFMA_F0          R12, R10, R5, R2   # 0x28f8
+        FFMA_ACC_F0      R5, R12, R5   # 0x28fc
+        ADDI             R12, R5, -1   # 0x28fe
+        FSUB             R13, R5, R12, R0   # 0x2902
+        MOVI48           R7, 1056964608   # 0x2906
+        C_FMUL           R13, R7   # 0x290c
+        FFMA_ACC_F0      R2, R10, R5   # 0x290e
+        FFMA_F0          R4, R4, R13, R2   # 0x2910
+        ANDI             R13, R5, 1   # 0x2914
+        SETP_NE_NPI      P1, R0, R13, 0   # 0x2918
+        SEL              R13, 1, R12, R5, R0   # 0x291c
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x2920
+        SEL              R7, 2, R13, R5, R0   # 0x2924
+        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x2928
+        MOV_P            R7, 2, R12, R0, R0   # 0x292c
+        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x2930
+        SEL              R4, 2, R7, R5, R0   # 0x2934
+        ADDI             R7, R5, 1   # 0x2938
+        FSUB             R5, R7, R5, R0   # 0x293c
+        SEL              R12, 1, R7, R4, R0   # 0x2940
+        MOVI48           R13, 1056964608   # 0x2944
+        C_FMUL           R5, R13   # 0x294a
+        FFMA_F0          R5, R10, R5, R2   # 0x294c
+        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x2950
+        MOVI             R13, 0   # 0x2954
+        SEL              R12, 1, R12, R4, R0   # 0x2958
+        SETP_LT_F_NP     P1, R0, R13, R5   # 0x295c
+        MOV_P            R12, 1, R7, R0, R0   # 0x2960
+        SETP_LT_F_NP     P1, R0, R13, R2   # 0x2964
+        MOV_P            R4, 1, R12, R0, R0   # 0x2968
+        SHRI             R2, R11, 23   # 0x296c
+        MOVI             R7, 24   # 0x2970
+        SEL              R5, 0, R7, R14, R0   # 0x2974
+        SUB              R2, R5, R2, R0   # 0x2978
+        SHRI             R5, R4, 23   # 0x297c
+        ADD              R11, R5, R2, R0   # 0x2980
+        MOVI48           R2, 4294967170   # 0x2984
+        C_SUB            R2, R11   # 0x298a
+        SETP_LT_NP       P0, R0, R7, R2   # 0x298c
+        ST_PRED_LOCAL    1, 228   # 0x2990
+        MOV_P            R2, 0, R7, R0, R0   # 0x2994
+        MOVI             R12, 1   # 0x2998
+        SHL              R5, R12, R2, R0   # 0x299c
+        ADDI             R5, R5, -1   # 0x29a0
+        MOVI48           R13, 1065353216   # 0x29a4
+        FFMA_F0          R7, R10, R4, R13   # 0x29aa
+        MOVI48           R10, 8388607   # 0x29ae
+        C_AND            R4, R10   # 0x29b4
+        MOVI48           R10, 8388608   # 0x29b6
+        C_OR             R10, R4   # 0x29bc
+        C_AND            R5, R10   # 0x29be
+        C_SHR            R10, R2   # 0x29c0
+        ADDI             R2, R2, -1   # 0x29c2
+        SHL              R2, R12, R2, R0   # 0x29c6
+        SETP_LT_U_NP     P0, R0, R2, R5   # 0x29ca
+        ST_PRED_LOCAL    1, 232   # 0x29ce
+        SETP_EQ_NP       P2, R0, R5, R2   # 0x29d2
+        SHLI             R2, R11, 23   # 0x29d6
+        C_OR             R2, R4   # 0x29da
+        ANDI             R4, R10, 1   # 0x29dc
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x29e0
+        SETP_EQ_F_NPI    P1, R0, R7, 0   # 0x29e4
+        PAND             P0, 1, 0   # 0x29e8
+        MOVI             R4, 0   # 0x29ea
+        SETP_LT_F_NP     P1, R0, R4, R7   # 0x29ee
+        POR              P0, 1, 0   # 0x29f2
+        PAND             P0, 2, 0   # 0x29f4
+        LD_PRED_LOCAL    2, 228   # 0x29f6
+        POR              P0, 1, 0   # 0x29fa
+        ADDI_P           R10, 0, R10, 1   # 0x29fc
+        LD_PRED_LOCAL    1, 228   # 0x2a00
+        MOV_P            R10, 0, R14, R0, R0   # 0x2a04
+        C_ADD            R2, R13   # 0x2a08
+        MOVI48           R4, 4294967169   # 0x2a0a
+        SETP_LT_NP       P0, R0, R4, R11   # 0x2a10
+        MOV_P            R10, 0, R2, R0, R0   # 0x2a14
+        MOVI             R2, 127   # 0x2a18
+        SETP_LT_NP       P0, R0, R2, R11   # 0x2a1c
+        MOVI48           R11, 2147483647   # 0x2a20
+        MOVI48           R4, 2139095040   # 0x2a26
+        MOV_P            R10, 0, R4, R0, R0   # 0x2a2c
+        SETP_EQ_NP       P0, R0, R9, R4   # 0x2a30
+        MOV_P            R10, 0, R14, R0, R0   # 0x2a34
+        SETP_EQ_NPI      P0, R0, R9, 0   # 0x2a38
+        MOV_P            R10, 0, R4, R0, R0   # 0x2a3c
+        MOVI48           R2, 2147483648   # 0x2a40
+        C_AND            R2, R8   # 0x2a46
+        C_OR             R2, R10   # 0x2a48
+        SETP_LT_U_NP     P0, R0, R4, R9   # 0x2a4a
+        MOV_P            R2, 0, R11, R0, R0   # 0x2a4e
+        LD_LOCAL         R12, 20   # 0x2a52
+        C_FMUL           R12, R2   # 0x2a56
+        C_FMUL           R3, R2   # 0x2a58
+        LD_LOCAL         R4, 16   # 0x2a5a
+        C_FMUL           R2, R4   # 0x2a5e
+        LD_LOCAL         R10, 56   # 0x2a60
+        FMUL             R4, R10, R2, R0   # 0x2a64
+        LD_LOCAL         R7, 36   # 0x2a68
+        FMUL             R5, R7, R3, R0   # 0x2a6c
+        FSUB             R4, R5, R4, R0   # 0x2a70
+        FMUL             R5, R7, R12, R0   # 0x2a74
+        C_MOV            R9, R7   # 0x2a78
+        LD_LOCAL         R8, 60   # 0x2a7a
+        FMUL             R7, R8, R2, R0   # 0x2a7e
+        FSUB             R5, R7, R5, R0   # 0x2a82
+        FMUL             R7, R8, R3, R0   # 0x2a86
+        C_MOV            R13, R8   # 0x2a8a
+        FMUL             R8, R10, R12, R0   # 0x2a8c
+        FSUB             R7, R8, R7, R0   # 0x2a90
+        C_FMUL           R12, R1   # 0x2a94
+        C_FMUL           R3, R1   # 0x2a96
+        C_FMUL           R2, R1   # 0x2a98
+        FFMA_F0          R1, R7, R0, R2   # 0x2a9a
+        FFMA_F0          R2, R5, R0, R3   # 0x2a9e
+        FFMA_F0          R0, R4, R0, R12   # 0x2aa2
+        MOVI48           R3, 953267991   # 0x2aa6
+        LD_LOCAL         R4, 52   # 0x2aac
+        FFMA_ACC_F0      R4, R13, R3   # 0x2ab0
+        ST_LOCAL         R4, 24   # 0x2ab2
+        LD_LOCAL         R4, 48   # 0x2ab6
+        FFMA_ACC_F0      R4, R10, R3   # 0x2aba
+        ST_LOCAL         R4, 28   # 0x2abc
+        LD_LOCAL         R4, 44   # 0x2ac0
+        FFMA_F0          R3, R9, R3, R4   # 0x2ac4
+        ST_LOCAL         R3, 32   # 0x2ac8
+        LD_LOCAL         R3, 40   # 0x2acc
+        MOVI48           R4, 2139095040   # 0x2ad0
+        SETP_LT_U_NP     P0, R0, R4, R3   # 0x2ad6
+        MOV_P            R6, 0, R11, R0, R0   # 0x2ada
+        FFMA_F0          R3, R13, R6, R0   # 0x2ade
+        ST_LOCAL         R3, 20   # 0x2ae2
+        FFMA_F0          R12, R10, R6, R2   # 0x2ae6
+        FFMA_F0          R0, R9, R6, R1   # 0x2aea
+        ST_LOCAL         R0, 16   # 0x2aee
+        FMUL             R0, R0, R0, R0   # 0x2af2
+        FFMA_ACC_F0      R0, R12, R12   # 0x2af6
+        FFMA_ACC_F0      R0, R3, R3   # 0x2af8
+        MOVI48           R10, 1266679808   # 0x2afa
+        FMUL             R2, R0, R10, R0   # 0x2b00
+        MOVI48           R8, 8388608   # 0x2b04
+        SETP_LT_U_NP     P0, R0, R0, R8   # 0x2b0a
+        SEL              R2, 0, R2, R0, R0   # 0x2b0e
+        MOVI             R1, 24   # 0x2b12
+        SEL              R3, 0, R1, R14, R0   # 0x2b16
+        SHRI             R4, R2, 23   # 0x2b1a
+        SUB              R3, R4, R3, R0   # 0x2b1e
+        MOVI48           R9, 8388607   # 0x2b22
+        C_AND            R2, R9   # 0x2b28
+        ADDI             R3, R3, -127   # 0x2b2a
+        ANDI             R4, R3, 1   # 0x2b2e
+        SHLI             R4, R4, 23   # 0x2b32
+        C_OR             R2, R4   # 0x2b36
+        MOVI48           R1, 1065353216   # 0x2b38
+        C_ADD            R2, R1   # 0x2b3e
+        RSQRT_F32        R4, R2, R0, R0   # 0x2b40
+        FMUL             R5, R2, R4, R0   # 0x2b44
+        MOVI48           R1, 1056964608   # 0x2b48
+        C_FMUL           R4, R1   # 0x2b4e
+        FNEG_F0          R6, R5, R0, R0   # 0x2b50
+        FFMA_F0          R6, R6, R4, R1   # 0x2b54
+        MOVI48           R13, 1056964608   # 0x2b58
+        FFMA_ACC_F0      R5, R5, R6   # 0x2b5e
+        FNEG_F0          R7, R5, R0, R0   # 0x2b60
+        FFMA_ACC_F0      R2, R7, R5   # 0x2b64
+        FFMA_ACC_F0      R4, R4, R6   # 0x2b66
+        FFMA_F0          R2, R2, R4, R5   # 0x2b68
+        ANDI             R3, R3, 1022   # 0x2b6c
+        SHLI             R3, R3, 22   # 0x2b70
+        C_ADD            R2, R3   # 0x2b74
+        MOVI48           R1, 2139095040   # 0x2b76
+        SETP_EQ_NP       P0, R0, R0, R1   # 0x2b7c
+        MOV_P            R2, 0, R0, R0, R0   # 0x2b80
+        AND              R3, R0, R11, R0   # 0x2b84
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2b88
+        MOV_P            R2, 0, R0, R0, R0   # 0x2b8c
+        SETP_LT_NPI      P0, R0, R0, 0   # 0x2b90
+        SEL              R0, 0, R11, R2, R0   # 0x2b94
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x2b98
+        MOV_P            R2, 0, R0, R0, R0   # 0x2b9c
+        SETP_LT_U_NP     P0, R0, R1, R3   # 0x2ba0
+        MOV_P            R2, 0, R11, R0, R0   # 0x2ba4
+        AND              R3, R2, R11, R0   # 0x2ba8
+        FMUL             R0, R3, R10, R0   # 0x2bac
+        SETP_LT_U_NP     P0, R0, R3, R8   # 0x2bb0
+        SEL              R4, 0, R0, R3, R0   # 0x2bb4
+        AND              R0, R4, R9, R0   # 0x2bb8
+        MOVI48           R1, 1065353216   # 0x2bbc
+        OR               R5, R0, R1, R0   # 0x2bc2
+        RCP_F32          R6, R5, R0, R0   # 0x2bc6
+        FNEG_F0          R0, R5, R0, R0   # 0x2bca
+        FFMA_F0          R7, R0, R6, R1   # 0x2bce
+        FFMA_ACC_F0      R6, R6, R7   # 0x2bd2
+        FFMA_F0          R7, R0, R6, R1   # 0x2bd4
+        FFMA_ACC_F0      R6, R6, R7   # 0x2bd8
+        FFMA_F0          R7, R0, R6, R1   # 0x2bda
+        FFMA_ACC_F0      R6, R7, R6   # 0x2bde
+        ADDI             R7, R6, -1   # 0x2be0
+        FSUB             R8, R6, R7, R0   # 0x2be4
+        C_FMUL           R8, R13   # 0x2be8
+        FFMA_F0          R9, R0, R6, R1   # 0x2bea
+        FFMA_F0          R5, R5, R8, R9   # 0x2bee
+        ANDI             R8, R6, 1   # 0x2bf2
+        SETP_NE_NPI      P1, R0, R8, 0   # 0x2bf6
+        SEL              R8, 1, R7, R6, R0   # 0x2bfa
+        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x2bfe
+        SEL              R8, 2, R8, R6, R0   # 0x2c02
+        SETP_LT_F_NPI    P2, R0, R5, 0   # 0x2c06
+        MOV_P            R8, 2, R7, R0, R0   # 0x2c0a
+        SETP_LT_F_NPI    P2, R0, R9, 0   # 0x2c0e
+        SEL              R5, 2, R8, R6, R0   # 0x2c12
+        ADDI             R7, R6, 1   # 0x2c16
+        FSUB             R6, R7, R6, R0   # 0x2c1a
+        C_FMUL           R6, R13   # 0x2c1e
+        SEL              R8, 1, R7, R5, R0   # 0x2c20
+        FFMA_F0          R6, R0, R6, R9   # 0x2c24
+        SETP_EQ_F_NPI    P1, R0, R6, 0   # 0x2c28
+        SEL              R8, 1, R8, R5, R0   # 0x2c2c
+        MOVI             R10, 0   # 0x2c30
+        SETP_LT_F_NP     P1, R0, R10, R6   # 0x2c34
+        MOV_P            R8, 1, R7, R0, R0   # 0x2c38
+        SETP_LT_F_NP     P1, R0, R10, R9   # 0x2c3c
+        MOVI             R1, 0   # 0x2c40
+        MOV_P            R5, 1, R8, R0, R0   # 0x2c44
+        SHRI             R4, R4, 23   # 0x2c48
+        MOVI             R7, 24   # 0x2c4c
+        SEL              R6, 0, R7, R14, R0   # 0x2c50
+        SUB              R4, R6, R4, R0   # 0x2c54
+        SHRI             R6, R5, 23   # 0x2c58
+        C_ADD            R4, R6   # 0x2c5c
+        MOVI48           R6, 4294967170   # 0x2c5e
+        C_SUB            R6, R4   # 0x2c64
+        SETP_LT_NP       P0, R0, R7, R6   # 0x2c66
+        ST_PRED_LOCAL    1, 228   # 0x2c6a
+        MOVI             R7, 24   # 0x2c6e
+        MOV_P            R6, 0, R7, R0, R0   # 0x2c72
+        MOVI48           R7, 1065353216   # 0x2c76
+        FFMA_ACC_F0      R7, R0, R5   # 0x2c7c
+        MOVI48           R13, 1065353216   # 0x2c7e
+        MOVI48           R0, 8388607   # 0x2c84
+        C_AND            R5, R0   # 0x2c8a
+        ADDI             R0, R6, -1   # 0x2c8c
+        MOVI             R9, 1   # 0x2c90
+        SHL              R8, R9, R0, R0   # 0x2c94
+        C_SHL            R9, R6   # 0x2c98
+        MOVI48           R0, 8388608   # 0x2c9a
+        OR               R10, R5, R0, R0   # 0x2ca0
+        SHR              R0, R10, R6, R0   # 0x2ca4
+        ADDI             R6, R9, -1   # 0x2ca8
+        C_AND            R6, R10   # 0x2cac
+        SETP_LT_U_NP     P0, R0, R8, R6   # 0x2cae
+        ST_PRED_LOCAL    1, 232   # 0x2cb2
+        SETP_EQ_NP       P0, R0, R6, R8   # 0x2cb6
+        ST_PRED_LOCAL    1, 236   # 0x2cba
+        SHLI             R6, R4, 23   # 0x2cbe
+        C_OR             R5, R6   # 0x2cc2
+        ANDI             R6, R0, 1   # 0x2cc4
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x2cc8
+        SETP_LT_F_NP     P1, R0, R1, R7   # 0x2ccc
+        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x2cd0
+        PAND             P0, 2, 0   # 0x2cd4
+        POR              P0, 1, 0   # 0x2cd6
+        LD_PRED_LOCAL    2, 232   # 0x2cd8
+        PAND             P0, 1, 0   # 0x2cdc
+        C_ADD            R5, R13   # 0x2cde
+        LD_PRED_LOCAL    2, 228   # 0x2ce0
+        POR              P0, 1, 0   # 0x2ce4
+        ADDI_P           R0, 0, R0, 1   # 0x2ce6
+        LD_PRED_LOCAL    1, 228   # 0x2cea
+        MOV_P            R0, 0, R14, R0, R0   # 0x2cee
+        MOVI48           R1, 4294967169   # 0x2cf2
+        SETP_LT_NP       P0, R0, R1, R4   # 0x2cf8
+        MOV_P            R0, 0, R5, R0, R0   # 0x2cfc
+        MOVI             R1, 127   # 0x2d00
+        SETP_LT_NP       P0, R0, R1, R4   # 0x2d04
+        MOVI48           R1, 2139095040   # 0x2d08
+        MOV_P            R0, 0, R1, R0, R0   # 0x2d0e
+        SETP_EQ_NP       P0, R0, R3, R1   # 0x2d12
+        MOV_P            R0, 0, R14, R0, R0   # 0x2d16
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2d1a
+        LD_LOCAL         R4, 20   # 0x2d1e
+        MOV_P            R0, 0, R1, R0, R0   # 0x2d22
+        SETP_LT_U_NP     P0, R0, R1, R3   # 0x2d26
+        MOVI48           R1, 2147483648   # 0x2d2a
+        C_AND            R2, R1   # 0x2d30
+        C_OR             R0, R2   # 0x2d32
+        MOV_P            R0, 0, R11, R0, R0   # 0x2d34
+        C_FMUL           R4, R0   # 0x2d38
+        C_FMUL           R12, R0   # 0x2d3a
+        ST_LOCAL         R12, 40   # 0x2d3c
+        LD_LOCAL         R1, 16   # 0x2d40
+        C_FMUL           R0, R1   # 0x2d44
+        ST_LOCAL         R0, 16   # 0x2d46
+        LD_LOCAL         R0, 124   # 0x2d4a
+        LD_LOCAL         R1, 128   # 0x2d4e
+        LD_LOCAL         R2, 132   # 0x2d52
+        LD_LOCAL         R7, 104   # 0x2d56
+        LD_LOCAL         R8, 108   # 0x2d5a
+        LD_LOCAL         R9, 112   # 0x2d5e
+        LD_LOCAL         R12, 68   # 0x2d62
+        LD_LOCAL         R3, 64   # 0x2d66
+        C_BRA            L2dd2   # 0x2d6a
+L2d6c:  MOVI48           R0, 953267991   # 0x2d6c
+        LD_LOCAL         R2, 52   # 0x2d72
+        LD_LOCAL         R11, 60   # 0x2d76
+        FFMA_ACC_F0      R2, R11, R0   # 0x2d7a
+        ST_LOCAL         R2, 24   # 0x2d7c
+        LD_LOCAL         R2, 48   # 0x2d80
+        LD_LOCAL         R11, 56   # 0x2d84
+        FFMA_ACC_F0      R2, R11, R0   # 0x2d88
+        MOVI48           R11, 2147483647   # 0x2d8a
+        ST_LOCAL         R2, 28   # 0x2d90
+        LD_LOCAL         R2, 44   # 0x2d94
+        LD_LOCAL         R14, 36   # 0x2d98
+        FFMA_F0          R0, R14, R0, R2   # 0x2d9c
+        ST_LOCAL         R0, 32   # 0x2da0
+        MOVI48           R0, 3221225472   # 0x2da4
+        C_FMUL           R1, R0   # 0x2daa
+        FFMA_ACC_F0      R4, R6, R1   # 0x2dac
+        LD_LOCAL         R0, 40   # 0x2dae
+        FFMA_ACC_F0      R0, R5, R1   # 0x2db2
+        ST_LOCAL         R0, 40   # 0x2db4
+        LD_LOCAL         R0, 16   # 0x2db8
+        FFMA_ACC_F0      R0, R10, R1   # 0x2dbc
+        ST_LOCAL         R0, 16   # 0x2dbe
+        MOVI             R14, 0   # 0x2dc2
+L2dc6:  LD_LOCAL         R0, 124   # 0x2dc6
+        LD_LOCAL         R1, 128   # 0x2dca
+        LD_LOCAL         R2, 132   # 0x2dce
+L2dd2:  LD_LOCAL         R5, 12   # 0x2dd2
+        BRA              L37bc   # 0x2dd6
+L2dda:  C_MOV            R7, R8   # 0x2dda
+        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x2ddc
+        MOVI48           R0, 1055100474   # 0x2de0
+        MOVI48           R2, 1074790400   # 0x2de6
+        SEL              R0, 0, R0, R2, R0   # 0x2dec
+        FMUL             R2, R12, R14, R0   # 0x2df0
+        LD_LOCAL         R13, 40   # 0x2df4
+        LD_LOCAL         R11, 56   # 0x2df8
+        FFMA_ACC_F0      R2, R13, R11   # 0x2dfc
+        LD_LOCAL         R14, 60   # 0x2dfe
+        FFMA_ACC_F0      R2, R4, R14   # 0x2e02
+        MOVI48           R3, 3221225472   # 0x2e04
+        FMUL             R3, R1, R3, R0   # 0x2e0a
+        FFMA_F0          R8, R6, R3, R4   # 0x2e0e
+        ST_LOCAL         R8, 72   # 0x2e12
+        FFMA_F0          R8, R5, R3, R13   # 0x2e16
+        ST_LOCAL         R8, 76   # 0x2e1a
+        FFMA_F0          R3, R10, R3, R12   # 0x2e1e
+        ST_LOCAL         R3, 80   # 0x2e22
+        FMUL             R3, R2, R2, R0   # 0x2e26
+        MOVI48           R8, 1065353216   # 0x2e2a
+        FSUB             R3, R8, R3, R0   # 0x2e30
+        C_FMUL           R3, R0   # 0x2e34
+        FSUB             R8, R8, R3, R0   # 0x2e36
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x2e3a
+        BRA_PRED         0, L3496   # 0x2e3e
+        ST_LOCAL         R9, 112   # 0x2e42
+        ST_LOCAL         R7, 108   # 0x2e46
+        LD_LOCAL         R0, 104   # 0x2e4a
+        MOVI48           R0, 1266679808   # 0x2e4e
+        FMUL             R0, R8, R0, R0   # 0x2e54
+        MOVI48           R3, 8388608   # 0x2e58
+        SETP_LT_U_NP     P0, R0, R8, R3   # 0x2e5e
+        SEL              R0, 0, R0, R8, R0   # 0x2e62
+        MOVI             R3, 0   # 0x2e66
+        MOVI             R7, 24   # 0x2e6a
+        SEL              R3, 0, R7, R3, R0   # 0x2e6e
+        C_MOV            R9, R8   # 0x2e72
+        C_MOV            R8, R4   # 0x2e74
+        SHRI             R4, R0, 23   # 0x2e76
+        SUB              R3, R4, R3, R0   # 0x2e7a
+        MOVI48           R4, 8388607   # 0x2e7e
+        C_AND            R0, R4   # 0x2e84
+        ADDI             R3, R3, -127   # 0x2e86
+        ANDI             R4, R3, 1   # 0x2e8a
+        SHLI             R4, R4, 23   # 0x2e8e
+        C_OR             R0, R4   # 0x2e92
+        MOVI48           R4, 1065353216   # 0x2e94
+        C_ADD            R0, R4   # 0x2e9a
+        RSQRT_F32        R4, R0, R0, R0   # 0x2e9c
+        C_MOV            R11, R5   # 0x2ea0
+        FMUL             R5, R0, R4, R0   # 0x2ea2
+        MOVI48           R7, 1056964608   # 0x2ea6
+        C_FMUL           R4, R7   # 0x2eac
+        C_MOV            R10, R6   # 0x2eae
+        FNEG_F0          R6, R5, R0, R0   # 0x2eb0
+        FFMA_F0          R6, R6, R4, R7   # 0x2eb4
+        FFMA_ACC_F0      R5, R5, R6   # 0x2eb8
+        FNEG_F0          R7, R5, R0, R0   # 0x2eba
+        FFMA_ACC_F0      R0, R7, R5   # 0x2ebe
+        FFMA_ACC_F0      R4, R4, R6   # 0x2ec0
+        FFMA_F0          R0, R0, R4, R5   # 0x2ec2
+        ANDI             R3, R3, 1022   # 0x2ec6
+        SHLI             R3, R3, 22   # 0x2eca
+        C_ADD            R0, R3   # 0x2ece
+        MOVI48           R14, 2139095040   # 0x2ed0
+        SETP_EQ_NP       P0, R0, R9, R14   # 0x2ed6
+        MOV_P            R0, 0, R9, R0, R0   # 0x2eda
+        MOVI48           R12, 2147483647   # 0x2ede
+        AND              R3, R9, R12, R0   # 0x2ee4
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x2ee8
+        MOV_P            R0, 0, R9, R0, R0   # 0x2eec
+        ST_LOCAL         R9, 88   # 0x2ef0
+        SETP_LT_NPI      P0, R0, R9, 0   # 0x2ef4
+        SEL              R4, 0, R12, R0, R0   # 0x2ef8
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x2efc
+        MOV_P            R0, 0, R4, R0, R0   # 0x2f00
+        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x2f04
+        MOVI48           R1, 1059760811   # 0x2f08
+        MOVI48           R4, 1069547520   # 0x2f0e
+        SEL              R1, 0, R1, R4, R0   # 0x2f14
+        POR              P1, 0, 0   # 0x2f18
+        ST_PRED_LOCAL    2, 224   # 0x2f1a
+        SETP_LT_U_NP     P0, R0, R14, R3   # 0x2f1e
+        MOV_P            R0, 0, R12, R0, R0   # 0x2f22
+        LD_LOCAL         R5, 16   # 0x2f26
+        C_FMUL           R5, R1   # 0x2f2a
+        C_FMUL           R13, R1   # 0x2f2c
+        C_FMUL           R8, R1   # 0x2f2e
+        C_FMUL           R1, R2   # 0x2f30
+        C_FADD           R1, R0   # 0x2f32
+        FNEG_F0          R3, R1, R0, R0   # 0x2f34
+        MOV_P            R3, 1, R1, R0, R0   # 0x2f38
+        FMUL             R0, R10, R3, R0   # 0x2f3c
+        FSUB             R1, R8, R0, R0   # 0x2f40
+        ST_LOCAL         R1, 20   # 0x2f44
+        FMUL             R0, R11, R3, R0   # 0x2f48
+        FSUB             R0, R13, R0, R0   # 0x2f4c
+        MOVI48           R4, 8388607   # 0x2f50
+        LD_LOCAL         R10, 120   # 0x2f56
+        C_FMUL           R3, R10   # 0x2f5a
+        ST_LOCAL         R2, 16   # 0x2f5c
+        FSUB             R2, R5, R3, R0   # 0x2f60
+        FMUL             R3, R2, R2, R0   # 0x2f64
+        FFMA_ACC_F0      R3, R0, R0   # 0x2f68
+        FFMA_F0          R6, R1, R1, R3   # 0x2f6a
+        MOVI48           R11, 1266679808   # 0x2f6e
+        FMUL             R3, R6, R11, R0   # 0x2f74
+        MOVI48           R1, 8388608   # 0x2f78
+        SETP_LT_U_NP     P0, R0, R6, R1   # 0x2f7e
+        SEL              R3, 0, R3, R6, R0   # 0x2f82
+        MOVI             R5, 0   # 0x2f86
+        MOVI             R7, 24   # 0x2f8a
+        SEL              R5, 0, R7, R5, R0   # 0x2f8e
+        SHRI             R7, R3, 23   # 0x2f92
+        SUB              R5, R7, R5, R0   # 0x2f96
+        C_AND            R3, R4   # 0x2f9a
+        MOVI48           R13, 8388607   # 0x2f9c
+        ADDI             R5, R5, -127   # 0x2fa2
+        ANDI             R7, R5, 1   # 0x2fa6
+        SHLI             R7, R7, 23   # 0x2faa
+        C_OR             R3, R7   # 0x2fae
+        MOVI48           R4, 1065353216   # 0x2fb0
+        C_ADD            R3, R4   # 0x2fb6
+        RSQRT_F32        R7, R3, R0, R0   # 0x2fb8
+        FMUL             R8, R3, R7, R0   # 0x2fbc
+        MOVI48           R4, 1056964608   # 0x2fc0
+        C_FMUL           R7, R4   # 0x2fc6
+        FNEG_F0          R9, R8, R0, R0   # 0x2fc8
+        FFMA_F0          R9, R9, R7, R4   # 0x2fcc
+        FFMA_ACC_F0      R8, R8, R9   # 0x2fd0
+        FNEG_F0          R10, R8, R0, R0   # 0x2fd2
+        FFMA_ACC_F0      R3, R10, R8   # 0x2fd6
+        FFMA_ACC_F0      R7, R7, R9   # 0x2fd8
+        FFMA_F0          R3, R3, R7, R8   # 0x2fda
+        ANDI             R5, R5, 1022   # 0x2fde
+        SHLI             R5, R5, 22   # 0x2fe2
+        C_ADD            R3, R5   # 0x2fe6
+        SETP_EQ_NP       P0, R0, R6, R14   # 0x2fe8
+        MOV_P            R3, 0, R6, R0, R0   # 0x2fec
+        AND              R5, R6, R12, R0   # 0x2ff0
+        SETP_EQ_NPI      P0, R0, R5, 0   # 0x2ff4
+        MOV_P            R3, 0, R6, R0, R0   # 0x2ff8
+        SETP_LT_NPI      P0, R0, R6, 0   # 0x2ffc
+        SEL              R6, 0, R12, R3, R0   # 0x3000
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x3004
+        MOV_P            R3, 0, R6, R0, R0   # 0x3008
+        SETP_LT_U_NP     P0, R0, R14, R5   # 0x300c
+        MOV_P            R3, 0, R12, R0, R0   # 0x3010
+        AND              R6, R3, R12, R0   # 0x3014
+        FMUL             R5, R6, R11, R0   # 0x3018
+        SETP_LT_U_NP     P1, R0, R6, R1   # 0x301c
+        SEL              R8, 1, R5, R6, R0   # 0x3020
+        AND              R5, R8, R13, R0   # 0x3024
+        MOVI48           R1, 1065353216   # 0x3028
+        C_OR             R5, R1   # 0x302e
+        RCP_F32          R9, R5, R0, R0   # 0x3030
+        FNEG_F0          R7, R5, R0, R0   # 0x3034
+        FFMA_F0          R10, R7, R9, R1   # 0x3038
+        FFMA_ACC_F0      R9, R9, R10   # 0x303c
+        FFMA_F0          R10, R7, R9, R1   # 0x303e
+        FFMA_ACC_F0      R9, R9, R10   # 0x3042
+        FFMA_F0          R10, R7, R9, R1   # 0x3044
+        FFMA_F0          R10, R10, R9, R9   # 0x3048
+        ADDI             R9, R10, -1   # 0x304c
+        FSUB             R11, R10, R9, R0   # 0x3050
+        C_FMUL           R11, R4   # 0x3054
+        MOVI48           R14, 1056964608   # 0x3056
+        MOVI             R4, 24   # 0x305c
+        FFMA_F0          R12, R7, R10, R1   # 0x3060
+        FFMA_F0          R5, R5, R11, R12   # 0x3064
+        ANDI             R11, R10, 1   # 0x3068
+        SETP_NE_NPI      P2, R0, R11, 0   # 0x306c
+        SEL              R11, 2, R9, R10, R0   # 0x3070
+        MOVI             R1, 0   # 0x3074
+        SETP_EQ_F_NPI    P0, R0, R5, 0   # 0x3078
+        SEL              R11, 0, R11, R10, R0   # 0x307c
+        SETP_LT_F_NPI    P0, R0, R5, 0   # 0x3080
+        MOV_P            R11, 0, R9, R0, R0   # 0x3084
+        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x3088
+        SEL              R9, 0, R11, R10, R0   # 0x308c
+        ADDI             R5, R10, 1   # 0x3090
+        FSUB             R10, R5, R10, R0   # 0x3094
+        SEL              R11, 2, R5, R9, R0   # 0x3098
+        C_FMUL           R10, R14   # 0x309c
+        FFMA_F0          R10, R7, R10, R12   # 0x309e
+        SETP_EQ_F_NPI    P0, R0, R10, 0   # 0x30a2
+        SEL              R11, 0, R11, R9, R0   # 0x30a6
+        SETP_LT_F_NP     P0, R0, R1, R10   # 0x30aa
+        MOV_P            R11, 0, R5, R0, R0   # 0x30ae
+        SETP_LT_F_NP     P0, R0, R1, R12   # 0x30b2
+        MOV_P            R9, 0, R11, R0, R0   # 0x30b6
+        SHRI             R5, R8, 23   # 0x30ba
+        SEL              R8, 1, R4, R1, R0   # 0x30be
+        SUB              R5, R8, R5, R0   # 0x30c2
+        SHRI             R8, R9, 23   # 0x30c6
+        ADD              R10, R8, R5, R0   # 0x30ca
+        MOVI48           R5, 4294967170   # 0x30ce
+        C_SUB            R5, R10   # 0x30d4
+        SETP_LT_NP       P0, R0, R4, R5   # 0x30d6
+        ST_PRED_LOCAL    1, 232   # 0x30da
+        MOV_P            R5, 0, R4, R0, R0   # 0x30de
+        ADDI             R8, R5, -1   # 0x30e2
+        MOVI             R4, 1   # 0x30e6
+        SHL              R11, R4, R8, R0   # 0x30ea
+        SHL              R12, R4, R5, R0   # 0x30ee
+        MOVI48           R4, 8388607   # 0x30f2
+        AND              R13, R9, R4, R0   # 0x30f8
+        MOVI48           R4, 8388608   # 0x30fc
+        OR               R14, R13, R4, R0   # 0x3102
+        SHR              R8, R14, R5, R0   # 0x3106
+        ADDI             R5, R12, -1   # 0x310a
+        C_AND            R5, R14   # 0x310e
+        SETP_LT_U_NP     P0, R0, R11, R5   # 0x3110
+        ST_PRED_LOCAL    1, 236   # 0x3114
+        SETP_EQ_NP       P0, R0, R5, R11   # 0x3118
+        ST_PRED_LOCAL    1, 240   # 0x311c
+        MOVI48           R11, 2147483647   # 0x3120
+        SHLI             R5, R10, 23   # 0x3126
+        C_OR             R5, R13   # 0x312a
+        MOVI48           R12, 1056964608   # 0x312c
+        MOVI48           R4, 1065353216   # 0x3132
+        FFMA_F0          R7, R7, R9, R4   # 0x3138
+        ANDI             R9, R8, 1   # 0x313c
+        SETP_NE_NPI      P0, R0, R9, 0   # 0x3140
+        SETP_LT_F_NP     P1, R0, R1, R7   # 0x3144
+        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x3148
+        PAND             P0, 2, 0   # 0x314c
+        POR              P0, 1, 0   # 0x314e
+        LD_PRED_LOCAL    2, 236   # 0x3150
+        PAND             P0, 1, 0   # 0x3154
+        C_ADD            R5, R4   # 0x3156
+        MOVI48           R9, 1065353216   # 0x3158
+        LD_PRED_LOCAL    2, 232   # 0x315e
+        POR              P0, 1, 0   # 0x3162
+        ADDI_P           R8, 0, R8, 1   # 0x3164
+        LD_PRED_LOCAL    1, 232   # 0x3168
+        MOV_P            R8, 0, R1, R0, R0   # 0x316c
+        MOVI48           R4, 4294967169   # 0x3170
+        SETP_LT_NP       P0, R0, R4, R10   # 0x3176
+        MOV_P            R8, 0, R5, R0, R0   # 0x317a
+        MOVI             R4, 127   # 0x317e
+        SETP_LT_NP       P0, R0, R4, R10   # 0x3182
+        MOVI48           R4, 2139095040   # 0x3186
+        MOV_P            R8, 0, R4, R0, R0   # 0x318c
+        SETP_EQ_NP       P0, R0, R6, R4   # 0x3190
+        MOV_P            R8, 0, R1, R0, R0   # 0x3194
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x3198
+        MOV_P            R8, 0, R4, R0, R0   # 0x319c
+        SETP_LT_U_NP     P0, R0, R4, R6   # 0x31a0
+        MOVI48           R1, 2147483648   # 0x31a4
+        C_AND            R3, R1   # 0x31aa
+        C_OR             R3, R8   # 0x31ac
+        MOV_P            R3, 0, R11, R0, R0   # 0x31ae
+        C_FMUL           R0, R3   # 0x31b2
+        C_FMUL           R2, R3   # 0x31b4
+        ST_LOCAL         R2, 92   # 0x31b6
+        LD_LOCAL         R1, 120   # 0x31ba
+        FMUL             R5, R1, R2, R0   # 0x31be
+        ST_LOCAL         R0, 40   # 0x31c2
+        LD_LOCAL         R1, 96   # 0x31c6
+        FFMA_ACC_F0      R5, R0, R1   # 0x31ca
+        LD_LOCAL         R0, 20   # 0x31cc
+        C_FMUL           R3, R0   # 0x31d0
+        LD_LOCAL         R0, 100   # 0x31d2
+        FFMA_F0          R4, R3, R0, R5   # 0x31d6
+        LD_LOCAL         R0, 16   # 0x31da
+        FNEG_F0          R2, R0, R0, R0   # 0x31de
+        LD_PRED_LOCAL    1, 228   # 0x31e2
+        MOV_P            R4, 0, R2, R0, R0   # 0x31e6
+        LD_LOCAL         R5, 160   # 0x31ea
+        SHLI             R2, R5, 13   # 0x31ee
+        C_XOR            R2, R5   # 0x31f2
+        SHRI             R5, R2, 17   # 0x31f4
+        C_XOR            R2, R5   # 0x31f8
+        SHLI             R5, R2, 5   # 0x31fa
+        C_XOR            R2, R5   # 0x31fe
+        ST_LOCAL         R2, 160   # 0x3200
+        SHRI             R2, R2, 8   # 0x3204
+        CVT_F32_U32      R5, R2, R0, R0   # 0x3208
+        MOVI48           R2, 864026624   # 0x320c
+        C_FMUL           R5, R2   # 0x3212
+        FSUB             R4, R9, R4, R0   # 0x3214
+        FMUL             R2, R4, R4, R0   # 0x3218
+        MOVI48           R6, 1064682127   # 0x321c
+        FMUL             R6, R2, R6, R0   # 0x3222
+        C_FMUL           R2, R6   # 0x3226
+        C_FMUL           R2, R4   # 0x3228
+        MOVI48           R4, 1025758986   # 0x322a
+        C_FADD           R2, R4   # 0x3230
+        FMUL             R4, R2, R12, R0   # 0x3232
+        MOVI48           R6, 1048576000   # 0x3236
+        C_FADD           R4, R6   # 0x323c
+        SETP_LT_F_NP     P0, R0, R5, R4   # 0x323e
+        BRA_PRED         4, L34f6   # 0x3242
+        MOVI48           R0, 953267991   # 0x3246
+        LD_LOCAL         R1, 52   # 0x324c
+        LD_LOCAL         R3, 60   # 0x3250
+        FFMA_ACC_F0      R1, R3, R0   # 0x3254
+        ST_LOCAL         R1, 24   # 0x3256
+        LD_LOCAL         R1, 48   # 0x325a
+        LD_LOCAL         R3, 56   # 0x325e
+        FFMA_ACC_F0      R1, R3, R0   # 0x3262
+        ST_LOCAL         R1, 28   # 0x3264
+        LD_LOCAL         R1, 44   # 0x3268
+        LD_LOCAL         R3, 36   # 0x326c
+        FFMA_F0          R0, R3, R0, R1   # 0x3270
+        ST_LOCAL         R0, 32   # 0x3274
+        FABS_F0          R1, R4, R0, R0   # 0x3278
+        MOVI48           R7, 1266679808   # 0x327c
+        C_FMUL           R1, R7   # 0x3282
+        MOVI48           R6, 8388607   # 0x3284
+        AND              R0, R4, R11, R0   # 0x328a
+        MOVI48           R3, 8388608   # 0x328e
+        SETP_LT_U_NP     P0, R0, R0, R3   # 0x3294
+        ST_PRED_LOCAL    1, 228   # 0x3298
+        MOVI48           R13, 8388608   # 0x329c
+        SEL              R5, 0, R1, R0, R0   # 0x32a2
+        AND              R1, R5, R6, R0   # 0x32a6
+        MOVI48           R14, 8388607   # 0x32aa
+        MOVI48           R10, 1065353216   # 0x32b0
+        OR               R8, R1, R10, R0   # 0x32b6
+        RCP_F32          R1, R8, R0, R0   # 0x32ba
+        FNEG_F0          R3, R8, R0, R0   # 0x32be
+        FFMA_F0          R6, R3, R1, R10   # 0x32c2
+        FFMA_ACC_F0      R1, R1, R6   # 0x32c6
+        FABS_F0          R6, R2, R0, R0   # 0x32c8
+        C_FMUL           R6, R7   # 0x32cc
+        FFMA_F0          R7, R3, R1, R10   # 0x32ce
+        FFMA_F0          R9, R1, R7, R1   # 0x32d2
+        AND              R1, R2, R11, R0   # 0x32d6
+        SETP_LT_U_NP     P1, R0, R1, R13   # 0x32da
+        SEL              R7, 1, R6, R1, R0   # 0x32de
+        AND              R6, R7, R14, R0   # 0x32e2
+        C_OR             R6, R10   # 0x32e6
+        FMUL             R10, R6, R9, R0   # 0x32e8
+        FFMA_F0          R11, R3, R10, R6   # 0x32ec
+        FFMA_F0          R9, R11, R9, R10   # 0x32f0
+        ADDI             R10, R9, -1   # 0x32f4
+        FSUB             R11, R9, R10, R0   # 0x32f8
+        C_FMUL           R11, R12   # 0x32fc
+        FFMA_F0          R12, R3, R9, R6   # 0x32fe
+        FFMA_F0          R8, R8, R11, R12   # 0x3302
+        ANDI             R11, R9, 1   # 0x3306
+        SETP_NE_NPI      P2, R0, R11, 0   # 0x330a
+        SEL              R11, 2, R10, R9, R0   # 0x330e
+        MOVI48           R14, 1056964608   # 0x3312
+        SETP_EQ_F_NPI    P0, R0, R8, 0   # 0x3318
+        SEL              R11, 0, R11, R9, R0   # 0x331c
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x3320
+        MOV_P            R11, 0, R10, R0, R0   # 0x3324
+        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x3328
+        SEL              R8, 0, R11, R9, R0   # 0x332c
+        ADDI             R10, R9, 1   # 0x3330
+        FSUB             R9, R10, R9, R0   # 0x3334
+        C_FMUL           R9, R14   # 0x3338
+        SEL              R11, 2, R10, R8, R0   # 0x333a
+        FFMA_F0          R9, R3, R9, R12   # 0x333e
+        SETP_EQ_F_NPI    P0, R0, R9, 0   # 0x3342
+        SEL              R11, 0, R11, R8, R0   # 0x3346
+        MOVI             R13, 0   # 0x334a
+        SETP_LT_F_NP     P0, R0, R13, R9   # 0x334e
+        MOV_P            R11, 0, R10, R0, R0   # 0x3352
+        SETP_LT_F_NP     P0, R0, R13, R12   # 0x3356
+        MOV_P            R8, 0, R11, R0, R0   # 0x335a
+        SHRI             R5, R5, 23   # 0x335e
+        MOVI             R10, 24   # 0x3362
+        LD_PRED_LOCAL    1, 228   # 0x3366
+        SEL              R9, 0, R10, R13, R0   # 0x336a
+        SUB              R5, R9, R5, R0   # 0x336e
+        SHRI             R7, R7, 23   # 0x3372
+        SEL              R9, 1, R10, R13, R0   # 0x3376
+        C_SUB            R7, R9   # 0x337a
+        C_ADD            R5, R7   # 0x337c
+        SHRI             R7, R8, 23   # 0x337e
+        C_ADD            R5, R7   # 0x3382
+        MOVI             R11, 1   # 0x3384
+        SUB              R7, R11, R5, R0   # 0x3388
+        SETP_LT_NP       P0, R0, R10, R7   # 0x338c
+        ST_PRED_LOCAL    1, 228   # 0x3390
+        MOV_P            R7, 0, R10, R0, R0   # 0x3394
+        FFMA_ACC_F0      R6, R3, R8   # 0x3398
+        MOVI48           R3, 8388607   # 0x339a
+        C_AND            R8, R3   # 0x33a0
+        ADDI             R3, R7, -1   # 0x33a2
+        SHL              R3, R11, R3, R0   # 0x33a6
+        SHL              R9, R11, R7, R0   # 0x33aa
+        ADDI             R9, R9, -1   # 0x33ae
+        MOVI48           R10, 8388608   # 0x33b2
+        C_OR             R10, R8   # 0x33b8
+        C_AND            R9, R10   # 0x33ba
+        SETP_LT_U_NP     P0, R0, R3, R9   # 0x33bc
+        ST_PRED_LOCAL    1, 232   # 0x33c0
+        MOVI48           R11, 2147483647   # 0x33c4
+        SETP_EQ_NP       P0, R0, R9, R3   # 0x33ca
+        ST_PRED_LOCAL    1, 236   # 0x33ce
+        SHR              R3, R10, R7, R0   # 0x33d2
+        ANDI             R7, R3, 1   # 0x33d6
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x33da
+        SETP_LT_F_NP     P1, R0, R13, R6   # 0x33de
+        SETP_EQ_F_NPI    P2, R0, R6, 0   # 0x33e2
+        PAND             P0, 2, 0   # 0x33e6
+        POR              P0, 1, 0   # 0x33e8
+        LD_PRED_LOCAL    2, 232   # 0x33ea
+        PAND             P0, 1, 0   # 0x33ee
+        ADDI             R5, R5, -127   # 0x33f0
+        SHLI             R6, R5, 23   # 0x33f4
+        C_OR             R6, R8   # 0x33f8
+        LD_PRED_LOCAL    2, 228   # 0x33fa
+        POR              P0, 1, 0   # 0x33fe
+        MOVI48           R7, 1065353216   # 0x3400
+        C_ADD            R6, R7   # 0x3406
+        ADDI_P           R3, 0, R3, 1   # 0x3408
+        LD_PRED_LOCAL    1, 228   # 0x340c
+        MOV_P            R3, 0, R13, R0, R0   # 0x3410
+        MOVI48           R7, 4294967169   # 0x3414
+        SETP_LT_NP       P0, R0, R7, R5   # 0x341a
+        MOV_P            R3, 0, R6, R0, R0   # 0x341e
+        MOVI             R6, 127   # 0x3422
+        SETP_LT_NP       P0, R0, R6, R5   # 0x3426
+        MOVI48           R6, 2139095040   # 0x342a
+        MOV_P            R3, 0, R6, R0, R0   # 0x3430
+        SETP_EQ_NP       P0, R0, R0, R6   # 0x3434
+        MOV_P            R3, 0, R13, R0, R0   # 0x3438
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x343c
+        MOV_P            R3, 1, R13, R0, R0   # 0x3440
+        C_XOR            R2, R4   # 0x3444
+        MOVI48           R4, 2147483648   # 0x3446
+        C_AND            R2, R4   # 0x344c
+        SETP_EQ_NPI      P1, R0, R0, 0   # 0x344e
+        MOV_P            R3, 1, R6, R0, R0   # 0x3452
+        SETP_EQ_NP       P1, R0, R1, R6   # 0x3456
+        MOV_P            R3, 1, R6, R0, R0   # 0x345a
+        OR               R5, R3, R2, R0   # 0x345e
+        SEL              R2, 0, R11, R5, R0   # 0x3462
+        MOV_P            R5, 1, R2, R0, R0   # 0x3466
+        OR               R2, R1, R0, R0   # 0x346a
+        SETP_LT_U_NP     P0, R0, R6, R1   # 0x346e
+        SETP_LT_U_NP     P1, R0, R6, R0   # 0x3472
+        SETP_EQ_NPI      P2, R0, R2, 0   # 0x3476
+        MOV_P            R5, 2, R11, R0, R0   # 0x347a
+        MOV_P            R5, 1, R11, R0, R0   # 0x347e
+        MOV_P            R5, 0, R11, R0, R0   # 0x3482
+        LD_LOCAL         R10, 72   # 0x3486
+        LD_LOCAL         R4, 76   # 0x348a
+        LD_LOCAL         R6, 80   # 0x348e
+        BRA              L3756   # 0x3492
+L3496:  MOVI48           R0, 953267991   # 0x3496
+        LD_LOCAL         R1, 52   # 0x349c
+        FFMA_ACC_F0      R1, R14, R0   # 0x34a0
+        ST_LOCAL         R1, 24   # 0x34a2
+        LD_LOCAL         R1, 48   # 0x34a6
+        FFMA_ACC_F0      R1, R11, R0   # 0x34aa
+        ST_LOCAL         R1, 28   # 0x34ac
+        LD_LOCAL         R1, 44   # 0x34b0
+        LD_LOCAL         R2, 36   # 0x34b4
+        FFMA_F0          R0, R2, R0, R1   # 0x34b8
+        ST_LOCAL         R0, 32   # 0x34bc
+        MOVI             R14, 4   # 0x34c0
+        LD_LOCAL         R1, 128   # 0x34c4
+        LD_LOCAL         R2, 132   # 0x34c8
+        LD_LOCAL         R12, 68   # 0x34cc
+        LD_LOCAL         R3, 64   # 0x34d0
+        LD_LOCAL         R5, 12   # 0x34d4
+        MOVI48           R11, 2147483647   # 0x34d8
+        LD_LOCAL         R10, 72   # 0x34de
+        LD_LOCAL         R4, 76   # 0x34e2
+        LD_LOCAL         R6, 80   # 0x34e6
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x34ea
+        BRA_PRED         4, L37a4   # 0x34ee
+        BRA              L37a8   # 0x34f2
+L34f6:  MOVI48           R5, 3100751639   # 0x34f6
+        LD_LOCAL         R0, 52   # 0x34fc
+        LD_LOCAL         R6, 60   # 0x3500
+        FFMA_ACC_F0      R0, R6, R5   # 0x3504
+        ST_LOCAL         R0, 24   # 0x3506
+        LD_LOCAL         R0, 48   # 0x350a
+        LD_LOCAL         R6, 56   # 0x350e
+        FFMA_ACC_F0      R0, R6, R5   # 0x3512
+        ST_LOCAL         R0, 28   # 0x3514
+        LD_LOCAL         R0, 44   # 0x3518
+        LD_LOCAL         R6, 36   # 0x351c
+        FFMA_ACC_F0      R0, R6, R5   # 0x3520
+        ST_LOCAL         R0, 32   # 0x3522
+        MOVI48           R1, 1065353216   # 0x3526
+        FSUB             R0, R1, R4, R0   # 0x352c
+        ST_LOCAL         R0, 16   # 0x3530
+        FABS_F0          R6, R0, R0, R0   # 0x3534
+        MOVI48           R5, 1266679808   # 0x3538
+        C_FMUL           R6, R5   # 0x353e
+        AND              R4, R0, R11, R0   # 0x3540
+        MOVI48           R0, 8388608   # 0x3544
+        SETP_LT_U_NP     P0, R0, R4, R0   # 0x354a
+        ST_PRED_LOCAL    1, 228   # 0x354e
+        MOVI48           R13, 8388608   # 0x3552
+        SEL              R8, 0, R6, R4, R0   # 0x3558
+        MOVI48           R0, 8388607   # 0x355c
+        AND              R6, R8, R0, R0   # 0x3562
+        MOVI48           R14, 8388607   # 0x3566
+        MOVI48           R0, 2147483647   # 0x356c
+        OR               R11, R6, R1, R0   # 0x3572
+        RCP_F32          R6, R11, R0, R0   # 0x3576
+        FNEG_F0          R7, R11, R0, R0   # 0x357a
+        FFMA_F0          R9, R7, R6, R1   # 0x357e
+        FFMA_F0          R9, R6, R9, R6   # 0x3582
+        FSUB             R6, R1, R2, R0   # 0x3586
+        FABS_F0          R10, R6, R0, R0   # 0x358a
+        C_FMUL           R10, R5   # 0x358e
+        FFMA_F0          R2, R7, R9, R1   # 0x3590
+        FFMA_F0          R12, R9, R2, R9   # 0x3594
+        AND              R2, R6, R0, R0   # 0x3598
+        SETP_LT_U_NP     P1, R0, R2, R13   # 0x359c
+        SEL              R10, 1, R10, R2, R0   # 0x35a0
+        AND              R9, R10, R14, R0   # 0x35a4
+        C_OR             R9, R1   # 0x35a8
+        MOVI48           R0, 1056964608   # 0x35aa
+        FMUL             R13, R9, R12, R0   # 0x35b0
+        FFMA_F0          R14, R7, R13, R9   # 0x35b4
+        FFMA_F0          R12, R14, R12, R13   # 0x35b8
+        ADDI             R13, R12, -1   # 0x35bc
+        FSUB             R14, R12, R13, R0   # 0x35c0
+        C_FMUL           R14, R0   # 0x35c4
+        FFMA_F0          R0, R7, R12, R9   # 0x35c6
+        FFMA_F0          R11, R11, R14, R0   # 0x35ca
+        ANDI             R14, R12, 1   # 0x35ce
+        SETP_NE_NPI      P2, R0, R14, 0   # 0x35d2
+        SEL              R14, 2, R13, R12, R0   # 0x35d6
+        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x35da
+        SEL              R5, 0, R14, R12, R0   # 0x35de
+        SETP_LT_F_NPI    P0, R0, R11, 0   # 0x35e2
+        MOV_P            R5, 0, R13, R0, R0   # 0x35e6
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x35ea
+        SEL              R5, 0, R5, R12, R0   # 0x35ee
+        ADDI             R11, R12, 1   # 0x35f2
+        FSUB             R12, R11, R12, R0   # 0x35f6
+        MOVI48           R13, 1056964608   # 0x35fa
+        C_FMUL           R12, R13   # 0x3600
+        SEL              R13, 2, R11, R5, R0   # 0x3602
+        FFMA_F0          R12, R7, R12, R0   # 0x3606
+        SETP_EQ_F_NPI    P0, R0, R12, 0   # 0x360a
+        SEL              R13, 0, R13, R5, R0   # 0x360e
+        MOVI             R14, 0   # 0x3612
+        SETP_LT_F_NP     P0, R0, R14, R12   # 0x3616
+        MOV_P            R13, 0, R11, R0, R0   # 0x361a
+        SETP_LT_F_NP     P0, R0, R14, R0   # 0x361e
+        MOV_P            R5, 0, R13, R0, R0   # 0x3622
+        SHRI             R0, R8, 23   # 0x3626
+        MOVI             R11, 24   # 0x362a
+        LD_PRED_LOCAL    1, 228   # 0x362e
+        SEL              R8, 0, R11, R14, R0   # 0x3632
+        SUB              R0, R8, R0, R0   # 0x3636
+        SHRI             R8, R10, 23   # 0x363a
+        SEL              R10, 1, R11, R14, R0   # 0x363e
+        C_SUB            R8, R10   # 0x3642
+        C_ADD            R0, R8   # 0x3644
+        SHRI             R8, R5, 23   # 0x3646
+        C_ADD            R0, R8   # 0x364a
+        MOVI             R12, 1   # 0x364c
+        SUB              R8, R12, R0, R0   # 0x3650
+        SETP_LT_NP       P0, R0, R11, R8   # 0x3654
+        ST_PRED_LOCAL    1, 228   # 0x3658
+        MOV_P            R8, 0, R11, R0, R0   # 0x365c
+        FFMA_ACC_F0      R9, R7, R5   # 0x3660
+        MOVI48           R7, 8388607   # 0x3662
+        C_AND            R5, R7   # 0x3668
+        ADDI             R7, R8, -1   # 0x366a
+        SHL              R7, R12, R7, R0   # 0x366e
+        SHL              R10, R12, R8, R0   # 0x3672
+        ADDI             R10, R10, -1   # 0x3676
+        MOVI48           R11, 8388608   # 0x367a
+        C_OR             R11, R5   # 0x3680
+        C_AND            R10, R11   # 0x3682
+        SETP_LT_U_NP     P0, R0, R7, R10   # 0x3684
+        ST_PRED_LOCAL    1, 232   # 0x3688
+        SETP_EQ_NP       P0, R0, R10, R7   # 0x368c
+        ST_PRED_LOCAL    1, 236   # 0x3690
+        SHR              R7, R11, R8, R0   # 0x3694
+        MOVI48           R11, 2147483647   # 0x3698
+        ANDI             R8, R7, 1   # 0x369e
+        SETP_NE_NPI      P0, R0, R8, 0   # 0x36a2
+        SETP_LT_F_NP     P1, R0, R14, R9   # 0x36a6
+        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x36aa
+        PAND             P0, 2, 0   # 0x36ae
+        POR              P0, 1, 0   # 0x36b0
+        LD_PRED_LOCAL    2, 232   # 0x36b2
+        PAND             P0, 1, 0   # 0x36b6
+        ADDI             R0, R0, -127   # 0x36b8
+        SHLI             R8, R0, 23   # 0x36bc
+        C_OR             R5, R8   # 0x36c0
+        LD_PRED_LOCAL    2, 228   # 0x36c2
+        POR              P0, 1, 0   # 0x36c6
+        C_ADD            R5, R1   # 0x36c8
+        ADDI_P           R7, 0, R7, 1   # 0x36ca
+        LD_PRED_LOCAL    1, 228   # 0x36ce
+        MOV_P            R7, 0, R14, R0, R0   # 0x36d2
+        MOVI48           R1, 4294967169   # 0x36d6
+        SETP_LT_NP       P0, R0, R1, R0   # 0x36dc
+        MOV_P            R7, 0, R5, R0, R0   # 0x36e0
+        MOVI             R1, 127   # 0x36e4
+        SETP_LT_NP       P0, R0, R1, R0   # 0x36e8
+        MOVI48           R8, 2139095040   # 0x36ec
+        MOV_P            R7, 0, R8, R0, R0   # 0x36f2
+        SETP_EQ_NP       P0, R0, R4, R8   # 0x36f6
+        MOV_P            R7, 0, R14, R0, R0   # 0x36fa
+        SETP_EQ_NPI      P1, R0, R2, 0   # 0x36fe
+        MOV_P            R7, 1, R14, R0, R0   # 0x3702
+        LD_LOCAL         R0, 16   # 0x3706
+        C_XOR            R0, R6   # 0x370a
+        MOVI48           R1, 2147483648   # 0x370c
+        C_AND            R0, R1   # 0x3712
+        SETP_EQ_NPI      P1, R0, R4, 0   # 0x3714
+        MOV_P            R7, 1, R8, R0, R0   # 0x3718
+        SETP_EQ_NP       P1, R0, R2, R8   # 0x371c
+        MOV_P            R7, 1, R8, R0, R0   # 0x3720
+        OR               R5, R7, R0, R0   # 0x3724
+        SEL              R0, 0, R11, R5, R0   # 0x3728
+        MOV_P            R5, 1, R0, R0, R0   # 0x372c
+        OR               R0, R2, R4, R0   # 0x3730
+        SETP_LT_U_NP     P0, R0, R8, R2   # 0x3734
+        SETP_LT_U_NP     P1, R0, R8, R4   # 0x3738
+        SETP_EQ_NPI      P2, R0, R0, 0   # 0x373c
+        MOV_P            R5, 2, R11, R0, R0   # 0x3740
+        MOV_P            R5, 1, R11, R0, R0   # 0x3744
+        MOV_P            R5, 0, R11, R0, R0   # 0x3748
+        LD_LOCAL         R6, 92   # 0x374c
+        LD_LOCAL         R4, 40   # 0x3750
+        C_MOV            R10, R3   # 0x3754
+L3756:  LD_LOCAL         R0, 156   # 0x3756
+        C_FMUL           R0, R5   # 0x375a
+        ST_LOCAL         R0, 156   # 0x375c
+        LD_LOCAL         R0, 152   # 0x3760
+        C_FMUL           R0, R5   # 0x3764
+        ST_LOCAL         R0, 152   # 0x3766
+        LD_LOCAL         R0, 148   # 0x376a
+        C_FMUL           R0, R5   # 0x376e
+        ST_LOCAL         R0, 148   # 0x3770
+        MOVI             R14, 0   # 0x3774
+        LD_LOCAL         R1, 128   # 0x3778
+        LD_LOCAL         R2, 132   # 0x377c
+        LD_LOCAL         R0, 104   # 0x3780
+        LD_LOCAL         R7, 108   # 0x3784
+        LD_LOCAL         R9, 112   # 0x3788
+        LD_LOCAL         R12, 68   # 0x378c
+        LD_LOCAL         R3, 64   # 0x3790
+        LD_LOCAL         R5, 12   # 0x3794
+        LD_LOCAL         R8, 88   # 0x3798
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x379c
+        BRA_PRED         0, L37a8   # 0x37a0
+L37a4:  MOVI             R14, 0   # 0x37a4
+L37a8:  ST_LOCAL         R6, 16   # 0x37a8
+        ST_LOCAL         R4, 40   # 0x37ac
+        C_MOV            R4, R10   # 0x37b0
+        LD_LOCAL         R0, 124   # 0x37b2
+        C_MOV            R8, R7   # 0x37b6
+        LD_LOCAL         R7, 104   # 0x37b8
+L37bc:  ST_LOCAL         R9, 112   # 0x37bc
+        ST_LOCAL         R8, 108   # 0x37c0
+        ST_LOCAL         R7, 104   # 0x37c4
+        C_FADD           R2, R5   # 0x37c8
+        ST_LOCAL         R2, 132   # 0x37ca
+        C_FADD           R1, R3   # 0x37ce
+        ST_LOCAL         R1, 128   # 0x37d0
+        C_FADD           R0, R12   # 0x37d4
+        ST_LOCAL         R0, 124   # 0x37d6
+        ORI              R0, R14, 4   # 0x37da
+        SETP_EQ_NPI      P0, R0, R0, 4   # 0x37de
+        MOVI48           R14, 1266679808   # 0x37e2
+        BRA_PRED         4, L37fe   # 0x37e8
+        LD_LOCAL         R0, 116   # 0x37ec
+        C_ADDI           R0, 1   # 0x37f0
+        ST_LOCAL         R0, 116   # 0x37f2
+        SETP_NE_NPI      P0, R0, R0, 8   # 0x37f6
+        BRA_PRED         0, L08de   # 0x37fa
+L37fe:  MOVI             R0, 2   # 0x37fe
+        LD_GLOBAL        R0, R0, 36   # 0x3802
+        MOVI             R1, 12   # 0x3806
+        LD_LOCAL         R2, 176   # 0x380a
+        MAD_ACC          R0, R2, R1   # 0x380e
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x3810
+        LD_LOCAL         R2, 132   # 0x3814
+        C_FADD           R2, R1   # 0x3818
+        ST_GLOBAL_SLOT   R2, 0, R0, 0, 0   # 0x381a
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 4   # 0x381e
+        LD_LOCAL         R2, 128   # 0x3822
+        C_FADD           R2, R1   # 0x3826
+        ST_GLOBAL_SLOT   R2, 0, R0, 0, 4   # 0x3828
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 8   # 0x382c
+        LD_LOCAL         R2, 124   # 0x3830
+        C_FADD           R2, R1   # 0x3834
+        ST_GLOBAL_SLOT   R2, 0, R0, 0, 8   # 0x3836
+        LD_LOCAL         R7, 172   # 0x383a
+        LD_LOCAL         R0, 192   # 0x383e
+        C_ADD            R7, R0   # 0x3842
+        LD_LOCAL         R0, 184   # 0x3844
+        SETP_LT_NP       P0, R0, R7, R0   # 0x3848
+        LD_LOCAL         R4, 188   # 0x384c
+        MOVI48           R13, 8388608   # 0x3850
+        MOVI             R8, 1   # 0x3856
+        BRA_PRED         0, L00ea   # 0x385a
+L385e:  LD_LOCAL         R0, 220   # 0x385e
+        SETP_LT_NPI      P0, R0, R0, 2   # 0x3862
+        BRA_PRED         0, L7118   # 0x3866
+        LD_LOCAL         R2, 224   # 0x386a
+        SRAI             R0, R2, 5   # 0x386e
+        ST_LOCAL         R0, 216   # 0x3872
+        LD_LOCAL         R0, 196   # 0x3876
+        C_SRAI           R0, 5   # 0x387a
+        ST_LOCAL         R0, 196   # 0x387c
+        LD_LOCAL         R1, 208   # 0x3880
+        SRAI             R0, R1, 31   # 0x3884
+        SHRI             R0, R0, 30   # 0x3888
+        C_ADD            R0, R1   # 0x388c
+        CVT_F32_S32      R1, R1, R0, R0   # 0x388e
+        ST_LOCAL         R1, 168   # 0x3892
+        SRAI             R1, R4, 31   # 0x3896
+        SHRI             R1, R1, 29   # 0x389a
+        ADD              R3, R4, R1, R0   # 0x389e
+        CVT_F32_S32      R1, R4, R0, R0   # 0x38a2
+        ST_LOCAL         R1, 172   # 0x38a6
+        ANDI             R1, R2, 7   # 0x38aa
+        ST_LOCAL         R1, 204   # 0x38ae
+        SHRI             R1, R2, 3   # 0x38b2
+        C_ANDI           R1, 3   # 0x38b6
+        ST_LOCAL         R1, 208   # 0x38b8
+        C_SRAI           R3, 3   # 0x38bc
+        C_SRAI           R0, 2   # 0x38be
+        ST_LOCAL         R3, 200   # 0x38c0
+        C_MUL_LO         R0, R3   # 0x38c4
+        ST_LOCAL         R0, 184   # 0x38c6
+        MOVI48           R14, 2147483647   # 0x38ca
+        MOVI48           R11, 8388607   # 0x38d0
+        MOVI             R0, 1   # 0x38d6
+        ST_LOCAL         R0, 212   # 0x38da
+        LD_LOCAL         R2, 84   # 0x38de
+L38e2:  ST_LOCAL         R2, 84   # 0x38e2
+        LD_LOCAL         R0, 216   # 0x38e6
+        LD_LOCAL         R1, 184   # 0x38ea
+        SETP_LE_NP       P0, R0, R1, R0   # 0x38ee
+        MOVI             R0, 0   # 0x38f2
+        ST_LOCAL         R0, 44   # 0x38f6
+        BRA_PRED         0, L70f4   # 0x38fa
+        MOVI             R0, 6271   # 0x38fe
+        LD_LOCAL         R1, 212   # 0x3902
+        C_MUL_LO         R0, R1   # 0x3906
+        C_ADDI           R0, 1   # 0x3908
+        ST_LOCAL         R0, 192   # 0x390a
+        LD_LOCAL         R7, 216   # 0x390e
+        MOVI             R0, 0   # 0x3912
+        ST_LOCAL         R0, 44   # 0x3916
+L391a:  LD_LOCAL         R5, 200   # 0x391a
+        SRAI             R0, R5, 31   # 0x391e
+        XOR              R1, R5, R0, R0   # 0x3922
+        SUB              R0, R1, R0, R0   # 0x3926
+        SRAI             R1, R7, 31   # 0x392a
+        XOR              R2, R7, R1, R0   # 0x392e
+        C_SUB            R2, R1   # 0x3932
+        RCP_U32          R1, R0, R0, R0   # 0x3934
+        MUL_LO           R3, R1, R0, R0   # 0x3938
+        C_NEG            R3, R3   # 0x393c
+        MUL_HI_U         R3, R1, R3, R0   # 0x393e
+        C_ADD            R1, R3   # 0x3942
+        MUL_HI_U         R1, R2, R1, R0   # 0x3944
+        MUL_LO           R3, R1, R0, R0   # 0x3948
+        C_SUB            R2, R3   # 0x394c
+        SETP_LE_U_NP     P0, R0, R0, R2   # 0x394e
+        ADDI             R3, R1, 1   # 0x3952
+        MOV_P            R1, 0, R3, R0, R0   # 0x3956
+        SUB              R3, R2, R0, R0   # 0x395a
+        MOV_P            R2, 0, R3, R0, R0   # 0x395e
+        SETP_LE_U_NP     P0, R0, R0, R2   # 0x3962
+        ADDI             R0, R1, 1   # 0x3966
+        MOV_P            R1, 0, R0, R0, R0   # 0x396a
+        XOR              R0, R7, R5, R0   # 0x396e
+        SETP_LT_NPI      P0, R0, R0, 0   # 0x3972
+        C_NEG            R0, R1   # 0x3976
+        MOV_P            R1, 0, R0, R0, R0   # 0x3978
+        LD_LOCAL         R2, 168   # 0x397c
+        FABS_F0          R0, R2, R0, R0   # 0x3980
+        MOVI48           R13, 1266679808   # 0x3984
+        C_FMUL           R0, R13   # 0x398a
+        AND              R3, R2, R14, R0   # 0x398c
+        ST_LOCAL         R3, 12   # 0x3990
+        MOVI48           R2, 8388608   # 0x3994
+        SETP_LT_U_NP     P0, R0, R3, R2   # 0x399a
+        ST_PRED_LOCAL    1, 228   # 0x399e
+        SEL              R0, 0, R0, R3, R0   # 0x39a2
+        ST_LOCAL         R0, 32   # 0x39a6
+        C_AND            R0, R11   # 0x39aa
+        MOVI48           R2, 1065353216   # 0x39ac
+        OR               R14, R0, R2, R0   # 0x39b2
+        RCP_F32          R0, R14, R0, R0   # 0x39b6
+        FNEG_F0          R6, R14, R0, R0   # 0x39ba
+        MOVI48           R3, 1065353216   # 0x39be
+        FFMA_F0          R2, R6, R0, R3   # 0x39c4
+        FFMA_ACC_F0      R0, R0, R2   # 0x39c8
+        FFMA_F0          R2, R6, R0, R3   # 0x39ca
+        FFMA_ACC_F0      R0, R0, R2   # 0x39ce
+        SHLI             R2, R1, 2   # 0x39d0
+        LD_LOCAL         R3, 208   # 0x39d4
+        C_OR             R2, R3   # 0x39d8
+        C_MUL_LO         R1, R5   # 0x39da
+        ST_LOCAL         R7, 176   # 0x39dc
+        SUB              R1, R7, R1, R0   # 0x39e0
+        C_SHLI           R1, 3   # 0x39e4
+        LD_LOCAL         R3, 204   # 0x39e6
+        C_OR             R3, R1   # 0x39ea
+        MADLO            R5, R2, R4, R3   # 0x39ec
+        MOVI             R1, 9781   # 0x39f0
+        LD_LOCAL         R4, 192   # 0x39f4
+        ST_LOCAL         R5, 180   # 0x39f8
+        MADLO            R1, R5, R1, R4   # 0x39fc
+        SHRI             R4, R1, 16   # 0x3a00
+        C_XOR            R1, R4   # 0x3a04
+        XORI             R1, R1, 61   # 0x3a06
+        MULI             R1, R1, 9   # 0x3a0a
+        SHRI             R4, R1, 4   # 0x3a0e
+        C_XOR            R1, R4   # 0x3a12
+        MOVI48           R4, 668265261   # 0x3a14
+        C_MUL_LO         R1, R4   # 0x3a1a
+        SHRI             R4, R1, 15   # 0x3a1c
+        C_XOR            R1, R4   # 0x3a20
+        MOVI             R5, 1   # 0x3a22
+        SETP_LT_U_NP     P0, R0, R5, R1   # 0x3a26
+        SEL              R1, 0, R1, R5, R0   # 0x3a2a
+        SHLI             R4, R1, 13   # 0x3a2e
+        C_XOR            R1, R4   # 0x3a32
+        SHRI             R4, R1, 17   # 0x3a34
+        C_XOR            R1, R4   # 0x3a38
+        SHLI             R4, R1, 5   # 0x3a3a
+        XOR              R9, R4, R1, R0   # 0x3a3e
+        SHLI             R1, R9, 13   # 0x3a42
+        C_XOR            R1, R9   # 0x3a46
+        SHRI             R4, R1, 17   # 0x3a48
+        C_XOR            R1, R4   # 0x3a4c
+        SHLI             R4, R1, 5   # 0x3a4e
+        C_XOR            R4, R1   # 0x3a52
+        CVT_F32_S32      R1, R2, R0, R0   # 0x3a54
+        ST_LOCAL         R4, 164   # 0x3a58
+        SHRI             R2, R4, 8   # 0x3a5c
+        CVT_F32_U32      R7, R2, R0, R0   # 0x3a60
+        MOVI48           R10, 864026624   # 0x3a64
+        C_FMUL           R7, R10   # 0x3a6a
+        C_FADD           R7, R1   # 0x3a6c
+        FABS_F0          R1, R7, R0, R0   # 0x3a6e
+        C_FMUL           R1, R13   # 0x3a72
+        MOVI48           R2, 2147483647   # 0x3a74
+        AND              R5, R7, R2, R0   # 0x3a7a
+        ST_LOCAL         R5, 20   # 0x3a7e
+        MOVI48           R4, 8388608   # 0x3a82
+        SETP_LT_U_NP     P0, R0, R5, R4   # 0x3a88
+        ST_PRED_LOCAL    1, 240   # 0x3a8c
+        SEL              R1, 0, R1, R5, R0   # 0x3a90
+        ST_LOCAL         R1, 48   # 0x3a94
+        C_AND            R1, R11   # 0x3a98
+        MOVI48           R2, 1065353216   # 0x3a9a
+        OR               R12, R1, R2, R0   # 0x3aa0
+        FMUL             R1, R12, R0, R0   # 0x3aa4
+        FFMA_F0          R2, R6, R1, R12   # 0x3aa8
+        FFMA_F0          R5, R2, R0, R1   # 0x3aac
+        LD_LOCAL         R2, 172   # 0x3ab0
+        FABS_F0          R0, R2, R0, R0   # 0x3ab4
+        C_FMUL           R0, R13   # 0x3ab8
+        MOVI48           R1, 2147483647   # 0x3aba
+        C_AND            R1, R2   # 0x3ac0
+        ST_LOCAL         R1, 16   # 0x3ac2
+        SETP_LT_U_NP     P0, R0, R1, R4   # 0x3ac6
+        ST_PRED_LOCAL    1, 232   # 0x3aca
+        SEL              R0, 0, R0, R1, R0   # 0x3ace
+        ST_LOCAL         R0, 36   # 0x3ad2
+        C_AND            R0, R11   # 0x3ad6
+        MOVI48           R1, 1065353216   # 0x3ad8
+        OR               R2, R0, R1, R0   # 0x3ade
+        RCP_F32          R0, R2, R0, R0   # 0x3ae2
+        FNEG_F0          R8, R2, R0, R0   # 0x3ae6
+        FFMA_F0          R4, R8, R0, R1   # 0x3aea
+        FFMA_ACC_F0      R0, R0, R4   # 0x3aee
+        FFMA_F0          R4, R8, R0, R1   # 0x3af0
+        FFMA_ACC_F0      R0, R0, R4   # 0x3af4
+        C_SHRI           R9, 8   # 0x3af6
+        CVT_F32_U32      R4, R9, R0, R0   # 0x3af8
+        C_FMUL           R4, R10   # 0x3afc
+        CVT_F32_S32      R9, R3, R0, R0   # 0x3afe
+        C_FADD           R9, R4   # 0x3b02
+        ST_LOCAL         R9, 28   # 0x3b04
+        FABS_F0          R3, R9, R0, R0   # 0x3b08
+        C_FMUL           R3, R13   # 0x3b0c
+        MOVI48           R1, 2147483647   # 0x3b0e
+        C_AND            R1, R9   # 0x3b14
+        ST_LOCAL         R1, 24   # 0x3b16
+        MOVI48           R4, 8388608   # 0x3b1a
+        SETP_LT_U_NP     P0, R0, R1, R4   # 0x3b20
+        ST_PRED_LOCAL    1, 236   # 0x3b24
+        SEL              R1, 0, R3, R1, R0   # 0x3b28
+        ST_LOCAL         R1, 40   # 0x3b2c
+        AND              R3, R1, R11, R0   # 0x3b30
+        MOVI48           R1, 1065353216   # 0x3b34
+        OR               R10, R3, R1, R0   # 0x3b3a
+        FMUL             R3, R10, R0, R0   # 0x3b3e
+        FFMA_F0          R4, R8, R3, R10   # 0x3b42
+        FFMA_F0          R0, R4, R0, R3   # 0x3b46
+        ADDI             R3, R5, -1   # 0x3b4a
+        FSUB             R1, R5, R3, R0   # 0x3b4e
+        MOVI48           R9, 1056964608   # 0x3b52
+        C_FMUL           R1, R9   # 0x3b58
+        FFMA_F0          R4, R6, R5, R12   # 0x3b5a
+        FFMA_F0          R1, R14, R1, R4   # 0x3b5e
+        ANDI             R14, R5, 1   # 0x3b62
+        SETP_NE_NPI      P1, R0, R14, 0   # 0x3b66
+        SEL              R14, 1, R3, R5, R0   # 0x3b6a
+        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x3b6e
+        SEL              R13, 0, R14, R5, R0   # 0x3b72
+        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x3b76
+        MOV_P            R13, 0, R3, R0, R0   # 0x3b7a
+        ADDI             R1, R0, -1   # 0x3b7e
+        FSUB             R14, R0, R1, R0   # 0x3b82
+        C_FMUL           R14, R9   # 0x3b86
+        FFMA_F0          R3, R8, R0, R10   # 0x3b88
+        FFMA_F0          R2, R2, R14, R3   # 0x3b8c
+        ANDI             R14, R0, 1   # 0x3b90
+        SETP_NE_NPI      P0, R0, R14, 0   # 0x3b94
+        SEL              R14, 0, R1, R0, R0   # 0x3b98
+        SETP_EQ_F_NPI    P2, R0, R2, 0   # 0x3b9c
+        SEL              R11, 2, R14, R0, R0   # 0x3ba0
+        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x3ba4
+        MOV_P            R11, 2, R1, R0, R0   # 0x3ba8
+        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x3bac
+        SEL              R2, 2, R13, R5, R0   # 0x3bb0
+        ADDI             R1, R5, 1   # 0x3bb4
+        FSUB             R5, R1, R5, R0   # 0x3bb8
+        SEL              R13, 1, R1, R2, R0   # 0x3bbc
+        C_FMUL           R5, R9   # 0x3bc0
+        FFMA_F0          R5, R6, R5, R4   # 0x3bc2
+        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x3bc6
+        SEL              R13, 1, R13, R2, R0   # 0x3bca
+        MOVI             R14, 0   # 0x3bce
+        SETP_LT_F_NP     P1, R0, R14, R5   # 0x3bd2
+        MOV_P            R13, 1, R1, R0, R0   # 0x3bd6
+        SETP_LT_F_NPI    P1, R0, R3, 0   # 0x3bda
+        SEL              R14, 1, R11, R0, R0   # 0x3bde
+        ADDI             R1, R0, 1   # 0x3be2
+        FSUB             R0, R1, R0, R0   # 0x3be6
+        SEL              R5, 0, R1, R14, R0   # 0x3bea
+        C_FMUL           R0, R9   # 0x3bee
+        FFMA_F0          R0, R8, R0, R3   # 0x3bf0
+        SETP_EQ_F_NPI    P0, R0, R0, 0   # 0x3bf4
+        SEL              R5, 0, R5, R14, R0   # 0x3bf8
+        MOVI             R11, 0   # 0x3bfc
+        SETP_LT_F_NP     P0, R0, R11, R0   # 0x3c00
+        MOV_P            R5, 0, R1, R0, R0   # 0x3c04
+        SETP_LT_F_NP     P0, R0, R11, R4   # 0x3c08
+        MOV_P            R2, 0, R13, R0, R0   # 0x3c0c
+        SETP_LT_F_NP     P0, R0, R11, R3   # 0x3c10
+        MOV_P            R14, 0, R5, R0, R0   # 0x3c14
+        LD_LOCAL         R0, 32   # 0x3c18
+        SHRI             R0, R0, 23   # 0x3c1c
+        MOVI             R13, 24   # 0x3c20
+        LD_PRED_LOCAL    1, 228   # 0x3c24
+        SEL              R1, 0, R13, R11, R0   # 0x3c28
+        SUB              R0, R1, R0, R0   # 0x3c2c
+        LD_LOCAL         R1, 48   # 0x3c30
+        SHRI             R1, R1, 23   # 0x3c34
+        LD_PRED_LOCAL    1, 240   # 0x3c38
+        SEL              R3, 0, R13, R11, R0   # 0x3c3c
+        MOVI             R9, 0   # 0x3c40
+        C_SUB            R1, R3   # 0x3c44
+        C_ADD            R0, R1   # 0x3c46
+        SHRI             R1, R2, 23   # 0x3c48
+        C_ADD            R0, R1   # 0x3c4c
+        FFMA_F0          R1, R6, R2, R12   # 0x3c4e
+        MOVI             R5, 1   # 0x3c52
+        SUB              R3, R5, R0, R0   # 0x3c56
+        SETP_LT_NP       P0, R0, R13, R3   # 0x3c5a
+        ST_PRED_LOCAL    1, 228   # 0x3c5e
+        MOV_P            R3, 0, R13, R0, R0   # 0x3c62
+        ADDI             R4, R3, -1   # 0x3c66
+        SHL              R4, R5, R4, R0   # 0x3c6a
+        C_SHL            R5, R3   # 0x3c6e
+        ADDI             R5, R5, -1   # 0x3c70
+        MOVI48           R6, 8388607   # 0x3c74
+        C_AND            R2, R6   # 0x3c7a
+        MOVI48           R13, 8388608   # 0x3c7c
+        OR               R6, R2, R13, R0   # 0x3c82
+        C_AND            R5, R6   # 0x3c86
+        SETP_LT_U_NP     P0, R0, R4, R5   # 0x3c88
+        ST_PRED_LOCAL    1, 240   # 0x3c8c
+        MOVI48           R11, 8388607   # 0x3c90
+        SETP_EQ_NP       P2, R0, R5, R4   # 0x3c96
+        C_SHR            R6, R3   # 0x3c9a
+        ANDI             R3, R6, 1   # 0x3c9c
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x3ca0
+        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x3ca4
+        PAND             P0, 1, 0   # 0x3ca8
+        SETP_LT_F_NP     P1, R0, R9, R1   # 0x3caa
+        POR              P0, 1, 0   # 0x3cae
+        PAND             P0, 2, 0   # 0x3cb0
+        ADDI             R12, R0, -127   # 0x3cb2
+        SHLI             R0, R12, 23   # 0x3cb6
+        C_OR             R0, R2   # 0x3cba
+        LD_PRED_LOCAL    2, 236   # 0x3cbc
+        POR              P0, 1, 0   # 0x3cc0
+        ADDI_P           R6, 0, R6, 1   # 0x3cc2
+        LD_PRED_LOCAL    1, 228   # 0x3cc6
+        MOV_P            R6, 0, R9, R0, R0   # 0x3cca
+        MOVI48           R1, 1065353216   # 0x3cce
+        C_ADD            R0, R1   # 0x3cd4
+        MOVI48           R1, 4294967169   # 0x3cd6
+        SETP_LT_NP       P0, R0, R1, R12   # 0x3cdc
+        MOV_P            R6, 0, R0, R0, R0   # 0x3ce0
+        LD_LOCAL         R0, 36   # 0x3ce4
+        SHRI             R0, R0, 23   # 0x3ce8
+        MOVI             R5, 24   # 0x3cec
+        LD_PRED_LOCAL    1, 232   # 0x3cf0
+        SEL              R1, 0, R5, R9, R0   # 0x3cf4
+        SUB              R0, R1, R0, R0   # 0x3cf8
+        LD_LOCAL         R1, 40   # 0x3cfc
+        SHRI             R1, R1, 23   # 0x3d00
+        LD_PRED_LOCAL    1, 236   # 0x3d04
+        SEL              R2, 0, R5, R9, R0   # 0x3d08
+        C_SUB            R1, R2   # 0x3d0c
+        C_ADD            R0, R1   # 0x3d0e
+        SHRI             R1, R14, 23   # 0x3d10
+        C_ADD            R1, R0   # 0x3d14
+        FFMA_F0          R2, R8, R14, R10   # 0x3d16
+        MOVI             R4, 1   # 0x3d1a
+        SUB              R0, R4, R1, R0   # 0x3d1e
+        SETP_LT_NP       P0, R0, R5, R0   # 0x3d22
+        ST_PRED_LOCAL    1, 228   # 0x3d26
+        MOV_P            R0, 0, R5, R0, R0   # 0x3d2a
+        ADDI             R3, R0, -1   # 0x3d2e
+        SHL              R3, R4, R3, R0   # 0x3d32
+        C_SHL            R4, R0   # 0x3d36
+        ADDI             R4, R4, -1   # 0x3d38
+        AND              R5, R14, R11, R0   # 0x3d3c
+        MOVI48           R14, 2147483647   # 0x3d40
+        OR               R8, R5, R13, R0   # 0x3d46
+        C_AND            R4, R8   # 0x3d4a
+        SETP_LT_U_NP     P0, R0, R3, R4   # 0x3d4c
+        ST_PRED_LOCAL    1, 232   # 0x3d50
+        MOVI48           R10, 1065353216   # 0x3d54
+        SETP_EQ_NP       P2, R0, R4, R3   # 0x3d5a
+        SHR              R0, R8, R0, R0   # 0x3d5e
+        ANDI             R3, R0, 1   # 0x3d62
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x3d66
+        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x3d6a
+        PAND             P0, 1, 0   # 0x3d6e
+        SETP_LT_F_NP     P1, R0, R9, R2   # 0x3d70
+        POR              P0, 1, 0   # 0x3d74
+        PAND             P0, 2, 0   # 0x3d76
+        ADDI             R1, R1, -127   # 0x3d78
+        SHLI             R2, R1, 23   # 0x3d7c
+        C_OR             R2, R5   # 0x3d80
+        LD_PRED_LOCAL    2, 228   # 0x3d82
+        POR              P0, 1, 0   # 0x3d86
+        ADDI_P           R0, 0, R0, 1   # 0x3d88
+        LD_PRED_LOCAL    1, 228   # 0x3d8c
+        MOV_P            R0, 0, R9, R0, R0   # 0x3d90
+        C_ADD            R2, R10   # 0x3d94
+        MOVI48           R3, 4294967169   # 0x3d96
+        SETP_LT_NP       P0, R0, R3, R1   # 0x3d9c
+        MOV_P            R0, 0, R2, R0, R0   # 0x3da0
+        LD_LOCAL         R2, 168   # 0x3da4
+        C_XOR            R2, R7   # 0x3da8
+        MOVI             R3, 127   # 0x3daa
+        SETP_LT_NP       P0, R0, R3, R12   # 0x3dae
+        MOVI             R7, 127   # 0x3db2
+        MOVI48           R12, 2139095040   # 0x3db6
+        MOV_P            R6, 0, R12, R0, R0   # 0x3dbc
+        LD_LOCAL         R5, 12   # 0x3dc0
+        SETP_EQ_NP       P0, R0, R5, R12   # 0x3dc4
+        MOV_P            R6, 0, R9, R0, R0   # 0x3dc8
+        LD_LOCAL         R4, 20   # 0x3dcc
+        SETP_EQ_NPI      P1, R0, R4, 0   # 0x3dd0
+        MOV_P            R6, 1, R9, R0, R0   # 0x3dd4
+        SETP_EQ_NPI      P1, R0, R5, 0   # 0x3dd8
+        MOV_P            R6, 1, R12, R0, R0   # 0x3ddc
+        MOVI48           R3, 2147483648   # 0x3de0
+        C_AND            R2, R3   # 0x3de6
+        MOVI48           R8, 2147483648   # 0x3de8
+        SETP_EQ_NP       P1, R0, R4, R12   # 0x3dee
+        C_MOV            R3, R4   # 0x3df2
+        MOV_P            R6, 1, R12, R0, R0   # 0x3df4
+        OR               R4, R6, R2, R0   # 0x3df8
+        SEL              R2, 0, R14, R4, R0   # 0x3dfc
+        MOV_P            R4, 1, R2, R0, R0   # 0x3e00
+        LD_LOCAL         R2, 172   # 0x3e04
+        LD_LOCAL         R6, 28   # 0x3e08
+        C_XOR            R2, R6   # 0x3e0c
+        SETP_LT_NP       P0, R0, R7, R1   # 0x3e0e
+        MOV_P            R0, 0, R12, R0, R0   # 0x3e12
+        LD_LOCAL         R6, 16   # 0x3e16
+        SETP_EQ_NP       P0, R0, R6, R12   # 0x3e1a
+        MOV_P            R0, 0, R9, R0, R0   # 0x3e1e
+        LD_LOCAL         R7, 24   # 0x3e22
+        SETP_EQ_NPI      P1, R0, R7, 0   # 0x3e26
+        MOV_P            R0, 1, R9, R0, R0   # 0x3e2a
+        SETP_EQ_NPI      P1, R0, R6, 0   # 0x3e2e
+        MOV_P            R0, 1, R12, R0, R0   # 0x3e32
+        AND              R1, R2, R8, R0   # 0x3e36
+        SETP_EQ_NP       P1, R0, R7, R12   # 0x3e3a
+        MOV_P            R0, 1, R12, R0, R0   # 0x3e3e
+        OR               R11, R0, R1, R0   # 0x3e42
+        SEL              R0, 0, R14, R11, R0   # 0x3e46
+        MOV_P            R11, 1, R0, R0, R0   # 0x3e4a
+        OR               R0, R3, R5, R0   # 0x3e4e
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x3e52
+        MOV_P            R4, 0, R14, R0, R0   # 0x3e56
+        OR               R0, R7, R6, R0   # 0x3e5a
+        SETP_EQ_NPI      P0, R0, R0, 0   # 0x3e5e
+        MOV_P            R11, 0, R14, R0, R0   # 0x3e62
+        SETP_LT_U_NP     P0, R0, R12, R5   # 0x3e66
+        MOV_P            R4, 0, R14, R0, R0   # 0x3e6a
+        SETP_LT_U_NP     P0, R0, R12, R6   # 0x3e6e
+        MOV_P            R11, 0, R14, R0, R0   # 0x3e72
+        SETP_LT_U_NP     P0, R0, R12, R3   # 0x3e76
+        MOV_P            R4, 0, R14, R0, R0   # 0x3e7a
+        SETP_LT_U_NP     P0, R0, R12, R7   # 0x3e7e
+        MOV_P            R11, 0, R14, R0, R0   # 0x3e82
+        C_FADD           R11, R11   # 0x3e86
+        MOVI48           R0, 3212836864   # 0x3e88
+        C_FADD           R11, R0   # 0x3e8e
+        C_FADD           R4, R4   # 0x3e90
+        MOVI48           R2, 1065353216   # 0x3e92
+        FSUB             R13, R2, R4, R0   # 0x3e98
+        MOVI48           R0, 1056964608   # 0x3e9c
+        C_FMUL           R13, R0   # 0x3ea2
+        C_FMUL           R11, R0   # 0x3ea4
+        MOVI48           R6, 1056964608   # 0x3ea6
+        FMUL             R0, R11, R11, R0   # 0x3eac
+        FFMA_F0          R1, R13, R13, R0   # 0x3eb0
+        C_FADD           R1, R2   # 0x3eb4
+        MOVI48           R8, 1266679808   # 0x3eb6
+        FMUL             R0, R1, R8, R0   # 0x3ebc
+        MOVI48           R2, 8388608   # 0x3ec0
+        SETP_LT_U_NP     P0, R0, R1, R2   # 0x3ec6
+        SEL              R0, 0, R0, R1, R0   # 0x3eca
+        MOVI             R2, 24   # 0x3ece
+        SEL              R2, 0, R2, R9, R0   # 0x3ed2
+        SHRI             R3, R0, 23   # 0x3ed6
+        SUB              R2, R3, R2, R0   # 0x3eda
+        MOVI48           R7, 8388607   # 0x3ede
+        C_AND            R0, R7   # 0x3ee4
+        ADDI             R2, R2, -127   # 0x3ee6
+        ANDI             R3, R2, 1   # 0x3eea
+        SHLI             R3, R3, 23   # 0x3eee
+        C_OR             R0, R3   # 0x3ef2
+        C_ADD            R0, R10   # 0x3ef4
+        RSQRT_F32        R3, R0, R0, R0   # 0x3ef6
+        FMUL             R4, R0, R3, R0   # 0x3efa
+        C_FMUL           R3, R6   # 0x3efe
+        FNEG_F0          R5, R4, R0, R0   # 0x3f00
+        FFMA_F0          R5, R5, R3, R6   # 0x3f04
+        MOVI48           R9, 1056964608   # 0x3f08
+        FFMA_ACC_F0      R4, R4, R5   # 0x3f0e
+        FNEG_F0          R6, R4, R0, R0   # 0x3f10
+        FFMA_ACC_F0      R0, R6, R4   # 0x3f14
+        FFMA_ACC_F0      R3, R3, R5   # 0x3f16
+        FFMA_F0          R0, R0, R3, R4   # 0x3f18
+        ANDI             R2, R2, 1022   # 0x3f1c
+        SHLI             R2, R2, 22   # 0x3f20
+        C_ADD            R0, R2   # 0x3f24
+        SETP_EQ_NP       P0, R0, R1, R12   # 0x3f26
+        MOV_P            R0, 0, R1, R0, R0   # 0x3f2a
+        AND              R2, R1, R14, R0   # 0x3f2e
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x3f32
+        MOV_P            R0, 0, R1, R0, R0   # 0x3f36
+        SETP_LT_NPI      P0, R0, R1, 0   # 0x3f3a
+        SEL              R1, 0, R14, R0, R0   # 0x3f3e
+        SETP_NE_NPI      P0, R0, R2, 0   # 0x3f42
+        MOV_P            R0, 0, R1, R0, R0   # 0x3f46
+        SETP_LT_U_NP     P0, R0, R12, R2   # 0x3f4a
+        MOV_P            R0, 0, R14, R0, R0   # 0x3f4e
+        AND              R1, R0, R14, R0   # 0x3f52
+        FMUL             R2, R1, R8, R0   # 0x3f56
+        MOVI48           R3, 8388608   # 0x3f5a
+        SETP_LT_U_NP     P0, R0, R1, R3   # 0x3f60
+        SEL              R3, 0, R2, R1, R0   # 0x3f64
+        AND              R2, R3, R7, R0   # 0x3f68
+        OR               R4, R2, R10, R0   # 0x3f6c
+        RCP_F32          R5, R4, R0, R0   # 0x3f70
+        FNEG_F0          R2, R4, R0, R0   # 0x3f74
+        MOVI48           R8, 1065353216   # 0x3f78
+        FFMA_F0          R6, R2, R5, R8   # 0x3f7e
+        FFMA_ACC_F0      R5, R5, R6   # 0x3f82
+        FFMA_F0          R6, R2, R5, R8   # 0x3f84
+        FFMA_ACC_F0      R5, R5, R6   # 0x3f88
+        FFMA_F0          R6, R2, R5, R8   # 0x3f8a
+        FFMA_ACC_F0      R5, R6, R5   # 0x3f8e
+        ADDI             R6, R5, -1   # 0x3f90
+        FSUB             R7, R5, R6, R0   # 0x3f94
+        C_FMUL           R7, R9   # 0x3f98
+        FFMA_ACC_F0      R8, R2, R5   # 0x3f9a
+        FFMA_F0          R4, R4, R7, R8   # 0x3f9c
+        ANDI             R7, R5, 1   # 0x3fa0
+        SETP_NE_NPI      P1, R0, R7, 0   # 0x3fa4
+        SEL              R7, 1, R6, R5, R0   # 0x3fa8
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x3fac
+        SEL              R7, 2, R7, R5, R0   # 0x3fb0
+        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x3fb4
+        MOV_P            R7, 2, R6, R0, R0   # 0x3fb8
+        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x3fbc
+        SEL              R4, 2, R7, R5, R0   # 0x3fc0
+        ADDI             R6, R5, 1   # 0x3fc4
+        FSUB             R5, R6, R5, R0   # 0x3fc8
+        MOVI48           R7, 1056964608   # 0x3fcc
+        C_FMUL           R5, R7   # 0x3fd2
+        SEL              R7, 1, R6, R4, R0   # 0x3fd4
+        FFMA_F0          R5, R2, R5, R8   # 0x3fd8
+        SETP_EQ_F_NPI    P1, R0, R5, 0   # 0x3fdc
+        SEL              R7, 1, R7, R4, R0   # 0x3fe0
+        MOVI             R9, 0   # 0x3fe4
+        SETP_LT_F_NP     P1, R0, R9, R5   # 0x3fe8
+        MOV_P            R7, 1, R6, R0, R0   # 0x3fec
+        SETP_LT_F_NP     P1, R0, R9, R8   # 0x3ff0
+        MOV_P            R4, 1, R7, R0, R0   # 0x3ff4
+        SHRI             R3, R3, 23   # 0x3ff8
+        MOVI             R6, 24   # 0x3ffc
+        SEL              R5, 0, R6, R9, R0   # 0x4000
+        SUB              R3, R5, R3, R0   # 0x4004
+        SHRI             R5, R4, 23   # 0x4008
+        C_ADD            R5, R3   # 0x400c
+        MOVI48           R3, 4294967170   # 0x400e
+        C_SUB            R3, R5   # 0x4014
+        SETP_LT_NP       P0, R0, R6, R3   # 0x4016
+        ST_PRED_LOCAL    1, 228   # 0x401a
+        MOVI             R6, 24   # 0x401e
+        MOV_P            R3, 0, R6, R0, R0   # 0x4022
+        ADDI             R6, R3, -1   # 0x4026
+        MOVI             R7, 1   # 0x402a
+        SHL              R6, R7, R6, R0   # 0x402e
+        C_SHL            R7, R3   # 0x4032
+        MOVI48           R8, 8388607   # 0x4034
+        C_AND            R8, R4   # 0x403a
+        MOVI48           R9, 8388608   # 0x403c
+        C_OR             R9, R8   # 0x4042
+        SHR              R3, R9, R3, R0   # 0x4044
+        ADDI             R7, R7, -1   # 0x4048
+        C_AND            R7, R9   # 0x404c
+        SETP_LT_U_NP     P0, R0, R6, R7   # 0x404e
+        ST_PRED_LOCAL    1, 232   # 0x4052
+        SETP_EQ_NP       P2, R0, R7, R6   # 0x4056
+        SHLI             R6, R5, 23   # 0x405a
+        C_OR             R6, R8   # 0x405e
+        MOVI             R8, 0   # 0x4060
+        MOVI48           R7, 1065353216   # 0x4064
+        ST_LOCAL         R7, 152   # 0x406a
+        FFMA_F0          R2, R2, R4, R7   # 0x406e
+        ANDI             R4, R3, 1   # 0x4072
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x4076
+        SETP_EQ_F_NPI    P1, R0, R2, 0   # 0x407a
+        PAND             P0, 1, 0   # 0x407e
+        MOVI             R4, 0   # 0x4080
+        SETP_LT_F_NP     P1, R0, R4, R2   # 0x4084
+        POR              P0, 1, 0   # 0x4088
+        PAND             P0, 2, 0   # 0x408a
+        ADD              R2, R6, R10, R0   # 0x408c
+        LD_PRED_LOCAL    2, 228   # 0x4090
+        POR              P0, 1, 0   # 0x4094
+        ADDI_P           R3, 0, R3, 1   # 0x4096
+        LD_PRED_LOCAL    1, 228   # 0x409a
+        MOV_P            R3, 0, R4, R0, R0   # 0x409e
+        MOVI             R6, 0   # 0x40a2
+        MOVI48           R4, 4294967169   # 0x40a6
+        SETP_LT_NP       P0, R0, R4, R5   # 0x40ac
+        MOV_P            R3, 0, R2, R0, R0   # 0x40b0
+        MOVI             R2, 127   # 0x40b4
+        SETP_LT_NP       P0, R0, R2, R5   # 0x40b8
+        MOV_P            R3, 0, R12, R0, R0   # 0x40bc
+        SETP_EQ_NP       P0, R0, R1, R12   # 0x40c0
+        MOV_P            R3, 0, R6, R0, R0   # 0x40c4
+        SETP_EQ_NPI      P0, R0, R1, 0   # 0x40c8
+        MOV_P            R3, 0, R12, R0, R0   # 0x40cc
+        SETP_LT_U_NP     P0, R0, R12, R1   # 0x40d0
+        MOVI48           R1, 2147483648   # 0x40d4
+        C_AND            R0, R1   # 0x40da
+        C_OR             R0, R3   # 0x40dc
+        MOV_P            R0, 0, R14, R0, R0   # 0x40de
+        MOVI48           R1, 1080452710   # 0x40e2
+        ST_LOCAL         R1, 28   # 0x40e8
+        C_FMUL           R13, R0   # 0x40ec
+        ST_LOCAL         R13, 16   # 0x40ee
+        C_FMUL           R11, R0   # 0x40f2
+        ST_LOCAL         R11, 24   # 0x40f4
+        MOVI48           R11, 8388607   # 0x40f8
+        FNEG_F0          R0, R0, R0, R0   # 0x40fe
+        ST_LOCAL         R0, 20   # 0x4102
+        MOVI             R3, 0   # 0x4106
+        MOVI             R4, 0   # 0x410a
+        MOVI             R5, 0   # 0x410e
+        MOVI             R0, 0   # 0x4112
+        ST_LOCAL         R0, 32   # 0x4116
+        ST_LOCAL         R0, 36   # 0x411a
+        MOVI48           R0, 1065353216   # 0x411e
+        ST_LOCAL         R0, 156   # 0x4124
+        ST_LOCAL         R0, 160   # 0x4128
+        MOVI             R0, 0   # 0x412c
+        ST_LOCAL         R0, 116   # 0x4130
+L4134:  ST_LOCAL         R5, 132   # 0x4134
+        ST_LOCAL         R4, 128   # 0x4138
+        ST_LOCAL         R3, 124   # 0x413c
+        LD_LOCAL         R0, 20   # 0x4140
+        ST_LOCAL         R0, 20   # 0x4144
+        FABS_F0          R1, R0, R0, R0   # 0x4148
+        MOVI48           R13, 1266679808   # 0x414c
+        C_FMUL           R1, R13   # 0x4152
+        AND              R2, R0, R14, R0   # 0x4154
+        ST_LOCAL         R2, 96   # 0x4158
+        MOVI48           R9, 2147483647   # 0x415c
+        MOVI48           R14, 8388608   # 0x4162
+        SETP_LT_U_NP     P0, R0, R2, R14   # 0x4168
+        ST_PRED_LOCAL    1, 232   # 0x416c
+        ST_LOCAL         R1, 136   # 0x4170
+        SEL              R0, 0, R1, R2, R0   # 0x4174
+        ST_LOCAL         R0, 48   # 0x4178
+        C_AND            R0, R11   # 0x417c
+        C_OR             R0, R10   # 0x417e
+        RCP_F32          R1, R0, R0, R0   # 0x4180
+        FNEG_F0          R4, R0, R0, R0   # 0x4184
+        FFMA_F0          R2, R4, R1, R10   # 0x4188
+        FFMA_ACC_F0      R1, R1, R2   # 0x418c
+        FFMA_F0          R2, R4, R1, R10   # 0x418e
+        FFMA_ACC_F0      R1, R1, R2   # 0x4192
+        FFMA_F0          R2, R4, R1, R10   # 0x4194
+        FFMA_ACC_F0      R1, R2, R1   # 0x4198
+        ADDI             R3, R1, -1   # 0x419a
+        FSUB             R6, R1, R3, R0   # 0x419e
+        MOVI48           R2, 1056964608   # 0x41a2
+        C_FMUL           R6, R2   # 0x41a8
+        MOVI48           R5, 1056964608   # 0x41aa
+        FFMA_F0          R2, R4, R1, R10   # 0x41b0
+        FFMA_F0          R0, R0, R6, R2   # 0x41b4
+        ANDI             R6, R1, 1   # 0x41b8
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x41bc
+        SEL              R6, 0, R3, R1, R0   # 0x41c0
+        SETP_EQ_F_NPI    P1, R0, R0, 0   # 0x41c4
+        SEL              R6, 1, R6, R1, R0   # 0x41c8
+        SETP_LT_F_NPI    P1, R0, R0, 0   # 0x41cc
+        MOV_P            R6, 1, R3, R0, R0   # 0x41d0
+        SETP_LT_F_NPI    P1, R0, R2, 0   # 0x41d4
+        SEL              R6, 1, R6, R1, R0   # 0x41d8
+        ADDI             R0, R1, 1   # 0x41dc
+        FSUB             R1, R0, R1, R0   # 0x41e0
+        SEL              R3, 0, R0, R6, R0   # 0x41e4
+        C_FMUL           R1, R5   # 0x41e8
+        MOVI48           R12, 1056964608   # 0x41ea
+        FFMA_F0          R1, R4, R1, R2   # 0x41f0
+        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x41f4
+        SEL              R7, 0, R3, R6, R0   # 0x41f8
+        SETP_LT_F_NP     P0, R0, R8, R1   # 0x41fc
+        MOV_P            R7, 0, R0, R0, R0   # 0x4200
+        LD_LOCAL         R0, 24   # 0x4204
+        ST_LOCAL         R0, 24   # 0x4208
+        FABS_F0          R1, R0, R0, R0   # 0x420c
+        C_FMUL           R1, R13   # 0x4210
+        AND              R3, R0, R9, R0   # 0x4212
+        MOVI48           R5, 2147483647   # 0x4216
+        ST_LOCAL         R3, 104   # 0x421c
+        SETP_LT_U_NP     P0, R0, R3, R14   # 0x4220
+        ST_PRED_LOCAL    1, 228   # 0x4224
+        ST_LOCAL         R1, 144   # 0x4228
+        SEL              R0, 0, R1, R3, R0   # 0x422c
+        ST_LOCAL         R0, 40   # 0x4230
+        C_AND            R0, R11   # 0x4234
+        OR               R8, R0, R10, R0   # 0x4236
+        RCP_F32          R3, R8, R0, R0   # 0x423a
+        FNEG_F0          R1, R8, R0, R0   # 0x423e
+        ST_LOCAL         R1, 12   # 0x4242
+        FFMA_F0          R9, R1, R3, R10   # 0x4246
+        FFMA_ACC_F0      R3, R3, R9   # 0x424a
+        FFMA_F0          R9, R1, R3, R10   # 0x424c
+        FFMA_ACC_F0      R3, R3, R9   # 0x4250
+        FFMA_F0          R9, R1, R3, R10   # 0x4252
+        FFMA_ACC_F0      R3, R9, R3   # 0x4256
+        MOVI48           R0, 1065353216   # 0x4258
+        ADDI             R10, R3, -1   # 0x425e
+        FSUB             R11, R3, R10, R0   # 0x4262
+        C_FMUL           R11, R12   # 0x4266
+        FFMA_F0          R9, R1, R3, R0   # 0x4268
+        FFMA_F0          R8, R8, R11, R9   # 0x426c
+        ANDI             R11, R3, 1   # 0x4270
+        SETP_NE_NPI      P1, R0, R11, 0   # 0x4274
+        SEL              R11, 1, R10, R3, R0   # 0x4278
+        SETP_EQ_F_NPI    P0, R0, R8, 0   # 0x427c
+        SEL              R12, 0, R11, R3, R0   # 0x4280
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x4284
+        MOV_P            R12, 0, R10, R0, R0   # 0x4288
+        LD_LOCAL         R1, 16   # 0x428c
+        ST_LOCAL         R1, 16   # 0x4290
+        FABS_F0          R0, R1, R0, R0   # 0x4294
+        C_FMUL           R0, R13   # 0x4298
+        C_AND            R1, R5   # 0x429a
+        ST_LOCAL         R1, 100   # 0x429c
+        SETP_LT_U_NP     P0, R0, R1, R14   # 0x42a0
+        ST_PRED_LOCAL    1, 236   # 0x42a4
+        ST_LOCAL         R0, 140   # 0x42a8
+        SEL              R10, 0, R0, R1, R0   # 0x42ac
+        MOVI48           R0, 8388607   # 0x42b0
+        AND              R8, R10, R0, R0   # 0x42b6
+        MOVI48           R0, 1065353216   # 0x42ba
+        OR               R14, R8, R0, R0   # 0x42c0
+        RCP_F32          R11, R14, R0, R0   # 0x42c4
+        FNEG_F0          R8, R14, R0, R0   # 0x42c8
+        FFMA_F0          R13, R8, R11, R0   # 0x42cc
+        FFMA_ACC_F0      R11, R11, R13   # 0x42d0
+        FFMA_F0          R13, R8, R11, R0   # 0x42d2
+        FFMA_ACC_F0      R11, R11, R13   # 0x42d6
+        FFMA_F0          R13, R8, R11, R0   # 0x42d8
+        MOVI48           R5, 1065353216   # 0x42dc
+        FFMA_F0          R13, R13, R11, R11   # 0x42e2
+        ADDI             R1, R13, -1   # 0x42e6
+        FSUB             R0, R13, R1, R0   # 0x42ea
+        MOVI48           R11, 1056964608   # 0x42ee
+        C_FMUL           R0, R11   # 0x42f4
+        FFMA_F0          R11, R8, R13, R5   # 0x42f6
+        FFMA_F0          R0, R14, R0, R11   # 0x42fa
+        ANDI             R14, R13, 1   # 0x42fe
+        SETP_NE_NPI      P0, R0, R14, 0   # 0x4302
+        SEL              R14, 0, R1, R13, R0   # 0x4306
+        SETP_EQ_F_NPI    P2, R0, R0, 0   # 0x430a
+        SEL              R5, 2, R14, R13, R0   # 0x430e
+        SETP_LT_F_NPI    P2, R0, R0, 0   # 0x4312
+        MOV_P            R5, 2, R1, R0, R0   # 0x4316
+        MOVI             R14, 0   # 0x431a
+        SETP_LT_F_NP     P2, R0, R14, R2   # 0x431e
+        MOV_P            R6, 2, R7, R0, R0   # 0x4322
+        SETP_LT_F_NPI    P2, R0, R9, 0   # 0x4326
+        SEL              R7, 2, R12, R3, R0   # 0x432a
+        ADDI             R0, R3, 1   # 0x432e
+        FSUB             R1, R0, R3, R0   # 0x4332
+        SEL              R2, 1, R0, R7, R0   # 0x4336
+        MOVI48           R12, 1056964608   # 0x433a
+        C_FMUL           R1, R12   # 0x4340
+        LD_LOCAL         R3, 12   # 0x4342
+        FFMA_F0          R1, R3, R1, R9   # 0x4346
+        SETP_EQ_F_NPI    P1, R0, R1, 0   # 0x434a
+        SEL              R3, 1, R2, R7, R0   # 0x434e
+        SETP_LT_F_NP     P1, R0, R14, R1   # 0x4352
+        MOV_P            R3, 1, R0, R0, R0   # 0x4356
+        SETP_LT_F_NPI    P1, R0, R11, 0   # 0x435a
+        SEL              R2, 1, R5, R13, R0   # 0x435e
+        ADDI             R0, R13, 1   # 0x4362
+        FSUB             R1, R0, R13, R0   # 0x4366
+        C_FMUL           R1, R12   # 0x436a
+        SEL              R5, 0, R0, R2, R0   # 0x436c
+        FFMA_F0          R1, R8, R1, R11   # 0x4370
+        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x4374
+        SEL              R5, 0, R5, R2, R0   # 0x4378
+        MOVI             R12, 0   # 0x437c
+        SETP_LT_F_NP     P0, R0, R12, R1   # 0x4380
+        MOV_P            R5, 0, R0, R0, R0   # 0x4384
+        SETP_LT_F_NP     P0, R0, R12, R11   # 0x4388
+        MOV_P            R2, 0, R5, R0, R0   # 0x438c
+        SETP_LT_F_NP     P0, R0, R12, R9   # 0x4390
+        MOV_P            R7, 0, R3, R0, R0   # 0x4394
+        LD_LOCAL         R0, 48   # 0x4398
+        SHRI             R0, R0, 23   # 0x439c
+        MOVI             R9, 24   # 0x43a0
+        LD_PRED_LOCAL    1, 232   # 0x43a4
+        SEL              R1, 0, R9, R12, R0   # 0x43a8
+        SUB              R0, R1, R0, R0   # 0x43ac
+        SHRI             R1, R6, 23   # 0x43b0
+        ADD              R5, R1, R0, R0   # 0x43b4
+        MOVI48           R0, 4294967170   # 0x43b8
+        C_SUB            R0, R5   # 0x43be
+        SETP_LT_NP       P0, R0, R9, R0   # 0x43c0
+        ST_PRED_LOCAL    1, 232   # 0x43c4
+        MOV_P            R0, 0, R9, R0, R0   # 0x43c8
+        MOVI             R14, 1   # 0x43cc
+        SHL              R1, R14, R0, R0   # 0x43d0
+        ADDI             R1, R1, -1   # 0x43d4
+        MOVI48           R3, 1065353216   # 0x43d8
+        FFMA_ACC_F0      R3, R4, R6   # 0x43de
+        MOVI48           R4, 8388607   # 0x43e0
+        C_AND            R6, R4   # 0x43e6
+        MOVI48           R4, 8388608   # 0x43e8
+        C_OR             R4, R6   # 0x43ee
+        C_AND            R1, R4   # 0x43f0
+        C_SHR            R4, R0   # 0x43f2
+        ADDI             R0, R0, -1   # 0x43f4
+        SHL              R0, R14, R0, R0   # 0x43f8
+        SETP_LT_U_NP     P0, R0, R0, R1   # 0x43fc
+        ST_PRED_LOCAL    1, 240   # 0x4400
+        SETP_EQ_NP       P1, R0, R1, R0   # 0x4404
+        SHLI             R0, R5, 23   # 0x4408
+        C_OR             R0, R6   # 0x440c
+        ANDI             R1, R4, 1   # 0x440e
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x4412
+        SETP_EQ_F_NPI    P2, R0, R3, 0   # 0x4416
+        PAND             P0, 2, 0   # 0x441a
+        MOVI             R13, 0   # 0x441c
+        SETP_LT_F_NP     P2, R0, R13, R3   # 0x4420
+        POR              P0, 2, 0   # 0x4424
+        PAND             P0, 1, 0   # 0x4426
+        LD_PRED_LOCAL    2, 236   # 0x4428
+        POR              P0, 1, 0   # 0x442c
+        ADDI_P           R4, 0, R4, 1   # 0x442e
+        LD_PRED_LOCAL    1, 232   # 0x4432
+        MOV_P            R4, 0, R12, R0, R0   # 0x4436
+        MOVI48           R3, 1065353216   # 0x443a
+        C_ADD            R0, R3   # 0x4440
+        MOVI48           R1, 4294967169   # 0x4442
+        SETP_LT_NP       P0, R0, R1, R5   # 0x4448
+        MOV_P            R4, 0, R0, R0, R0   # 0x444c
+        SHRI             R0, R10, 23   # 0x4450
+        LD_PRED_LOCAL    1, 236   # 0x4454
+        SEL              R1, 0, R9, R12, R0   # 0x4458
+        SUB              R0, R1, R0, R0   # 0x445c
+        SHRI             R1, R2, 23   # 0x4460
+        ADD              R6, R1, R0, R0   # 0x4464
+        MOVI48           R0, 4294967170   # 0x4468
+        C_SUB            R0, R6   # 0x446e
+        SETP_LT_NP       P0, R0, R9, R0   # 0x4470
+        ST_PRED_LOCAL    1, 232   # 0x4474
+        MOV_P            R0, 0, R9, R0, R0   # 0x4478
+        SHL              R1, R14, R0, R0   # 0x447c
+        ADDI             R1, R1, -1   # 0x4480
+        FFMA_ACC_F0      R3, R8, R2   # 0x4484
+        MOVI48           R8, 8388607   # 0x4486
+        C_AND            R8, R2   # 0x448c
+        MOVI48           R11, 8388608   # 0x448e
+        OR               R2, R8, R11, R0   # 0x4494
+        C_AND            R1, R2   # 0x4498
+        C_SHR            R2, R0   # 0x449a
+        ADDI             R0, R0, -1   # 0x449c
+        SHL              R0, R14, R0, R0   # 0x44a0
+        SETP_LT_U_NP     P0, R0, R0, R1   # 0x44a4
+        ST_PRED_LOCAL    1, 236   # 0x44a8
+        SETP_EQ_NP       P2, R0, R1, R0   # 0x44ac
+        SHLI             R0, R6, 23   # 0x44b0
+        C_OR             R0, R8   # 0x44b4
+        ANDI             R1, R2, 1   # 0x44b6
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x44ba
+        SETP_EQ_F_NPI    P1, R0, R3, 0   # 0x44be
+        PAND             P0, 1, 0   # 0x44c2
+        SETP_LT_F_NP     P1, R0, R13, R3   # 0x44c4
+        POR              P0, 1, 0   # 0x44c8
+        PAND             P0, 2, 0   # 0x44ca
+        LD_PRED_LOCAL    2, 232   # 0x44cc
+        POR              P0, 1, 0   # 0x44d0
+        ADDI_P           R2, 0, R2, 1   # 0x44d2
+        LD_PRED_LOCAL    1, 232   # 0x44d6
+        MOV_P            R2, 0, R12, R0, R0   # 0x44da
+        MOVI48           R8, 1065353216   # 0x44de
+        C_ADD            R0, R8   # 0x44e4
+        MOVI48           R1, 4294967169   # 0x44e6
+        SETP_LT_NP       P0, R0, R1, R6   # 0x44ec
+        MOV_P            R2, 0, R0, R0, R0   # 0x44f0
+        LD_LOCAL         R0, 40   # 0x44f4
+        SHRI             R0, R0, 23   # 0x44f8
+        LD_PRED_LOCAL    1, 228   # 0x44fc
+        SEL              R1, 0, R9, R12, R0   # 0x4500
+        SUB              R0, R1, R0, R0   # 0x4504
+        SHRI             R1, R7, 23   # 0x4508
+        C_ADD            R1, R0   # 0x450c
+        MOVI48           R0, 4294967170   # 0x450e
+        SUB              R3, R0, R1, R0   # 0x4514
+        SETP_LT_NP       P0, R0, R9, R3   # 0x4518
+        ST_PRED_LOCAL    1, 228   # 0x451c
+        MOVI             R14, 24   # 0x4520
+        MOV_P            R3, 0, R9, R0, R0   # 0x4524
+        MOVI             R9, 1   # 0x4528
+        LD_LOCAL         R0, 12   # 0x452c
+        FFMA_ACC_F0      R8, R0, R7   # 0x4530
+        MOVI48           R13, 1065353216   # 0x4532
+        MOVI48           R0, 8388607   # 0x4538
+        C_AND            R7, R0   # 0x453e
+        SHL              R0, R9, R3, R0   # 0x4540
+        ADDI             R0, R0, -1   # 0x4544
+        OR               R10, R7, R11, R0   # 0x4548
+        AND              R11, R10, R0, R0   # 0x454c
+        SHR              R0, R10, R3, R0   # 0x4550
+        ADDI             R3, R3, -1   # 0x4554
+        SHL              R3, R9, R3, R0   # 0x4558
+        SETP_LT_U_NP     P0, R0, R3, R11   # 0x455c
+        ST_PRED_LOCAL    1, 232   # 0x4560
+        SETP_EQ_NP       P0, R0, R11, R3   # 0x4564
+        ST_PRED_LOCAL    1, 236   # 0x4568
+        MOVI48           R11, 8388607   # 0x456c
+        SHLI             R3, R1, 23   # 0x4572
+        C_OR             R3, R7   # 0x4576
+        ANDI             R7, R0, 1   # 0x4578
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x457c
+        MOVI             R7, 0   # 0x4580
+        SETP_LT_F_NP     P1, R0, R7, R8   # 0x4584
+        SETP_EQ_F_NPI    P2, R0, R8, 0   # 0x4588
+        PAND             P0, 2, 0   # 0x458c
+        POR              P0, 1, 0   # 0x458e
+        LD_PRED_LOCAL    2, 232   # 0x4590
+        PAND             P0, 1, 0   # 0x4594
+        C_ADD            R3, R13   # 0x4596
+        LD_PRED_LOCAL    2, 228   # 0x4598
+        POR              P0, 1, 0   # 0x459c
+        ADDI_P           R0, 0, R0, 1   # 0x459e
+        LD_PRED_LOCAL    1, 228   # 0x45a2
+        MOV_P            R0, 0, R12, R0, R0   # 0x45a6
+        MOVI48           R7, 4294967169   # 0x45aa
+        SETP_LT_NP       P0, R0, R7, R1   # 0x45b0
+        MOV_P            R0, 0, R3, R0, R0   # 0x45b4
+        MOVI             R7, 127   # 0x45b8
+        SETP_LT_NP       P0, R0, R7, R5   # 0x45bc
+        SETP_LT_NP       P1, R0, R7, R6   # 0x45c0
+        SETP_LT_NP       P2, R0, R7, R1   # 0x45c4
+        MOVI48           R3, 2139095040   # 0x45c8
+        MOV_P            R0, 2, R3, R0, R0   # 0x45ce
+        MOV_P            R2, 1, R3, R0, R0   # 0x45d2
+        LD_LOCAL         R7, 100   # 0x45d6
+        SETP_EQ_NP       P1, R0, R7, R3   # 0x45da
+        MOV_P            R2, 1, R12, R0, R0   # 0x45de
+        LD_LOCAL         R6, 104   # 0x45e2
+        SETP_EQ_NP       P1, R0, R6, R3   # 0x45e6
+        MOV_P            R0, 1, R12, R0, R0   # 0x45ea
+        MOV_P            R4, 0, R3, R0, R0   # 0x45ee
+        LD_LOCAL         R5, 96   # 0x45f2
+        SETP_EQ_NP       P0, R0, R5, R3   # 0x45f6
+        MOV_P            R4, 0, R12, R0, R0   # 0x45fa
+        SETP_EQ_NPI      P0, R0, R5, 0   # 0x45fe
+        MOV_P            R4, 0, R3, R0, R0   # 0x4602
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x4606
+        MOV_P            R0, 0, R3, R0, R0   # 0x460a
+        SETP_EQ_NPI      P0, R0, R7, 0   # 0x460e
+        C_MOV            R1, R7   # 0x4612
+        MOV_P            R2, 0, R3, R0, R0   # 0x4614
+        SETP_LT_U_NP     P0, R0, R3, R1   # 0x4618
+        SETP_LT_U_NP     P1, R0, R3, R6   # 0x461c
+        SETP_LT_U_NP     P2, R0, R3, R5   # 0x4620
+        MOVI48           R5, 2147483648   # 0x4624
+        LD_LOCAL         R1, 20   # 0x462a
+        C_AND            R1, R5   # 0x462e
+        LD_LOCAL         R3, 24   # 0x4630
+        C_AND            R3, R5   # 0x4634
+        LD_LOCAL         R6, 16   # 0x4636
+        C_AND            R5, R6   # 0x463a
+        C_OR             R2, R5   # 0x463c
+        C_OR             R3, R0   # 0x463e
+        C_OR             R4, R1   # 0x4640
+        MOVI48           R0, 2147483647   # 0x4642
+        MOV_P            R4, 2, R0, R0, R0   # 0x4648
+        MOV_P            R3, 1, R0, R0, R0   # 0x464c
+        MOV_P            R2, 0, R0, R0, R0   # 0x4650
+        MOVI48           R1, 4294967295   # 0x4654
+        MOVI48           R0, 4294967295   # 0x465a
+        ST_LOCAL         R0, 40   # 0x4660
+        ST_GLOBAL        R1, R15, 100   # 0x4664
+        MOVI48           R0, 1900671690   # 0x4668
+        ST_LOCAL         R0, 12   # 0x466e
+        LD_LOCAL         R0, 28   # 0x4672
+        FNEG_F0          R0, R0, R0, R0   # 0x4676
+        ST_LOCAL         R4, 68   # 0x467a
+        C_FMUL           R0, R4   # 0x467e
+        ST_LOCAL         R0, 72   # 0x4680
+        LD_LOCAL         R0, 32   # 0x4684
+        FNEG_F0          R0, R0, R0, R0   # 0x4688
+        ST_LOCAL         R2, 60   # 0x468c
+        C_FMUL           R0, R2   # 0x4690
+        ST_LOCAL         R0, 76   # 0x4692
+        LD_LOCAL         R0, 36   # 0x4696
+        FNEG_F0          R0, R0, R0, R0   # 0x469a
+        ST_LOCAL         R3, 64   # 0x469e
+        C_FMUL           R0, R3   # 0x46a2
+        ST_LOCAL         R0, 80   # 0x46a4
+L46a8:  MOVI             R0, 32   # 0x46a8
+        SUB              R1, R0, R12, R0   # 0x46ac
+        MOVI48           R0, 321332815   # 0x46b0
+        SHL              R1, R0, R1, R0   # 0x46b6
+        MOVI48           R4, 642665631   # 0x46ba
+        SHR              R2, R4, R12, R0   # 0x46c0
+        C_OR             R1, R2   # 0x46c4
+        ADDI             R2, R12, -32   # 0x46c6
+        SHR              R2, R0, R2, R0   # 0x46ca
+        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x46ce
+        MOV_P            R2, 0, R1, R0, R0   # 0x46d2
+        SETP_EQ_NPI      P0, R0, R12, 0   # 0x46d6
+        MOV_P            R2, 0, R4, R0, R0   # 0x46da
+        ANDI             R1, R2, 1   # 0x46de
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x46e2
+        BRA_PRED         4, L489a   # 0x46e6
+        MOVI             R0, 2   # 0x46ea
+        LD_GLOBAL        R5, R0, 28   # 0x46ee
+        SHLI             R1, R12, 3   # 0x46f2
+        ADDI             R1, R1, 2816   # 0x46f6
+        LD_GLOBAL_IDX    R13, R5, R1, 0, 0   # 0x46fa
+        ADDI             R0, R12, 1   # 0x46fe
+        ST_LOCAL         R0, 48   # 0x4702
+        MULI             R8, R13, 24   # 0x4706
+        ADDI             R1, R8, 3328   # 0x470a
+        LD_GLOBAL_IDX    R3, R5, R1, 0, 0   # 0x470e
+        ADDI             R1, R8, 3340   # 0x4712
+        LD_GLOBAL_IDX    R1, R5, R1, 0, 0   # 0x4716
+        MULI             R0, R0, 24   # 0x471a
+        ADDI             R6, R0, 3328   # 0x471e
+        LD_GLOBAL_IDX    R6, R5, R6, 0, 0   # 0x4722
+        ADDI             R7, R0, 3340   # 0x4726
+        LD_GLOBAL_IDX    R7, R5, R7, 0, 0   # 0x472a
+        LD_LOCAL         R2, 68   # 0x472e
+        ST_LOCAL         R9, 52   # 0x4732
+        LD_LOCAL         R9, 72   # 0x4736
+        FFMA_F0          R4, R7, R2, R9   # 0x473a
+        ST_LOCAL         R4, 56   # 0x473e
+        FFMA_F0          R12, R6, R2, R9   # 0x4742
+        FFMA_F0          R4, R1, R2, R9   # 0x4746
+        FFMA_F0          R14, R3, R2, R9   # 0x474a
+        ADDI             R3, R0, 3320   # 0x474e
+        LD_GLOBAL_IDX    R3, R5, R3, 0, 0   # 0x4752
+        ADDI             R6, R8, 3320   # 0x4756
+        LD_GLOBAL_IDX    R7, R5, R6, 0, 0   # 0x475a
+        ADDI             R6, R8, 3332   # 0x475e
+        LD_GLOBAL_IDX    R11, R5, R6, 0, 0   # 0x4762
+        ADDI             R6, R0, 3332   # 0x4766
+        LD_GLOBAL_IDX    R6, R5, R6, 0, 0   # 0x476a
+        LD_LOCAL         R1, 64   # 0x476e
+        LD_LOCAL         R2, 80   # 0x4772
+        FFMA_F0          R6, R6, R1, R2   # 0x4776
+        FFMA_F0          R11, R11, R1, R2   # 0x477a
+        FFMA_F0          R7, R7, R1, R2   # 0x477e
+        FFMA_F0          R3, R3, R1, R2   # 0x4782
+        ADDI             R10, R8, 3336   # 0x4786
+        ADDI             R8, R8, 3324   # 0x478a
+        LD_GLOBAL_IDX    R9, R5, R8, 0, 0   # 0x478e
+        LD_GLOBAL_IDX    R10, R5, R10, 0, 0   # 0x4792
+        ADDI             R8, R0, 3324   # 0x4796
+        LD_GLOBAL_IDX    R2, R5, R8, 0, 0   # 0x479a
+        ADDI             R0, R0, 3336   # 0x479e
+        LD_GLOBAL_IDX    R0, R5, R0, 0, 0   # 0x47a2
+        LD_LOCAL         R1, 60   # 0x47a6
+        LD_LOCAL         R5, 76   # 0x47aa
+        FFMA_F0          R8, R0, R1, R5   # 0x47ae
+        FFMA_F0          R2, R2, R1, R5   # 0x47b2
+        FFMA_F0          R0, R10, R1, R5   # 0x47b6
+        FFMA_F0          R1, R9, R1, R5   # 0x47ba
+        FMAX             R9, R1, R0, R0   # 0x47be
+        C_FMIN           R1, R0   # 0x47c2
+        FMAX             R0, R7, R11, R0   # 0x47c4
+        C_FMIN           R7, R11   # 0x47c8
+        FMAX             R10, R2, R8, R0   # 0x47ca
+        FMAX             R11, R3, R6, R0   # 0x47ce
+        C_FMIN           R11, R10   # 0x47d2
+        C_FMAX           R7, R1   # 0x47d4
+        C_FMIN           R0, R9   # 0x47d6
+        FMIN             R1, R14, R4, R0   # 0x47d8
+        C_FMAX           R14, R4   # 0x47dc
+        LD_LOCAL         R5, 56   # 0x47de
+        FMAX             R4, R12, R5, R0   # 0x47e2
+        LD_LOCAL         R9, 12   # 0x47e6
+        C_FMIN           R4, R9   # 0x47ea
+        C_FMIN           R14, R9   # 0x47ec
+        C_FMIN           R14, R0   # 0x47ee
+        MOVI             R0, 0   # 0x47f0
+        C_FMAX           R1, R0   # 0x47f4
+        C_FMAX           R1, R7   # 0x47f6
+        C_FMIN           R4, R11   # 0x47f8
+        MOVI48           R11, 8388607   # 0x47fa
+        C_FMIN           R2, R8   # 0x4800
+        C_FMIN           R3, R6   # 0x4802
+        C_FMAX           R3, R2   # 0x4804
+        C_FMIN           R12, R5   # 0x4806
+        C_FMAX           R12, R0   # 0x4808
+        C_FMAX           R12, R3   # 0x480a
+        SETP_LE_F_NP     P1, R0, R12, R4   # 0x480c
+        SETP_LT_F_NP     P0, R0, R1, R12   # 0x4810
+        ST_PRED_LOCAL    1, 232   # 0x4814
+        SETP_LE_F_NP     P0, R0, R1, R14   # 0x4818
+        ST_PRED_LOCAL    1, 228   # 0x481c
+        PAND             P2, 1, 0   # 0x4820
+        MOVI             R3, 24   # 0x4822
+        LD_LOCAL         R5, 52   # 0x4826
+        SEL              R0, 2, R5, R3, R0   # 0x482a
+        LD_LOCAL         R2, 48   # 0x482e
+        LD_PRED_LOCAL    1, 232   # 0x4832
+        SEL              R1, 0, R2, R13, R0   # 0x4836
+        ST_GLOBAL_IDX    R1, R15, R0, 1, 100   # 0x483a
+        SEL              R0, 0, R13, R2, R0   # 0x483e
+        MOV_P            R13, 1, R2, R0, R0   # 0x4842
+        LD_PRED_LOCAL    1, 228   # 0x4846
+        POR              P1, 1, 0   # 0x484a
+        ADDI             R4, R5, -1   # 0x484c
+        SEL              R1, 1, R3, R4, R0   # 0x4850
+        MOVI             R14, 24   # 0x4854
+        MOV_P            R1, 2, R3, R0, R0   # 0x4858
+        LD_GLOBAL_IDX    R12, R15, R1, 1, 100   # 0x485c
+        MOV_P            R12, 1, R13, R0, R0   # 0x4860
+        MOV_P            R4, 1, R5, R0, R0   # 0x4864
+        ADDI             R1, R5, 1   # 0x4868
+        MOV_P            R4, 2, R1, R0, R0   # 0x486c
+        MOV_P            R12, 2, R0, R0, R0   # 0x4870
+        LD_LOCAL         R0, 44   # 0x4874
+        C_ADDI           R0, 1   # 0x4878
+        ST_LOCAL         R0, 44   # 0x487a
+        SETP_NE_NPI      P0, R0, R12, -1   # 0x487e
+        C_MOV            R9, R4   # 0x4882
+        BRA_PRED         0, L46a8   # 0x4884
+        MOVI48           R12, 4294967295   # 0x4888
+        SETP_EQ_NPI      P0, R0, R12, -1   # 0x488e
+        BRA_PRED         4, L48a4   # 0x4892
+        BRA              L4aae   # 0x4896
+L489a:  C_MOV            R4, R9   # 0x489a
+        SETP_EQ_NPI      P0, R0, R12, -1   # 0x489c
+        BRA_PRED         0, L4aae   # 0x48a0
+L48a4:  MOVI48           R10, 2147483647   # 0x48a4
+        MOVI48           R13, 8388608   # 0x48aa
+        MOVI             R8, 0   # 0x48b0
+L48b4:  MOVI             R0, 32   # 0x48b4
+        SUB              R1, R0, R12, R0   # 0x48b8
+        MOVI48           R3, 321332815   # 0x48bc
+        SHL              R0, R3, R1, R0   # 0x48c2
+        MOVI48           R6, 642665631   # 0x48c6
+        SHR              R2, R6, R12, R0   # 0x48cc
+        C_OR             R0, R2   # 0x48d0
+        ADDI             R2, R12, -32   # 0x48d2
+        C_SHR            R3, R2   # 0x48d6
+        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x48d8
+        MOV_P            R3, 0, R0, R0, R0   # 0x48dc
+        SETP_EQ_NPI      P0, R0, R12, 0   # 0x48e0
+        MOV_P            R3, 0, R6, R0, R0   # 0x48e4
+        ANDI             R0, R3, 1   # 0x48e8
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x48ec
+        BRA_PRED         0, L4ab4   # 0x48f0
+        MOVI48           R3, 1826150832   # 0x48f4
+        SHL              R0, R3, R1, R0   # 0x48fa
+        MOVI48           R5, 3652301664   # 0x48fe
+        SHR              R1, R5, R12, R0   # 0x4904
+        C_OR             R0, R1   # 0x4908
+        SHR              R2, R3, R2, R0   # 0x490a
+        SETP_LT_U_NPI    P0, R0, R12, 32   # 0x490e
+        MOV_P            R2, 0, R0, R0, R0   # 0x4912
+        SETP_EQ_NPI      P0, R0, R12, 0   # 0x4916
+        MOV_P            R2, 0, R5, R0, R0   # 0x491a
+        MOVI             R0, 2   # 0x491e
+        LD_GLOBAL        R0, R0, 28   # 0x4922
+        C_SHLI           R12, 3   # 0x4926
+        ADDI             R1, R12, 2820   # 0x4928
+        LD_GLOBAL_IDX    R1, R0, R1, 0, 0   # 0x492c
+        ADDI             R3, R12, 2816   # 0x4930
+        LD_GLOBAL_IDX    R9, R0, R3, 0, 0   # 0x4934
+        ANDI             R0, R2, 1   # 0x4938
+        SETP_NE_NPI      P0, R0, R0, 0   # 0x493c
+        BRA_PRED         4, L4a94   # 0x4940
+        ADD              R12, R9, R1, R0   # 0x4944
+L4948:  MULI             R0, R9, 40   # 0x4948
+        MOVI             R1, 2   # 0x494c
+        LD_GLOBAL        R1, R1, 28   # 0x4950
+        LD_GLOBAL_IDX    R2, R1, R0, 0, 4   # 0x4954
+        LD_LOCAL         R3, 32   # 0x4958
+        FSUB             R3, R3, R2, R0   # 0x495c
+        LD_GLOBAL_IDX    R2, R1, R0, 0, 0   # 0x4960
+        LD_LOCAL         R5, 36   # 0x4964
+        FSUB             R5, R5, R2, R0   # 0x4968
+        LD_LOCAL         R2, 24   # 0x496c
+        FMUL             R2, R2, R5, R0   # 0x4970
+        LD_LOCAL         R6, 16   # 0x4974
+        FFMA_ACC_F0      R2, R3, R6   # 0x4978
+        LD_GLOBAL_IDX    R6, R1, R0, 0, 8   # 0x497a
+        LD_LOCAL         R7, 28   # 0x497e
+        FSUB             R6, R7, R6, R0   # 0x4982
+        LD_LOCAL         R7, 20   # 0x4986
+        FFMA_ACC_F0      R2, R6, R7   # 0x498a
+        C_FMUL           R5, R5   # 0x498c
+        FFMA_F0          R3, R3, R3, R5   # 0x498e
+        FFMA_ACC_F0      R3, R6, R6   # 0x4992
+        LD_GLOBAL_IDX    R0, R1, R0, 0, 12   # 0x4994
+        FNEG_F0          R1, R0, R0, R0   # 0x4998
+        FFMA_F0          R0, R0, R1, R3   # 0x499c
+        FNEG_F0          R0, R0, R0, R0   # 0x49a0
+        FFMA_F0          R1, R2, R2, R0   # 0x49a4
+        SETP_LT_F_NP     P0, R0, R8, R1   # 0x49a8
+        BRA_PRED         4, L4a8a   # 0x49ac
+        SETP_LT_U_NP     P0, R0, R1, R13   # 0x49b0
+        SEL              R0, 0, R14, R8, R0   # 0x49b4
+        MOVI48           R3, 1266679808   # 0x49b8
+        FMUL             R3, R1, R3, R0   # 0x49be
+        SEL              R3, 0, R3, R1, R0   # 0x49c2
+        AND              R5, R3, R11, R0   # 0x49c6
+        SHRI             R3, R3, 23   # 0x49ca
+        SUB              R0, R3, R0, R0   # 0x49ce
+        ADDI             R0, R0, -127   # 0x49d2
+        ANDI             R3, R0, 1   # 0x49d6
+        SHLI             R3, R3, 23   # 0x49da
+        C_OR             R3, R5   # 0x49de
+        MOVI48           R5, 1065353216   # 0x49e0
+        C_ADD            R3, R5   # 0x49e6
+        RSQRT_F32        R5, R3, R0, R0   # 0x49e8
+        FMUL             R6, R3, R5, R0   # 0x49ec
+        MOVI48           R8, 1056964608   # 0x49f0
+        C_FMUL           R5, R8   # 0x49f6
+        FNEG_F0          R7, R6, R0, R0   # 0x49f8
+        FFMA_F0          R7, R7, R5, R8   # 0x49fc
+        FFMA_ACC_F0      R6, R6, R7   # 0x4a00
+        FNEG_F0          R8, R6, R0, R0   # 0x4a02
+        FFMA_ACC_F0      R3, R8, R6   # 0x4a06
+        MOVI             R8, 0   # 0x4a08
+        FFMA_ACC_F0      R5, R5, R7   # 0x4a0c
+        FFMA_F0          R3, R3, R5, R6   # 0x4a0e
+        ANDI             R0, R0, 1022   # 0x4a12
+        SHLI             R0, R0, 22   # 0x4a16
+        C_ADD            R0, R3   # 0x4a1a
+        MOVI48           R6, 2139095040   # 0x4a1c
+        SETP_EQ_NP       P0, R0, R1, R6   # 0x4a22
+        MOV_P            R0, 0, R1, R0, R0   # 0x4a26
+        AND              R3, R1, R10, R0   # 0x4a2a
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x4a2e
+        MOV_P            R0, 0, R1, R0, R0   # 0x4a32
+        SETP_LT_NPI      P0, R0, R1, 0   # 0x4a36
+        SEL              R1, 0, R10, R0, R0   # 0x4a3a
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x4a3e
+        MOV_P            R0, 0, R1, R0, R0   # 0x4a42
+        SETP_LT_U_NP     P0, R0, R6, R3   # 0x4a46
+        MOV_P            R0, 0, R10, R0, R0   # 0x4a4a
+        FNEG_F0          R1, R2, R0, R0   # 0x4a4e
+        FSUB             R2, R0, R2, R0   # 0x4a52
+        FSUB             R0, R1, R0, R0   # 0x4a56
+        MOVI48           R3, 953267991   # 0x4a5a
+        SETP_LE_F_NP     P0, R0, R0, R3   # 0x4a60
+        MOV_P            R0, 0, R2, R0, R0   # 0x4a64
+        SETP_LT_F_NP     P0, R0, R3, R0   # 0x4a68
+        LD_LOCAL         R2, 12   # 0x4a6c
+        SETP_LT_F_NP     P1, R0, R0, R2   # 0x4a70
+        PAND             P0, 0, 1   # 0x4a74
+        LD_LOCAL         R1, 40   # 0x4a76
+        MOV_P            R1, 0, R9, R0, R0   # 0x4a7a
+        ST_LOCAL         R1, 40   # 0x4a7e
+        MOV_P            R2, 0, R0, R0, R0   # 0x4a82
+        ST_LOCAL         R2, 12   # 0x4a86
+L4a8a:  C_ADDI           R9, 1   # 0x4a8a
+        SETP_LT_NP       P0, R0, R9, R12   # 0x4a8c
+        BRA_PRED         0, L4948   # 0x4a90
+L4a94:  LD_LOCAL         R0, 44   # 0x4a94
+        C_ADDI           R0, 1   # 0x4a98
+        ST_LOCAL         R0, 44   # 0x4a9a
+        ADDI             R4, R4, -1   # 0x4a9e
+        LD_GLOBAL_IDX    R12, R15, R4, 1, 100   # 0x4aa2
+        SETP_EQ_NPI      P0, R0, R12, -1   # 0x4aa6
+        BRA_PRED         4, L48b4   # 0x4aaa
+L4aae:  MOVI48           R12, 4294967295   # 0x4aae
+L4ab4:  C_MOV            R9, R4   # 0x4ab4
+        SETP_NE_NPI      P0, R0, R12, -1   # 0x4ab6
+        BRA_PRED         0, L46a8   # 0x4aba
+        LD_LOCAL         R13, 24   # 0x4abe
+        SETP_LT_F_NPI    P0, R0, R13, 0   # 0x4ac2
+        BRA_PRED         4, L4cdc   # 0x4ac6
+        MOVI48           R0, 3212836864   # 0x4aca
+        LD_LOCAL         R1, 36   # 0x4ad0
+        FSUB             R12, R0, R1, R0   # 0x4ad4
+        MOVI48           R0, 8388608   # 0x4ad8
+        LD_LOCAL         R14, 104   # 0x4ade
+        SETP_LT_U_NP     P0, R0, R14, R0   # 0x4ae2
+        ST_PRED_LOCAL    1, 228   # 0x4ae6
+        MOVI48           R9, 8388608   # 0x4aea
+        LD_LOCAL         R0, 144   # 0x4af0
+        SEL              R0, 0, R0, R14, R0   # 0x4af4
+        AND              R1, R0, R11, R0   # 0x4af8
+        MOVI48           R8, 1065353216   # 0x4afc
+        OR               R6, R1, R8, R0   # 0x4b02
+        RCP_F32          R1, R6, R0, R0   # 0x4b06
+        FNEG_F0          R4, R6, R0, R0   # 0x4b0a
+        FFMA_F0          R3, R4, R1, R8   # 0x4b0e
+        FFMA_ACC_F0      R1, R1, R3   # 0x4b12
+        FABS_F0          R3, R12, R0, R0   # 0x4b14
+        MOVI48           R2, 1266679808   # 0x4b18
+        C_FMUL           R3, R2   # 0x4b1e
+        FFMA_F0          R5, R4, R1, R8   # 0x4b20
+        FFMA_F0          R7, R1, R5, R1   # 0x4b24
+        MOVI48           R1, 2147483647   # 0x4b28
+        C_AND            R1, R12   # 0x4b2e
+        SETP_LT_U_NP     P1, R0, R1, R9   # 0x4b30
+        SEL              R5, 1, R3, R1, R0   # 0x4b34
+        AND              R3, R5, R11, R0   # 0x4b38
+        C_OR             R3, R8   # 0x4b3c
+        FMUL             R8, R3, R7, R0   # 0x4b3e
+        FFMA_F0          R9, R4, R8, R3   # 0x4b42
+        FFMA_F0          R7, R9, R7, R8   # 0x4b46
+        ADDI             R8, R7, -1   # 0x4b4a
+        FSUB             R9, R7, R8, R0   # 0x4b4e
+        MOVI48           R2, 1056964608   # 0x4b52
+        C_FMUL           R9, R2   # 0x4b58
+        FFMA_F0          R10, R4, R7, R3   # 0x4b5a
+        FFMA_F0          R6, R6, R9, R10   # 0x4b5e
+        ANDI             R9, R7, 1   # 0x4b62
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x4b66
+        SEL              R9, 2, R8, R7, R0   # 0x4b6a
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4b6e
+        SEL              R9, 0, R9, R7, R0   # 0x4b72
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4b76
+        MOV_P            R9, 0, R8, R0, R0   # 0x4b7a
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4b7e
+        SEL              R6, 0, R9, R7, R0   # 0x4b82
+        ADDI             R8, R7, 1   # 0x4b86
+        FSUB             R7, R8, R7, R0   # 0x4b8a
+        C_FMUL           R7, R2   # 0x4b8e
+        SEL              R9, 2, R8, R6, R0   # 0x4b90
+        FFMA_F0          R7, R4, R7, R10   # 0x4b94
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x4b98
+        MOVI48           R11, 8388607   # 0x4b9c
+        SEL              R9, 0, R9, R6, R0   # 0x4ba2
+        MOVI             R2, 0   # 0x4ba6
+        SETP_LT_F_NP     P0, R0, R2, R7   # 0x4baa
+        MOV_P            R9, 0, R8, R0, R0   # 0x4bae
+        SETP_LT_F_NP     P0, R0, R2, R10   # 0x4bb2
+        MOV_P            R6, 0, R9, R0, R0   # 0x4bb6
+        SHRI             R7, R0, 23   # 0x4bba
+        MOVI             R0, 0   # 0x4bbe
+        MOVI             R2, 24   # 0x4bc2
+        LD_PRED_LOCAL    1, 228   # 0x4bc6
+        SEL              R8, 0, R2, R0, R0   # 0x4bca
+        SUB              R7, R8, R7, R0   # 0x4bce
+        SHRI             R5, R5, 23   # 0x4bd2
+        SEL              R8, 1, R2, R0, R0   # 0x4bd6
+        C_SUB            R5, R8   # 0x4bda
+        C_ADD            R5, R7   # 0x4bdc
+        SHRI             R7, R6, 23   # 0x4bde
+        C_ADD            R5, R7   # 0x4be2
+        MOVI             R9, 1   # 0x4be4
+        SUB              R7, R9, R5, R0   # 0x4be8
+        SETP_LT_NP       P0, R0, R2, R7   # 0x4bec
+        ST_PRED_LOCAL    1, 228   # 0x4bf0
+        MOV_P            R7, 0, R2, R0, R0   # 0x4bf4
+        FFMA_F0          R4, R4, R6, R3   # 0x4bf8
+        C_AND            R6, R11   # 0x4bfc
+        ADDI             R3, R7, -1   # 0x4bfe
+        SHL              R3, R9, R3, R0   # 0x4c02
+        SHL              R8, R9, R7, R0   # 0x4c06
+        ADDI             R8, R8, -1   # 0x4c0a
+        MOVI48           R2, 8388608   # 0x4c0e
+        OR               R9, R6, R2, R0   # 0x4c14
+        C_AND            R8, R9   # 0x4c18
+        SETP_LT_U_NP     P0, R0, R3, R8   # 0x4c1a
+        ST_PRED_LOCAL    1, 232   # 0x4c1e
+        MOVI48           R10, 1065353216   # 0x4c22
+        SETP_EQ_NP       P0, R0, R8, R3   # 0x4c28
+        ST_PRED_LOCAL    1, 236   # 0x4c2c
+        MOVI             R2, 0   # 0x4c30
+        SHR              R3, R9, R7, R0   # 0x4c34
+        ANDI             R7, R3, 1   # 0x4c38
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x4c3c
+        SETP_LT_F_NP     P1, R0, R2, R4   # 0x4c40
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x4c44
+        PAND             P0, 2, 0   # 0x4c48
+        POR              P0, 1, 0   # 0x4c4a
+        LD_PRED_LOCAL    2, 232   # 0x4c4c
+        PAND             P0, 1, 0   # 0x4c50
+        ADDI             R4, R5, -127   # 0x4c52
+        SHLI             R5, R4, 23   # 0x4c56
+        C_OR             R5, R6   # 0x4c5a
+        LD_PRED_LOCAL    2, 228   # 0x4c5c
+        POR              P0, 1, 0   # 0x4c60
+        C_ADD            R5, R10   # 0x4c62
+        ADDI_P           R3, 0, R3, 1   # 0x4c64
+        LD_PRED_LOCAL    1, 228   # 0x4c68
+        MOV_P            R3, 0, R0, R0, R0   # 0x4c6c
+        MOVI48           R2, 4294967169   # 0x4c70
+        SETP_LT_NP       P0, R0, R2, R4   # 0x4c76
+        MOV_P            R3, 0, R5, R0, R0   # 0x4c7a
+        XOR              R2, R12, R13, R0   # 0x4c7e
+        MOVI48           R5, 2147483648   # 0x4c82
+        C_AND            R2, R5   # 0x4c88
+        MOVI             R5, 127   # 0x4c8a
+        SETP_LT_NP       P0, R0, R5, R4   # 0x4c8e
+        MOVI48           R5, 2139095040   # 0x4c92
+        MOV_P            R3, 0, R5, R0, R0   # 0x4c98
+        SETP_EQ_NP       P0, R0, R14, R5   # 0x4c9c
+        MOV_P            R3, 0, R0, R0, R0   # 0x4ca0
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x4ca4
+        MOV_P            R3, 1, R0, R0, R0   # 0x4ca8
+        SETP_EQ_NPI      P1, R0, R14, 0   # 0x4cac
+        MOV_P            R3, 1, R5, R0, R0   # 0x4cb0
+        SETP_EQ_NP       P1, R0, R1, R5   # 0x4cb4
+        MOV_P            R3, 1, R5, R0, R0   # 0x4cb8
+        C_OR             R2, R3   # 0x4cbc
+        MOVI48           R3, 2147483647   # 0x4cbe
+        SEL              R3, 0, R3, R2, R0   # 0x4cc4
+        MOV_P            R2, 1, R3, R0, R0   # 0x4cc8
+        OR               R3, R1, R14, R0   # 0x4ccc
+        SETP_LT_U_NP     P0, R0, R5, R1   # 0x4cd0
+        SETP_LT_U_NP     P1, R0, R5, R14   # 0x4cd4
+        BRA              L4ee2   # 0x4cd8
+L4cdc:  MOVI48           R0, 8388608   # 0x4cdc
+        LD_LOCAL         R12, 104   # 0x4ce2
+        SETP_LT_U_NP     P0, R0, R12, R0   # 0x4ce6
+        ST_PRED_LOCAL    1, 228   # 0x4cea
+        MOVI48           R9, 8388608   # 0x4cee
+        LD_LOCAL         R0, 144   # 0x4cf4
+        SEL              R0, 0, R0, R12, R0   # 0x4cf8
+        AND              R1, R0, R11, R0   # 0x4cfc
+        MOVI48           R8, 1065353216   # 0x4d00
+        OR               R6, R1, R8, R0   # 0x4d06
+        RCP_F32          R1, R6, R0, R0   # 0x4d0a
+        FNEG_F0          R4, R6, R0, R0   # 0x4d0e
+        FFMA_F0          R2, R4, R1, R8   # 0x4d12
+        FFMA_ACC_F0      R1, R1, R2   # 0x4d16
+        LD_LOCAL         R2, 36   # 0x4d18
+        FSUB             R14, R8, R2, R0   # 0x4d1c
+        FABS_F0          R3, R14, R0, R0   # 0x4d20
+        MOVI48           R2, 1266679808   # 0x4d24
+        C_FMUL           R3, R2   # 0x4d2a
+        FFMA_F0          R5, R4, R1, R8   # 0x4d2c
+        FFMA_F0          R7, R1, R5, R1   # 0x4d30
+        MOVI48           R1, 2147483647   # 0x4d34
+        C_AND            R1, R14   # 0x4d3a
+        SETP_LT_U_NP     P1, R0, R1, R9   # 0x4d3c
+        SEL              R5, 1, R3, R1, R0   # 0x4d40
+        AND              R3, R5, R11, R0   # 0x4d44
+        C_OR             R3, R8   # 0x4d48
+        FMUL             R8, R3, R7, R0   # 0x4d4a
+        FFMA_F0          R9, R4, R8, R3   # 0x4d4e
+        FFMA_F0          R7, R9, R7, R8   # 0x4d52
+        ADDI             R8, R7, -1   # 0x4d56
+        FSUB             R9, R7, R8, R0   # 0x4d5a
+        MOVI48           R2, 1056964608   # 0x4d5e
+        C_FMUL           R9, R2   # 0x4d64
+        FFMA_F0          R10, R4, R7, R3   # 0x4d66
+        FFMA_F0          R6, R6, R9, R10   # 0x4d6a
+        ANDI             R9, R7, 1   # 0x4d6e
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x4d72
+        SEL              R9, 2, R8, R7, R0   # 0x4d76
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4d7a
+        SEL              R9, 0, R9, R7, R0   # 0x4d7e
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4d82
+        MOV_P            R9, 0, R8, R0, R0   # 0x4d86
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4d8a
+        SEL              R6, 0, R9, R7, R0   # 0x4d8e
+        ADDI             R8, R7, 1   # 0x4d92
+        FSUB             R7, R8, R7, R0   # 0x4d96
+        C_FMUL           R7, R2   # 0x4d9a
+        SEL              R9, 2, R8, R6, R0   # 0x4d9c
+        FFMA_F0          R7, R4, R7, R10   # 0x4da0
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x4da4
+        MOVI48           R11, 8388607   # 0x4da8
+        SEL              R9, 0, R9, R6, R0   # 0x4dae
+        MOVI             R13, 0   # 0x4db2
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x4db6
+        MOV_P            R9, 0, R8, R0, R0   # 0x4dba
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x4dbe
+        MOV_P            R6, 0, R9, R0, R0   # 0x4dc2
+        SHRI             R0, R0, 23   # 0x4dc6
+        MOVI             R2, 24   # 0x4dca
+        LD_PRED_LOCAL    1, 228   # 0x4dce
+        SEL              R7, 0, R2, R13, R0   # 0x4dd2
+        SUB              R0, R7, R0, R0   # 0x4dd6
+        SHRI             R5, R5, 23   # 0x4dda
+        SEL              R7, 1, R2, R13, R0   # 0x4dde
+        C_SUB            R5, R7   # 0x4de2
+        C_ADD            R0, R5   # 0x4de4
+        SHRI             R5, R6, 23   # 0x4de6
+        C_ADD            R5, R0   # 0x4dea
+        MOVI             R0, 1   # 0x4dec
+        SUB              R7, R0, R5, R0   # 0x4df0
+        SETP_LT_NP       P0, R0, R2, R7   # 0x4df4
+        ST_PRED_LOCAL    1, 228   # 0x4df8
+        MOV_P            R7, 0, R2, R0, R0   # 0x4dfc
+        FFMA_F0          R4, R4, R6, R3   # 0x4e00
+        C_AND            R6, R11   # 0x4e04
+        ADDI             R3, R7, -1   # 0x4e06
+        SHL              R3, R0, R3, R0   # 0x4e0a
+        SHL              R8, R0, R7, R0   # 0x4e0e
+        ADDI             R8, R8, -1   # 0x4e12
+        MOVI48           R2, 8388608   # 0x4e16
+        OR               R9, R6, R2, R0   # 0x4e1c
+        C_AND            R8, R9   # 0x4e20
+        SETP_LT_U_NP     P0, R0, R3, R8   # 0x4e22
+        ST_PRED_LOCAL    1, 232   # 0x4e26
+        MOVI48           R10, 1065353216   # 0x4e2a
+        SETP_EQ_NP       P0, R0, R8, R3   # 0x4e30
+        ST_PRED_LOCAL    1, 236   # 0x4e34
+        MOVI             R8, 0   # 0x4e38
+        SHR              R3, R9, R7, R0   # 0x4e3c
+        ANDI             R7, R3, 1   # 0x4e40
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x4e44
+        SETP_LT_F_NP     P1, R0, R8, R4   # 0x4e48
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x4e4c
+        PAND             P0, 2, 0   # 0x4e50
+        POR              P0, 1, 0   # 0x4e52
+        LD_PRED_LOCAL    2, 232   # 0x4e54
+        PAND             P0, 1, 0   # 0x4e58
+        ADDI             R4, R5, -127   # 0x4e5a
+        SHLI             R5, R4, 23   # 0x4e5e
+        C_OR             R5, R6   # 0x4e62
+        LD_PRED_LOCAL    2, 228   # 0x4e64
+        POR              P0, 1, 0   # 0x4e68
+        C_ADD            R5, R10   # 0x4e6a
+        ADDI_P           R3, 0, R3, 1   # 0x4e6c
+        LD_PRED_LOCAL    1, 228   # 0x4e70
+        MOV_P            R3, 0, R8, R0, R0   # 0x4e74
+        MOVI48           R2, 4294967169   # 0x4e78
+        SETP_LT_NP       P0, R0, R2, R4   # 0x4e7e
+        MOV_P            R3, 0, R5, R0, R0   # 0x4e82
+        MOVI             R2, 127   # 0x4e86
+        SETP_LT_NP       P0, R0, R2, R4   # 0x4e8a
+        MOVI48           R5, 2139095040   # 0x4e8e
+        MOV_P            R3, 0, R5, R0, R0   # 0x4e94
+        SETP_EQ_NP       P0, R0, R12, R5   # 0x4e98
+        MOV_P            R3, 0, R8, R0, R0   # 0x4e9c
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x4ea0
+        MOV_P            R3, 1, R8, R0, R0   # 0x4ea4
+        LD_LOCAL         R2, 24   # 0x4ea8
+        C_XOR            R2, R14   # 0x4eac
+        MOVI48           R4, 2147483648   # 0x4eae
+        C_AND            R2, R4   # 0x4eb4
+        SETP_EQ_NPI      P1, R0, R12, 0   # 0x4eb6
+        MOV_P            R3, 1, R5, R0, R0   # 0x4eba
+        SETP_EQ_NP       P1, R0, R1, R5   # 0x4ebe
+        MOV_P            R3, 1, R5, R0, R0   # 0x4ec2
+        C_OR             R2, R3   # 0x4ec6
+        MOVI48           R3, 2147483647   # 0x4ec8
+        SEL              R3, 0, R3, R2, R0   # 0x4ece
+        MOV_P            R2, 1, R3, R0, R0   # 0x4ed2
+        OR               R3, R1, R12, R0   # 0x4ed6
+        SETP_LT_U_NP     P0, R0, R5, R1   # 0x4eda
+        SETP_LT_U_NP     P1, R0, R5, R12   # 0x4ede
+L4ee2:  SETP_EQ_NPI      P2, R0, R3, 0   # 0x4ee2
+        MOVI48           R1, 2147483647   # 0x4ee6
+        MOV_P            R2, 2, R1, R0, R0   # 0x4eec
+        MOV_P            R2, 1, R1, R0, R0   # 0x4ef0
+        MOV_P            R2, 0, R1, R0, R0   # 0x4ef4
+        MOVI48           R3, 4294967295   # 0x4ef8
+        LD_LOCAL         R1, 12   # 0x4efe
+        SETP_LT_F_NP     P0, R0, R2, R1   # 0x4f02
+        BRA_PRED         4, L4f10   # 0x4f06
+        ST_LOCAL         R2, 12   # 0x4f0a
+        C_MOV            R3, R0   # 0x4f0e
+L4f10:  ST_LOCAL         R3, 48   # 0x4f10
+        LD_LOCAL         R0, 16   # 0x4f14
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x4f18
+        BRA_PRED         4, L5144   # 0x4f1c
+        MOVI48           R0, 3212836864   # 0x4f20
+        LD_LOCAL         R1, 32   # 0x4f26
+        FSUB             R14, R0, R1, R0   # 0x4f2a
+        MOVI48           R0, 8388608   # 0x4f2e
+        LD_LOCAL         R12, 100   # 0x4f34
+        SETP_LT_U_NP     P0, R0, R12, R0   # 0x4f38
+        ST_PRED_LOCAL    1, 228   # 0x4f3c
+        MOVI48           R8, 8388608   # 0x4f40
+        LD_LOCAL         R0, 140   # 0x4f46
+        SEL              R3, 0, R0, R12, R0   # 0x4f4a
+        AND              R1, R3, R11, R0   # 0x4f4e
+        OR               R6, R1, R10, R0   # 0x4f52
+        RCP_F32          R1, R6, R0, R0   # 0x4f56
+        FNEG_F0          R2, R6, R0, R0   # 0x4f5a
+        FFMA_F0          R4, R2, R1, R10   # 0x4f5e
+        FFMA_ACC_F0      R1, R1, R4   # 0x4f62
+        FABS_F0          R4, R14, R0, R0   # 0x4f64
+        MOVI48           R0, 1266679808   # 0x4f68
+        C_FMUL           R4, R0   # 0x4f6e
+        FFMA_F0          R5, R2, R1, R10   # 0x4f70
+        FFMA_F0          R7, R1, R5, R1   # 0x4f74
+        MOVI48           R0, 2147483647   # 0x4f78
+        AND              R1, R14, R0, R0   # 0x4f7e
+        SETP_LT_U_NP     P1, R0, R1, R8   # 0x4f82
+        SEL              R5, 1, R4, R1, R0   # 0x4f86
+        AND              R4, R5, R11, R0   # 0x4f8a
+        C_OR             R4, R10   # 0x4f8e
+        FMUL             R8, R4, R7, R0   # 0x4f90
+        FFMA_F0          R9, R2, R8, R4   # 0x4f94
+        FFMA_F0          R7, R9, R7, R8   # 0x4f98
+        ADDI             R8, R7, -1   # 0x4f9c
+        FSUB             R9, R7, R8, R0   # 0x4fa0
+        MOVI48           R0, 1056964608   # 0x4fa4
+        C_FMUL           R9, R0   # 0x4faa
+        FFMA_F0          R10, R2, R7, R4   # 0x4fac
+        FFMA_F0          R6, R6, R9, R10   # 0x4fb0
+        ANDI             R9, R7, 1   # 0x4fb4
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x4fb8
+        SEL              R9, 2, R8, R7, R0   # 0x4fbc
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x4fc0
+        SEL              R9, 0, R9, R7, R0   # 0x4fc4
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x4fc8
+        MOV_P            R9, 0, R8, R0, R0   # 0x4fcc
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x4fd0
+        SEL              R6, 0, R9, R7, R0   # 0x4fd4
+        ADDI             R8, R7, 1   # 0x4fd8
+        FSUB             R7, R8, R7, R0   # 0x4fdc
+        C_FMUL           R7, R0   # 0x4fe0
+        SEL              R9, 2, R8, R6, R0   # 0x4fe2
+        FFMA_F0          R7, R2, R7, R10   # 0x4fe6
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x4fea
+        MOVI48           R11, 8388607   # 0x4fee
+        SEL              R9, 0, R9, R6, R0   # 0x4ff4
+        MOVI             R13, 0   # 0x4ff8
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x4ffc
+        MOV_P            R9, 0, R8, R0, R0   # 0x5000
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x5004
+        MOVI48           R10, 1065353216   # 0x5008
+        MOV_P            R6, 0, R9, R0, R0   # 0x500e
+        SHRI             R3, R3, 23   # 0x5012
+        MOVI             R0, 24   # 0x5016
+        LD_PRED_LOCAL    1, 228   # 0x501a
+        SEL              R7, 0, R0, R13, R0   # 0x501e
+        SUB              R3, R7, R3, R0   # 0x5022
+        SHRI             R5, R5, 23   # 0x5026
+        SEL              R7, 1, R0, R13, R0   # 0x502a
+        C_SUB            R5, R7   # 0x502e
+        C_ADD            R3, R5   # 0x5030
+        SHRI             R5, R6, 23   # 0x5032
+        C_ADD            R3, R5   # 0x5036
+        MOVI             R8, 1   # 0x5038
+        SUB              R5, R8, R3, R0   # 0x503c
+        SETP_LT_NP       P0, R0, R0, R5   # 0x5040
+        ST_PRED_LOCAL    1, 228   # 0x5044
+        MOV_P            R5, 0, R0, R0, R0   # 0x5048
+        FFMA_ACC_F0      R4, R2, R6   # 0x504c
+        C_AND            R6, R11   # 0x504e
+        ADDI             R2, R5, -1   # 0x5050
+        SHL              R2, R8, R2, R0   # 0x5054
+        SHL              R7, R8, R5, R0   # 0x5058
+        ADDI             R7, R7, -1   # 0x505c
+        MOVI48           R0, 8388608   # 0x5060
+        OR               R8, R6, R0, R0   # 0x5066
+        C_AND            R7, R8   # 0x506a
+        SETP_LT_U_NP     P0, R0, R2, R7   # 0x506c
+        ST_PRED_LOCAL    1, 232   # 0x5070
+        SETP_EQ_NP       P0, R0, R7, R2   # 0x5074
+        ST_PRED_LOCAL    1, 236   # 0x5078
+        SHR              R2, R8, R5, R0   # 0x507c
+        MOVI             R7, 0   # 0x5080
+        ANDI             R5, R2, 1   # 0x5084
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x5088
+        SETP_LT_F_NP     P1, R0, R7, R4   # 0x508c
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x5090
+        PAND             P0, 2, 0   # 0x5094
+        POR              P0, 1, 0   # 0x5096
+        LD_PRED_LOCAL    2, 232   # 0x5098
+        PAND             P0, 1, 0   # 0x509c
+        ADDI             R3, R3, -127   # 0x509e
+        SHLI             R4, R3, 23   # 0x50a2
+        C_OR             R4, R6   # 0x50a6
+        LD_PRED_LOCAL    2, 228   # 0x50a8
+        POR              P0, 1, 0   # 0x50ac
+        C_ADD            R4, R10   # 0x50ae
+        ADDI_P           R2, 0, R2, 1   # 0x50b0
+        LD_PRED_LOCAL    1, 228   # 0x50b4
+        MOV_P            R2, 0, R7, R0, R0   # 0x50b8
+        MOVI48           R0, 4294967169   # 0x50bc
+        SETP_LT_NP       P0, R0, R0, R3   # 0x50c2
+        MOV_P            R2, 0, R4, R0, R0   # 0x50c6
+        MOVI             R0, 127   # 0x50ca
+        SETP_LT_NP       P0, R0, R0, R3   # 0x50ce
+        MOVI48           R4, 2139095040   # 0x50d2
+        MOV_P            R2, 0, R4, R0, R0   # 0x50d8
+        SETP_EQ_NP       P0, R0, R12, R4   # 0x50dc
+        MOV_P            R2, 0, R7, R0, R0   # 0x50e0
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x50e4
+        MOV_P            R2, 1, R7, R0, R0   # 0x50e8
+        LD_LOCAL         R0, 16   # 0x50ec
+        C_XOR            R0, R14   # 0x50f0
+        MOVI48           R3, 2147483648   # 0x50f2
+        C_AND            R0, R3   # 0x50f8
+        SETP_EQ_NPI      P1, R0, R12, 0   # 0x50fa
+        MOV_P            R2, 1, R4, R0, R0   # 0x50fe
+        SETP_EQ_NP       P1, R0, R1, R4   # 0x5102
+        MOV_P            R2, 1, R4, R0, R0   # 0x5106
+        C_OR             R2, R0   # 0x510a
+        MOVI48           R0, 2147483647   # 0x510c
+        SEL              R0, 0, R0, R2, R0   # 0x5112
+        MOV_P            R2, 1, R0, R0, R0   # 0x5116
+        OR               R0, R1, R12, R0   # 0x511a
+        SETP_LT_U_NP     P0, R0, R4, R1   # 0x511e
+        SETP_LT_U_NP     P1, R0, R4, R12   # 0x5122
+        SETP_EQ_NPI      P2, R0, R0, 0   # 0x5126
+        MOVI48           R0, 2147483647   # 0x512a
+        MOV_P            R2, 2, R0, R0, R0   # 0x5130
+        MOV_P            R2, 1, R0, R0, R0   # 0x5134
+        MOV_P            R2, 0, R0, R0, R0   # 0x5138
+        MOVI             R0, 2   # 0x513c
+        BRA              L535c   # 0x5140
+L5144:  MOVI48           R0, 8388608   # 0x5144
+        LD_LOCAL         R12, 100   # 0x514a
+        SETP_LT_U_NP     P0, R0, R12, R0   # 0x514e
+        ST_PRED_LOCAL    1, 228   # 0x5152
+        MOVI48           R8, 8388608   # 0x5156
+        LD_LOCAL         R0, 140   # 0x515c
+        SEL              R3, 0, R0, R12, R0   # 0x5160
+        AND              R0, R3, R11, R0   # 0x5164
+        OR               R6, R0, R10, R0   # 0x5168
+        RCP_F32          R0, R6, R0, R0   # 0x516c
+        FNEG_F0          R2, R6, R0, R0   # 0x5170
+        FFMA_F0          R1, R2, R0, R10   # 0x5174
+        FFMA_ACC_F0      R0, R0, R1   # 0x5178
+        LD_LOCAL         R1, 32   # 0x517a
+        FSUB             R14, R10, R1, R0   # 0x517e
+        FABS_F0          R4, R14, R0, R0   # 0x5182
+        MOVI48           R1, 1266679808   # 0x5186
+        C_FMUL           R4, R1   # 0x518c
+        FFMA_F0          R5, R2, R0, R10   # 0x518e
+        FFMA_F0          R7, R0, R5, R0   # 0x5192
+        MOVI48           R0, 2147483647   # 0x5196
+        C_AND            R0, R14   # 0x519c
+        SETP_LT_U_NP     P1, R0, R0, R8   # 0x519e
+        SEL              R5, 1, R4, R0, R0   # 0x51a2
+        AND              R4, R5, R11, R0   # 0x51a6
+        C_OR             R4, R10   # 0x51aa
+        FMUL             R8, R4, R7, R0   # 0x51ac
+        FFMA_F0          R9, R2, R8, R4   # 0x51b0
+        FFMA_F0          R7, R9, R7, R8   # 0x51b4
+        ADDI             R8, R7, -1   # 0x51b8
+        FSUB             R9, R7, R8, R0   # 0x51bc
+        MOVI48           R1, 1056964608   # 0x51c0
+        C_FMUL           R9, R1   # 0x51c6
+        FFMA_F0          R10, R2, R7, R4   # 0x51c8
+        FFMA_F0          R6, R6, R9, R10   # 0x51cc
+        ANDI             R9, R7, 1   # 0x51d0
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x51d4
+        SEL              R9, 2, R8, R7, R0   # 0x51d8
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x51dc
+        SEL              R9, 0, R9, R7, R0   # 0x51e0
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x51e4
+        MOV_P            R9, 0, R8, R0, R0   # 0x51e8
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x51ec
+        SEL              R6, 0, R9, R7, R0   # 0x51f0
+        ADDI             R8, R7, 1   # 0x51f4
+        FSUB             R7, R8, R7, R0   # 0x51f8
+        C_FMUL           R7, R1   # 0x51fc
+        SEL              R9, 2, R8, R6, R0   # 0x51fe
+        FFMA_F0          R7, R2, R7, R10   # 0x5202
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x5206
+        MOVI48           R11, 8388607   # 0x520a
+        SEL              R9, 0, R9, R6, R0   # 0x5210
+        MOVI             R13, 0   # 0x5214
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x5218
+        MOV_P            R9, 0, R8, R0, R0   # 0x521c
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x5220
+        MOVI48           R10, 1065353216   # 0x5224
+        MOV_P            R6, 0, R9, R0, R0   # 0x522a
+        SHRI             R3, R3, 23   # 0x522e
+        MOVI             R1, 24   # 0x5232
+        LD_PRED_LOCAL    1, 228   # 0x5236
+        SEL              R7, 0, R1, R13, R0   # 0x523a
+        SUB              R3, R7, R3, R0   # 0x523e
+        SHRI             R5, R5, 23   # 0x5242
+        SEL              R7, 1, R1, R13, R0   # 0x5246
+        C_SUB            R5, R7   # 0x524a
+        C_ADD            R3, R5   # 0x524c
+        SHRI             R5, R6, 23   # 0x524e
+        C_ADD            R3, R5   # 0x5252
+        MOVI             R8, 1   # 0x5254
+        SUB              R5, R8, R3, R0   # 0x5258
+        SETP_LT_NP       P0, R0, R1, R5   # 0x525c
+        ST_PRED_LOCAL    1, 228   # 0x5260
+        MOV_P            R5, 0, R1, R0, R0   # 0x5264
+        FFMA_ACC_F0      R4, R2, R6   # 0x5268
+        C_AND            R6, R11   # 0x526a
+        ADDI             R2, R5, -1   # 0x526c
+        SHL              R2, R8, R2, R0   # 0x5270
+        SHL              R7, R8, R5, R0   # 0x5274
+        ADDI             R7, R7, -1   # 0x5278
+        MOVI48           R1, 8388608   # 0x527c
+        OR               R8, R6, R1, R0   # 0x5282
+        C_AND            R7, R8   # 0x5286
+        SETP_LT_U_NP     P0, R0, R2, R7   # 0x5288
+        ST_PRED_LOCAL    1, 232   # 0x528c
+        SETP_EQ_NP       P0, R0, R7, R2   # 0x5290
+        ST_PRED_LOCAL    1, 236   # 0x5294
+        SHR              R2, R8, R5, R0   # 0x5298
+        MOVI             R7, 0   # 0x529c
+        ANDI             R5, R2, 1   # 0x52a0
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x52a4
+        SETP_LT_F_NP     P1, R0, R7, R4   # 0x52a8
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x52ac
+        PAND             P0, 2, 0   # 0x52b0
+        POR              P0, 1, 0   # 0x52b2
+        LD_PRED_LOCAL    2, 232   # 0x52b4
+        PAND             P0, 1, 0   # 0x52b8
+        ADDI             R3, R3, -127   # 0x52ba
+        SHLI             R4, R3, 23   # 0x52be
+        C_OR             R4, R6   # 0x52c2
+        LD_PRED_LOCAL    2, 228   # 0x52c4
+        POR              P0, 1, 0   # 0x52c8
+        C_ADD            R4, R10   # 0x52ca
+        ADDI_P           R2, 0, R2, 1   # 0x52cc
+        LD_PRED_LOCAL    1, 228   # 0x52d0
+        MOV_P            R2, 0, R7, R0, R0   # 0x52d4
+        MOVI48           R1, 4294967169   # 0x52d8
+        SETP_LT_NP       P0, R0, R1, R3   # 0x52de
+        MOV_P            R2, 0, R4, R0, R0   # 0x52e2
+        MOVI             R1, 127   # 0x52e6
+        SETP_LT_NP       P0, R0, R1, R3   # 0x52ea
+        MOVI48           R4, 2139095040   # 0x52ee
+        MOV_P            R2, 0, R4, R0, R0   # 0x52f4
+        SETP_EQ_NP       P0, R0, R12, R4   # 0x52f8
+        MOV_P            R2, 0, R7, R0, R0   # 0x52fc
+        SETP_EQ_NPI      P1, R0, R0, 0   # 0x5300
+        MOV_P            R2, 1, R7, R0, R0   # 0x5304
+        LD_LOCAL         R1, 16   # 0x5308
+        C_XOR            R1, R14   # 0x530c
+        MOVI48           R3, 2147483648   # 0x530e
+        C_AND            R1, R3   # 0x5314
+        SETP_EQ_NPI      P1, R0, R12, 0   # 0x5316
+        MOV_P            R2, 1, R4, R0, R0   # 0x531a
+        SETP_EQ_NP       P1, R0, R0, R4   # 0x531e
+        MOV_P            R2, 1, R4, R0, R0   # 0x5322
+        C_OR             R2, R1   # 0x5326
+        MOVI48           R1, 2147483647   # 0x5328
+        SEL              R1, 0, R1, R2, R0   # 0x532e
+        MOV_P            R2, 1, R1, R0, R0   # 0x5332
+        OR               R1, R0, R12, R0   # 0x5336
+        SETP_LT_U_NP     P0, R0, R4, R0   # 0x533a
+        SETP_LT_U_NP     P1, R0, R4, R12   # 0x533e
+        SETP_EQ_NPI      P2, R0, R1, 0   # 0x5342
+        MOVI48           R0, 2147483647   # 0x5346
+        MOV_P            R2, 2, R0, R0, R0   # 0x534c
+        MOV_P            R2, 1, R0, R0, R0   # 0x5350
+        MOV_P            R2, 0, R0, R0, R0   # 0x5354
+        MOVI             R0, 3   # 0x5358
+L535c:  LD_LOCAL         R1, 12   # 0x535c
+        SETP_LT_F_NP     P0, R0, R2, R1   # 0x5360
+        BRA_PRED         4, L5370   # 0x5364
+        ST_LOCAL         R2, 12   # 0x5368
+        ST_LOCAL         R0, 48   # 0x536c
+L5370:  LD_LOCAL         R0, 20   # 0x5370
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x5374
+        BRA_PRED         4, L559c   # 0x5378
+        MOVI48           R0, 3212836864   # 0x537c
+        LD_LOCAL         R1, 28   # 0x5382
+        FSUB             R14, R0, R1, R0   # 0x5386
+        MOVI48           R0, 8388608   # 0x538a
+        LD_LOCAL         R12, 96   # 0x5390
+        SETP_LT_U_NP     P0, R0, R12, R0   # 0x5394
+        ST_PRED_LOCAL    1, 228   # 0x5398
+        MOVI48           R8, 8388608   # 0x539c
+        LD_LOCAL         R0, 136   # 0x53a2
+        SEL              R3, 0, R0, R12, R0   # 0x53a6
+        AND              R1, R3, R11, R0   # 0x53aa
+        OR               R6, R1, R10, R0   # 0x53ae
+        RCP_F32          R1, R6, R0, R0   # 0x53b2
+        FNEG_F0          R2, R6, R0, R0   # 0x53b6
+        FFMA_F0          R4, R2, R1, R10   # 0x53ba
+        FFMA_ACC_F0      R1, R1, R4   # 0x53be
+        FABS_F0          R4, R14, R0, R0   # 0x53c0
+        MOVI48           R0, 1266679808   # 0x53c4
+        C_FMUL           R4, R0   # 0x53ca
+        FFMA_F0          R5, R2, R1, R10   # 0x53cc
+        FFMA_F0          R7, R1, R5, R1   # 0x53d0
+        MOVI48           R0, 2147483647   # 0x53d4
+        AND              R1, R14, R0, R0   # 0x53da
+        SETP_LT_U_NP     P1, R0, R1, R8   # 0x53de
+        SEL              R5, 1, R4, R1, R0   # 0x53e2
+        AND              R4, R5, R11, R0   # 0x53e6
+        C_OR             R4, R10   # 0x53ea
+        FMUL             R8, R4, R7, R0   # 0x53ec
+        FFMA_F0          R9, R2, R8, R4   # 0x53f0
+        FFMA_F0          R7, R9, R7, R8   # 0x53f4
+        ADDI             R8, R7, -1   # 0x53f8
+        FSUB             R9, R7, R8, R0   # 0x53fc
+        MOVI48           R0, 1056964608   # 0x5400
+        C_FMUL           R9, R0   # 0x5406
+        FFMA_F0          R10, R2, R7, R4   # 0x5408
+        FFMA_F0          R6, R6, R9, R10   # 0x540c
+        ANDI             R9, R7, 1   # 0x5410
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x5414
+        SEL              R9, 2, R8, R7, R0   # 0x5418
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x541c
+        SEL              R9, 0, R9, R7, R0   # 0x5420
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x5424
+        MOV_P            R9, 0, R8, R0, R0   # 0x5428
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x542c
+        SEL              R6, 0, R9, R7, R0   # 0x5430
+        ADDI             R8, R7, 1   # 0x5434
+        FSUB             R7, R8, R7, R0   # 0x5438
+        C_FMUL           R7, R0   # 0x543c
+        SEL              R9, 2, R8, R6, R0   # 0x543e
+        FFMA_F0          R7, R2, R7, R10   # 0x5442
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x5446
+        MOVI48           R11, 8388607   # 0x544a
+        SEL              R9, 0, R9, R6, R0   # 0x5450
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x5454
+        MOV_P            R9, 0, R8, R0, R0   # 0x5458
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x545c
+        MOVI48           R10, 1065353216   # 0x5460
+        MOV_P            R6, 0, R9, R0, R0   # 0x5466
+        SHRI             R3, R3, 23   # 0x546a
+        MOVI             R0, 24   # 0x546e
+        LD_PRED_LOCAL    1, 228   # 0x5472
+        SEL              R7, 0, R0, R13, R0   # 0x5476
+        SUB              R3, R7, R3, R0   # 0x547a
+        SHRI             R5, R5, 23   # 0x547e
+        SEL              R7, 1, R0, R13, R0   # 0x5482
+        C_SUB            R5, R7   # 0x5486
+        C_ADD            R3, R5   # 0x5488
+        SHRI             R5, R6, 23   # 0x548a
+        C_ADD            R3, R5   # 0x548e
+        MOVI             R8, 1   # 0x5490
+        SUB              R5, R8, R3, R0   # 0x5494
+        SETP_LT_NP       P0, R0, R0, R5   # 0x5498
+        ST_PRED_LOCAL    1, 228   # 0x549c
+        MOV_P            R5, 0, R0, R0, R0   # 0x54a0
+        FFMA_ACC_F0      R4, R2, R6   # 0x54a4
+        C_AND            R6, R11   # 0x54a6
+        ADDI             R2, R5, -1   # 0x54a8
+        SHL              R2, R8, R2, R0   # 0x54ac
+        SHL              R7, R8, R5, R0   # 0x54b0
+        ADDI             R7, R7, -1   # 0x54b4
+        MOVI48           R0, 8388608   # 0x54b8
+        OR               R8, R6, R0, R0   # 0x54be
+        C_AND            R7, R8   # 0x54c2
+        SETP_LT_U_NP     P0, R0, R2, R7   # 0x54c4
+        ST_PRED_LOCAL    1, 232   # 0x54c8
+        SETP_EQ_NP       P0, R0, R7, R2   # 0x54cc
+        ST_PRED_LOCAL    1, 236   # 0x54d0
+        SHR              R2, R8, R5, R0   # 0x54d4
+        MOVI             R7, 0   # 0x54d8
+        ANDI             R5, R2, 1   # 0x54dc
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x54e0
+        SETP_LT_F_NP     P1, R0, R7, R4   # 0x54e4
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x54e8
+        PAND             P0, 2, 0   # 0x54ec
+        POR              P0, 1, 0   # 0x54ee
+        LD_PRED_LOCAL    2, 232   # 0x54f0
+        PAND             P0, 1, 0   # 0x54f4
+        ADDI             R3, R3, -127   # 0x54f6
+        SHLI             R4, R3, 23   # 0x54fa
+        C_OR             R4, R6   # 0x54fe
+        LD_PRED_LOCAL    2, 228   # 0x5500
+        POR              P0, 1, 0   # 0x5504
+        C_ADD            R4, R10   # 0x5506
+        ADDI_P           R2, 0, R2, 1   # 0x5508
+        LD_PRED_LOCAL    1, 228   # 0x550c
+        MOV_P            R2, 0, R7, R0, R0   # 0x5510
+        MOVI48           R0, 4294967169   # 0x5514
+        SETP_LT_NP       P0, R0, R0, R3   # 0x551a
+        MOV_P            R2, 0, R4, R0, R0   # 0x551e
+        MOVI             R0, 127   # 0x5522
+        SETP_LT_NP       P0, R0, R0, R3   # 0x5526
+        MOVI48           R11, 2139095040   # 0x552a
+        MOV_P            R2, 0, R11, R0, R0   # 0x5530
+        SETP_EQ_NP       P0, R0, R12, R11   # 0x5534
+        MOV_P            R2, 0, R7, R0, R0   # 0x5538
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x553c
+        MOV_P            R2, 1, R7, R0, R0   # 0x5540
+        LD_LOCAL         R0, 20   # 0x5544
+        C_XOR            R0, R14   # 0x5548
+        MOVI48           R3, 2147483648   # 0x554a
+        C_AND            R0, R3   # 0x5550
+        SETP_EQ_NPI      P1, R0, R12, 0   # 0x5552
+        MOV_P            R2, 1, R11, R0, R0   # 0x5556
+        SETP_EQ_NP       P1, R0, R1, R11   # 0x555a
+        MOV_P            R2, 1, R11, R0, R0   # 0x555e
+        C_OR             R0, R2   # 0x5562
+        MOVI48           R2, 2147483647   # 0x5564
+        SEL              R2, 0, R2, R0, R0   # 0x556a
+        MOV_P            R0, 1, R2, R0, R0   # 0x556e
+        OR               R2, R1, R12, R0   # 0x5572
+        SETP_LT_U_NP     P0, R0, R11, R1   # 0x5576
+        SETP_LT_U_NP     P1, R0, R11, R12   # 0x557a
+        SETP_EQ_NPI      P2, R0, R2, 0   # 0x557e
+        MOVI48           R1, 2147483647   # 0x5582
+        MOV_P            R0, 2, R1, R0, R0   # 0x5588
+        MOV_P            R0, 1, R1, R0, R0   # 0x558c
+        MOV_P            R0, 0, R1, R0, R0   # 0x5590
+        MOVI             R1, 4   # 0x5594
+        BRA              L57b8   # 0x5598
+L559c:  MOVI48           R0, 1082130432   # 0x559c
+        LD_LOCAL         R1, 28   # 0x55a2
+        FSUB             R14, R0, R1, R0   # 0x55a6
+        MOVI48           R0, 8388608   # 0x55aa
+        LD_LOCAL         R12, 96   # 0x55b0
+        SETP_LT_U_NP     P0, R0, R12, R0   # 0x55b4
+        ST_PRED_LOCAL    1, 228   # 0x55b8
+        MOVI48           R8, 8388608   # 0x55bc
+        LD_LOCAL         R0, 136   # 0x55c2
+        SEL              R3, 0, R0, R12, R0   # 0x55c6
+        AND              R1, R3, R11, R0   # 0x55ca
+        OR               R6, R1, R10, R0   # 0x55ce
+        RCP_F32          R1, R6, R0, R0   # 0x55d2
+        FNEG_F0          R2, R6, R0, R0   # 0x55d6
+        FFMA_F0          R4, R2, R1, R10   # 0x55da
+        FFMA_ACC_F0      R1, R1, R4   # 0x55de
+        FABS_F0          R4, R14, R0, R0   # 0x55e0
+        MOVI48           R0, 1266679808   # 0x55e4
+        C_FMUL           R4, R0   # 0x55ea
+        FFMA_F0          R5, R2, R1, R10   # 0x55ec
+        FFMA_F0          R7, R1, R5, R1   # 0x55f0
+        MOVI48           R0, 2147483647   # 0x55f4
+        AND              R1, R14, R0, R0   # 0x55fa
+        SETP_LT_U_NP     P1, R0, R1, R8   # 0x55fe
+        SEL              R5, 1, R4, R1, R0   # 0x5602
+        AND              R4, R5, R11, R0   # 0x5606
+        C_OR             R4, R10   # 0x560a
+        FMUL             R8, R4, R7, R0   # 0x560c
+        FFMA_F0          R9, R2, R8, R4   # 0x5610
+        FFMA_F0          R7, R9, R7, R8   # 0x5614
+        ADDI             R8, R7, -1   # 0x5618
+        FSUB             R9, R7, R8, R0   # 0x561c
+        MOVI48           R0, 1056964608   # 0x5620
+        C_FMUL           R9, R0   # 0x5626
+        FFMA_F0          R10, R2, R7, R4   # 0x5628
+        FFMA_F0          R6, R6, R9, R10   # 0x562c
+        ANDI             R9, R7, 1   # 0x5630
+        SETP_NE_NPI      P2, R0, R9, 0   # 0x5634
+        SEL              R9, 2, R8, R7, R0   # 0x5638
+        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x563c
+        SEL              R9, 0, R9, R7, R0   # 0x5640
+        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x5644
+        MOV_P            R9, 0, R8, R0, R0   # 0x5648
+        SETP_LT_F_NPI    P0, R0, R10, 0   # 0x564c
+        SEL              R6, 0, R9, R7, R0   # 0x5650
+        ADDI             R8, R7, 1   # 0x5654
+        FSUB             R7, R8, R7, R0   # 0x5658
+        C_FMUL           R7, R0   # 0x565c
+        SEL              R9, 2, R8, R6, R0   # 0x565e
+        FFMA_F0          R7, R2, R7, R10   # 0x5662
+        SETP_EQ_F_NPI    P0, R0, R7, 0   # 0x5666
+        MOVI48           R11, 8388607   # 0x566a
+        SEL              R9, 0, R9, R6, R0   # 0x5670
+        SETP_LT_F_NP     P0, R0, R13, R7   # 0x5674
+        MOV_P            R9, 0, R8, R0, R0   # 0x5678
+        SETP_LT_F_NP     P0, R0, R13, R10   # 0x567c
+        MOVI48           R10, 1065353216   # 0x5680
+        MOV_P            R6, 0, R9, R0, R0   # 0x5686
+        SHRI             R3, R3, 23   # 0x568a
+        MOVI             R0, 24   # 0x568e
+        LD_PRED_LOCAL    1, 228   # 0x5692
+        SEL              R7, 0, R0, R13, R0   # 0x5696
+        SUB              R3, R7, R3, R0   # 0x569a
+        SHRI             R5, R5, 23   # 0x569e
+        SEL              R7, 1, R0, R13, R0   # 0x56a2
+        C_SUB            R5, R7   # 0x56a6
+        C_ADD            R3, R5   # 0x56a8
+        SHRI             R5, R6, 23   # 0x56aa
         C_ADD            R3, R5   # 0x56ae
-        SHRI             R5, R6, 23   # 0x56b0
-        C_ADD            R3, R5   # 0x56b4
-        MOVI             R8, 1   # 0x56b6
-        SUB              R5, R8, R3, R0   # 0x56ba
-        SETP_LT_NP       P0, R0, R10, R5   # 0x56be
-        ST_PRED_LOCAL    1, 228   # 0x56c2
-        MOV_P            R5, 0, R10, R0, R0   # 0x56c6
-        FFMA_ACC_F0      R4, R2, R6   # 0x56ca
-        C_AND            R6, R14   # 0x56cc
-        ADDI             R2, R5, -1   # 0x56ce
-        SHL              R2, R8, R2, R0   # 0x56d2
-        SHL              R7, R8, R5, R0   # 0x56d6
-        ADDI             R7, R7, -1   # 0x56da
-        MOVI48           R8, 8388608   # 0x56de
-        C_OR             R8, R6   # 0x56e4
-        C_AND            R7, R8   # 0x56e6
-        SETP_LT_U_NP     P0, R0, R2, R7   # 0x56e8
-        ST_PRED_LOCAL    1, 232   # 0x56ec
-        SETP_EQ_NP       P0, R0, R7, R2   # 0x56f0
-        ST_PRED_LOCAL    1, 236   # 0x56f4
-        SHR              R2, R8, R5, R0   # 0x56f8
-        MOVI48           R7, 1065353216   # 0x56fc
-        ANDI             R5, R2, 1   # 0x5702
-        SETP_NE_NPI      P0, R0, R5, 0   # 0x5706
-        SETP_LT_F_NP     P1, R0, R0, R4   # 0x570a
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x570e
-        PAND             P0, 2, 0   # 0x5712
-        POR              P0, 1, 0   # 0x5714
-        LD_PRED_LOCAL    2, 232   # 0x5716
-        PAND             P0, 1, 0   # 0x571a
-        ADDI             R3, R3, -127   # 0x571c
-        SHLI             R4, R3, 23   # 0x5720
-        C_OR             R4, R6   # 0x5724
-        MOVI             R6, 0   # 0x5726
-        LD_PRED_LOCAL    2, 228   # 0x572a
-        POR              P0, 1, 0   # 0x572e
-        C_ADD            R4, R7   # 0x5730
-        ADDI_P           R2, 0, R2, 1   # 0x5732
-        LD_PRED_LOCAL    1, 228   # 0x5736
-        MOV_P            R2, 0, R6, R0, R0   # 0x573a
-        MOVI48           R0, 4294967169   # 0x573e
-        SETP_LT_NP       P0, R0, R0, R3   # 0x5744
-        MOV_P            R2, 0, R4, R0, R0   # 0x5748
-        MOVI             R0, 127   # 0x574c
-        SETP_LT_NP       P0, R0, R0, R3   # 0x5750
-        MOVI48           R4, 2139095040   # 0x5754
-        MOV_P            R2, 0, R4, R0, R0   # 0x575a
-        SETP_EQ_NP       P0, R0, R12, R4   # 0x575e
-        MOV_P            R2, 0, R6, R0, R0   # 0x5762
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x5766
-        MOV_P            R2, 1, R6, R0, R0   # 0x576a
-        LD_LOCAL         R0, 20   # 0x576e
-        LD_LOCAL         R3, 52   # 0x5772
-        C_XOR            R0, R3   # 0x5776
-        MOVI48           R3, 2147483648   # 0x5778
-        C_AND            R0, R3   # 0x577e
-        SETP_EQ_NPI      P1, R0, R12, 0   # 0x5780
-        MOV_P            R2, 1, R4, R0, R0   # 0x5784
-        SETP_EQ_NP       P1, R0, R1, R4   # 0x5788
-        MOV_P            R2, 1, R4, R0, R0   # 0x578c
-        C_OR             R0, R2   # 0x5790
-        SEL              R2, 0, R11, R0, R0   # 0x5792
-        MOV_P            R0, 1, R2, R0, R0   # 0x5796
-        OR               R2, R1, R12, R0   # 0x579a
-        SETP_LT_U_NP     P0, R0, R4, R1   # 0x579e
-        SETP_LT_U_NP     P1, R0, R4, R12   # 0x57a2
-        SETP_EQ_NPI      P2, R0, R2, 0   # 0x57a6
-        MOV_P            R0, 2, R11, R0, R0   # 0x57aa
-        MOV_P            R0, 1, R11, R0, R0   # 0x57ae
-        MOV_P            R0, 0, R11, R0, R0   # 0x57b2
-        MOVI             R1, 5   # 0x57b6
-L57ba:  LD_LOCAL         R2, 12   # 0x57ba
-        SETP_LT_F_NP     P0, R0, R0, R2   # 0x57be
-        LD_LOCAL         R2, 48   # 0x57c2
-        BRA_PRED         4, L57d0   # 0x57c6
-        ST_LOCAL         R0, 12   # 0x57ca
-        C_MOV            R2, R1   # 0x57ce
-L57d0:  MOVI             R0, 2   # 0x57d0
-        SETP_LT_NP       P0, R0, R0, R2   # 0x57d4
-        LD_LOCAL         R4, 96   # 0x57d8
-        LD_LOCAL         R5, 100   # 0x57dc
-        LD_LOCAL         R3, 120   # 0x57e0
-        LD_LOCAL         R6, 88   # 0x57e4
-        LD_LOCAL         R7, 112   # 0x57e8
-        LD_LOCAL         R0, 16   # 0x57ec
-        BRA_PRED         0, L581a   # 0x57f0
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x57f4
-        LD_LOCAL         R1, 24   # 0x57f8
-        BRA_PRED         0, L5858   # 0x57fc
-        SETP_EQ_NPI      P0, R0, R2, 1   # 0x5800
-        BRA_PRED         0, L5892   # 0x5804
-        C_MOV            R12, R2   # 0x5808
-        SETP_EQ_NPI      P0, R0, R2, 2   # 0x580a
-        BRA_PRED         4, L58e0   # 0x580e
-        MOVI48           R4, 1065353216   # 0x5812
-        C_BRA            L587a   # 0x5818
-L581a:  SETP_EQ_NPI      P0, R0, R2, 3   # 0x581a
-        LD_LOCAL         R1, 24   # 0x581e
-        BRA_PRED         0, L5872   # 0x5822
-        SETP_EQ_NPI      P0, R0, R2, 4   # 0x5826
-        BRA_PRED         0, L58ba   # 0x582a
-        C_MOV            R12, R2   # 0x582e
-        SETP_EQ_NPI      P0, R0, R2, 5   # 0x5830
-        BRA_PRED         4, L58e0   # 0x5834
-        MOVI48           R5, 3212836864   # 0x5838
-        MOVI             R6, 0   # 0x583e
-        MOVI             R7, 0   # 0x5842
-        MOVI             R0, 0   # 0x5846
-        ST_LOCAL         R0, 148   # 0x584a
-        MOVI             R3, 0   # 0x584e
-        MOVI             R4, 0   # 0x5852
-        C_BRA            L58e0   # 0x5856
-L5858:  C_MOV            R12, R2   # 0x5858
-        MOVI             R4, 0   # 0x585a
-        MOVI48           R3, 1065353216   # 0x585e
-        MOVI48           R7, 1048576000   # 0x5864
-        MOVI48           R6, 1061158912   # 0x586a
-        C_BRA            L58aa   # 0x5870
-L5872:  C_MOV            R12, R2   # 0x5872
-        MOVI48           R4, 3212836864   # 0x5874
-L587a:  MOVI             R3, 0   # 0x587a
-        MOVI48           R6, 1061158912   # 0x587e
-        MOVI48           R7, 1061158912   # 0x5884
-        MOVI48           R0, 1061158912   # 0x588a
-        C_BRA            L58b0   # 0x5890
-L5892:  C_MOV            R12, R2   # 0x5892
-        MOVI             R4, 0   # 0x5894
-        MOVI48           R3, 3212836864   # 0x5898
-        MOVI48           R7, 1061158912   # 0x589e
-        MOVI48           R6, 1048576000   # 0x58a4
-L58aa:  MOVI48           R0, 1048576000   # 0x58aa
-L58b0:  ST_LOCAL         R0, 148   # 0x58b0
-        MOVI             R5, 0   # 0x58b4
-        C_BRA            L58e0   # 0x58b8
-L58ba:  C_MOV            R12, R2   # 0x58ba
-        MOVI48           R5, 1065353216   # 0x58bc
-        MOVI             R3, 0   # 0x58c2
-        MOVI48           R6, 1061158912   # 0x58c6
-        MOVI48           R7, 1061158912   # 0x58cc
-        MOVI48           R0, 1061158912   # 0x58d2
-        ST_LOCAL         R0, 148   # 0x58d8
-        MOVI             R4, 0   # 0x58dc
-L58e0:  ST_LOCAL         R6, 88   # 0x58e0
-        LD_LOCAL         R0, 28   # 0x58e4
-        LD_LOCAL         R2, 20   # 0x58e8
-        LD_LOCAL         R8, 12   # 0x58ec
-        FFMA_F0          R9, R2, R8, R0   # 0x58f0
-        LD_LOCAL         R0, 32   # 0x58f4
-        LD_LOCAL         R2, 16   # 0x58f8
-        FFMA_F0          R6, R2, R8, R0   # 0x58fc
-        LD_LOCAL         R0, 36   # 0x5900
-        FFMA_F0          R8, R1, R8, R0   # 0x5904
-        MOVI48           R0, 4294967295   # 0x5908
-        SETP_LT_NP       P0, R0, R0, R12   # 0x590e
-        ST_LOCAL         R8, 52   # 0x5912
-        ST_LOCAL         R6, 56   # 0x5916
-        ST_LOCAL         R9, 48   # 0x591a
-        BRA_PRED         4, L5940   # 0x591e
-        MOVI             R0, 0   # 0x5922
-        ST_LOCAL         R0, 60   # 0x5926
-        MOVI             R2, 0   # 0x592a
-        MOVI             R11, 0   # 0x592e
-        MOVI             R10, 0   # 0x5932
-        MOVI             R6, 0   # 0x5936
-        C_MOV            R12, R3   # 0x593a
-        BRA              L5c1e   # 0x593c
-L5940:  MOVI             R0, 2   # 0x5940
-        LD_GLOBAL        R0, R0, 28   # 0x5944
-        LD_LOCAL         R1, 40   # 0x5948
-        ST_LOCAL         R1, 40   # 0x594c
-        MULI             R1, R1, 40   # 0x5950
-        LD_GLOBAL_IDX    R2, R0, R1, 0, 8   # 0x5954
-        FSUB             R3, R9, R2, R0   # 0x5958
-        ST_LOCAL         R3, 100   # 0x595c
-        LD_GLOBAL_IDX    R2, R0, R1, 0, 4   # 0x5960
-        FSUB             R4, R6, R2, R0   # 0x5964
-        ST_LOCAL         R4, 96   # 0x5968
-        LD_GLOBAL_IDX    R2, R0, R1, 0, 0   # 0x596c
-        FSUB             R2, R8, R2, R0   # 0x5970
-        ST_LOCAL         R2, 12   # 0x5974
-        FMUL             R2, R2, R2, R0   # 0x5978
-        FFMA_ACC_F0      R2, R4, R4   # 0x597c
-        FFMA_ACC_F0      R2, R3, R3   # 0x597e
-        FMUL             R3, R2, R13, R0   # 0x5980
-        MOVI48           R4, 8388608   # 0x5984
-        SETP_LT_U_NP     P0, R0, R2, R4   # 0x598a
-        MOVI48           R12, 8388608   # 0x598e
-        SEL              R3, 0, R3, R2, R0   # 0x5994
-        MOVI             R4, 0   # 0x5998
-        SEL              R5, 0, R10, R4, R0   # 0x599c
-        SHRI             R6, R3, 23   # 0x59a0
-        SUB              R5, R6, R5, R0   # 0x59a4
-        MOVI48           R4, 8388607   # 0x59a8
-        C_AND            R3, R4   # 0x59ae
-        ADDI             R5, R5, -127   # 0x59b0
-        ANDI             R6, R5, 1   # 0x59b4
-        SHLI             R6, R6, 23   # 0x59b8
-        C_OR             R3, R6   # 0x59bc
-        MOVI48           R4, 1065353216   # 0x59be
-        C_ADD            R3, R4   # 0x59c4
-        RSQRT_F32        R6, R3, R0, R0   # 0x59c6
-        FMUL             R7, R3, R6, R0   # 0x59ca
-        MOVI48           R9, 1056964608   # 0x59ce
-        C_FMUL           R6, R9   # 0x59d4
-        FNEG_F0          R8, R7, R0, R0   # 0x59d6
-        FFMA_F0          R8, R8, R6, R9   # 0x59da
-        FFMA_ACC_F0      R7, R7, R8   # 0x59de
-        FNEG_F0          R9, R7, R0, R0   # 0x59e0
-        FFMA_ACC_F0      R3, R9, R7   # 0x59e4
-        FFMA_ACC_F0      R6, R6, R8   # 0x59e6
-        FFMA_F0          R3, R3, R6, R7   # 0x59e8
-        ANDI             R5, R5, 1022   # 0x59ec
-        SHLI             R5, R5, 22   # 0x59f0
-        C_ADD            R5, R3   # 0x59f4
-        MOVI48           R7, 2139095040   # 0x59f6
-        SETP_EQ_NP       P0, R0, R2, R7   # 0x59fc
-        MOV_P            R5, 0, R2, R0, R0   # 0x5a00
-        AND              R3, R2, R11, R0   # 0x5a04
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x5a08
-        MOV_P            R5, 0, R2, R0, R0   # 0x5a0c
-        SETP_LT_NPI      P0, R0, R2, 0   # 0x5a10
-        SEL              R2, 0, R11, R5, R0   # 0x5a14
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x5a18
-        MOV_P            R5, 0, R2, R0, R0   # 0x5a1c
-        SETP_LT_U_NP     P0, R0, R7, R3   # 0x5a20
-        MOV_P            R5, 0, R11, R0, R0   # 0x5a24
-        AND              R2, R5, R11, R0   # 0x5a28
-        FMUL             R3, R2, R13, R0   # 0x5a2c
-        SETP_LT_U_NP     P0, R0, R2, R12   # 0x5a30
-        SEL              R6, 0, R3, R2, R0   # 0x5a34
-        MOVI48           R3, 8388607   # 0x5a38
-        C_AND            R3, R6   # 0x5a3e
-        OR               R7, R3, R4, R0   # 0x5a40
-        RCP_F32          R8, R7, R0, R0   # 0x5a44
-        FNEG_F0          R3, R7, R0, R0   # 0x5a48
-        FFMA_F0          R9, R3, R8, R4   # 0x5a4c
-        FFMA_ACC_F0      R8, R8, R9   # 0x5a50
-        FFMA_F0          R9, R3, R8, R4   # 0x5a52
-        FFMA_ACC_F0      R8, R8, R9   # 0x5a56
-        FFMA_F0          R9, R3, R8, R4   # 0x5a58
-        FFMA_ACC_F0      R8, R9, R8   # 0x5a5c
-        ADDI             R9, R8, -1   # 0x5a5e
-        MOVI             R14, 24   # 0x5a62
-        FSUB             R10, R8, R9, R0   # 0x5a66
-        MOVI48           R11, 1056964608   # 0x5a6a
-        C_FMUL           R10, R11   # 0x5a70
-        FFMA_F0          R11, R3, R8, R4   # 0x5a72
-        FFMA_F0          R7, R7, R10, R11   # 0x5a76
-        ANDI             R10, R8, 1   # 0x5a7a
-        SETP_NE_NPI      P1, R0, R10, 0   # 0x5a7e
-        SEL              R10, 1, R9, R8, R0   # 0x5a82
-        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x5a86
-        SEL              R10, 2, R10, R8, R0   # 0x5a8a
-        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x5a8e
-        MOV_P            R10, 2, R9, R0, R0   # 0x5a92
-        SETP_LT_F_NPI    P2, R0, R11, 0   # 0x5a96
-        SEL              R7, 2, R10, R8, R0   # 0x5a9a
-        ADDI             R9, R8, 1   # 0x5a9e
-        FSUB             R8, R9, R8, R0   # 0x5aa2
-        MOVI48           R10, 1056964608   # 0x5aa6
-        C_FMUL           R8, R10   # 0x5aac
-        SEL              R10, 1, R9, R7, R0   # 0x5aae
-        FFMA_F0          R8, R3, R8, R11   # 0x5ab2
-        SETP_EQ_F_NPI    P1, R0, R8, 0   # 0x5ab6
-        SEL              R10, 1, R10, R7, R0   # 0x5aba
-        MOVI             R12, 0   # 0x5abe
-        SETP_LT_F_NP     P1, R0, R12, R8   # 0x5ac2
-        MOV_P            R10, 1, R9, R0, R0   # 0x5ac6
-        MOVI             R8, 0   # 0x5aca
-        SETP_LT_F_NP     P1, R0, R8, R11   # 0x5ace
-        MOV_P            R7, 1, R10, R0, R0   # 0x5ad2
-        SHRI             R6, R6, 23   # 0x5ad6
-        MOVI             R8, 0   # 0x5ada
-        SEL              R8, 0, R14, R8, R0   # 0x5ade
-        SUB              R6, R8, R6, R0   # 0x5ae2
-        SHRI             R8, R7, 23   # 0x5ae6
-        C_ADD            R6, R8   # 0x5aea
-        MOVI48           R8, 4294967170   # 0x5aec
-        C_SUB            R8, R6   # 0x5af2
-        SETP_LT_NP       P0, R0, R14, R8   # 0x5af4
-        ST_PRED_LOCAL    1, 228   # 0x5af8
-        MOV_P            R8, 0, R14, R0, R0   # 0x5afc
-        FFMA_F0          R9, R3, R7, R4   # 0x5b00
-        MOVI48           R3, 8388607   # 0x5b04
-        C_AND            R7, R3   # 0x5b0a
-        ADDI             R3, R8, -1   # 0x5b0c
-        MOVI             R11, 1   # 0x5b10
-        SHL              R10, R11, R3, R0   # 0x5b14
-        C_SHL            R11, R8   # 0x5b18
-        MOVI48           R3, 8388608   # 0x5b1a
-        OR               R12, R7, R3, R0   # 0x5b20
-        MOVI48           R14, 8388607   # 0x5b24
-        SHR              R3, R12, R8, R0   # 0x5b2a
-        ADDI             R8, R11, -1   # 0x5b2e
-        C_AND            R8, R12   # 0x5b32
-        SETP_LT_U_NP     P0, R0, R10, R8   # 0x5b34
-        ST_PRED_LOCAL    1, 232   # 0x5b38
-        MOVI48           R11, 2147483647   # 0x5b3c
-        SETP_EQ_NP       P0, R0, R8, R10   # 0x5b42
-        ST_PRED_LOCAL    1, 236   # 0x5b46
-        SHLI             R8, R6, 23   # 0x5b4a
-        C_OR             R7, R8   # 0x5b4e
-        ANDI             R8, R3, 1   # 0x5b50
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x5b54
-        MOVI             R8, 0   # 0x5b58
-        SETP_LT_F_NP     P1, R0, R8, R9   # 0x5b5c
-        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x5b60
-        PAND             P0, 2, 0   # 0x5b64
-        POR              P0, 1, 0   # 0x5b66
-        LD_PRED_LOCAL    2, 232   # 0x5b68
-        PAND             P0, 1, 0   # 0x5b6c
-        C_ADD            R7, R4   # 0x5b6e
-        LD_PRED_LOCAL    2, 228   # 0x5b70
-        POR              P0, 1, 0   # 0x5b74
-        ADDI_P           R3, 0, R3, 1   # 0x5b76
-        MOVI             R4, 0   # 0x5b7a
-        LD_PRED_LOCAL    1, 228   # 0x5b7e
-        MOV_P            R3, 0, R4, R0, R0   # 0x5b82
-        MOVI48           R4, 4294967169   # 0x5b86
-        SETP_LT_NP       P0, R0, R4, R6   # 0x5b8c
-        MOV_P            R3, 0, R7, R0, R0   # 0x5b90
-        MOVI             R4, 127   # 0x5b94
-        SETP_LT_NP       P0, R0, R4, R6   # 0x5b98
-        MOVI48           R7, 2139095040   # 0x5b9c
-        MOV_P            R3, 0, R7, R0, R0   # 0x5ba2
-        SETP_EQ_NP       P0, R0, R2, R7   # 0x5ba6
-        MOVI             R4, 0   # 0x5baa
-        MOV_P            R3, 0, R4, R0, R0   # 0x5bae
-        LD_LOCAL         R4, 96   # 0x5bb2
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x5bb6
-        MOVI             R6, 0   # 0x5bba
-        MOV_P            R3, 0, R7, R0, R0   # 0x5bbe
-        SETP_LT_U_NP     P0, R0, R7, R2   # 0x5bc2
-        MOVI48           R2, 2147483648   # 0x5bc6
-        C_AND            R2, R5   # 0x5bcc
-        LD_LOCAL         R5, 100   # 0x5bce
-        OR               R12, R3, R2, R0   # 0x5bd2
-        MOV_P            R12, 0, R11, R0, R0   # 0x5bd6
-        LD_LOCAL         R2, 40   # 0x5bda
-        C_SHLI           R2, 2   # 0x5bde
-        ADDI             R3, R2, 2560   # 0x5be0
-        LD_GLOBAL_IDX    R10, R0, R1, 0, 36   # 0x5be4
-        LD_GLOBAL_IDX    R11, R0, R1, 0, 32   # 0x5be8
-        LD_GLOBAL_IDX    R2, R0, R1, 0, 28   # 0x5bec
-        LD_GLOBAL_IDX    R7, R0, R1, 0, 24   # 0x5bf0
-        ST_LOCAL         R7, 148   # 0x5bf4
-        LD_GLOBAL_IDX    R7, R0, R1, 0, 20   # 0x5bf8
-        LD_GLOBAL_IDX    R1, R0, R1, 0, 16   # 0x5bfc
-        ST_LOCAL         R1, 88   # 0x5c00
-        LD_LOCAL         R1, 24   # 0x5c04
-        LD_GLOBAL_IDX    R0, R0, R3, 0, 0   # 0x5c08
-        ST_LOCAL         R0, 60   # 0x5c0c
-        LD_LOCAL         R0, 16   # 0x5c10
-        C_FMUL           R5, R12   # 0x5c14
-        C_FMUL           R4, R12   # 0x5c16
-        LD_LOCAL         R0, 12   # 0x5c18
-        C_FMUL           R12, R0   # 0x5c1c
-L5c1e:  LD_LOCAL         R0, 156   # 0x5c1e
-        C_FMUL           R11, R0   # 0x5c22
-        ST_LOCAL         R11, 40   # 0x5c24
-        LD_LOCAL         R0, 160   # 0x5c28
-        FMUL             R8, R0, R2, R0   # 0x5c2c
-        LD_LOCAL         R0, 152   # 0x5c30
-        C_FMUL           R10, R0   # 0x5c34
-        ST_LOCAL         R10, 12   # 0x5c36
-        SETP_LT_F_NP     P0, R0, R6, R2   # 0x5c3a
-        MOVI             R10, 2   # 0x5c3e
-        ST_LOCAL         R4, 96   # 0x5c42
-        ST_LOCAL         R5, 100   # 0x5c46
-        ST_LOCAL         R12, 120   # 0x5c4a
-        BRA_PRED         4, L5c6c   # 0x5c4e
-        LD_LOCAL         R3, 124   # 0x5c52
-        LD_LOCAL         R4, 128   # 0x5c56
-        LD_LOCAL         R5, 132   # 0x5c5a
-        LD_LOCAL         R0, 40   # 0x5c5e
-        MOVI48           R11, 2147483647   # 0x5c62
-        BRA              L70c0   # 0x5c68
-L5c6c:  FMUL             R0, R1, R12, R0   # 0x5c6c
-        LD_LOCAL         R1, 16   # 0x5c70
-        FFMA_ACC_F0      R0, R4, R1   # 0x5c74
-        LD_LOCAL         R1, 20   # 0x5c76
-        FFMA_ACC_F0      R0, R5, R1   # 0x5c7a
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x5c7c
-        FNEG_F0          R6, R5, R0, R0   # 0x5c80
-        MOV_P            R6, 0, R5, R0, R0   # 0x5c84
-        FNEG_F0          R1, R4, R0, R0   # 0x5c88
-        MOV_P            R1, 0, R4, R0, R0   # 0x5c8c
-        FNEG_F0          R9, R12, R0, R0   # 0x5c90
-        MOV_P            R9, 0, R12, R0, R0   # 0x5c94
-        LD_LOCAL         R2, 116   # 0x5c98
-        SETP_LT_U_NPI    P0, R0, R2, 3   # 0x5c9c
-        MOVI48           R11, 2147483647   # 0x5ca0
-        ST_LOCAL         R1, 64   # 0x5ca6
-        ST_LOCAL         R6, 68   # 0x5caa
-        BRA_PRED         0, L5f1a   # 0x5cae
-        LD_LOCAL         R1, 148   # 0x5cb2
-        SETP_LT_F_NP     P0, R0, R1, R7   # 0x5cb6
-        SEL              R4, 0, R7, R1, R0   # 0x5cba
-        LD_LOCAL         R6, 88   # 0x5cbe
-        SETP_LT_F_NP     P0, R0, R1, R6   # 0x5cc2
-        SEL              R2, 0, R6, R4, R0   # 0x5cc6
-        SETP_LT_F_NP     P0, R0, R7, R6   # 0x5cca
-        MOV_P            R4, 0, R2, R0, R0   # 0x5cce
-        LD_LOCAL         R3, 164   # 0x5cd2
-        SHLI             R2, R3, 13   # 0x5cd6
-        C_XOR            R2, R3   # 0x5cda
-        SHRI             R3, R2, 17   # 0x5cdc
-        C_XOR            R2, R3   # 0x5ce0
-        SHLI             R3, R2, 5   # 0x5ce2
-        C_XOR            R2, R3   # 0x5ce6
-        ST_LOCAL         R2, 164   # 0x5ce8
-        SHRI             R2, R2, 8   # 0x5cec
-        CVT_F32_U32      R5, R2, R0, R0   # 0x5cf0
-        MOVI48           R2, 864026624   # 0x5cf4
-        C_FMUL           R5, R2   # 0x5cfa
-        SETP_LE_F_NP     P0, R0, R4, R5   # 0x5cfc
-        BRA_PRED         0, L5eea   # 0x5d00
-        FABS_F0          R3, R4, R0, R0   # 0x5d04
-        C_FMUL           R3, R13   # 0x5d08
-        AND              R2, R4, R11, R0   # 0x5d0a
-        MOVI48           R11, 8388608   # 0x5d0e
-        ST_LOCAL         R6, 88   # 0x5d14
-        C_MOV            R10, R7   # 0x5d18
-        SETP_LT_U_NP     P0, R0, R2, R11   # 0x5d1a
-        SEL              R7, 0, R3, R2, R0   # 0x5d1e
-        AND              R3, R7, R14, R0   # 0x5d22
-        MOVI48           R6, 1065353216   # 0x5d26
-        ST_LOCAL         R8, 72   # 0x5d2c
-        OR               R8, R3, R6, R0   # 0x5d30
-        ST_LOCAL         R10, 112   # 0x5d34
-        ST_LOCAL         R9, 76   # 0x5d38
-        RCP_F32          R9, R8, R0, R0   # 0x5d3c
-        FNEG_F0          R3, R8, R0, R0   # 0x5d40
-        FFMA_F0          R10, R3, R9, R6   # 0x5d44
-        FFMA_ACC_F0      R9, R9, R10   # 0x5d48
-        FFMA_F0          R10, R3, R9, R6   # 0x5d4a
-        FFMA_ACC_F0      R9, R9, R10   # 0x5d4e
-        FFMA_F0          R10, R3, R9, R6   # 0x5d50
-        FFMA_ACC_F0      R9, R10, R9   # 0x5d54
-        ADDI             R10, R9, -1   # 0x5d56
-        FSUB             R11, R9, R10, R0   # 0x5d5a
-        MOVI48           R12, 1056964608   # 0x5d5e
-        C_FMUL           R11, R12   # 0x5d64
-        FFMA_F0          R12, R3, R9, R6   # 0x5d66
-        FFMA_F0          R8, R8, R11, R12   # 0x5d6a
-        ANDI             R11, R9, 1   # 0x5d6e
-        SETP_NE_NPI      P1, R0, R11, 0   # 0x5d72
-        SEL              R11, 1, R10, R9, R0   # 0x5d76
-        SETP_EQ_F_NPI    P2, R0, R8, 0   # 0x5d7a
-        SEL              R11, 2, R11, R9, R0   # 0x5d7e
-        SETP_LT_F_NPI    P2, R0, R8, 0   # 0x5d82
-        MOV_P            R11, 2, R10, R0, R0   # 0x5d86
-        SETP_LT_F_NPI    P2, R0, R12, 0   # 0x5d8a
-        SEL              R8, 2, R11, R9, R0   # 0x5d8e
-        ADDI             R10, R9, 1   # 0x5d92
-        FSUB             R9, R10, R9, R0   # 0x5d96
-        MOVI48           R11, 1056964608   # 0x5d9a
-        C_FMUL           R9, R11   # 0x5da0
-        SEL              R11, 1, R10, R8, R0   # 0x5da2
-        FFMA_F0          R9, R3, R9, R12   # 0x5da6
-        SETP_EQ_F_NPI    P1, R0, R9, 0   # 0x5daa
-        SEL              R11, 1, R11, R8, R0   # 0x5dae
-        MOVI             R13, 0   # 0x5db2
-        SETP_LT_F_NP     P1, R0, R13, R9   # 0x5db6
-        MOV_P            R11, 1, R10, R0, R0   # 0x5dba
-        MOVI             R9, 0   # 0x5dbe
-        SETP_LT_F_NP     P1, R0, R9, R12   # 0x5dc2
-        MOV_P            R8, 1, R11, R0, R0   # 0x5dc6
-        SHRI             R7, R7, 23   # 0x5dca
-        MOVI             R10, 0   # 0x5dce
-        MOVI             R12, 24   # 0x5dd2
-        SEL              R9, 0, R12, R10, R0   # 0x5dd6
-        SUB              R7, R9, R7, R0   # 0x5dda
-        SHRI             R9, R8, 23   # 0x5dde
-        C_ADD            R7, R9   # 0x5de2
-        MOVI48           R9, 4294967170   # 0x5de4
-        C_SUB            R9, R7   # 0x5dea
-        SETP_LT_NP       P0, R0, R12, R9   # 0x5dec
-        ST_PRED_LOCAL    1, 228   # 0x5df0
-        MOV_P            R9, 0, R12, R0, R0   # 0x5df4
-        FFMA_F0          R11, R3, R8, R6   # 0x5df8
-        C_AND            R8, R14   # 0x5dfc
-        ADDI             R3, R9, -1   # 0x5dfe
-        MOVI             R13, 1   # 0x5e02
-        SHL              R12, R13, R3, R0   # 0x5e06
-        C_SHL            R13, R9   # 0x5e0a
-        MOVI48           R3, 8388608   # 0x5e0c
-        OR               R14, R8, R3, R0   # 0x5e12
-        SHR              R3, R14, R9, R0   # 0x5e16
-        ADDI             R9, R13, -1   # 0x5e1a
-        C_AND            R9, R14   # 0x5e1e
-        MOVI48           R14, 8388607   # 0x5e20
-        SETP_LT_U_NP     P0, R0, R12, R9   # 0x5e26
-        ST_PRED_LOCAL    1, 232   # 0x5e2a
-        MOVI48           R13, 1266679808   # 0x5e2e
-        SETP_EQ_NP       P0, R0, R9, R12   # 0x5e34
-        ST_PRED_LOCAL    1, 236   # 0x5e38
-        LD_LOCAL         R9, 120   # 0x5e3c
-        SHLI             R9, R7, 23   # 0x5e40
-        C_OR             R8, R9   # 0x5e44
-        ANDI             R9, R3, 1   # 0x5e46
-        SETP_NE_NPI      P0, R0, R9, 0   # 0x5e4a
-        MOVI             R9, 0   # 0x5e4e
-        SETP_LT_F_NP     P1, R0, R9, R11   # 0x5e52
-        SETP_EQ_F_NPI    P2, R0, R11, 0   # 0x5e56
-        PAND             P0, 2, 0   # 0x5e5a
-        POR              P0, 1, 0   # 0x5e5c
-        LD_PRED_LOCAL    2, 232   # 0x5e5e
-        PAND             P0, 1, 0   # 0x5e62
-        C_ADD            R8, R6   # 0x5e64
-        LD_PRED_LOCAL    2, 228   # 0x5e66
-        POR              P0, 1, 0   # 0x5e6a
-        ADDI_P           R3, 0, R3, 1   # 0x5e6c
-        LD_PRED_LOCAL    1, 228   # 0x5e70
-        MOV_P            R3, 0, R10, R0, R0   # 0x5e74
-        MOVI48           R6, 4294967169   # 0x5e78
-        SETP_LT_NP       P0, R0, R6, R7   # 0x5e7e
-        LD_LOCAL         R9, 76   # 0x5e82
-        LD_LOCAL         R12, 112   # 0x5e86
-        MOV_P            R3, 0, R8, R0, R0   # 0x5e8a
-        LD_LOCAL         R8, 72   # 0x5e8e
-        MOVI             R6, 127   # 0x5e92
-        SETP_LT_NP       P0, R0, R6, R7   # 0x5e96
-        MOVI48           R6, 2139095040   # 0x5e9a
-        MOV_P            R3, 0, R6, R0, R0   # 0x5ea0
-        SETP_EQ_NP       P0, R0, R2, R6   # 0x5ea4
-        MOV_P            R3, 0, R10, R0, R0   # 0x5ea8
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x5eac
-        C_MOV            R7, R12   # 0x5eb0
-        LD_LOCAL         R12, 120   # 0x5eb2
-        LD_LOCAL         R11, 88   # 0x5eb6
-        MOV_P            R3, 0, R6, R0, R0   # 0x5eba
-        SETP_LT_U_NP     P0, R0, R6, R2   # 0x5ebe
-        MOVI48           R2, 2147483648   # 0x5ec2
-        C_AND            R2, R4   # 0x5ec8
-        C_OR             R2, R3   # 0x5eca
-        MOVI48           R3, 2147483647   # 0x5ecc
-        MOV_P            R2, 0, R3, R0, R0   # 0x5ed2
-        C_FMUL           R11, R2   # 0x5ed6
-        ST_LOCAL         R11, 88   # 0x5ed8
-        MOVI48           R11, 2147483647   # 0x5edc
-        C_FMUL           R7, R2   # 0x5ee2
-        C_FMUL           R1, R2   # 0x5ee4
-        ST_LOCAL         R1, 148   # 0x5ee6
-L5eea:  LD_LOCAL         R6, 48   # 0x5eea
-        SETP_LE_F_NP     P0, R0, R4, R5   # 0x5eee
-        LD_LOCAL         R4, 96   # 0x5ef2
-        LD_LOCAL         R5, 100   # 0x5ef6
-        LD_LOCAL         R1, 16   # 0x5efa
-        BRA_PRED         4, L5f1e   # 0x5efe
-        LD_LOCAL         R3, 124   # 0x5f02
-        LD_LOCAL         R4, 128   # 0x5f06
-        LD_LOCAL         R5, 132   # 0x5f0a
-        LD_LOCAL         R1, 24   # 0x5f0e
-        LD_LOCAL         R0, 40   # 0x5f12
-        BRA              L70c0   # 0x5f16
-L5f1a:  LD_LOCAL         R6, 48   # 0x5f1a
-L5f1e:  LD_LOCAL         R2, 152   # 0x5f1e
-        LD_LOCAL         R1, 148   # 0x5f22
-        C_FMUL           R2, R1   # 0x5f26
-        ST_LOCAL         R2, 152   # 0x5f28
-        LD_LOCAL         R2, 156   # 0x5f2c
-        C_FMUL           R2, R7   # 0x5f30
-        ST_LOCAL         R2, 156   # 0x5f32
-        LD_LOCAL         R2, 160   # 0x5f36
-        LD_LOCAL         R1, 88   # 0x5f3a
-        C_FMUL           R2, R1   # 0x5f3e
-        ST_LOCAL         R2, 160   # 0x5f40
-        LD_LOCAL         R1, 60   # 0x5f44
-        SETP_EQ_NPI      P0, R0, R1, 1   # 0x5f48
-        BRA_PRED         0, L6654   # 0x5f4c
-        SETP_NE_NPI      P0, R0, R1, 0   # 0x5f50
-        ST_LOCAL         R7, 112   # 0x5f54
-        BRA_PRED         0, L66ba   # 0x5f58
-        C_MOV            R11, R9   # 0x5f5c
-        ST_LOCAL         R8, 72   # 0x5f5e
-        LD_LOCAL         R0, 88   # 0x5f62
-        ST_LOCAL         R0, 88   # 0x5f66
-        MOVI48           R4, 864026624   # 0x5f6a
-        MOVI48           R5, 3212836864   # 0x5f70
-        LD_LOCAL         R7, 164   # 0x5f76
-        MOVI48           R8, 1065353216   # 0x5f7a
-L5f80:  SHLI             R0, R7, 13   # 0x5f80
-        C_XOR            R0, R7   # 0x5f84
-        SHRI             R1, R0, 17   # 0x5f86
-        C_XOR            R0, R1   # 0x5f8a
-        SHLI             R1, R0, 5   # 0x5f8c
-        C_XOR            R1, R0   # 0x5f90
-        SHLI             R0, R1, 13   # 0x5f92
-        C_XOR            R0, R1   # 0x5f96
-        SHRI             R2, R0, 17   # 0x5f98
-        C_XOR            R0, R2   # 0x5f9c
-        SHLI             R2, R0, 5   # 0x5f9e
-        XOR              R7, R2, R0, R0   # 0x5fa2
-        C_SHRI           R1, 8   # 0x5fa6
-        SHRI             R0, R7, 8   # 0x5fa8
-        CVT_F32_U32      R0, R0, R0, R0   # 0x5fac
-        CVT_F32_U32      R1, R1, R0, R0   # 0x5fb0
-        C_FMUL           R0, R4   # 0x5fb4
-        C_FMUL           R1, R4   # 0x5fb6
-        C_FADD           R0, R0   # 0x5fb8
-        C_FADD           R1, R1   # 0x5fba
-        C_FADD           R0, R5   # 0x5fbc
-        C_FADD           R1, R5   # 0x5fbe
-        FMUL             R2, R0, R0, R0   # 0x5fc0
-        FFMA_ACC_F0      R2, R1, R1   # 0x5fc4
-        SETP_LE_F_NP     P0, R0, R8, R2   # 0x5fc6
-        BRA_PRED         0, L5f80   # 0x5fca
-        ST_LOCAL         R7, 164   # 0x5fce
-        MOVI48           R3, 1065353216   # 0x5fd2
-        FSUB             R8, R3, R2, R0   # 0x5fd8
-        FMUL             R2, R8, R13, R0   # 0x5fdc
-        MOVI48           R3, 8388608   # 0x5fe0
-        SETP_LT_U_NP     P0, R0, R8, R3   # 0x5fe6
-        SEL              R2, 0, R2, R8, R0   # 0x5fea
-        MOVI             R10, 0   # 0x5fee
-        MOVI             R3, 24   # 0x5ff2
-        SEL              R3, 0, R3, R10, R0   # 0x5ff6
-        SHRI             R4, R2, 23   # 0x5ffa
-        SUB              R3, R4, R3, R0   # 0x5ffe
-        C_AND            R2, R14   # 0x6002
-        ADDI             R5, R3, -127   # 0x6004
-        ANDI             R3, R5, 1   # 0x6008
-        SHLI             R3, R3, 23   # 0x600c
-        C_OR             R2, R3   # 0x6010
-        MOVI48           R3, 1065353216   # 0x6012
-        C_ADD            R2, R3   # 0x6018
-        RSQRT_F32        R3, R2, R0, R0   # 0x601a
-        FMUL             R4, R2, R3, R0   # 0x601e
-        MOVI48           R6, 1056964608   # 0x6022
-        C_FMUL           R3, R6   # 0x6028
-        FNEG_F0          R7, R4, R0, R0   # 0x602a
-        FFMA_F0          R7, R7, R3, R6   # 0x602e
-        FFMA_ACC_F0      R4, R4, R7   # 0x6032
-        FNEG_F0          R9, R4, R0, R0   # 0x6034
-        FFMA_ACC_F0      R2, R9, R4   # 0x6038
-        FFMA_ACC_F0      R3, R3, R7   # 0x603a
-        FFMA_F0          R2, R2, R3, R4   # 0x603c
-        ST_LOCAL         R2, 24   # 0x6040
-        FABS_F0          R2, R12, R0, R0   # 0x6044
-        MOVI48           R3, 1036831949   # 0x6048
-        SETP_LT_F_NP     P0, R0, R3, R2   # 0x604e
-        MOVI48           R2, 1065353216   # 0x6052
-        MOVI             R6, 0   # 0x6058
-        SEL              R3, 0, R6, R2, R0   # 0x605c
-        SEL              R4, 0, R2, R6, R0   # 0x6060
-        ST_LOCAL         R11, 76   # 0x6064
-        FMUL             R2, R4, R11, R0   # 0x6068
-        LD_LOCAL         R7, 64   # 0x606c
-        FMUL             R9, R3, R7, R0   # 0x6070
-        FSUB             R12, R9, R2, R0   # 0x6074
-        ST_LOCAL         R12, 20   # 0x6078
-        LD_LOCAL         R2, 68   # 0x607c
-        C_FMUL           R3, R2   # 0x6080
-        FMUL             R9, R11, R6, R0   # 0x6082
-        FSUB             R3, R9, R3, R0   # 0x6086
-        C_FMUL           R4, R2   # 0x608a
-        FMUL             R9, R7, R6, R0   # 0x608c
-        FSUB             R2, R4, R9, R0   # 0x6090
-        ST_LOCAL         R2, 16   # 0x6094
-        FMUL             R9, R2, R2, R0   # 0x6098
-        FFMA_ACC_F0      R9, R3, R3   # 0x609c
-        FFMA_ACC_F0      R9, R12, R12   # 0x609e
-        FMUL             R11, R9, R13, R0   # 0x60a0
-        MOVI48           R2, 8388608   # 0x60a4
-        SETP_LT_U_NP     P0, R0, R9, R2   # 0x60aa
-        SEL              R11, 0, R11, R9, R0   # 0x60ae
-        MOVI             R4, 24   # 0x60b2
-        SEL              R12, 0, R4, R10, R0   # 0x60b6
-        SHRI             R13, R11, 23   # 0x60ba
-        SUB              R12, R13, R12, R0   # 0x60be
-        AND              R13, R11, R14, R0   # 0x60c2
-        ADDI             R11, R12, -127   # 0x60c6
-        ANDI             R12, R11, 1   # 0x60ca
-        SHLI             R12, R12, 23   # 0x60ce
-        C_OR             R12, R13   # 0x60d2
-        MOVI48           R4, 1065353216   # 0x60d4
-        C_ADD            R12, R4   # 0x60da
-        RSQRT_F32        R13, R12, R0, R0   # 0x60dc
-        FMUL             R14, R12, R13, R0   # 0x60e0
-        MOVI48           R6, 1056964608   # 0x60e4
-        C_FMUL           R13, R6   # 0x60ea
-        FNEG_F0          R4, R14, R0, R0   # 0x60ec
-        FFMA_F0          R4, R4, R13, R6   # 0x60f0
-        FFMA_ACC_F0      R14, R14, R4   # 0x60f4
-        FNEG_F0          R6, R14, R0, R0   # 0x60f6
-        FFMA_F0          R6, R6, R14, R12   # 0x60fa
-        FFMA_F0          R4, R13, R4, R13   # 0x60fe
-        FFMA_F0          R4, R6, R4, R14   # 0x6102
-        ANDI             R5, R5, 1022   # 0x6106
-        SHLI             R5, R5, 22   # 0x610a
-        LD_LOCAL         R6, 24   # 0x610e
-        C_ADD            R5, R6   # 0x6112
-        MOVI48           R7, 2139095040   # 0x6114
-        SETP_EQ_NP       P0, R0, R8, R7   # 0x611a
-        MOV_P            R5, 0, R8, R0, R0   # 0x611e
-        MOVI48           R12, 2147483647   # 0x6122
-        AND              R13, R8, R12, R0   # 0x6128
-        ST_LOCAL         R13, 24   # 0x612c
-        SETP_EQ_NPI      P0, R0, R13, 0   # 0x6130
-        MOV_P            R5, 0, R8, R0, R0   # 0x6134
-        SETP_LT_NPI      P0, R0, R8, 0   # 0x6138
-        SEL              R6, 0, R12, R5, R0   # 0x613c
-        SETP_NE_NPI      P0, R0, R13, 0   # 0x6140
-        MOV_P            R5, 0, R6, R0, R0   # 0x6144
-        ANDI             R6, R11, 1022   # 0x6148
-        SHLI             R6, R6, 22   # 0x614c
-        ADD              R8, R4, R6, R0   # 0x6150
-        SETP_EQ_NP       P0, R0, R9, R7   # 0x6154
-        MOV_P            R8, 0, R9, R0, R0   # 0x6158
-        AND              R4, R9, R12, R0   # 0x615c
-        SETP_EQ_NPI      P0, R0, R4, 0   # 0x6160
-        MOV_P            R8, 0, R9, R0, R0   # 0x6164
-        SETP_LT_NPI      P0, R0, R9, 0   # 0x6168
-        SEL              R6, 0, R12, R8, R0   # 0x616c
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x6170
-        MOV_P            R8, 0, R6, R0, R0   # 0x6174
-        SETP_LT_U_NP     P0, R0, R7, R4   # 0x6178
-        MOV_P            R8, 0, R12, R0, R0   # 0x617c
-        AND              R9, R8, R12, R0   # 0x6180
-        MOVI48           R4, 1266679808   # 0x6184
-        FMUL             R4, R9, R4, R0   # 0x618a
-        SETP_LT_U_NP     P0, R0, R9, R2   # 0x618e
-        SEL              R12, 0, R4, R9, R0   # 0x6192
-        MOVI48           R2, 8388607   # 0x6196
-        AND              R4, R12, R2, R0   # 0x619c
-        MOVI48           R2, 1065353216   # 0x61a0
-        C_OR             R4, R2   # 0x61a6
-        RCP_F32          R6, R4, R0, R0   # 0x61a8
-        FNEG_F0          R11, R4, R0, R0   # 0x61ac
-        FFMA_F0          R13, R11, R6, R2   # 0x61b0
-        FFMA_ACC_F0      R6, R6, R13   # 0x61b4
-        FFMA_F0          R13, R11, R6, R2   # 0x61b6
-        FFMA_ACC_F0      R6, R6, R13   # 0x61ba
-        FFMA_F0          R13, R11, R6, R2   # 0x61bc
-        FFMA_ACC_F0      R6, R13, R6   # 0x61c0
-        ADDI             R13, R6, -1   # 0x61c2
-        FSUB             R14, R6, R13, R0   # 0x61c6
-        MOVI48           R2, 1056964608   # 0x61ca
-        C_FMUL           R14, R2   # 0x61d0
-        MOVI48           R2, 1065353216   # 0x61d2
-        FFMA_ACC_F0      R2, R11, R6   # 0x61d8
-        FFMA_F0          R4, R4, R14, R2   # 0x61da
-        ANDI             R14, R6, 1   # 0x61de
-        SETP_NE_NPI      P1, R0, R14, 0   # 0x61e2
-        SEL              R14, 1, R13, R6, R0   # 0x61e6
-        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x61ea
-        SEL              R7, 2, R14, R6, R0   # 0x61ee
-        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x61f2
-        MOV_P            R7, 2, R13, R0, R0   # 0x61f6
-        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x61fa
-        SEL              R4, 2, R7, R6, R0   # 0x61fe
-        ADDI             R7, R6, 1   # 0x6202
-        FSUB             R6, R7, R6, R0   # 0x6206
-        SEL              R13, 1, R7, R4, R0   # 0x620a
-        MOVI48           R14, 1056964608   # 0x620e
-        C_FMUL           R6, R14   # 0x6214
-        FFMA_F0          R6, R11, R6, R2   # 0x6216
-        SETP_EQ_F_NPI    P1, R0, R6, 0   # 0x621a
-        SEL              R13, 1, R13, R4, R0   # 0x621e
-        MOVI             R14, 0   # 0x6222
-        SETP_LT_F_NP     P1, R0, R14, R6   # 0x6226
-        MOV_P            R13, 1, R7, R0, R0   # 0x622a
-        SETP_LT_F_NP     P1, R0, R14, R2   # 0x622e
-        MOV_P            R4, 1, R13, R0, R0   # 0x6232
-        SHRI             R2, R12, 23   # 0x6236
-        MOVI             R7, 24   # 0x623a
-        SEL              R6, 0, R7, R10, R0   # 0x623e
-        SUB              R2, R6, R2, R0   # 0x6242
-        SHRI             R6, R4, 23   # 0x6246
-        ADD              R12, R6, R2, R0   # 0x624a
-        MOVI48           R2, 4294967170   # 0x624e
-        C_SUB            R2, R12   # 0x6254
-        SETP_LT_NP       P0, R0, R7, R2   # 0x6256
-        ST_PRED_LOCAL    1, 228   # 0x625a
-        MOV_P            R2, 0, R7, R0, R0   # 0x625e
-        MOVI             R13, 1   # 0x6262
-        SHL              R6, R13, R2, R0   # 0x6266
-        ADDI             R6, R6, -1   # 0x626a
-        MOVI48           R7, 1065353216   # 0x626e
-        FFMA_ACC_F0      R7, R11, R4   # 0x6274
-        MOVI48           R11, 8388607   # 0x6276
-        C_AND            R4, R11   # 0x627c
-        MOVI48           R11, 8388608   # 0x627e
-        C_OR             R11, R4   # 0x6284
-        C_AND            R6, R11   # 0x6286
-        C_SHR            R11, R2   # 0x6288
-        ADDI             R2, R2, -1   # 0x628a
-        SHL              R2, R13, R2, R0   # 0x628e
-        SETP_LT_U_NP     P0, R0, R2, R6   # 0x6292
-        ST_PRED_LOCAL    1, 232   # 0x6296
-        MOVI48           R13, 1266679808   # 0x629a
-        SETP_EQ_NP       P2, R0, R6, R2   # 0x62a0
-        SHLI             R2, R12, 23   # 0x62a4
-        C_OR             R2, R4   # 0x62a8
-        ANDI             R4, R11, 1   # 0x62aa
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x62ae
-        SETP_EQ_F_NPI    P1, R0, R7, 0   # 0x62b2
-        PAND             P0, 1, 0   # 0x62b6
-        SETP_LT_F_NP     P1, R0, R14, R7   # 0x62b8
-        POR              P0, 1, 0   # 0x62bc
-        PAND             P0, 2, 0   # 0x62be
-        LD_PRED_LOCAL    2, 228   # 0x62c0
-        POR              P0, 1, 0   # 0x62c4
-        ADDI_P           R11, 0, R11, 1   # 0x62c6
-        LD_PRED_LOCAL    1, 228   # 0x62ca
-        MOV_P            R11, 0, R10, R0, R0   # 0x62ce
-        MOVI48           R4, 1065353216   # 0x62d2
-        C_ADD            R2, R4   # 0x62d8
-        MOVI48           R4, 4294967169   # 0x62da
-        SETP_LT_NP       P0, R0, R4, R12   # 0x62e0
-        MOV_P            R11, 0, R2, R0, R0   # 0x62e4
-        MOVI             R2, 127   # 0x62e8
-        SETP_LT_NP       P0, R0, R2, R12   # 0x62ec
-        MOVI48           R4, 2139095040   # 0x62f0
-        MOV_P            R11, 0, R4, R0, R0   # 0x62f6
-        SETP_EQ_NP       P0, R0, R9, R4   # 0x62fa
-        MOV_P            R11, 0, R10, R0, R0   # 0x62fe
-        SETP_EQ_NPI      P0, R0, R9, 0   # 0x6302
-        MOV_P            R11, 0, R4, R0, R0   # 0x6306
-        MOVI48           R2, 2147483648   # 0x630a
-        C_AND            R2, R8   # 0x6310
-        C_OR             R2, R11   # 0x6312
-        SETP_LT_U_NP     P0, R0, R4, R9   # 0x6314
-        MOVI48           R4, 2147483647   # 0x6318
-        MOV_P            R2, 0, R4, R0, R0   # 0x631e
-        LD_LOCAL         R14, 20   # 0x6322
-        C_FMUL           R14, R2   # 0x6326
-        C_FMUL           R3, R2   # 0x6328
-        LD_LOCAL         R4, 16   # 0x632a
-        C_FMUL           R2, R4   # 0x632e
-        LD_LOCAL         R11, 64   # 0x6330
-        FMUL             R4, R11, R2, R0   # 0x6334
-        LD_LOCAL         R7, 76   # 0x6338
-        FMUL             R6, R7, R3, R0   # 0x633c
-        FSUB             R4, R6, R4, R0   # 0x6340
-        FMUL             R6, R7, R14, R0   # 0x6344
-        C_MOV            R9, R7   # 0x6348
-        LD_LOCAL         R8, 68   # 0x634a
-        FMUL             R7, R8, R2, R0   # 0x634e
-        FSUB             R6, R7, R6, R0   # 0x6352
-        FMUL             R7, R8, R3, R0   # 0x6356
-        C_MOV            R12, R8   # 0x635a
-        FMUL             R8, R11, R14, R0   # 0x635c
-        FSUB             R7, R8, R7, R0   # 0x6360
-        C_FMUL           R14, R1   # 0x6364
-        C_FMUL           R3, R1   # 0x6366
-        C_FMUL           R2, R1   # 0x6368
-        FFMA_F0          R1, R7, R0, R2   # 0x636a
-        FFMA_F0          R2, R6, R0, R3   # 0x636e
-        FFMA_F0          R0, R4, R0, R14   # 0x6372
-        MOVI48           R3, 953267991   # 0x6376
-        LD_LOCAL         R4, 48   # 0x637c
-        FFMA_ACC_F0      R4, R12, R3   # 0x6380
-        ST_LOCAL         R4, 28   # 0x6382
-        LD_LOCAL         R4, 56   # 0x6386
-        FFMA_ACC_F0      R4, R11, R3   # 0x638a
-        ST_LOCAL         R4, 32   # 0x638c
-        LD_LOCAL         R4, 52   # 0x6390
-        FFMA_F0          R3, R9, R3, R4   # 0x6394
-        ST_LOCAL         R3, 36   # 0x6398
-        LD_LOCAL         R3, 24   # 0x639c
-        MOVI48           R4, 2139095040   # 0x63a0
-        SETP_LT_U_NP     P0, R0, R4, R3   # 0x63a6
-        MOVI48           R3, 2147483647   # 0x63aa
-        MOV_P            R5, 0, R3, R0, R0   # 0x63b0
-        FFMA_ACC_F0      R0, R12, R5   # 0x63b4
-        FFMA_F0          R12, R11, R5, R2   # 0x63b6
-        FFMA_ACC_F0      R1, R9, R5   # 0x63ba
-        ST_LOCAL         R1, 24   # 0x63bc
-        FMUL             R1, R1, R1, R0   # 0x63c0
-        FFMA_ACC_F0      R1, R12, R12   # 0x63c4
-        FFMA_F0          R2, R0, R0, R1   # 0x63c6
-        FMUL             R1, R2, R13, R0   # 0x63ca
-        MOVI48           R8, 8388608   # 0x63ce
-        SETP_LT_U_NP     P0, R0, R2, R8   # 0x63d4
-        SEL              R1, 0, R1, R2, R0   # 0x63d8
-        MOVI             R3, 24   # 0x63dc
-        SEL              R3, 0, R3, R10, R0   # 0x63e0
-        SHRI             R4, R1, 23   # 0x63e4
-        SUB              R3, R4, R3, R0   # 0x63e8
-        MOVI48           R4, 8388607   # 0x63ec
-        C_AND            R1, R4   # 0x63f2
-        ADDI             R3, R3, -127   # 0x63f4
-        ANDI             R4, R3, 1   # 0x63f8
-        SHLI             R4, R4, 23   # 0x63fc
-        C_OR             R1, R4   # 0x6400
-        MOVI48           R4, 1065353216   # 0x6402
-        C_ADD            R1, R4   # 0x6408
-        RSQRT_F32        R4, R1, R0, R0   # 0x640a
-        FMUL             R5, R1, R4, R0   # 0x640e
-        MOVI48           R7, 1056964608   # 0x6412
-        C_FMUL           R4, R7   # 0x6418
-        FNEG_F0          R6, R5, R0, R0   # 0x641a
-        FFMA_F0          R6, R6, R4, R7   # 0x641e
-        MOVI48           R14, 1056964608   # 0x6422
-        FFMA_ACC_F0      R5, R5, R6   # 0x6428
-        FNEG_F0          R7, R5, R0, R0   # 0x642a
-        FFMA_ACC_F0      R1, R7, R5   # 0x642e
-        FFMA_ACC_F0      R4, R4, R6   # 0x6430
-        FFMA_F0          R1, R1, R4, R5   # 0x6432
-        ANDI             R3, R3, 1022   # 0x6436
-        SHLI             R3, R3, 22   # 0x643a
-        C_ADD            R1, R3   # 0x643e
-        MOVI48           R6, 2139095040   # 0x6440
-        SETP_EQ_NP       P0, R0, R2, R6   # 0x6446
-        MOV_P            R1, 0, R2, R0, R0   # 0x644a
-        MOVI48           R5, 2147483647   # 0x644e
-        AND              R3, R2, R5, R0   # 0x6454
-        SETP_EQ_NPI      P0, R0, R3, 0   # 0x6458
-        MOV_P            R1, 0, R2, R0, R0   # 0x645c
-        SETP_LT_NPI      P0, R0, R2, 0   # 0x6460
-        SEL              R2, 0, R5, R1, R0   # 0x6464
-        SETP_NE_NPI      P0, R0, R3, 0   # 0x6468
-        MOV_P            R1, 0, R2, R0, R0   # 0x646c
-        SETP_LT_U_NP     P0, R0, R6, R3   # 0x6470
-        MOV_P            R1, 0, R5, R0, R0   # 0x6474
-        AND              R2, R1, R5, R0   # 0x6478
-        FMUL             R3, R2, R13, R0   # 0x647c
-        SETP_LT_U_NP     P0, R0, R2, R8   # 0x6480
-        SEL              R4, 0, R3, R2, R0   # 0x6484
-        MOVI48           R3, 8388607   # 0x6488
-        C_AND            R3, R4   # 0x648e
-        MOVI48           R5, 1065353216   # 0x6490
-        C_OR             R5, R3   # 0x6496
-        RCP_F32          R6, R5, R0, R0   # 0x6498
-        FNEG_F0          R3, R5, R0, R0   # 0x649c
-        MOVI48           R7, 1065353216   # 0x64a0
-        FFMA_ACC_F0      R7, R3, R6   # 0x64a6
-        FFMA_ACC_F0      R6, R6, R7   # 0x64a8
-        MOVI48           R7, 1065353216   # 0x64aa
-        FFMA_ACC_F0      R7, R3, R6   # 0x64b0
-        FFMA_ACC_F0      R6, R6, R7   # 0x64b2
-        MOVI48           R7, 1065353216   # 0x64b4
-        FFMA_ACC_F0      R7, R3, R6   # 0x64ba
-        FFMA_ACC_F0      R6, R7, R6   # 0x64bc
-        ADDI             R7, R6, -1   # 0x64be
-        FSUB             R8, R6, R7, R0   # 0x64c2
-        C_FMUL           R8, R14   # 0x64c6
-        MOVI48           R9, 1065353216   # 0x64c8
-        FFMA_ACC_F0      R9, R3, R6   # 0x64ce
-        FFMA_F0          R5, R5, R8, R9   # 0x64d0
-        ANDI             R8, R6, 1   # 0x64d4
-        SETP_NE_NPI      P1, R0, R8, 0   # 0x64d8
-        SEL              R8, 1, R7, R6, R0   # 0x64dc
-        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x64e0
-        SEL              R8, 2, R8, R6, R0   # 0x64e4
-        SETP_LT_F_NPI    P2, R0, R5, 0   # 0x64e8
-        MOV_P            R8, 2, R7, R0, R0   # 0x64ec
-        SETP_LT_F_NPI    P2, R0, R9, 0   # 0x64f0
-        SEL              R5, 2, R8, R6, R0   # 0x64f4
-        ADDI             R7, R6, 1   # 0x64f8
-        FSUB             R6, R7, R6, R0   # 0x64fc
-        C_FMUL           R6, R14   # 0x6500
-        SEL              R8, 1, R7, R5, R0   # 0x6502
-        FFMA_F0          R6, R3, R6, R9   # 0x6506
-        SETP_EQ_F_NPI    P1, R0, R6, 0   # 0x650a
-        SEL              R8, 1, R8, R5, R0   # 0x650e
-        MOVI             R11, 0   # 0x6512
-        SETP_LT_F_NP     P1, R0, R11, R6   # 0x6516
-        MOV_P            R8, 1, R7, R0, R0   # 0x651a
-        SETP_LT_F_NP     P1, R0, R11, R9   # 0x651e
-        MOV_P            R5, 1, R8, R0, R0   # 0x6522
-        SHRI             R4, R4, 23   # 0x6526
-        MOVI             R7, 24   # 0x652a
-        SEL              R6, 0, R7, R10, R0   # 0x652e
-        SUB              R4, R6, R4, R0   # 0x6532
-        SHRI             R6, R5, 23   # 0x6536
-        C_ADD            R4, R6   # 0x653a
-        MOVI48           R6, 4294967170   # 0x653c
-        C_SUB            R6, R4   # 0x6542
-        SETP_LT_NP       P0, R0, R7, R6   # 0x6544
-        ST_PRED_LOCAL    1, 228   # 0x6548
-        MOVI             R7, 24   # 0x654c
-        MOV_P            R6, 0, R7, R0, R0   # 0x6550
-        MOVI48           R7, 1065353216   # 0x6554
-        FFMA_ACC_F0      R7, R3, R5   # 0x655a
-        MOVI48           R3, 8388607   # 0x655c
-        C_AND            R5, R3   # 0x6562
-        ADDI             R3, R6, -1   # 0x6564
-        MOVI             R9, 1   # 0x6568
-        SHL              R8, R9, R3, R0   # 0x656c
-        C_SHL            R9, R6   # 0x6570
-        MOVI48           R14, 8388607   # 0x6572
-        MOVI48           R3, 8388608   # 0x6578
-        OR               R11, R5, R3, R0   # 0x657e
-        SHR              R3, R11, R6, R0   # 0x6582
-        ADDI             R6, R9, -1   # 0x6586
-        C_AND            R6, R11   # 0x658a
-        MOVI48           R11, 2147483647   # 0x658c
-        SETP_LT_U_NP     P0, R0, R8, R6   # 0x6592
-        ST_PRED_LOCAL    1, 232   # 0x6596
-        SETP_EQ_NP       P0, R0, R6, R8   # 0x659a
-        ST_PRED_LOCAL    1, 236   # 0x659e
-        MOVI48           R8, 1065353216   # 0x65a2
-        SHLI             R6, R4, 23   # 0x65a8
-        C_OR             R5, R6   # 0x65ac
-        ANDI             R6, R3, 1   # 0x65ae
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x65b2
-        MOVI             R6, 0   # 0x65b6
-        SETP_LT_F_NP     P1, R0, R6, R7   # 0x65ba
-        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x65be
-        PAND             P0, 2, 0   # 0x65c2
-        POR              P0, 1, 0   # 0x65c4
-        LD_PRED_LOCAL    2, 232   # 0x65c6
-        PAND             P0, 1, 0   # 0x65ca
-        C_ADD            R5, R8   # 0x65cc
-        LD_PRED_LOCAL    2, 228   # 0x65ce
-        POR              P0, 1, 0   # 0x65d2
-        ADDI_P           R3, 0, R3, 1   # 0x65d4
-        LD_PRED_LOCAL    1, 228   # 0x65d8
-        MOV_P            R3, 0, R10, R0, R0   # 0x65dc
-        MOVI48           R6, 4294967169   # 0x65e0
-        SETP_LT_NP       P0, R0, R6, R4   # 0x65e6
-        MOV_P            R3, 0, R5, R0, R0   # 0x65ea
-        MOVI             R5, 127   # 0x65ee
-        SETP_LT_NP       P0, R0, R5, R4   # 0x65f2
-        MOVI48           R5, 2139095040   # 0x65f6
-        MOV_P            R3, 0, R5, R0, R0   # 0x65fc
-        SETP_EQ_NP       P0, R0, R2, R5   # 0x6600
-        MOV_P            R3, 0, R10, R0, R0   # 0x6604
-        SETP_EQ_NPI      P0, R0, R2, 0   # 0x6608
-        MOV_P            R3, 0, R5, R0, R0   # 0x660c
-        SETP_LT_U_NP     P0, R0, R5, R2   # 0x6610
-        MOVI48           R2, 2147483648   # 0x6614
-        C_AND            R1, R2   # 0x661a
-        C_OR             R1, R3   # 0x661c
-        MOV_P            R1, 0, R11, R0, R0   # 0x661e
-        C_FMUL           R0, R1   # 0x6622
-        ST_LOCAL         R0, 20   # 0x6624
-        C_FMUL           R12, R1   # 0x6628
-        ST_LOCAL         R12, 16   # 0x662a
-        LD_LOCAL         R0, 24   # 0x662e
-        C_FMUL           R1, R0   # 0x6632
-        LD_LOCAL         R3, 124   # 0x6634
-        LD_LOCAL         R4, 128   # 0x6638
-        LD_LOCAL         R5, 132   # 0x663c
-        LD_LOCAL         R2, 88   # 0x6640
-        LD_LOCAL         R7, 112   # 0x6644
-        LD_LOCAL         R0, 40   # 0x6648
-        LD_LOCAL         R8, 72   # 0x664c
-        BRA              L70c4   # 0x6650
-L6654:  MOVI48           R1, 953267991   # 0x6654
-        LD_LOCAL         R2, 68   # 0x665a
-        FFMA_F0          R2, R2, R1, R6   # 0x665e
-        ST_LOCAL         R2, 28   # 0x6662
-        LD_LOCAL         R2, 56   # 0x6666
-        LD_LOCAL         R6, 64   # 0x666a
-        FFMA_ACC_F0      R2, R6, R1   # 0x666e
-        ST_LOCAL         R2, 32   # 0x6670
-        LD_LOCAL         R2, 52   # 0x6674
-        FFMA_F0          R1, R9, R1, R2   # 0x6678
-        ST_LOCAL         R1, 36   # 0x667c
-        MOVI48           R1, 3221225472   # 0x6680
-        C_FMUL           R0, R1   # 0x6686
-        LD_LOCAL         R1, 20   # 0x6688
-        FFMA_ACC_F0      R1, R5, R0   # 0x668c
-        ST_LOCAL         R1, 20   # 0x668e
-        LD_LOCAL         R1, 16   # 0x6692
-        FFMA_ACC_F0      R1, R4, R0   # 0x6696
-        ST_LOCAL         R1, 16   # 0x6698
-        LD_LOCAL         R1, 24   # 0x669c
-        FFMA_ACC_F0      R1, R12, R0   # 0x66a0
-        MOVI             R10, 0   # 0x66a2
-        LD_LOCAL         R3, 124   # 0x66a6
-        LD_LOCAL         R4, 128   # 0x66aa
-        LD_LOCAL         R5, 132   # 0x66ae
-        LD_LOCAL         R0, 40   # 0x66b2
-        BRA              L70c0   # 0x66b6
-L66ba:  C_MOV            R3, R12   # 0x66ba
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x66bc
-        MOVI48           R1, 1055100474   # 0x66c0
-        MOVI48           R2, 1074790400   # 0x66c6
-        LD_LOCAL         R11, 16   # 0x66cc
-        SEL              R1, 0, R1, R2, R0   # 0x66d0
-        ST_LOCAL         R1, 32   # 0x66d4
-        LD_LOCAL         R2, 24   # 0x66d8
-        FMUL             R1, R2, R9, R0   # 0x66dc
-        LD_LOCAL         R7, 64   # 0x66e0
-        FFMA_ACC_F0      R1, R11, R7   # 0x66e4
-        LD_LOCAL         R7, 20   # 0x66e6
-        LD_LOCAL         R10, 68   # 0x66ea
-        FFMA_F0          R12, R7, R10, R1   # 0x66ee
-        MOVI48           R1, 3221225472   # 0x66f2
-        ST_LOCAL         R0, 36   # 0x66f8
-        FMUL             R1, R0, R1, R0   # 0x66fc
-        FFMA_ACC_F0      R7, R5, R1   # 0x6700
-        ST_LOCAL         R7, 60   # 0x6702
-        FFMA_F0          R7, R4, R1, R11   # 0x6706
-        ST_LOCAL         R7, 80   # 0x670a
-        FFMA_F0          R1, R3, R1, R2   # 0x670e
-        ST_LOCAL         R1, 92   # 0x6712
-        C_MOV            R1, R2   # 0x6716
-        ST_LOCAL         R12, 28   # 0x6718
-        FMUL             R4, R12, R12, R0   # 0x671c
-        MOVI48           R2, 1065353216   # 0x6720
-        FSUB             R4, R2, R4, R0   # 0x6726
-        LD_LOCAL         R0, 32   # 0x672a
-        C_FMUL           R4, R0   # 0x672e
-        FSUB             R7, R2, R4, R0   # 0x6730
-        SETP_LT_F_NPI    P0, R0, R7, 0   # 0x6734
-        C_MOV            R12, R5   # 0x6738
-        BRA_PRED         0, L6d96   # 0x673a
-        LD_LOCAL         R0, 64   # 0x673e
-        ST_LOCAL         R9, 76   # 0x6742
-        ST_LOCAL         R8, 72   # 0x6746
-        LD_LOCAL         R3, 112   # 0x674a
-        LD_LOCAL         R3, 88   # 0x674e
-        ST_LOCAL         R3, 88   # 0x6752
-        FMUL             R3, R7, R13, R0   # 0x6756
-        MOVI48           R4, 8388608   # 0x675a
-        SETP_LT_U_NP     P0, R0, R7, R4   # 0x6760
-        SEL              R3, 0, R3, R7, R0   # 0x6764
-        MOVI             R11, 24   # 0x6768
-        MOVI             R4, 0   # 0x676c
-        SEL              R4, 0, R11, R4, R0   # 0x6770
-        SHRI             R5, R3, 23   # 0x6774
-        SUB              R4, R5, R4, R0   # 0x6778
-        C_AND            R3, R14   # 0x677c
-        ADDI             R4, R4, -127   # 0x677e
-        ANDI             R5, R4, 1   # 0x6782
-        SHLI             R5, R5, 23   # 0x6786
-        C_OR             R3, R5   # 0x678a
-        C_ADD            R3, R2   # 0x678c
-        RSQRT_F32        R5, R3, R0, R0   # 0x678e
-        FMUL             R6, R3, R5, R0   # 0x6792
-        C_MOV            R9, R1   # 0x6796
-        MOVI48           R0, 1056964608   # 0x6798
-        C_FMUL           R5, R0   # 0x679e
-        C_MOV            R10, R7   # 0x67a0
-        FNEG_F0          R7, R6, R0, R0   # 0x67a2
-        FFMA_F0          R7, R7, R5, R0   # 0x67a6
-        FFMA_ACC_F0      R6, R6, R7   # 0x67aa
-        FNEG_F0          R8, R6, R0, R0   # 0x67ac
-        FFMA_ACC_F0      R3, R8, R6   # 0x67b0
-        FFMA_ACC_F0      R5, R5, R7   # 0x67b2
-        FFMA_F0          R3, R3, R5, R6   # 0x67b4
-        ANDI             R4, R4, 1022   # 0x67b8
-        SHLI             R4, R4, 22   # 0x67bc
-        C_ADD            R3, R4   # 0x67c0
-        MOVI48           R1, 2139095040   # 0x67c2
-        SETP_EQ_NP       P0, R0, R10, R1   # 0x67c8
-        MOV_P            R3, 0, R10, R0, R0   # 0x67cc
-        MOVI48           R2, 2147483647   # 0x67d0
-        AND              R4, R10, R2, R0   # 0x67d6
-        SETP_EQ_NPI      P0, R0, R4, 0   # 0x67da
-        MOV_P            R3, 0, R10, R0, R0   # 0x67de
-        ST_LOCAL         R10, 104   # 0x67e2
-        SETP_LT_NPI      P0, R0, R10, 0   # 0x67e6
-        SEL              R5, 0, R2, R3, R0   # 0x67ea
-        SETP_NE_NPI      P0, R0, R4, 0   # 0x67ee
-        MOV_P            R3, 0, R5, R0, R0   # 0x67f2
-        LD_LOCAL         R0, 36   # 0x67f6
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x67fa
-        MOVI48           R0, 1059760811   # 0x67fe
-        MOVI48           R5, 1069547520   # 0x6804
-        SEL              R0, 0, R0, R5, R0   # 0x680a
-        POR              P1, 0, 0   # 0x680e
-        ST_PRED_LOCAL    2, 224   # 0x6810
-        SETP_LT_U_NP     P0, R0, R1, R4   # 0x6814
-        MOV_P            R3, 0, R2, R0, R0   # 0x6818
-        C_FMUL           R9, R0   # 0x681c
-        LD_LOCAL         R4, 16   # 0x681e
-        C_FMUL           R4, R0   # 0x6822
-        LD_LOCAL         R5, 20   # 0x6824
-        C_FMUL           R5, R0   # 0x6828
-        LD_LOCAL         R2, 28   # 0x682a
-        C_FMUL           R0, R2   # 0x682e
-        C_FADD           R0, R3   # 0x6830
-        FNEG_F0          R3, R0, R0, R0   # 0x6832
-        MOV_P            R3, 1, R0, R0, R0   # 0x6836
-        FMUL             R0, R12, R3, R0   # 0x683a
-        FSUB             R6, R5, R0, R0   # 0x683e
-        ST_LOCAL         R6, 16   # 0x6842
-        LD_LOCAL         R0, 96   # 0x6846
-        FMUL             R0, R0, R3, R0   # 0x684a
-        FSUB             R5, R4, R0, R0   # 0x684e
-        LD_LOCAL         R0, 120   # 0x6852
-        C_FMUL           R3, R0   # 0x6856
-        FSUB             R2, R9, R3, R0   # 0x6858
-        FMUL             R4, R2, R2, R0   # 0x685c
-        FFMA_ACC_F0      R4, R5, R5   # 0x6860
-        FFMA_F0          R7, R6, R6, R4   # 0x6862
-        FMUL             R4, R7, R13, R0   # 0x6866
-        MOVI48           R3, 8388608   # 0x686a
-        SETP_LT_U_NP     P0, R0, R7, R3   # 0x6870
-        SEL              R4, 0, R4, R7, R0   # 0x6874
-        MOVI             R0, 0   # 0x6878
-        SEL              R6, 0, R11, R0, R0   # 0x687c
-        SHRI             R8, R4, 23   # 0x6880
-        SUB              R6, R8, R6, R0   # 0x6884
-        C_AND            R4, R14   # 0x6888
-        ADDI             R6, R6, -127   # 0x688a
-        ANDI             R8, R6, 1   # 0x688e
-        SHLI             R8, R8, 23   # 0x6892
-        C_OR             R4, R8   # 0x6896
-        MOVI48           R0, 1065353216   # 0x6898
-        C_ADD            R4, R0   # 0x689e
-        RSQRT_F32        R8, R4, R0, R0   # 0x68a0
-        FMUL             R9, R4, R8, R0   # 0x68a4
-        MOVI48           R0, 1056964608   # 0x68a8
-        C_FMUL           R8, R0   # 0x68ae
-        FNEG_F0          R10, R9, R0, R0   # 0x68b0
-        FFMA_F0          R10, R10, R8, R0   # 0x68b4
-        FFMA_ACC_F0      R9, R9, R10   # 0x68b8
-        MOVI48           R0, 2147483647   # 0x68ba
-        FNEG_F0          R11, R9, R0, R0   # 0x68c0
-        FFMA_ACC_F0      R4, R11, R9   # 0x68c4
-        FFMA_ACC_F0      R8, R8, R10   # 0x68c6
-        FFMA_F0          R4, R4, R8, R9   # 0x68c8
-        ANDI             R6, R6, 1022   # 0x68cc
-        SHLI             R6, R6, 22   # 0x68d0
-        C_ADD            R4, R6   # 0x68d4
-        SETP_EQ_NP       P0, R0, R7, R1   # 0x68d6
-        MOV_P            R4, 0, R7, R0, R0   # 0x68da
-        AND              R6, R7, R0, R0   # 0x68de
-        SETP_EQ_NPI      P0, R0, R6, 0   # 0x68e2
-        MOV_P            R4, 0, R7, R0, R0   # 0x68e6
-        SETP_LT_NPI      P0, R0, R7, 0   # 0x68ea
-        SEL              R7, 0, R0, R4, R0   # 0x68ee
-        SETP_NE_NPI      P0, R0, R6, 0   # 0x68f2
-        MOV_P            R4, 0, R7, R0, R0   # 0x68f6
-        SETP_LT_U_NP     P0, R0, R1, R6   # 0x68fa
-        MOV_P            R4, 0, R0, R0, R0   # 0x68fe
-        AND              R7, R4, R0, R0   # 0x6902
-        FMUL             R6, R7, R13, R0   # 0x6906
-        SETP_LT_U_NP     P1, R0, R7, R3   # 0x690a
-        SEL              R9, 1, R6, R7, R0   # 0x690e
-        AND              R6, R9, R14, R0   # 0x6912
-        MOVI48           R0, 1065353216   # 0x6916
-        C_OR             R6, R0   # 0x691c
-        RCP_F32          R10, R6, R0, R0   # 0x691e
-        FNEG_F0          R8, R6, R0, R0   # 0x6922
-        FFMA_F0          R11, R8, R10, R0   # 0x6926
-        FFMA_ACC_F0      R10, R10, R11   # 0x692a
-        FFMA_F0          R11, R8, R10, R0   # 0x692c
-        FFMA_ACC_F0      R10, R10, R11   # 0x6930
-        FFMA_F0          R11, R8, R10, R0   # 0x6932
-        FFMA_F0          R11, R11, R10, R10   # 0x6936
-        ADDI             R10, R11, -1   # 0x693a
-        FSUB             R12, R11, R10, R0   # 0x693e
-        MOVI48           R3, 1056964608   # 0x6942
-        C_FMUL           R12, R3   # 0x6948
-        FFMA_F0          R13, R8, R11, R0   # 0x694a
-        FFMA_F0          R6, R6, R12, R13   # 0x694e
-        ANDI             R12, R11, 1   # 0x6952
-        SETP_NE_NPI      P2, R0, R12, 0   # 0x6956
-        SEL              R12, 2, R10, R11, R0   # 0x695a
-        MOVI             R1, 1   # 0x695e
-        SETP_EQ_F_NPI    P0, R0, R6, 0   # 0x6962
-        SEL              R12, 0, R12, R11, R0   # 0x6966
-        SETP_LT_F_NPI    P0, R0, R6, 0   # 0x696a
-        MOV_P            R12, 0, R10, R0, R0   # 0x696e
-        SETP_LT_F_NPI    P0, R0, R13, 0   # 0x6972
-        SEL              R10, 0, R12, R11, R0   # 0x6976
-        ADDI             R6, R11, 1   # 0x697a
-        FSUB             R11, R6, R11, R0   # 0x697e
-        SEL              R12, 2, R6, R10, R0   # 0x6982
-        C_FMUL           R11, R3   # 0x6986
-        FFMA_F0          R11, R8, R11, R13   # 0x6988
-        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x698c
-        SEL              R12, 0, R12, R10, R0   # 0x6990
-        MOVI             R0, 0   # 0x6994
-        SETP_LT_F_NP     P0, R0, R0, R11   # 0x6998
-        MOV_P            R12, 0, R6, R0, R0   # 0x699c
-        SETP_LT_F_NP     P0, R0, R0, R13   # 0x69a0
-        MOV_P            R10, 0, R12, R0, R0   # 0x69a4
-        SHRI             R6, R9, 23   # 0x69a8
-        MOVI             R12, 24   # 0x69ac
-        SEL              R9, 1, R12, R0, R0   # 0x69b0
-        MOVI             R3, 0   # 0x69b4
-        SUB              R6, R9, R6, R0   # 0x69b8
-        SHRI             R9, R10, 23   # 0x69bc
-        ADD              R11, R9, R6, R0   # 0x69c0
-        MOVI48           R0, 4294967170   # 0x69c4
-        SUB              R6, R0, R11, R0   # 0x69ca
-        SETP_LT_NP       P0, R0, R12, R6   # 0x69ce
-        ST_PRED_LOCAL    1, 232   # 0x69d2
-        MOVI             R0, 24   # 0x69d6
-        MOV_P            R6, 0, R0, R0, R0   # 0x69da
-        ADDI             R9, R6, -1   # 0x69de
-        SHL              R12, R1, R9, R0   # 0x69e2
-        SHL              R13, R1, R6, R0   # 0x69e6
-        MOVI48           R0, 8388607   # 0x69ea
-        AND              R14, R10, R0, R0   # 0x69f0
-        MOVI48           R0, 8388608   # 0x69f4
-        OR               R1, R14, R0, R0   # 0x69fa
-        SHR              R9, R1, R6, R0   # 0x69fe
-        ADDI             R6, R13, -1   # 0x6a02
-        C_AND            R1, R6   # 0x6a06
-        SETP_LT_U_NP     P0, R0, R12, R1   # 0x6a08
-        ST_PRED_LOCAL    1, 236   # 0x6a0c
-        SETP_EQ_NP       P0, R0, R1, R12   # 0x6a10
-        ST_PRED_LOCAL    1, 240   # 0x6a14
-        SHLI             R1, R11, 23   # 0x6a18
-        C_OR             R1, R14   # 0x6a1c
-        MOVI48           R12, 1056964608   # 0x6a1e
-        MOVI48           R0, 1065353216   # 0x6a24
-        FFMA_F0          R6, R8, R10, R0   # 0x6a2a
-        ANDI             R8, R9, 1   # 0x6a2e
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x6a32
-        SETP_LT_F_NP     P1, R0, R3, R6   # 0x6a36
-        MOVI48           R8, 1065353216   # 0x6a3a
-        SETP_EQ_F_NPI    P2, R0, R6, 0   # 0x6a40
-        PAND             P0, 2, 0   # 0x6a44
-        POR              P0, 1, 0   # 0x6a46
-        LD_PRED_LOCAL    2, 236   # 0x6a48
-        PAND             P0, 1, 0   # 0x6a4c
-        C_ADD            R1, R8   # 0x6a4e
-        LD_PRED_LOCAL    2, 232   # 0x6a50
-        POR              P0, 1, 0   # 0x6a54
-        ADDI_P           R9, 0, R9, 1   # 0x6a56
-        LD_PRED_LOCAL    1, 232   # 0x6a5a
-        MOV_P            R9, 0, R3, R0, R0   # 0x6a5e
-        MOVI48           R0, 4294967169   # 0x6a62
-        SETP_LT_NP       P0, R0, R0, R11   # 0x6a68
-        MOV_P            R9, 0, R1, R0, R0   # 0x6a6c
-        MOVI             R0, 127   # 0x6a70
-        SETP_LT_NP       P0, R0, R0, R11   # 0x6a74
-        MOVI48           R10, 2147483647   # 0x6a78
-        MOVI48           R0, 2139095040   # 0x6a7e
-        MOV_P            R9, 0, R0, R0, R0   # 0x6a84
-        SETP_EQ_NP       P0, R0, R7, R0   # 0x6a88
-        MOV_P            R9, 0, R3, R0, R0   # 0x6a8c
-        SETP_EQ_NPI      P0, R0, R7, 0   # 0x6a90
-        MOV_P            R9, 0, R0, R0, R0   # 0x6a94
-        SETP_LT_U_NP     P0, R0, R0, R7   # 0x6a98
-        MOVI48           R0, 2147483648   # 0x6a9c
-        AND              R1, R4, R0, R0   # 0x6aa2
-        OR               R4, R9, R1, R0   # 0x6aa6
-        MOV_P            R4, 0, R10, R0, R0   # 0x6aaa
-        C_FMUL           R5, R4   # 0x6aae
-        C_FMUL           R2, R4   # 0x6ab0
-        ST_LOCAL         R2, 24   # 0x6ab2
-        LD_LOCAL         R0, 120   # 0x6ab6
-        FMUL             R1, R0, R2, R0   # 0x6aba
-        ST_LOCAL         R5, 20   # 0x6abe
-        LD_LOCAL         R0, 96   # 0x6ac2
-        FFMA_ACC_F0      R1, R5, R0   # 0x6ac6
-        LD_LOCAL         R0, 16   # 0x6ac8
-        C_FMUL           R4, R0   # 0x6acc
-        LD_LOCAL         R0, 100   # 0x6ace
-        FFMA_ACC_F0      R1, R4, R0   # 0x6ad2
-        LD_LOCAL         R0, 28   # 0x6ad4
-        FNEG_F0          R2, R0, R0, R0   # 0x6ad8
-        LD_PRED_LOCAL    1, 228   # 0x6adc
-        MOV_P            R1, 0, R2, R0, R0   # 0x6ae0
-        LD_LOCAL         R0, 164   # 0x6ae4
-        SHLI             R2, R0, 13   # 0x6ae8
-        C_XOR            R2, R0   # 0x6aec
-        SHRI             R5, R2, 17   # 0x6aee
-        C_XOR            R2, R5   # 0x6af2
-        SHLI             R5, R2, 5   # 0x6af4
-        XOR              R0, R5, R2, R0   # 0x6af8
-        ST_LOCAL         R0, 164   # 0x6afc
-        SHRI             R2, R0, 8   # 0x6b00
-        CVT_F32_U32      R2, R2, R0, R0   # 0x6b04
-        MOVI48           R0, 864026624   # 0x6b08
-        C_FMUL           R2, R0   # 0x6b0e
-        FSUB             R1, R8, R1, R0   # 0x6b10
-        FMUL             R5, R1, R1, R0   # 0x6b14
-        MOVI48           R0, 1064682127   # 0x6b18
-        FMUL             R6, R5, R0, R0   # 0x6b1e
-        C_FMUL           R5, R6   # 0x6b22
-        C_FMUL           R5, R1   # 0x6b24
-        MOVI48           R0, 1025758986   # 0x6b26
-        C_FADD           R5, R0   # 0x6b2c
-        FMUL             R7, R5, R12, R0   # 0x6b2e
-        MOVI48           R0, 1048576000   # 0x6b32
-        C_FADD           R7, R0   # 0x6b38
-        SETP_LT_F_NP     P0, R0, R2, R7   # 0x6b3a
-        BRA_PRED         4, L6dec   # 0x6b3e
-        MOVI48           R0, 953267991   # 0x6b42
-        LD_LOCAL         R1, 48   # 0x6b48
-        LD_LOCAL         R2, 68   # 0x6b4c
-        FFMA_ACC_F0      R1, R2, R0   # 0x6b50
-        ST_LOCAL         R1, 28   # 0x6b52
-        LD_LOCAL         R1, 56   # 0x6b56
-        LD_LOCAL         R2, 64   # 0x6b5a
-        FFMA_ACC_F0      R1, R2, R0   # 0x6b5e
-        ST_LOCAL         R1, 32   # 0x6b60
-        LD_LOCAL         R1, 52   # 0x6b64
-        LD_LOCAL         R2, 76   # 0x6b68
-        FFMA_F0          R0, R2, R0, R1   # 0x6b6c
-        ST_LOCAL         R0, 36   # 0x6b70
-        FABS_F0          R1, R7, R0, R0   # 0x6b74
-        MOVI48           R9, 1266679808   # 0x6b78
-        C_FMUL           R1, R9   # 0x6b7e
-        AND              R0, R7, R10, R0   # 0x6b80
-        MOVI48           R2, 8388608   # 0x6b84
-        SETP_LT_U_NP     P0, R0, R0, R2   # 0x6b8a
-        ST_PRED_LOCAL    1, 228   # 0x6b8e
-        MOVI48           R13, 8388608   # 0x6b92
-        SEL              R4, 0, R1, R0, R0   # 0x6b98
-        MOVI48           R1, 8388607   # 0x6b9c
-        C_AND            R1, R4   # 0x6ba2
-        MOVI48           R14, 8388607   # 0x6ba4
-        C_OR             R1, R8   # 0x6baa
-        RCP_F32          R2, R1, R0, R0   # 0x6bac
-        FNEG_F0          R3, R1, R0, R0   # 0x6bb0
-        FFMA_F0          R6, R3, R2, R8   # 0x6bb4
-        FFMA_ACC_F0      R2, R2, R6   # 0x6bb8
-        FABS_F0          R6, R5, R0, R0   # 0x6bba
-        C_FMUL           R6, R9   # 0x6bbe
-        MOVI48           R11, 1065353216   # 0x6bc0
-        FFMA_F0          R8, R3, R2, R11   # 0x6bc6
-        FFMA_F0          R9, R2, R8, R2   # 0x6bca
-        AND              R2, R5, R10, R0   # 0x6bce
-        SETP_LT_U_NP     P1, R0, R2, R13   # 0x6bd2
-        SEL              R8, 1, R6, R2, R0   # 0x6bd6
-        AND              R6, R8, R14, R0   # 0x6bda
-        C_OR             R6, R11   # 0x6bde
-        FMUL             R10, R6, R9, R0   # 0x6be0
-        FFMA_F0          R11, R3, R10, R6   # 0x6be4
-        FFMA_F0          R9, R11, R9, R10   # 0x6be8
-        ADDI             R10, R9, -1   # 0x6bec
-        FSUB             R11, R9, R10, R0   # 0x6bf0
-        C_FMUL           R11, R12   # 0x6bf4
-        MOVI48           R14, 1056964608   # 0x6bf6
-        FFMA_F0          R12, R3, R9, R6   # 0x6bfc
-        FFMA_F0          R1, R1, R11, R12   # 0x6c00
-        ANDI             R11, R9, 1   # 0x6c04
-        SETP_NE_NPI      P2, R0, R11, 0   # 0x6c08
-        SEL              R11, 2, R10, R9, R0   # 0x6c0c
-        SETP_EQ_F_NPI    P0, R0, R1, 0   # 0x6c10
-        SEL              R11, 0, R11, R9, R0   # 0x6c14
-        SETP_LT_F_NPI    P0, R0, R1, 0   # 0x6c18
-        MOV_P            R11, 0, R10, R0, R0   # 0x6c1c
-        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x6c20
-        SEL              R1, 0, R11, R9, R0   # 0x6c24
-        ADDI             R10, R9, 1   # 0x6c28
-        FSUB             R9, R10, R9, R0   # 0x6c2c
-        C_FMUL           R9, R14   # 0x6c30
-        SEL              R11, 2, R10, R1, R0   # 0x6c32
-        FFMA_F0          R9, R3, R9, R12   # 0x6c36
-        SETP_EQ_F_NPI    P0, R0, R9, 0   # 0x6c3a
-        SEL              R11, 0, R11, R1, R0   # 0x6c3e
-        MOVI             R13, 0   # 0x6c42
-        SETP_LT_F_NP     P0, R0, R13, R9   # 0x6c46
-        MOV_P            R11, 0, R10, R0, R0   # 0x6c4a
-        SETP_LT_F_NP     P0, R0, R13, R12   # 0x6c4e
-        MOV_P            R1, 0, R11, R0, R0   # 0x6c52
-        SHRI             R4, R4, 23   # 0x6c56
-        MOVI             R10, 24   # 0x6c5a
-        LD_PRED_LOCAL    1, 228   # 0x6c5e
-        SEL              R9, 0, R10, R13, R0   # 0x6c62
-        SUB              R4, R9, R4, R0   # 0x6c66
-        SHRI             R8, R8, 23   # 0x6c6a
-        SEL              R9, 1, R10, R13, R0   # 0x6c6e
-        C_SUB            R8, R9   # 0x6c72
-        C_ADD            R4, R8   # 0x6c74
-        SHRI             R8, R1, 23   # 0x6c76
-        C_ADD            R4, R8   # 0x6c7a
-        MOVI             R11, 1   # 0x6c7c
-        SUB              R8, R11, R4, R0   # 0x6c80
-        SETP_LT_NP       P0, R0, R10, R8   # 0x6c84
-        ST_PRED_LOCAL    1, 228   # 0x6c88
-        MOV_P            R8, 0, R10, R0, R0   # 0x6c8c
-        FFMA_ACC_F0      R6, R3, R1   # 0x6c90
-        MOVI48           R3, 8388607   # 0x6c92
-        C_AND            R1, R3   # 0x6c98
-        ADDI             R3, R8, -1   # 0x6c9a
-        SHL              R3, R11, R3, R0   # 0x6c9e
-        SHL              R9, R11, R8, R0   # 0x6ca2
-        ADDI             R9, R9, -1   # 0x6ca6
-        MOVI48           R10, 8388608   # 0x6caa
-        C_OR             R10, R1   # 0x6cb0
-        C_AND            R9, R10   # 0x6cb2
-        SETP_LT_U_NP     P0, R0, R3, R9   # 0x6cb4
-        ST_PRED_LOCAL    1, 232   # 0x6cb8
-        MOVI48           R11, 2147483647   # 0x6cbc
-        SETP_EQ_NP       P0, R0, R9, R3   # 0x6cc2
-        ST_PRED_LOCAL    1, 236   # 0x6cc6
-        SHR              R3, R10, R8, R0   # 0x6cca
-        ANDI             R8, R3, 1   # 0x6cce
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x6cd2
-        SETP_LT_F_NP     P1, R0, R13, R6   # 0x6cd6
-        MOVI48           R8, 1065353216   # 0x6cda
-        SETP_EQ_F_NPI    P2, R0, R6, 0   # 0x6ce0
-        PAND             P0, 2, 0   # 0x6ce4
-        POR              P0, 1, 0   # 0x6ce6
-        LD_PRED_LOCAL    2, 232   # 0x6ce8
-        PAND             P0, 1, 0   # 0x6cec
-        ADDI             R4, R4, -127   # 0x6cee
-        SHLI             R6, R4, 23   # 0x6cf2
-        C_OR             R1, R6   # 0x6cf6
-        LD_PRED_LOCAL    2, 228   # 0x6cf8
-        POR              P0, 1, 0   # 0x6cfc
-        C_ADD            R1, R8   # 0x6cfe
-        ADDI_P           R3, 0, R3, 1   # 0x6d00
-        LD_PRED_LOCAL    1, 228   # 0x6d04
-        MOV_P            R3, 0, R13, R0, R0   # 0x6d08
-        MOVI48           R6, 4294967169   # 0x6d0c
-        SETP_LT_NP       P0, R0, R6, R4   # 0x6d12
-        MOV_P            R3, 0, R1, R0, R0   # 0x6d16
-        MOVI             R1, 127   # 0x6d1a
-        SETP_LT_NP       P0, R0, R1, R4   # 0x6d1e
-        MOVI48           R6, 2139095040   # 0x6d22
-        MOV_P            R3, 0, R6, R0, R0   # 0x6d28
-        SETP_EQ_NP       P0, R0, R0, R6   # 0x6d2c
-        MOV_P            R3, 0, R13, R0, R0   # 0x6d30
-        SETP_EQ_NPI      P1, R0, R2, 0   # 0x6d34
-        MOV_P            R3, 1, R13, R0, R0   # 0x6d38
-        XOR              R1, R5, R7, R0   # 0x6d3c
-        MOVI48           R4, 2147483648   # 0x6d40
-        C_AND            R1, R4   # 0x6d46
-        SETP_EQ_NPI      P1, R0, R0, 0   # 0x6d48
-        MOV_P            R3, 1, R6, R0, R0   # 0x6d4c
-        SETP_EQ_NP       P1, R0, R2, R6   # 0x6d50
-        MOV_P            R3, 1, R6, R0, R0   # 0x6d54
-        OR               R5, R3, R1, R0   # 0x6d58
-        SEL              R1, 0, R11, R5, R0   # 0x6d5c
-        MOV_P            R5, 1, R1, R0, R0   # 0x6d60
-        OR               R1, R2, R0, R0   # 0x6d64
-        SETP_LT_U_NP     P0, R0, R6, R2   # 0x6d68
-        SETP_LT_U_NP     P1, R0, R6, R0   # 0x6d6c
-        SETP_EQ_NPI      P2, R0, R1, 0   # 0x6d70
-        MOV_P            R5, 2, R11, R0, R0   # 0x6d74
-        MOV_P            R5, 1, R11, R0, R0   # 0x6d78
-        MOV_P            R5, 0, R11, R0, R0   # 0x6d7c
-        MOVI48           R14, 8388607   # 0x6d80
-        LD_LOCAL         R2, 60   # 0x6d86
-        LD_LOCAL         R6, 80   # 0x6d8a
-        LD_LOCAL         R1, 92   # 0x6d8e
-        BRA              L7060   # 0x6d92
-L6d96:  MOVI48           R0, 953267991   # 0x6d96
-        FFMA_F0          R1, R10, R0, R6   # 0x6d9c
-        ST_LOCAL         R1, 28   # 0x6da0
-        LD_LOCAL         R1, 56   # 0x6da4
-        LD_LOCAL         R2, 64   # 0x6da8
-        FFMA_ACC_F0      R1, R2, R0   # 0x6dac
-        ST_LOCAL         R1, 32   # 0x6dae
-        LD_LOCAL         R1, 52   # 0x6db2
-        FFMA_F0          R0, R9, R0, R1   # 0x6db6
-        ST_LOCAL         R0, 36   # 0x6dba
-        MOVI             R10, 4   # 0x6dbe
-        LD_LOCAL         R3, 124   # 0x6dc2
-        LD_LOCAL         R4, 128   # 0x6dc6
-        LD_LOCAL         R5, 132   # 0x6dca
-        MOVI48           R11, 2147483647   # 0x6dce
-        LD_LOCAL         R2, 60   # 0x6dd4
-        LD_LOCAL         R6, 80   # 0x6dd8
-        LD_LOCAL         R1, 92   # 0x6ddc
-        SETP_LT_F_NPI    P0, R0, R7, 0   # 0x6de0
-        BRA_PRED         4, L70ac   # 0x6de4
-        BRA              L70b0   # 0x6de8
-L6dec:  MOVI48           R0, 3100751639   # 0x6dec
-        LD_LOCAL         R1, 48   # 0x6df2
-        LD_LOCAL         R2, 68   # 0x6df6
-        FFMA_ACC_F0      R1, R2, R0   # 0x6dfa
-        ST_LOCAL         R1, 28   # 0x6dfc
-        LD_LOCAL         R1, 56   # 0x6e00
-        LD_LOCAL         R2, 64   # 0x6e04
-        FFMA_ACC_F0      R1, R2, R0   # 0x6e08
-        ST_LOCAL         R1, 32   # 0x6e0a
-        LD_LOCAL         R1, 52   # 0x6e0e
-        LD_LOCAL         R2, 76   # 0x6e12
-        FFMA_F0          R0, R2, R0, R1   # 0x6e16
-        ST_LOCAL         R0, 36   # 0x6e1a
-        FSUB             R0, R8, R7, R0   # 0x6e1e
-        ST_LOCAL         R0, 16   # 0x6e22
-        FABS_F0          R2, R0, R0, R0   # 0x6e26
-        MOVI48           R12, 1266679808   # 0x6e2a
-        C_FMUL           R2, R12   # 0x6e30
-        AND              R1, R0, R10, R0   # 0x6e32
-        MOVI48           R0, 8388608   # 0x6e36
-        SETP_LT_U_NP     P0, R0, R1, R0   # 0x6e3c
-        ST_PRED_LOCAL    1, 228   # 0x6e40
-        MOVI48           R13, 8388608   # 0x6e44
-        SEL              R8, 0, R2, R1, R0   # 0x6e4a
-        MOVI48           R0, 8388607   # 0x6e4e
-        AND              R2, R8, R0, R0   # 0x6e54
-        MOVI48           R3, 8388607   # 0x6e58
-        MOVI48           R0, 2147483647   # 0x6e5e
-        MOVI48           R6, 1065353216   # 0x6e64
-        OR               R11, R2, R6, R0   # 0x6e6a
-        RCP_F32          R2, R11, R0, R0   # 0x6e6e
-        FNEG_F0          R7, R11, R0, R0   # 0x6e72
-        FFMA_F0          R9, R7, R2, R6   # 0x6e76
-        FFMA_ACC_F0      R2, R2, R9   # 0x6e7a
-        FSUB             R5, R6, R5, R0   # 0x6e7c
-        FABS_F0          R9, R5, R0, R0   # 0x6e80
-        C_FMUL           R9, R12   # 0x6e84
-        FFMA_F0          R10, R7, R2, R6   # 0x6e86
-        FFMA_F0          R12, R2, R10, R2   # 0x6e8a
-        AND              R2, R5, R0, R0   # 0x6e8e
-        SETP_LT_U_NP     P1, R0, R2, R13   # 0x6e92
-        SEL              R10, 1, R9, R2, R0   # 0x6e96
-        AND              R9, R10, R3, R0   # 0x6e9a
-        MOVI48           R0, 1065353216   # 0x6e9e
-        C_OR             R9, R0   # 0x6ea4
-        FMUL             R13, R9, R12, R0   # 0x6ea6
-        MOVI48           R0, 1056964608   # 0x6eaa
-        FFMA_F0          R14, R7, R13, R9   # 0x6eb0
-        FFMA_F0          R12, R14, R12, R13   # 0x6eb4
-        ADDI             R13, R12, -1   # 0x6eb8
-        FSUB             R14, R12, R13, R0   # 0x6ebc
-        C_FMUL           R14, R0   # 0x6ec0
-        MOVI48           R3, 1056964608   # 0x6ec2
-        FFMA_F0          R0, R7, R12, R9   # 0x6ec8
-        FFMA_F0          R11, R11, R14, R0   # 0x6ecc
-        ANDI             R14, R12, 1   # 0x6ed0
-        SETP_NE_NPI      P2, R0, R14, 0   # 0x6ed4
-        SEL              R14, 2, R13, R12, R0   # 0x6ed8
-        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x6edc
-        SEL              R6, 0, R14, R12, R0   # 0x6ee0
-        SETP_LT_F_NPI    P0, R0, R11, 0   # 0x6ee4
-        MOV_P            R6, 0, R13, R0, R0   # 0x6ee8
-        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x6eec
-        SEL              R6, 0, R6, R12, R0   # 0x6ef0
-        ADDI             R11, R12, 1   # 0x6ef4
-        FSUB             R12, R11, R12, R0   # 0x6ef8
-        C_FMUL           R12, R3   # 0x6efc
-        SEL              R13, 2, R11, R6, R0   # 0x6efe
-        FFMA_F0          R12, R7, R12, R0   # 0x6f02
-        SETP_EQ_F_NPI    P0, R0, R12, 0   # 0x6f06
-        SEL              R13, 0, R13, R6, R0   # 0x6f0a
-        MOVI             R14, 0   # 0x6f0e
-        SETP_LT_F_NP     P0, R0, R14, R12   # 0x6f12
-        MOV_P            R13, 0, R11, R0, R0   # 0x6f16
-        SETP_LT_F_NP     P0, R0, R14, R0   # 0x6f1a
-        MOV_P            R6, 0, R13, R0, R0   # 0x6f1e
-        SHRI             R0, R8, 23   # 0x6f22
-        MOVI             R11, 24   # 0x6f26
-        LD_PRED_LOCAL    1, 228   # 0x6f2a
-        SEL              R8, 0, R11, R14, R0   # 0x6f2e
-        SUB              R0, R8, R0, R0   # 0x6f32
-        SHRI             R8, R10, 23   # 0x6f36
-        SEL              R10, 1, R11, R14, R0   # 0x6f3a
-        C_SUB            R8, R10   # 0x6f3e
-        C_ADD            R0, R8   # 0x6f40
-        SHRI             R8, R6, 23   # 0x6f42
-        C_ADD            R0, R8   # 0x6f46
-        MOVI             R12, 1   # 0x6f48
-        SUB              R8, R12, R0, R0   # 0x6f4c
-        SETP_LT_NP       P0, R0, R11, R8   # 0x6f50
-        ST_PRED_LOCAL    1, 228   # 0x6f54
-        MOV_P            R8, 0, R11, R0, R0   # 0x6f58
-        FFMA_ACC_F0      R9, R7, R6   # 0x6f5c
-        MOVI48           R3, 8388607   # 0x6f5e
-        C_AND            R6, R3   # 0x6f64
-        ADDI             R7, R8, -1   # 0x6f66
-        SHL              R7, R12, R7, R0   # 0x6f6a
-        SHL              R10, R12, R8, R0   # 0x6f6e
-        ADDI             R10, R10, -1   # 0x6f72
-        MOVI48           R3, 8388608   # 0x6f76
-        OR               R11, R6, R3, R0   # 0x6f7c
-        C_AND            R10, R11   # 0x6f80
-        SETP_LT_U_NP     P0, R0, R7, R10   # 0x6f82
-        ST_PRED_LOCAL    1, 232   # 0x6f86
-        SETP_EQ_NP       P0, R0, R10, R7   # 0x6f8a
-        ST_PRED_LOCAL    1, 236   # 0x6f8e
-        SHR              R7, R11, R8, R0   # 0x6f92
-        MOVI48           R11, 2147483647   # 0x6f96
-        ANDI             R8, R7, 1   # 0x6f9c
-        SETP_NE_NPI      P0, R0, R8, 0   # 0x6fa0
-        SETP_LT_F_NP     P1, R0, R14, R9   # 0x6fa4
-        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x6fa8
-        PAND             P0, 2, 0   # 0x6fac
-        POR              P0, 1, 0   # 0x6fae
-        LD_PRED_LOCAL    2, 232   # 0x6fb0
-        PAND             P0, 1, 0   # 0x6fb4
-        ADDI             R0, R0, -127   # 0x6fb6
-        SHLI             R8, R0, 23   # 0x6fba
-        C_OR             R6, R8   # 0x6fbe
-        LD_PRED_LOCAL    2, 228   # 0x6fc0
-        POR              P0, 1, 0   # 0x6fc4
-        MOVI48           R8, 1065353216   # 0x6fc6
-        C_ADD            R6, R8   # 0x6fcc
-        ADDI_P           R7, 0, R7, 1   # 0x6fce
-        LD_PRED_LOCAL    1, 228   # 0x6fd2
-        MOV_P            R7, 0, R14, R0, R0   # 0x6fd6
-        MOVI48           R3, 4294967169   # 0x6fda
-        SETP_LT_NP       P0, R0, R3, R0   # 0x6fe0
-        MOV_P            R7, 0, R6, R0, R0   # 0x6fe4
-        MOVI             R3, 127   # 0x6fe8
-        SETP_LT_NP       P0, R0, R3, R0   # 0x6fec
-        MOVI48           R3, 2139095040   # 0x6ff0
-        MOV_P            R7, 0, R3, R0, R0   # 0x6ff6
-        SETP_EQ_NP       P0, R0, R1, R3   # 0x6ffa
-        MOV_P            R7, 0, R14, R0, R0   # 0x6ffe
-        SETP_EQ_NPI      P1, R0, R2, 0   # 0x7002
-        MOV_P            R7, 1, R14, R0, R0   # 0x7006
-        LD_LOCAL         R0, 16   # 0x700a
-        C_XOR            R0, R5   # 0x700e
-        MOVI48           R5, 2147483648   # 0x7010
-        C_AND            R0, R5   # 0x7016
-        SETP_EQ_NPI      P1, R0, R1, 0   # 0x7018
-        MOV_P            R7, 1, R3, R0, R0   # 0x701c
-        SETP_EQ_NP       P1, R0, R2, R3   # 0x7020
-        MOV_P            R7, 1, R3, R0, R0   # 0x7024
-        OR               R5, R7, R0, R0   # 0x7028
-        SEL              R0, 0, R11, R5, R0   # 0x702c
-        MOV_P            R5, 1, R0, R0, R0   # 0x7030
-        OR               R0, R2, R1, R0   # 0x7034
-        SETP_LT_U_NP     P0, R0, R3, R2   # 0x7038
-        SETP_LT_U_NP     P1, R0, R3, R1   # 0x703c
-        SETP_EQ_NPI      P2, R0, R0, 0   # 0x7040
-        MOV_P            R5, 2, R11, R0, R0   # 0x7044
-        MOV_P            R5, 1, R11, R0, R0   # 0x7048
-        MOV_P            R5, 0, R11, R0, R0   # 0x704c
-        LD_LOCAL         R1, 24   # 0x7050
-        LD_LOCAL         R6, 20   # 0x7054
-        C_MOV            R2, R4   # 0x7058
-        MOVI48           R14, 8388607   # 0x705a
-L7060:  LD_LOCAL         R0, 160   # 0x7060
-        C_FMUL           R0, R5   # 0x7064
-        ST_LOCAL         R0, 160   # 0x7066
-        LD_LOCAL         R0, 156   # 0x706a
-        C_FMUL           R0, R5   # 0x706e
-        ST_LOCAL         R0, 156   # 0x7070
-        LD_LOCAL         R0, 152   # 0x7074
-        C_FMUL           R0, R5   # 0x7078
-        ST_LOCAL         R0, 152   # 0x707a
-        MOVI             R10, 0   # 0x707e
-        MOVI48           R13, 1266679808   # 0x7082
-        LD_LOCAL         R3, 124   # 0x7088
-        LD_LOCAL         R4, 128   # 0x708c
-        LD_LOCAL         R5, 132   # 0x7090
-        LD_LOCAL         R0, 88   # 0x7094
-        LD_LOCAL         R0, 112   # 0x7098
-        LD_LOCAL         R8, 72   # 0x709c
-        LD_LOCAL         R7, 104   # 0x70a0
-        SETP_LT_F_NPI    P0, R0, R7, 0   # 0x70a4
-        BRA_PRED         0, L70b0   # 0x70a8
-L70ac:  MOVI             R10, 0   # 0x70ac
-L70b0:  ST_LOCAL         R6, 16   # 0x70b0
-        ST_LOCAL         R2, 20   # 0x70b4
-        LD_LOCAL         R0, 40   # 0x70b8
-        LD_LOCAL         R7, 112   # 0x70bc
-L70c0:  LD_LOCAL         R2, 88   # 0x70c0
-L70c4:  ST_LOCAL         R7, 112   # 0x70c4
-        ST_LOCAL         R2, 88   # 0x70c8
-        C_FADD           R5, R8   # 0x70cc
-        C_FADD           R4, R0   # 0x70ce
-        LD_LOCAL         R0, 12   # 0x70d0
-        C_FADD           R3, R0   # 0x70d4
-        ORI              R0, R10, 4   # 0x70d6
-        SETP_EQ_NPI      P0, R0, R0, 4   # 0x70da
-        MOVI48           R8, 1065353216   # 0x70de
-        BRA_PRED         4, L70fa   # 0x70e4
-        LD_LOCAL         R0, 116   # 0x70e8
-        C_ADDI           R0, 1   # 0x70ec
-        ST_LOCAL         R0, 116   # 0x70ee
-        SETP_NE_NPI      P0, R0, R0, 8   # 0x70f2
-        BRA_PRED         0, L41a6   # 0x70f6
-L70fa:  MOVI             R0, 2   # 0x70fa
-        LD_GLOBAL        R0, R0, 36   # 0x70fe
-        MOVI             R1, 12   # 0x7102
-        LD_LOCAL         R2, 180   # 0x7106
-        MAD_ACC          R0, R2, R1   # 0x710a
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x710c
-        C_FADD           R5, R1   # 0x7110
-        ST_GLOBAL_SLOT   R5, 0, R0, 0, 0   # 0x7112
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 4   # 0x7116
-        C_FADD           R4, R1   # 0x711a
-        ST_GLOBAL_SLOT   R4, 0, R0, 0, 4   # 0x711c
-        LD_GLOBAL_SLOT   R1, 0, R0, 0, 8   # 0x7120
-        C_FADD           R3, R1   # 0x7124
-        ST_GLOBAL_SLOT   R3, 0, R0, 0, 8   # 0x7126
-        LD_LOCAL         R0, 196   # 0x712a
-        LD_LOCAL         R7, 176   # 0x712e
-        C_ADD            R7, R0   # 0x7132
-        LD_LOCAL         R0, 184   # 0x7134
-        SETP_LT_NP       P0, R0, R7, R0   # 0x7138
-        LD_LOCAL         R4, 188   # 0x713c
-        MOVI48           R10, 864026624   # 0x7140
-        BRA_PRED         0, L39a0   # 0x7146
-L714a:  LD_LOCAL         R2, 84   # 0x714a
-        LD_LOCAL         R0, 44   # 0x714e
-        C_ADD            R2, R0   # 0x7152
-        LD_LOCAL         R1, 212   # 0x7154
-        C_ADDI           R1, 1   # 0x7158
-        LD_LOCAL         R0, 220   # 0x715a
-        ST_LOCAL         R1, 212   # 0x715e
-        SETP_NE_NP       P0, R0, R1, R0   # 0x7162
-        BRA_PRED         4, L7172   # 0x7166
-        BRA              L3968   # 0x716a
-L716e:  LD_LOCAL         R2, 84   # 0x716e
-L7172:  LD_LOCAL         R1, 224   # 0x7172
-        C_SHLI           R1, 2   # 0x7176
-        MOVI             R0, 2   # 0x7178
-        LD_GLOBAL        R0, R0, 44   # 0x717c
-        C_ADD            R0, R1   # 0x7180
-        ST_GLOBAL_SLOT   R2, 1, R0, 0, 0   # 0x7182
-        C_EXIT           0   # 0x7186
+        MOVI             R8, 1   # 0x56b0
+        SUB              R5, R8, R3, R0   # 0x56b4
+        SETP_LT_NP       P0, R0, R0, R5   # 0x56b8
+        ST_PRED_LOCAL    1, 228   # 0x56bc
+        MOV_P            R5, 0, R0, R0, R0   # 0x56c0
+        FFMA_ACC_F0      R4, R2, R6   # 0x56c4
+        C_AND            R6, R11   # 0x56c6
+        ADDI             R2, R5, -1   # 0x56c8
+        SHL              R2, R8, R2, R0   # 0x56cc
+        SHL              R7, R8, R5, R0   # 0x56d0
+        ADDI             R7, R7, -1   # 0x56d4
+        MOVI48           R0, 8388608   # 0x56d8
+        OR               R8, R6, R0, R0   # 0x56de
+        C_AND            R7, R8   # 0x56e2
+        SETP_LT_U_NP     P0, R0, R2, R7   # 0x56e4
+        ST_PRED_LOCAL    1, 232   # 0x56e8
+        SETP_EQ_NP       P0, R0, R7, R2   # 0x56ec
+        ST_PRED_LOCAL    1, 236   # 0x56f0
+        SHR              R2, R8, R5, R0   # 0x56f4
+        MOVI             R7, 0   # 0x56f8
+        ANDI             R5, R2, 1   # 0x56fc
+        SETP_NE_NPI      P0, R0, R5, 0   # 0x5700
+        SETP_LT_F_NP     P1, R0, R7, R4   # 0x5704
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x5708
+        PAND             P0, 2, 0   # 0x570c
+        POR              P0, 1, 0   # 0x570e
+        LD_PRED_LOCAL    2, 232   # 0x5710
+        PAND             P0, 1, 0   # 0x5714
+        ADDI             R3, R3, -127   # 0x5716
+        SHLI             R4, R3, 23   # 0x571a
+        C_OR             R4, R6   # 0x571e
+        LD_PRED_LOCAL    2, 228   # 0x5720
+        POR              P0, 1, 0   # 0x5724
+        C_ADD            R4, R10   # 0x5726
+        ADDI_P           R2, 0, R2, 1   # 0x5728
+        LD_PRED_LOCAL    1, 228   # 0x572c
+        MOV_P            R2, 0, R7, R0, R0   # 0x5730
+        MOVI48           R0, 4294967169   # 0x5734
+        SETP_LT_NP       P0, R0, R0, R3   # 0x573a
+        MOV_P            R2, 0, R4, R0, R0   # 0x573e
+        MOVI             R0, 127   # 0x5742
+        SETP_LT_NP       P0, R0, R0, R3   # 0x5746
+        MOVI48           R11, 2139095040   # 0x574a
+        MOV_P            R2, 0, R11, R0, R0   # 0x5750
+        SETP_EQ_NP       P0, R0, R12, R11   # 0x5754
+        MOV_P            R2, 0, R7, R0, R0   # 0x5758
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x575c
+        MOV_P            R2, 1, R7, R0, R0   # 0x5760
+        LD_LOCAL         R0, 20   # 0x5764
+        C_XOR            R0, R14   # 0x5768
+        MOVI48           R3, 2147483648   # 0x576a
+        C_AND            R0, R3   # 0x5770
+        SETP_EQ_NPI      P1, R0, R12, 0   # 0x5772
+        MOV_P            R2, 1, R11, R0, R0   # 0x5776
+        SETP_EQ_NP       P1, R0, R1, R11   # 0x577a
+        MOV_P            R2, 1, R11, R0, R0   # 0x577e
+        C_OR             R0, R2   # 0x5782
+        MOVI48           R2, 2147483647   # 0x5784
+        SEL              R2, 0, R2, R0, R0   # 0x578a
+        MOV_P            R0, 1, R2, R0, R0   # 0x578e
+        OR               R2, R1, R12, R0   # 0x5792
+        SETP_LT_U_NP     P0, R0, R11, R1   # 0x5796
+        SETP_LT_U_NP     P1, R0, R11, R12   # 0x579a
+        SETP_EQ_NPI      P2, R0, R2, 0   # 0x579e
+        MOVI48           R1, 2147483647   # 0x57a2
+        MOV_P            R0, 2, R1, R0, R0   # 0x57a8
+        MOV_P            R0, 1, R1, R0, R0   # 0x57ac
+        MOV_P            R0, 0, R1, R0, R0   # 0x57b0
+        MOVI             R1, 5   # 0x57b4
+L57b8:  LD_LOCAL         R2, 12   # 0x57b8
+        SETP_LT_F_NP     P0, R0, R0, R2   # 0x57bc
+        LD_LOCAL         R13, 48   # 0x57c0
+        BRA_PRED         4, L57ce   # 0x57c4
+        ST_LOCAL         R0, 12   # 0x57c8
+        C_MOV            R13, R1   # 0x57cc
+L57ce:  MOVI             R0, 2   # 0x57ce
+        SETP_LT_NP       P0, R0, R0, R13   # 0x57d2
+        LD_LOCAL         R4, 88   # 0x57d6
+        LD_LOCAL         R5, 92   # 0x57da
+        LD_LOCAL         R12, 120   # 0x57de
+        LD_LOCAL         R7, 108   # 0x57e2
+        LD_LOCAL         R9, 112   # 0x57e6
+        LD_LOCAL         R14, 16   # 0x57ea
+        BRA_PRED         0, L5816   # 0x57ee
+        SETP_EQ_NPI      P0, R0, R13, 0   # 0x57f2
+        LD_LOCAL         R3, 20   # 0x57f6
+        BRA_PRED         0, L5852   # 0x57fa
+        SETP_EQ_NPI      P0, R0, R13, 1   # 0x57fe
+        BRA_PRED         0, L5888   # 0x5802
+        SETP_EQ_NPI      P0, R0, R13, 2   # 0x5806
+        BRA_PRED         4, L58d2   # 0x580a
+        MOVI48           R4, 1065353216   # 0x580e
+        C_BRA            L5870   # 0x5814
+L5816:  SETP_EQ_NPI      P0, R0, R13, 3   # 0x5816
+        LD_LOCAL         R3, 20   # 0x581a
+        BRA_PRED         0, L586a   # 0x581e
+        SETP_EQ_NPI      P0, R0, R13, 4   # 0x5822
+        BRA_PRED         0, L58ae   # 0x5826
+        SETP_EQ_NPI      P0, R0, R13, 5   # 0x582a
+        BRA_PRED         4, L58d2   # 0x582e
+        MOVI48           R5, 3212836864   # 0x5832
+        MOVI             R7, 0   # 0x5838
+        MOVI             R9, 0   # 0x583c
+        MOVI             R0, 0   # 0x5840
+        ST_LOCAL         R0, 148   # 0x5844
+        MOVI             R12, 0   # 0x5848
+        MOVI             R4, 0   # 0x584c
+        C_BRA            L58d2   # 0x5850
+L5852:  MOVI             R4, 0   # 0x5852
+        MOVI48           R12, 1065353216   # 0x5856
+        MOVI48           R9, 1048576000   # 0x585c
+        MOVI48           R7, 1061158912   # 0x5862
+        C_BRA            L589e   # 0x5868
+L586a:  MOVI48           R4, 3212836864   # 0x586a
+L5870:  MOVI             R12, 0   # 0x5870
+        MOVI48           R7, 1061158912   # 0x5874
+        MOVI48           R9, 1061158912   # 0x587a
+        MOVI48           R0, 1061158912   # 0x5880
+        C_BRA            L58a4   # 0x5886
+L5888:  MOVI             R4, 0   # 0x5888
+        MOVI48           R12, 3212836864   # 0x588c
+        MOVI48           R9, 1061158912   # 0x5892
+        MOVI48           R7, 1048576000   # 0x5898
+L589e:  MOVI48           R0, 1048576000   # 0x589e
+L58a4:  ST_LOCAL         R0, 148   # 0x58a4
+        MOVI             R5, 0   # 0x58a8
+        C_BRA            L58d2   # 0x58ac
+L58ae:  MOVI48           R5, 1065353216   # 0x58ae
+        MOVI             R12, 0   # 0x58b4
+        MOVI48           R7, 1061158912   # 0x58b8
+        MOVI48           R9, 1061158912   # 0x58be
+        MOVI48           R0, 1061158912   # 0x58c4
+        ST_LOCAL         R0, 148   # 0x58ca
+        MOVI             R4, 0   # 0x58ce
+L58d2:  LD_LOCAL         R0, 28   # 0x58d2
+        LD_LOCAL         R2, 12   # 0x58d6
+        FFMA_F0          R8, R3, R2, R0   # 0x58da
+        LD_LOCAL         R0, 32   # 0x58de
+        FFMA_F0          R6, R14, R2, R0   # 0x58e2
+        LD_LOCAL         R0, 36   # 0x58e6
+        LD_LOCAL         R1, 24   # 0x58ea
+        FFMA_F0          R1, R1, R2, R0   # 0x58ee
+        MOVI48           R0, 4294967295   # 0x58f2
+        SETP_LT_NP       P0, R0, R0, R13   # 0x58f8
+        ST_LOCAL         R1, 48   # 0x58fc
+        ST_LOCAL         R6, 52   # 0x5900
+        ST_LOCAL         R8, 56   # 0x5904
+        BRA_PRED         4, L5928   # 0x5908
+        MOVI             R0, 0   # 0x590c
+        ST_LOCAL         R0, 40   # 0x5910
+        MOVI             R2, 0   # 0x5914
+        MOVI             R14, 0   # 0x5918
+        MOVI             R1, 0   # 0x591c
+        MOVI             R8, 0   # 0x5920
+        BRA              L5bf6   # 0x5924
+L5928:  MOVI             R0, 2   # 0x5928
+        LD_GLOBAL        R0, R0, 28   # 0x592c
+        LD_LOCAL         R14, 40   # 0x5930
+        MULI             R13, R14, 40   # 0x5934
+        LD_GLOBAL_IDX    R2, R0, R13, 0, 8   # 0x5938
+        FSUB             R3, R8, R2, R0   # 0x593c
+        ST_LOCAL         R3, 92   # 0x5940
+        LD_GLOBAL_IDX    R2, R0, R13, 0, 4   # 0x5944
+        FSUB             R4, R6, R2, R0   # 0x5948
+        ST_LOCAL         R4, 88   # 0x594c
+        LD_GLOBAL_IDX    R2, R0, R13, 0, 0   # 0x5950
+        FSUB             R1, R1, R2, R0   # 0x5954
+        ST_LOCAL         R1, 12   # 0x5958
+        FMUL             R2, R1, R1, R0   # 0x595c
+        FFMA_ACC_F0      R2, R4, R4   # 0x5960
+        FFMA_ACC_F0      R2, R3, R3   # 0x5962
+        MOVI48           R11, 1266679808   # 0x5964
+        FMUL             R3, R2, R11, R0   # 0x596a
+        MOVI48           R4, 8388608   # 0x596e
+        SETP_LT_U_NP     P0, R0, R2, R4   # 0x5974
+        SEL              R3, 0, R3, R2, R0   # 0x5978
+        MOVI48           R12, 2139095040   # 0x597c
+        MOVI             R4, 24   # 0x5982
+        MOVI             R1, 0   # 0x5986
+        SEL              R5, 0, R4, R1, R0   # 0x598a
+        SHRI             R6, R3, 23   # 0x598e
+        SUB              R5, R6, R5, R0   # 0x5992
+        MOVI48           R1, 8388607   # 0x5996
+        C_AND            R3, R1   # 0x599c
+        ADDI             R5, R5, -127   # 0x599e
+        ANDI             R6, R5, 1   # 0x59a2
+        SHLI             R6, R6, 23   # 0x59a6
+        C_OR             R3, R6   # 0x59aa
+        C_ADD            R3, R10   # 0x59ac
+        RSQRT_F32        R6, R3, R0, R0   # 0x59ae
+        FMUL             R7, R3, R6, R0   # 0x59b2
+        MOVI48           R4, 1056964608   # 0x59b6
+        C_FMUL           R6, R4   # 0x59bc
+        FNEG_F0          R8, R7, R0, R0   # 0x59be
+        FFMA_F0          R8, R8, R6, R4   # 0x59c2
+        FFMA_ACC_F0      R7, R7, R8   # 0x59c6
+        FNEG_F0          R9, R7, R0, R0   # 0x59c8
+        FFMA_ACC_F0      R3, R9, R7   # 0x59cc
+        FFMA_ACC_F0      R6, R6, R8   # 0x59ce
+        FFMA_F0          R3, R3, R6, R7   # 0x59d0
+        ANDI             R5, R5, 1022   # 0x59d4
+        SHLI             R5, R5, 22   # 0x59d8
+        C_ADD            R5, R3   # 0x59dc
+        SETP_EQ_NP       P0, R0, R2, R12   # 0x59de
+        MOV_P            R5, 0, R2, R0, R0   # 0x59e2
+        MOVI48           R7, 2147483647   # 0x59e6
+        AND              R3, R2, R7, R0   # 0x59ec
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x59f0
+        MOV_P            R5, 0, R2, R0, R0   # 0x59f4
+        SETP_LT_NPI      P0, R0, R2, 0   # 0x59f8
+        SEL              R2, 0, R7, R5, R0   # 0x59fc
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x5a00
+        MOV_P            R5, 0, R2, R0, R0   # 0x5a04
+        SETP_LT_U_NP     P0, R0, R12, R3   # 0x5a08
+        MOV_P            R5, 0, R7, R0, R0   # 0x5a0c
+        AND              R2, R5, R7, R0   # 0x5a10
+        FMUL             R3, R2, R11, R0   # 0x5a14
+        MOVI48           R6, 8388608   # 0x5a18
+        SETP_LT_U_NP     P0, R0, R2, R6   # 0x5a1e
+        SEL              R6, 0, R3, R2, R0   # 0x5a22
+        AND              R3, R6, R1, R0   # 0x5a26
+        OR               R7, R3, R10, R0   # 0x5a2a
+        RCP_F32          R8, R7, R0, R0   # 0x5a2e
+        FNEG_F0          R3, R7, R0, R0   # 0x5a32
+        FFMA_F0          R9, R3, R8, R10   # 0x5a36
+        FFMA_ACC_F0      R8, R8, R9   # 0x5a3a
+        FFMA_F0          R9, R3, R8, R10   # 0x5a3c
+        FFMA_ACC_F0      R8, R8, R9   # 0x5a40
+        FFMA_F0          R9, R3, R8, R10   # 0x5a42
+        FFMA_ACC_F0      R8, R9, R8   # 0x5a46
+        ADDI             R9, R8, -1   # 0x5a48
+        MOVI48           R1, 1065353216   # 0x5a4c
+        FSUB             R10, R8, R9, R0   # 0x5a52
+        C_FMUL           R10, R4   # 0x5a56
+        FFMA_F0          R11, R3, R8, R1   # 0x5a58
+        FFMA_F0          R7, R7, R10, R11   # 0x5a5c
+        ANDI             R10, R8, 1   # 0x5a60
+        SETP_NE_NPI      P1, R0, R10, 0   # 0x5a64
+        SEL              R10, 1, R9, R8, R0   # 0x5a68
+        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x5a6c
+        SEL              R10, 2, R10, R8, R0   # 0x5a70
+        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x5a74
+        MOV_P            R10, 2, R9, R0, R0   # 0x5a78
+        SETP_LT_F_NPI    P2, R0, R11, 0   # 0x5a7c
+        SEL              R7, 2, R10, R8, R0   # 0x5a80
+        ADDI             R9, R8, 1   # 0x5a84
+        FSUB             R8, R9, R8, R0   # 0x5a88
+        C_FMUL           R8, R4   # 0x5a8c
+        SEL              R10, 1, R9, R7, R0   # 0x5a8e
+        FFMA_F0          R8, R3, R8, R11   # 0x5a92
+        SETP_EQ_F_NPI    P1, R0, R8, 0   # 0x5a96
+        SEL              R10, 1, R10, R7, R0   # 0x5a9a
+        MOVI             R4, 0   # 0x5a9e
+        SETP_LT_F_NP     P1, R0, R4, R8   # 0x5aa2
+        MOV_P            R10, 1, R9, R0, R0   # 0x5aa6
+        SETP_LT_F_NP     P1, R0, R4, R11   # 0x5aaa
+        MOV_P            R7, 1, R10, R0, R0   # 0x5aae
+        SHRI             R6, R6, 23   # 0x5ab2
+        MOVI             R9, 24   # 0x5ab6
+        SEL              R8, 0, R9, R4, R0   # 0x5aba
+        SUB              R6, R8, R6, R0   # 0x5abe
+        SHRI             R8, R7, 23   # 0x5ac2
+        C_ADD            R6, R8   # 0x5ac6
+        MOVI48           R4, 4294967170   # 0x5ac8
+        SUB              R8, R4, R6, R0   # 0x5ace
+        SETP_LT_NP       P0, R0, R9, R8   # 0x5ad2
+        ST_PRED_LOCAL    1, 228   # 0x5ad6
+        MOVI             R4, 24   # 0x5ada
+        MOV_P            R8, 0, R4, R0, R0   # 0x5ade
+        MOVI48           R4, 4294967169   # 0x5ae2
+        FFMA_F0          R9, R3, R7, R1   # 0x5ae8
+        MOVI48           R3, 8388607   # 0x5aec
+        C_AND            R7, R3   # 0x5af2
+        ADDI             R3, R8, -1   # 0x5af4
+        MOVI             R11, 1   # 0x5af8
+        SHL              R10, R11, R3, R0   # 0x5afc
+        C_SHL            R11, R8   # 0x5b00
+        MOVI48           R3, 8388608   # 0x5b02
+        OR               R12, R7, R3, R0   # 0x5b08
+        SHR              R3, R12, R8, R0   # 0x5b0c
+        ADDI             R8, R11, -1   # 0x5b10
+        C_AND            R8, R12   # 0x5b14
+        MOVI48           R12, 2147483648   # 0x5b16
+        SETP_LT_U_NP     P0, R0, R10, R8   # 0x5b1c
+        ST_PRED_LOCAL    1, 232   # 0x5b20
+        LD_LOCAL         R1, 16   # 0x5b24
+        SETP_EQ_NP       P0, R0, R8, R10   # 0x5b28
+        ST_PRED_LOCAL    1, 236   # 0x5b2c
+        MOVI48           R10, 1065353216   # 0x5b30
+        SHLI             R8, R6, 23   # 0x5b36
+        C_OR             R7, R8   # 0x5b3a
+        ANDI             R8, R3, 1   # 0x5b3c
+        SETP_NE_NPI      P0, R0, R8, 0   # 0x5b40
+        MOVI             R8, 0   # 0x5b44
+        SETP_LT_F_NP     P1, R0, R8, R9   # 0x5b48
+        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x5b4c
+        PAND             P0, 2, 0   # 0x5b50
+        POR              P0, 1, 0   # 0x5b52
+        LD_PRED_LOCAL    2, 232   # 0x5b54
+        PAND             P0, 1, 0   # 0x5b58
+        C_ADD            R7, R10   # 0x5b5a
+        LD_PRED_LOCAL    2, 228   # 0x5b5c
+        POR              P0, 1, 0   # 0x5b60
+        ADDI_P           R3, 0, R3, 1   # 0x5b62
+        MOVI             R8, 0   # 0x5b66
+        LD_PRED_LOCAL    1, 228   # 0x5b6a
+        MOV_P            R3, 0, R8, R0, R0   # 0x5b6e
+        SETP_LT_NP       P0, R0, R4, R6   # 0x5b72
+        MOVI             R8, 0   # 0x5b76
+        MOV_P            R3, 0, R7, R0, R0   # 0x5b7a
+        MOVI             R1, 127   # 0x5b7e
+        SETP_LT_NP       P0, R0, R1, R6   # 0x5b82
+        MOVI48           R11, 2139095040   # 0x5b86
+        MOV_P            R3, 0, R11, R0, R0   # 0x5b8c
+        SETP_EQ_NP       P0, R0, R2, R11   # 0x5b90
+        MOV_P            R3, 0, R8, R0, R0   # 0x5b94
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x5b98
+        MOV_P            R3, 0, R11, R0, R0   # 0x5b9c
+        SETP_LT_U_NP     P0, R0, R11, R2   # 0x5ba0
+        AND              R2, R5, R12, R0   # 0x5ba4
+        LD_LOCAL         R5, 92   # 0x5ba8
+        LD_LOCAL         R4, 88   # 0x5bac
+        OR               R12, R3, R2, R0   # 0x5bb0
+        MOVI48           R1, 2147483647   # 0x5bb4
+        MOV_P            R12, 0, R1, R0, R0   # 0x5bba
+        C_SHLI           R14, 2   # 0x5bbe
+        ADDI             R3, R14, 2560   # 0x5bc0
+        LD_GLOBAL_IDX    R1, R0, R13, 0, 36   # 0x5bc4
+        LD_GLOBAL_IDX    R14, R0, R13, 0, 32   # 0x5bc8
+        LD_GLOBAL_IDX    R2, R0, R13, 0, 28   # 0x5bcc
+        LD_GLOBAL_IDX    R6, R0, R13, 0, 24   # 0x5bd0
+        ST_LOCAL         R6, 148   # 0x5bd4
+        LD_GLOBAL_IDX    R9, R0, R13, 0, 20   # 0x5bd8
+        LD_GLOBAL_IDX    R7, R0, R13, 0, 16   # 0x5bdc
+        LD_GLOBAL_IDX    R0, R0, R3, 0, 0   # 0x5be0
+        ST_LOCAL         R0, 40   # 0x5be4
+        LD_LOCAL         R3, 20   # 0x5be8
+        C_FMUL           R5, R12   # 0x5bec
+        C_FMUL           R4, R12   # 0x5bee
+        LD_LOCAL         R0, 12   # 0x5bf0
+        C_FMUL           R12, R0   # 0x5bf4
+L5bf6:  LD_LOCAL         R0, 156   # 0x5bf6
+        C_FMUL           R14, R0   # 0x5bfa
+        LD_LOCAL         R0, 160   # 0x5bfc
+        FMUL             R13, R0, R2, R0   # 0x5c00
+        LD_LOCAL         R0, 152   # 0x5c04
+        C_FMUL           R1, R0   # 0x5c08
+        SETP_LT_F_NP     P0, R0, R8, R2   # 0x5c0a
+        MOVI             R6, 2   # 0x5c0e
+        ST_LOCAL         R12, 120   # 0x5c12
+        ST_LOCAL         R4, 88   # 0x5c16
+        ST_LOCAL         R5, 92   # 0x5c1a
+        ST_LOCAL         R14, 12   # 0x5c1e
+        BRA_PRED         4, L5c42   # 0x5c22
+        MOVI48           R14, 2147483647   # 0x5c26
+        LD_LOCAL         R3, 124   # 0x5c2c
+        LD_LOCAL         R4, 128   # 0x5c30
+        LD_LOCAL         R5, 132   # 0x5c34
+        MOVI48           R11, 8388607   # 0x5c38
+        BRA              L707a   # 0x5c3e
+L5c42:  LD_LOCAL         R0, 24   # 0x5c42
+        FMUL             R0, R0, R12, R0   # 0x5c46
+        LD_LOCAL         R2, 16   # 0x5c4a
+        FFMA_ACC_F0      R0, R4, R2   # 0x5c4e
+        FFMA_ACC_F0      R0, R5, R3   # 0x5c50
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x5c52
+        FNEG_F0          R2, R5, R0, R0   # 0x5c56
+        MOV_P            R2, 0, R5, R0, R0   # 0x5c5a
+        ST_LOCAL         R2, 64   # 0x5c5e
+        FNEG_F0          R2, R4, R0, R0   # 0x5c62
+        MOV_P            R2, 0, R4, R0, R0   # 0x5c66
+        ST_LOCAL         R2, 60   # 0x5c6a
+        FNEG_F0          R4, R12, R0, R0   # 0x5c6e
+        MOV_P            R4, 0, R12, R0, R0   # 0x5c72
+        LD_LOCAL         R2, 116   # 0x5c76
+        SETP_LT_U_NPI    P0, R0, R2, 3   # 0x5c7a
+        ST_LOCAL         R1, 68   # 0x5c7e
+        BRA_PRED         0, L5eb2   # 0x5c82
+        ST_LOCAL         R4, 72   # 0x5c86
+        LD_LOCAL         R1, 148   # 0x5c8a
+        SETP_LT_F_NP     P0, R0, R1, R9   # 0x5c8e
+        SEL              R4, 0, R9, R1, R0   # 0x5c92
+        SETP_LT_F_NP     P0, R0, R1, R7   # 0x5c96
+        SEL              R2, 0, R7, R4, R0   # 0x5c9a
+        SETP_LT_F_NP     P0, R0, R9, R7   # 0x5c9e
+        MOV_P            R4, 0, R2, R0, R0   # 0x5ca2
+        LD_LOCAL         R3, 164   # 0x5ca6
+        SHLI             R2, R3, 13   # 0x5caa
+        C_XOR            R2, R3   # 0x5cae
+        SHRI             R3, R2, 17   # 0x5cb0
+        C_XOR            R2, R3   # 0x5cb4
+        SHLI             R3, R2, 5   # 0x5cb6
+        C_XOR            R2, R3   # 0x5cba
+        ST_LOCAL         R2, 164   # 0x5cbc
+        SHRI             R2, R2, 8   # 0x5cc0
+        CVT_F32_U32      R5, R2, R0, R0   # 0x5cc4
+        MOVI48           R2, 864026624   # 0x5cc8
+        C_FMUL           R5, R2   # 0x5cce
+        SETP_LE_F_NP     P0, R0, R4, R5   # 0x5cd0
+        BRA_PRED         0, L5eba   # 0x5cd4
+        FABS_F0          R3, R4, R0, R0   # 0x5cd8
+        MOVI48           R2, 1266679808   # 0x5cdc
+        C_FMUL           R3, R2   # 0x5ce2
+        MOVI48           R2, 2147483647   # 0x5ce4
+        C_AND            R2, R4   # 0x5cea
+        MOVI48           R6, 8388608   # 0x5cec
+        SETP_LT_U_NP     P0, R0, R2, R6   # 0x5cf2
+        SEL              R6, 0, R3, R2, R0   # 0x5cf6
+        MOVI48           R3, 8388607   # 0x5cfa
+        C_AND            R3, R6   # 0x5d00
+        ST_LOCAL         R7, 108   # 0x5d02
+        OR               R7, R3, R10, R0   # 0x5d06
+        RCP_F32          R8, R7, R0, R0   # 0x5d0a
+        FNEG_F0          R3, R7, R0, R0   # 0x5d0e
+        ST_LOCAL         R9, 112   # 0x5d12
+        FFMA_F0          R9, R3, R8, R10   # 0x5d16
+        FFMA_ACC_F0      R8, R8, R9   # 0x5d1a
+        FFMA_F0          R9, R3, R8, R10   # 0x5d1c
+        FFMA_ACC_F0      R8, R8, R9   # 0x5d20
+        FFMA_F0          R9, R3, R8, R10   # 0x5d22
+        FFMA_ACC_F0      R8, R9, R8   # 0x5d26
+        ADDI             R9, R8, -1   # 0x5d28
+        FSUB             R11, R8, R9, R0   # 0x5d2c
+        MOVI48           R14, 1056964608   # 0x5d30
+        C_FMUL           R11, R14   # 0x5d36
+        FFMA_F0          R12, R3, R8, R10   # 0x5d38
+        FFMA_F0          R7, R7, R11, R12   # 0x5d3c
+        ANDI             R11, R8, 1   # 0x5d40
+        SETP_NE_NPI      P1, R0, R11, 0   # 0x5d44
+        SEL              R11, 1, R9, R8, R0   # 0x5d48
+        ST_LOCAL         R13, 76   # 0x5d4c
+        SETP_EQ_F_NPI    P2, R0, R7, 0   # 0x5d50
+        SEL              R11, 2, R11, R8, R0   # 0x5d54
+        SETP_LT_F_NPI    P2, R0, R7, 0   # 0x5d58
+        MOV_P            R11, 2, R9, R0, R0   # 0x5d5c
+        SETP_LT_F_NPI    P2, R0, R12, 0   # 0x5d60
+        SEL              R9, 2, R11, R8, R0   # 0x5d64
+        ADDI             R7, R8, 1   # 0x5d68
+        FSUB             R8, R7, R8, R0   # 0x5d6c
+        C_FMUL           R8, R14   # 0x5d70
+        SEL              R11, 1, R7, R9, R0   # 0x5d72
+        FFMA_F0          R8, R3, R8, R12   # 0x5d76
+        SETP_EQ_F_NPI    P1, R0, R8, 0   # 0x5d7a
+        SEL              R11, 1, R11, R9, R0   # 0x5d7e
+        MOVI             R13, 0   # 0x5d82
+        SETP_LT_F_NP     P1, R0, R13, R8   # 0x5d86
+        MOV_P            R11, 1, R7, R0, R0   # 0x5d8a
+        MOVI             R7, 0   # 0x5d8e
+        SETP_LT_F_NP     P1, R0, R7, R12   # 0x5d92
+        MOV_P            R9, 1, R11, R0, R0   # 0x5d96
+        SHRI             R7, R6, 23   # 0x5d9a
+        MOVI             R6, 0   # 0x5d9e
+        MOVI             R12, 24   # 0x5da2
+        SEL              R8, 0, R12, R6, R0   # 0x5da6
+        SUB              R7, R8, R7, R0   # 0x5daa
+        SHRI             R8, R9, 23   # 0x5dae
+        C_ADD            R7, R8   # 0x5db2
+        MOVI48           R8, 4294967170   # 0x5db4
+        C_SUB            R8, R7   # 0x5dba
+        SETP_LT_NP       P0, R0, R12, R8   # 0x5dbc
+        ST_PRED_LOCAL    1, 228   # 0x5dc0
+        MOV_P            R8, 0, R12, R0, R0   # 0x5dc4
+        FFMA_F0          R11, R3, R9, R10   # 0x5dc8
+        MOVI48           R3, 8388607   # 0x5dcc
+        C_AND            R9, R3   # 0x5dd2
+        ADDI             R3, R8, -1   # 0x5dd4
+        MOVI             R13, 1   # 0x5dd8
+        SHL              R12, R13, R3, R0   # 0x5ddc
+        C_SHL            R13, R8   # 0x5de0
+        MOVI48           R3, 8388608   # 0x5de2
+        OR               R14, R9, R3, R0   # 0x5de8
+        SHR              R3, R14, R8, R0   # 0x5dec
+        ADDI             R8, R13, -1   # 0x5df0
+        C_AND            R8, R14   # 0x5df4
+        MOVI48           R14, 8388608   # 0x5df6
+        SETP_LT_U_NP     P0, R0, R12, R8   # 0x5dfc
+        ST_PRED_LOCAL    1, 232   # 0x5e00
+        MOVI48           R13, 4294967169   # 0x5e04
+        SETP_EQ_NP       P0, R0, R8, R12   # 0x5e0a
+        ST_PRED_LOCAL    1, 236   # 0x5e0e
+        MOVI48           R12, 2147483648   # 0x5e12
+        SHLI             R8, R7, 23   # 0x5e18
+        C_OR             R8, R9   # 0x5e1c
+        ANDI             R9, R3, 1   # 0x5e1e
+        SETP_NE_NPI      P0, R0, R9, 0   # 0x5e22
+        MOVI             R9, 0   # 0x5e26
+        SETP_LT_F_NP     P1, R0, R9, R11   # 0x5e2a
+        SETP_EQ_F_NPI    P2, R0, R11, 0   # 0x5e2e
+        LD_LOCAL         R9, 16   # 0x5e32
+        PAND             P0, 2, 0   # 0x5e36
+        POR              P0, 1, 0   # 0x5e38
+        LD_PRED_LOCAL    2, 232   # 0x5e3a
+        PAND             P0, 1, 0   # 0x5e3e
+        C_ADD            R8, R10   # 0x5e40
+        LD_PRED_LOCAL    2, 228   # 0x5e42
+        POR              P0, 1, 0   # 0x5e46
+        ADDI_P           R3, 0, R3, 1   # 0x5e48
+        LD_PRED_LOCAL    1, 228   # 0x5e4c
+        MOV_P            R3, 0, R6, R0, R0   # 0x5e50
+        SETP_LT_NP       P0, R0, R13, R7   # 0x5e54
+        LD_LOCAL         R13, 76   # 0x5e58
+        MOVI48           R11, 2139095040   # 0x5e5c
+        MOVI             R9, 127   # 0x5e62
+        MOV_P            R3, 0, R8, R0, R0   # 0x5e66
+        MOVI             R8, 0   # 0x5e6a
+        SETP_LT_NP       P0, R0, R9, R7   # 0x5e6e
+        LD_LOCAL         R9, 112   # 0x5e72
+        MOV_P            R3, 0, R11, R0, R0   # 0x5e76
+        SETP_EQ_NP       P0, R0, R2, R11   # 0x5e7a
+        MOV_P            R3, 0, R6, R0, R0   # 0x5e7e
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x5e82
+        LD_LOCAL         R7, 108   # 0x5e86
+        MOV_P            R3, 0, R11, R0, R0   # 0x5e8a
+        SETP_LT_U_NP     P0, R0, R11, R2   # 0x5e8e
+        AND              R2, R4, R12, R0   # 0x5e92
+        LD_LOCAL         R12, 120   # 0x5e96
+        C_OR             R2, R3   # 0x5e9a
+        MOVI48           R3, 2147483647   # 0x5e9c
+        MOV_P            R2, 0, R3, R0, R0   # 0x5ea2
+        C_FMUL           R7, R2   # 0x5ea6
+        C_FMUL           R9, R2   # 0x5ea8
+        C_FMUL           R1, R2   # 0x5eaa
+        ST_LOCAL         R1, 148   # 0x5eac
+        C_BRA            L5ec0   # 0x5eb0
+L5eb2:  MOVI48           R14, 8388608   # 0x5eb2
+        C_BRA            L5ed0   # 0x5eb8
+L5eba:  MOVI48           R14, 8388608   # 0x5eba
+L5ec0:  SETP_LE_F_NP     P0, R0, R4, R5   # 0x5ec0
+        LD_LOCAL         R3, 20   # 0x5ec4
+        LD_LOCAL         R4, 72   # 0x5ec8
+        BRA_PRED         0, L6652   # 0x5ecc
+L5ed0:  LD_LOCAL         R2, 152   # 0x5ed0
+        LD_LOCAL         R1, 148   # 0x5ed4
+        C_FMUL           R2, R1   # 0x5ed8
+        ST_LOCAL         R2, 152   # 0x5eda
+        LD_LOCAL         R2, 156   # 0x5ede
+        C_FMUL           R2, R9   # 0x5ee2
+        ST_LOCAL         R2, 156   # 0x5ee4
+        LD_LOCAL         R2, 160   # 0x5ee8
+        C_FMUL           R2, R7   # 0x5eec
+        ST_LOCAL         R2, 160   # 0x5eee
+        LD_LOCAL         R1, 40   # 0x5ef2
+        SETP_EQ_NPI      P0, R0, R1, 1   # 0x5ef6
+        MOVI             R5, 24   # 0x5efa
+        BRA_PRED         0, L65f6   # 0x5efe
+        SETP_NE_NPI      P0, R0, R1, 0   # 0x5f02
+        BRA_PRED         0, L6672   # 0x5f06
+        ST_LOCAL         R4, 72   # 0x5f0a
+        ST_LOCAL         R13, 76   # 0x5f0e
+        ST_LOCAL         R9, 112   # 0x5f12
+        ST_LOCAL         R7, 108   # 0x5f16
+        MOVI48           R4, 864026624   # 0x5f1a
+        MOVI48           R6, 3212836864   # 0x5f20
+        LD_LOCAL         R7, 164   # 0x5f26
+L5f2a:  SHLI             R0, R7, 13   # 0x5f2a
+        C_XOR            R0, R7   # 0x5f2e
+        SHRI             R1, R0, 17   # 0x5f30
+        C_XOR            R0, R1   # 0x5f34
+        SHLI             R1, R0, 5   # 0x5f36
+        C_XOR            R1, R0   # 0x5f3a
+        SHLI             R0, R1, 13   # 0x5f3c
+        C_XOR            R0, R1   # 0x5f40
+        SHRI             R2, R0, 17   # 0x5f42
+        C_XOR            R0, R2   # 0x5f46
+        SHLI             R2, R0, 5   # 0x5f48
+        XOR              R7, R2, R0, R0   # 0x5f4c
+        C_SHRI           R1, 8   # 0x5f50
+        SHRI             R0, R7, 8   # 0x5f52
+        CVT_F32_U32      R0, R0, R0, R0   # 0x5f56
+        CVT_F32_U32      R1, R1, R0, R0   # 0x5f5a
+        C_FMUL           R0, R4   # 0x5f5e
+        C_FMUL           R1, R4   # 0x5f60
+        C_FADD           R0, R0   # 0x5f62
+        C_FADD           R1, R1   # 0x5f64
+        C_FADD           R0, R6   # 0x5f66
+        C_FADD           R1, R6   # 0x5f68
+        FMUL             R2, R0, R0, R0   # 0x5f6a
+        FFMA_ACC_F0      R2, R1, R1   # 0x5f6e
+        SETP_LE_F_NP     P0, R0, R10, R2   # 0x5f70
+        BRA_PRED         0, L5f2a   # 0x5f74
+        ST_LOCAL         R7, 164   # 0x5f78
+        FSUB             R8, R10, R2, R0   # 0x5f7c
+        MOVI48           R11, 1266679808   # 0x5f80
+        FMUL             R2, R8, R11, R0   # 0x5f86
+        SETP_LT_U_NP     P0, R0, R8, R14   # 0x5f8a
+        SEL              R2, 0, R2, R8, R0   # 0x5f8e
+        MOVI             R3, 0   # 0x5f92
+        SEL              R3, 0, R5, R3, R0   # 0x5f96
+        SHRI             R4, R2, 23   # 0x5f9a
+        SUB              R3, R4, R3, R0   # 0x5f9e
+        MOVI48           R4, 8388607   # 0x5fa2
+        C_AND            R2, R4   # 0x5fa8
+        ADDI             R3, R3, -127   # 0x5faa
+        ST_LOCAL         R3, 24   # 0x5fae
+        C_ANDI           R3, 1   # 0x5fb2
+        SHLI             R3, R3, 23   # 0x5fb4
+        C_OR             R2, R3   # 0x5fb8
+        C_ADD            R2, R10   # 0x5fba
+        RSQRT_F32        R3, R2, R0, R0   # 0x5fbc
+        FMUL             R4, R2, R3, R0   # 0x5fc0
+        MOVI48           R5, 1056964608   # 0x5fc4
+        C_FMUL           R3, R5   # 0x5fca
+        FNEG_F0          R7, R4, R0, R0   # 0x5fcc
+        FFMA_F0          R7, R7, R3, R5   # 0x5fd0
+        FFMA_ACC_F0      R4, R4, R7   # 0x5fd4
+        FNEG_F0          R9, R4, R0, R0   # 0x5fd6
+        FFMA_ACC_F0      R2, R9, R4   # 0x5fda
+        FFMA_ACC_F0      R3, R3, R7   # 0x5fdc
+        FFMA_F0          R7, R2, R3, R4   # 0x5fde
+        FABS_F0          R2, R12, R0, R0   # 0x5fe2
+        MOVI48           R3, 1036831949   # 0x5fe6
+        SETP_LT_F_NP     P0, R0, R3, R2   # 0x5fec
+        MOVI             R12, 0   # 0x5ff0
+        SEL              R3, 0, R12, R10, R0   # 0x5ff4
+        SEL              R4, 0, R10, R12, R0   # 0x5ff8
+        MOVI48           R13, 8388608   # 0x5ffc
+        LD_LOCAL         R14, 72   # 0x6002
+        FMUL             R2, R4, R14, R0   # 0x6006
+        LD_LOCAL         R5, 60   # 0x600a
+        FMUL             R9, R3, R5, R0   # 0x600e
+        FSUB             R6, R9, R2, R0   # 0x6012
+        ST_LOCAL         R6, 20   # 0x6016
+        LD_LOCAL         R2, 64   # 0x601a
+        C_FMUL           R3, R2   # 0x601e
+        FMUL             R9, R14, R12, R0   # 0x6020
+        FSUB             R3, R9, R3, R0   # 0x6024
+        C_FMUL           R4, R2   # 0x6028
+        FMUL             R9, R5, R12, R0   # 0x602a
+        FSUB             R2, R4, R9, R0   # 0x602e
+        ST_LOCAL         R2, 16   # 0x6032
+        FMUL             R9, R2, R2, R0   # 0x6036
+        FFMA_ACC_F0      R9, R3, R3   # 0x603a
+        FFMA_ACC_F0      R9, R6, R6   # 0x603c
+        MOVI             R6, 0   # 0x603e
+        FMUL             R11, R9, R11, R0   # 0x6042
+        SETP_LT_U_NP     P0, R0, R9, R13   # 0x6046
+        SEL              R11, 0, R11, R9, R0   # 0x604a
+        MOVI             R2, 24   # 0x604e
+        SEL              R12, 0, R2, R6, R0   # 0x6052
+        SHRI             R13, R11, 23   # 0x6056
+        SUB              R12, R13, R12, R0   # 0x605a
+        MOVI48           R4, 8388607   # 0x605e
+        AND              R13, R11, R4, R0   # 0x6064
+        ADDI             R11, R12, -127   # 0x6068
+        ANDI             R12, R11, 1   # 0x606c
+        SHLI             R12, R12, 23   # 0x6070
+        C_OR             R12, R13   # 0x6074
+        C_ADD            R12, R10   # 0x6076
+        RSQRT_F32        R13, R12, R0, R0   # 0x6078
+        MOVI48           R2, 8388608   # 0x607c
+        FMUL             R14, R12, R13, R0   # 0x6082
+        MOVI48           R5, 1056964608   # 0x6086
+        C_FMUL           R13, R5   # 0x608c
+        FNEG_F0          R4, R14, R0, R0   # 0x608e
+        FFMA_F0          R4, R4, R13, R5   # 0x6092
+        FFMA_ACC_F0      R14, R14, R4   # 0x6096
+        FNEG_F0          R10, R14, R0, R0   # 0x6098
+        FFMA_F0          R10, R10, R14, R12   # 0x609c
+        FFMA_F0          R4, R13, R4, R13   # 0x60a0
+        FFMA_F0          R4, R10, R4, R14   # 0x60a4
+        LD_LOCAL         R5, 24   # 0x60a8
+        ANDI             R5, R5, 1022   # 0x60ac
+        SHLI             R5, R5, 22   # 0x60b0
+        C_ADD            R5, R7   # 0x60b4
+        MOVI48           R12, 2139095040   # 0x60b6
+        SETP_EQ_NP       P0, R0, R8, R12   # 0x60bc
+        MOV_P            R5, 0, R8, R0, R0   # 0x60c0
+        MOVI48           R7, 2147483647   # 0x60c4
+        AND              R13, R8, R7, R0   # 0x60ca
+        ST_LOCAL         R13, 24   # 0x60ce
+        SETP_EQ_NPI      P0, R0, R13, 0   # 0x60d2
+        MOV_P            R5, 0, R8, R0, R0   # 0x60d6
+        SETP_LT_NPI      P0, R0, R8, 0   # 0x60da
+        SEL              R8, 0, R7, R5, R0   # 0x60de
+        SETP_NE_NPI      P0, R0, R13, 0   # 0x60e2
+        MOV_P            R5, 0, R8, R0, R0   # 0x60e6
+        ANDI             R8, R11, 1022   # 0x60ea
+        SHLI             R8, R8, 22   # 0x60ee
+        C_ADD            R8, R4   # 0x60f2
+        SETP_EQ_NP       P0, R0, R9, R12   # 0x60f4
+        MOV_P            R8, 0, R9, R0, R0   # 0x60f8
+        AND              R4, R9, R7, R0   # 0x60fc
+        SETP_EQ_NPI      P0, R0, R4, 0   # 0x6100
+        MOV_P            R8, 0, R9, R0, R0   # 0x6104
+        SETP_LT_NPI      P0, R0, R9, 0   # 0x6108
+        SEL              R9, 0, R7, R8, R0   # 0x610c
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x6110
+        MOV_P            R8, 0, R9, R0, R0   # 0x6114
+        SETP_LT_U_NP     P0, R0, R12, R4   # 0x6118
+        MOV_P            R8, 0, R7, R0, R0   # 0x611c
+        AND              R9, R8, R7, R0   # 0x6120
+        MOVI48           R4, 1266679808   # 0x6124
+        FMUL             R4, R9, R4, R0   # 0x612a
+        SETP_LT_U_NP     P0, R0, R9, R2   # 0x612e
+        SEL              R12, 0, R4, R9, R0   # 0x6132
+        MOVI48           R2, 8388607   # 0x6136
+        AND              R4, R12, R2, R0   # 0x613c
+        MOVI48           R2, 1065353216   # 0x6140
+        C_OR             R4, R2   # 0x6146
+        RCP_F32          R10, R4, R0, R0   # 0x6148
+        FNEG_F0          R11, R4, R0, R0   # 0x614c
+        FFMA_F0          R13, R11, R10, R2   # 0x6150
+        FFMA_ACC_F0      R10, R10, R13   # 0x6154
+        FFMA_F0          R13, R11, R10, R2   # 0x6156
+        FFMA_ACC_F0      R10, R10, R13   # 0x615a
+        FFMA_F0          R13, R11, R10, R2   # 0x615c
+        FFMA_ACC_F0      R10, R13, R10   # 0x6160
+        ADDI             R13, R10, -1   # 0x6162
+        FSUB             R14, R10, R13, R0   # 0x6166
+        MOVI48           R2, 1056964608   # 0x616a
+        C_FMUL           R14, R2   # 0x6170
+        MOVI48           R2, 1065353216   # 0x6172
+        FFMA_ACC_F0      R2, R11, R10   # 0x6178
+        FFMA_F0          R4, R4, R14, R2   # 0x617a
+        ANDI             R14, R10, 1   # 0x617e
+        SETP_NE_NPI      P1, R0, R14, 0   # 0x6182
+        SEL              R14, 1, R13, R10, R0   # 0x6186
+        SETP_EQ_F_NPI    P2, R0, R4, 0   # 0x618a
+        SEL              R7, 2, R14, R10, R0   # 0x618e
+        SETP_LT_F_NPI    P2, R0, R4, 0   # 0x6192
+        MOV_P            R7, 2, R13, R0, R0   # 0x6196
+        SETP_LT_F_NPI    P2, R0, R2, 0   # 0x619a
+        SEL              R4, 2, R7, R10, R0   # 0x619e
+        ADDI             R7, R10, 1   # 0x61a2
+        FSUB             R10, R7, R10, R0   # 0x61a6
+        SEL              R13, 1, R7, R4, R0   # 0x61aa
+        MOVI48           R14, 1056964608   # 0x61ae
+        C_FMUL           R10, R14   # 0x61b4
+        FFMA_F0          R10, R11, R10, R2   # 0x61b6
+        SETP_EQ_F_NPI    P1, R0, R10, 0   # 0x61ba
+        SEL              R13, 1, R13, R4, R0   # 0x61be
+        MOVI             R14, 0   # 0x61c2
+        SETP_LT_F_NP     P1, R0, R14, R10   # 0x61c6
+        MOV_P            R13, 1, R7, R0, R0   # 0x61ca
+        SETP_LT_F_NP     P1, R0, R14, R2   # 0x61ce
+        MOV_P            R4, 1, R13, R0, R0   # 0x61d2
+        SHRI             R2, R12, 23   # 0x61d6
+        MOVI             R10, 24   # 0x61da
+        SEL              R7, 0, R10, R6, R0   # 0x61de
+        SUB              R2, R7, R2, R0   # 0x61e2
+        SHRI             R7, R4, 23   # 0x61e6
+        ADD              R12, R7, R2, R0   # 0x61ea
+        MOVI48           R2, 4294967170   # 0x61ee
+        C_SUB            R2, R12   # 0x61f4
+        SETP_LT_NP       P0, R0, R10, R2   # 0x61f6
+        ST_PRED_LOCAL    1, 228   # 0x61fa
+        MOV_P            R2, 0, R10, R0, R0   # 0x61fe
+        MOVI             R13, 1   # 0x6202
+        SHL              R7, R13, R2, R0   # 0x6206
+        ADDI             R7, R7, -1   # 0x620a
+        MOVI48           R10, 1065353216   # 0x620e
+        FFMA_ACC_F0      R10, R11, R4   # 0x6214
+        MOVI48           R11, 8388607   # 0x6216
+        C_AND            R4, R11   # 0x621c
+        MOVI48           R11, 8388608   # 0x621e
+        C_OR             R11, R4   # 0x6224
+        C_AND            R7, R11   # 0x6226
+        C_SHR            R11, R2   # 0x6228
+        ADDI             R2, R2, -1   # 0x622a
+        SHL              R2, R13, R2, R0   # 0x622e
+        SETP_LT_U_NP     P0, R0, R2, R7   # 0x6232
+        ST_PRED_LOCAL    1, 232   # 0x6236
+        SETP_EQ_NP       P2, R0, R7, R2   # 0x623a
+        SHLI             R2, R12, 23   # 0x623e
+        C_OR             R2, R4   # 0x6242
+        ANDI             R4, R11, 1   # 0x6244
+        SETP_NE_NPI      P0, R0, R4, 0   # 0x6248
+        SETP_EQ_F_NPI    P1, R0, R10, 0   # 0x624c
+        PAND             P0, 1, 0   # 0x6250
+        SETP_LT_F_NP     P1, R0, R14, R10   # 0x6252
+        POR              P0, 1, 0   # 0x6256
+        PAND             P0, 2, 0   # 0x6258
+        LD_PRED_LOCAL    2, 228   # 0x625a
+        POR              P0, 1, 0   # 0x625e
+        ADDI_P           R11, 0, R11, 1   # 0x6260
+        LD_PRED_LOCAL    1, 228   # 0x6264
+        MOV_P            R11, 0, R6, R0, R0   # 0x6268
+        MOVI48           R4, 1065353216   # 0x626c
+        C_ADD            R2, R4   # 0x6272
+        MOVI48           R4, 4294967169   # 0x6274
+        SETP_LT_NP       P0, R0, R4, R12   # 0x627a
+        MOV_P            R11, 0, R2, R0, R0   # 0x627e
+        MOVI             R2, 127   # 0x6282
+        SETP_LT_NP       P0, R0, R2, R12   # 0x6286
+        MOVI48           R4, 2139095040   # 0x628a
+        MOV_P            R11, 0, R4, R0, R0   # 0x6290
+        SETP_EQ_NP       P0, R0, R9, R4   # 0x6294
+        MOV_P            R11, 0, R6, R0, R0   # 0x6298
+        SETP_EQ_NPI      P0, R0, R9, 0   # 0x629c
+        MOV_P            R11, 0, R4, R0, R0   # 0x62a0
+        MOVI48           R2, 2147483648   # 0x62a4
+        C_AND            R2, R8   # 0x62aa
+        C_OR             R2, R11   # 0x62ac
+        SETP_LT_U_NP     P0, R0, R4, R9   # 0x62ae
+        MOVI48           R13, 2147483647   # 0x62b2
+        MOV_P            R2, 0, R13, R0, R0   # 0x62b8
+        LD_LOCAL         R14, 20   # 0x62bc
+        C_FMUL           R14, R2   # 0x62c0
+        C_FMUL           R3, R2   # 0x62c2
+        LD_LOCAL         R4, 16   # 0x62c4
+        C_FMUL           R2, R4   # 0x62c8
+        LD_LOCAL         R11, 60   # 0x62ca
+        FMUL             R4, R11, R2, R0   # 0x62ce
+        LD_LOCAL         R8, 72   # 0x62d2
+        FMUL             R7, R8, R3, R0   # 0x62d6
+        FSUB             R4, R7, R4, R0   # 0x62da
+        FMUL             R7, R8, R14, R0   # 0x62de
+        C_MOV            R10, R8   # 0x62e2
+        LD_LOCAL         R9, 64   # 0x62e4
+        FMUL             R8, R9, R2, R0   # 0x62e8
+        FSUB             R7, R8, R7, R0   # 0x62ec
+        FMUL             R8, R9, R3, R0   # 0x62f0
+        C_MOV            R12, R9   # 0x62f4
+        FMUL             R9, R11, R14, R0   # 0x62f6
+        FSUB             R8, R9, R8, R0   # 0x62fa
+        C_FMUL           R14, R1   # 0x62fe
+        C_FMUL           R3, R1   # 0x6300
+        C_FMUL           R2, R1   # 0x6302
+        FFMA_F0          R1, R8, R0, R2   # 0x6304
+        FFMA_F0          R2, R7, R0, R3   # 0x6308
+        FFMA_F0          R0, R4, R0, R14   # 0x630c
+        MOVI48           R3, 953267991   # 0x6310
+        LD_LOCAL         R4, 56   # 0x6316
+        FFMA_ACC_F0      R4, R12, R3   # 0x631a
+        ST_LOCAL         R4, 28   # 0x631c
+        LD_LOCAL         R4, 52   # 0x6320
+        FFMA_ACC_F0      R4, R11, R3   # 0x6324
+        ST_LOCAL         R4, 32   # 0x6326
+        LD_LOCAL         R4, 48   # 0x632a
+        FFMA_F0          R3, R10, R3, R4   # 0x632e
+        ST_LOCAL         R3, 36   # 0x6332
+        LD_LOCAL         R3, 24   # 0x6336
+        MOVI48           R4, 2139095040   # 0x633a
+        SETP_LT_U_NP     P0, R0, R4, R3   # 0x6340
+        MOV_P            R5, 0, R13, R0, R0   # 0x6344
+        FFMA_ACC_F0      R0, R12, R5   # 0x6348
+        FFMA_F0          R12, R11, R5, R2   # 0x634a
+        FFMA_ACC_F0      R1, R10, R5   # 0x634e
+        ST_LOCAL         R1, 24   # 0x6350
+        FMUL             R1, R1, R1, R0   # 0x6354
+        FFMA_ACC_F0      R1, R12, R12   # 0x6358
+        FFMA_F0          R2, R0, R0, R1   # 0x635a
+        MOVI48           R10, 1266679808   # 0x635e
+        FMUL             R1, R2, R10, R0   # 0x6364
+        MOVI48           R9, 8388608   # 0x6368
+        SETP_LT_U_NP     P0, R0, R2, R9   # 0x636e
+        SEL              R1, 0, R1, R2, R0   # 0x6372
+        MOVI             R3, 24   # 0x6376
+        SEL              R3, 0, R3, R6, R0   # 0x637a
+        SHRI             R4, R1, 23   # 0x637e
+        SUB              R3, R4, R3, R0   # 0x6382
+        MOVI48           R4, 8388607   # 0x6386
+        C_AND            R1, R4   # 0x638c
+        ADDI             R3, R3, -127   # 0x638e
+        ANDI             R4, R3, 1   # 0x6392
+        SHLI             R4, R4, 23   # 0x6396
+        C_OR             R1, R4   # 0x639a
+        MOVI48           R4, 1065353216   # 0x639c
+        C_ADD            R1, R4   # 0x63a2
+        RSQRT_F32        R4, R1, R0, R0   # 0x63a4
+        FMUL             R5, R1, R4, R0   # 0x63a8
+        MOVI48           R8, 1056964608   # 0x63ac
+        C_FMUL           R4, R8   # 0x63b2
+        FNEG_F0          R7, R5, R0, R0   # 0x63b4
+        FFMA_F0          R7, R7, R4, R8   # 0x63b8
+        MOVI48           R14, 1056964608   # 0x63bc
+        FFMA_ACC_F0      R5, R5, R7   # 0x63c2
+        FNEG_F0          R8, R5, R0, R0   # 0x63c4
+        FFMA_ACC_F0      R1, R8, R5   # 0x63c8
+        FFMA_ACC_F0      R4, R4, R7   # 0x63ca
+        FFMA_F0          R1, R1, R4, R5   # 0x63cc
+        ANDI             R3, R3, 1022   # 0x63d0
+        SHLI             R3, R3, 22   # 0x63d4
+        C_ADD            R1, R3   # 0x63d8
+        MOVI48           R7, 2139095040   # 0x63da
+        SETP_EQ_NP       P0, R0, R2, R7   # 0x63e0
+        MOV_P            R1, 0, R2, R0, R0   # 0x63e4
+        MOVI48           R5, 2147483647   # 0x63e8
+        AND              R3, R2, R5, R0   # 0x63ee
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x63f2
+        MOV_P            R1, 0, R2, R0, R0   # 0x63f6
+        SETP_LT_NPI      P0, R0, R2, 0   # 0x63fa
+        SEL              R2, 0, R5, R1, R0   # 0x63fe
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x6402
+        MOV_P            R1, 0, R2, R0, R0   # 0x6406
+        SETP_LT_U_NP     P0, R0, R7, R3   # 0x640a
+        MOV_P            R1, 0, R5, R0, R0   # 0x640e
+        AND              R2, R1, R5, R0   # 0x6412
+        FMUL             R3, R2, R10, R0   # 0x6416
+        SETP_LT_U_NP     P0, R0, R2, R9   # 0x641a
+        MOVI48           R13, 8388608   # 0x641e
+        SEL              R4, 0, R3, R2, R0   # 0x6424
+        MOVI48           R3, 8388607   # 0x6428
+        C_AND            R3, R4   # 0x642e
+        MOVI48           R5, 1065353216   # 0x6430
+        C_OR             R5, R3   # 0x6436
+        RCP_F32          R7, R5, R0, R0   # 0x6438
+        FNEG_F0          R3, R5, R0, R0   # 0x643c
+        MOVI48           R8, 1065353216   # 0x6440
+        FFMA_ACC_F0      R8, R3, R7   # 0x6446
+        FFMA_ACC_F0      R7, R7, R8   # 0x6448
+        MOVI48           R8, 1065353216   # 0x644a
+        FFMA_ACC_F0      R8, R3, R7   # 0x6450
+        FFMA_ACC_F0      R7, R7, R8   # 0x6452
+        MOVI48           R8, 1065353216   # 0x6454
+        FFMA_ACC_F0      R8, R3, R7   # 0x645a
+        FFMA_ACC_F0      R7, R8, R7   # 0x645c
+        ADDI             R8, R7, -1   # 0x645e
+        FSUB             R9, R7, R8, R0   # 0x6462
+        C_FMUL           R9, R14   # 0x6466
+        MOVI48           R10, 1065353216   # 0x6468
+        FFMA_ACC_F0      R10, R3, R7   # 0x646e
+        FFMA_F0          R5, R5, R9, R10   # 0x6470
+        ANDI             R9, R7, 1   # 0x6474
+        SETP_NE_NPI      P1, R0, R9, 0   # 0x6478
+        SEL              R9, 1, R8, R7, R0   # 0x647c
+        SETP_EQ_F_NPI    P2, R0, R5, 0   # 0x6480
+        SEL              R9, 2, R9, R7, R0   # 0x6484
+        SETP_LT_F_NPI    P2, R0, R5, 0   # 0x6488
+        MOV_P            R9, 2, R8, R0, R0   # 0x648c
+        SETP_LT_F_NPI    P2, R0, R10, 0   # 0x6490
+        SEL              R5, 2, R9, R7, R0   # 0x6494
+        ADDI             R8, R7, 1   # 0x6498
+        FSUB             R7, R8, R7, R0   # 0x649c
+        C_FMUL           R7, R14   # 0x64a0
+        SEL              R9, 1, R8, R5, R0   # 0x64a2
+        FFMA_F0          R7, R3, R7, R10   # 0x64a6
+        SETP_EQ_F_NPI    P1, R0, R7, 0   # 0x64aa
+        SEL              R9, 1, R9, R5, R0   # 0x64ae
+        MOVI             R11, 0   # 0x64b2
+        SETP_LT_F_NP     P1, R0, R11, R7   # 0x64b6
+        MOV_P            R9, 1, R8, R0, R0   # 0x64ba
+        SETP_LT_F_NP     P1, R0, R11, R10   # 0x64be
+        MOV_P            R5, 1, R9, R0, R0   # 0x64c2
+        SHRI             R4, R4, 23   # 0x64c6
+        MOVI             R8, 24   # 0x64ca
+        SEL              R7, 0, R8, R6, R0   # 0x64ce
+        SUB              R4, R7, R4, R0   # 0x64d2
+        SHRI             R7, R5, 23   # 0x64d6
+        C_ADD            R4, R7   # 0x64da
+        MOVI48           R7, 4294967170   # 0x64dc
+        C_SUB            R7, R4   # 0x64e2
+        SETP_LT_NP       P0, R0, R8, R7   # 0x64e4
+        ST_PRED_LOCAL    1, 228   # 0x64e8
+        MOVI             R8, 24   # 0x64ec
+        MOV_P            R7, 0, R8, R0, R0   # 0x64f0
+        MOVI48           R8, 1065353216   # 0x64f4
+        FFMA_ACC_F0      R8, R3, R5   # 0x64fa
+        MOVI48           R3, 8388607   # 0x64fc
+        C_AND            R5, R3   # 0x6502
+        ADDI             R3, R7, -1   # 0x6504
+        MOVI             R10, 1   # 0x6508
+        SHL              R9, R10, R3, R0   # 0x650c
+        C_SHL            R10, R7   # 0x6510
+        MOVI48           R14, 2147483647   # 0x6512
+        OR               R11, R5, R13, R0   # 0x6518
+        SHR              R3, R11, R7, R0   # 0x651c
+        ADDI             R7, R10, -1   # 0x6520
+        C_AND            R7, R11   # 0x6524
+        MOVI48           R11, 8388607   # 0x6526
+        SETP_LT_U_NP     P0, R0, R9, R7   # 0x652c
+        ST_PRED_LOCAL    1, 232   # 0x6530
+        MOVI48           R10, 1065353216   # 0x6534
+        SETP_EQ_NP       P0, R0, R7, R9   # 0x653a
+        ST_PRED_LOCAL    1, 236   # 0x653e
+        SHLI             R7, R4, 23   # 0x6542
+        C_OR             R5, R7   # 0x6546
+        ANDI             R7, R3, 1   # 0x6548
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x654c
+        MOVI             R7, 0   # 0x6550
+        SETP_LT_F_NP     P1, R0, R7, R8   # 0x6554
+        SETP_EQ_F_NPI    P2, R0, R8, 0   # 0x6558
+        MOVI             R8, 0   # 0x655c
+        PAND             P0, 2, 0   # 0x6560
+        POR              P0, 1, 0   # 0x6562
+        LD_PRED_LOCAL    2, 232   # 0x6564
+        PAND             P0, 1, 0   # 0x6568
+        C_ADD            R5, R10   # 0x656a
+        LD_PRED_LOCAL    2, 228   # 0x656c
+        POR              P0, 1, 0   # 0x6570
+        ADDI_P           R3, 0, R3, 1   # 0x6572
+        LD_PRED_LOCAL    1, 228   # 0x6576
+        MOV_P            R3, 0, R6, R0, R0   # 0x657a
+        MOVI48           R7, 4294967169   # 0x657e
+        SETP_LT_NP       P0, R0, R7, R4   # 0x6584
+        MOV_P            R3, 0, R5, R0, R0   # 0x6588
+        MOVI             R5, 127   # 0x658c
+        SETP_LT_NP       P0, R0, R5, R4   # 0x6590
+        MOVI48           R5, 2139095040   # 0x6594
+        MOV_P            R3, 0, R5, R0, R0   # 0x659a
+        SETP_EQ_NP       P0, R0, R2, R5   # 0x659e
+        MOV_P            R3, 0, R6, R0, R0   # 0x65a2
+        SETP_EQ_NPI      P0, R0, R2, 0   # 0x65a6
+        MOV_P            R3, 0, R5, R0, R0   # 0x65aa
+        SETP_LT_U_NP     P0, R0, R5, R2   # 0x65ae
+        MOVI48           R2, 2147483648   # 0x65b2
+        C_AND            R1, R2   # 0x65b8
+        C_OR             R1, R3   # 0x65ba
+        MOV_P            R1, 0, R14, R0, R0   # 0x65bc
+        C_FMUL           R0, R1   # 0x65c0
+        ST_LOCAL         R0, 20   # 0x65c2
+        C_FMUL           R12, R1   # 0x65c6
+        ST_LOCAL         R12, 16   # 0x65c8
+        LD_LOCAL         R0, 24   # 0x65cc
+        C_FMUL           R1, R0   # 0x65d0
+        ST_LOCAL         R1, 24   # 0x65d2
+        LD_LOCAL         R3, 124   # 0x65d6
+        LD_LOCAL         R4, 128   # 0x65da
+        LD_LOCAL         R5, 132   # 0x65de
+        LD_LOCAL         R7, 108   # 0x65e2
+        LD_LOCAL         R9, 112   # 0x65e6
+        LD_LOCAL         R1, 68   # 0x65ea
+        LD_LOCAL         R13, 76   # 0x65ee
+        BRA              L707a   # 0x65f2
+L65f6:  MOVI48           R1, 953267991   # 0x65f6
+        LD_LOCAL         R2, 56   # 0x65fc
+        LD_LOCAL         R5, 64   # 0x6600
+        FFMA_ACC_F0      R2, R5, R1   # 0x6604
+        ST_LOCAL         R2, 28   # 0x6606
+        LD_LOCAL         R2, 52   # 0x660a
+        LD_LOCAL         R5, 60   # 0x660e
+        FFMA_ACC_F0      R2, R5, R1   # 0x6612
+        ST_LOCAL         R2, 32   # 0x6614
+        LD_LOCAL         R2, 48   # 0x6618
+        FFMA_F0          R1, R4, R1, R2   # 0x661c
+        ST_LOCAL         R1, 36   # 0x6620
+        MOVI48           R1, 3221225472   # 0x6624
+        C_FMUL           R0, R1   # 0x662a
+        LD_LOCAL         R1, 92   # 0x662c
+        FFMA_ACC_F0      R3, R1, R0   # 0x6630
+        ST_LOCAL         R3, 20   # 0x6632
+        LD_LOCAL         R1, 88   # 0x6636
+        LD_LOCAL         R2, 16   # 0x663a
+        FFMA_ACC_F0      R2, R1, R0   # 0x663e
+        ST_LOCAL         R2, 16   # 0x6640
+        LD_LOCAL         R1, 24   # 0x6644
+        FFMA_ACC_F0      R1, R12, R0   # 0x6648
+        ST_LOCAL         R1, 24   # 0x664a
+        MOVI             R6, 0   # 0x664e
+L6652:  MOVI48           R14, 2147483647   # 0x6652
+        LD_LOCAL         R3, 124   # 0x6658
+        LD_LOCAL         R4, 128   # 0x665c
+        LD_LOCAL         R5, 132   # 0x6660
+        MOVI48           R11, 8388607   # 0x6664
+        LD_LOCAL         R1, 68   # 0x666a
+        BRA              L707a   # 0x666e
+L6672:  SETP_LT_F_NPI    P0, R0, R0, 0   # 0x6672
+        MOVI48           R1, 1055100474   # 0x6676
+        MOVI48           R2, 1074790400   # 0x667c
+        SEL              R1, 0, R1, R2, R0   # 0x6682
+        ST_LOCAL         R1, 32   # 0x6686
+        LD_LOCAL         R14, 24   # 0x668a
+        FMUL             R2, R14, R4, R0   # 0x668e
+        LD_LOCAL         R1, 60   # 0x6692
+        C_MOV            R6, R0   # 0x6696
+        LD_LOCAL         R0, 16   # 0x6698
+        FFMA_ACC_F0      R2, R0, R1   # 0x669c
+        LD_LOCAL         R5, 64   # 0x669e
+        FFMA_F0          R8, R3, R5, R2   # 0x66a2
+        C_MOV            R1, R3   # 0x66a6
+        MOVI48           R3, 3221225472   # 0x66a8
+        ST_LOCAL         R6, 36   # 0x66ae
+        FMUL             R3, R6, R3, R0   # 0x66b2
+        LD_LOCAL         R2, 92   # 0x66b6
+        FFMA_F0          R2, R2, R3, R1   # 0x66ba
+        ST_LOCAL         R2, 96   # 0x66be
+        LD_LOCAL         R2, 88   # 0x66c2
+        FFMA_F0          R2, R2, R3, R0   # 0x66c6
+        FFMA_F0          R3, R12, R3, R14   # 0x66ca
+        ST_LOCAL         R3, 40   # 0x66ce
+        ST_LOCAL         R8, 28   # 0x66d2
+        FMUL             R3, R8, R8, R0   # 0x66d6
+        FSUB             R3, R10, R3, R0   # 0x66da
+        LD_LOCAL         R0, 32   # 0x66de
+        C_FMUL           R3, R0   # 0x66e2
+        FSUB             R3, R10, R3, R0   # 0x66e4
+        SETP_LT_F_NPI    P0, R0, R3, 0   # 0x66e8
+        ST_LOCAL         R3, 80   # 0x66ec
+        BRA_PRED         0, L6d42   # 0x66f0
+        ST_LOCAL         R2, 100   # 0x66f4
+        ST_LOCAL         R4, 72   # 0x66f8
+        ST_LOCAL         R13, 76   # 0x66fc
+        ST_LOCAL         R9, 112   # 0x6700
+        ST_LOCAL         R7, 108   # 0x6704
+        MOVI48           R1, 1266679808   # 0x6708
+        FMUL             R1, R3, R1, R0   # 0x670e
+        C_MOV            R9, R3   # 0x6712
+        MOVI48           R3, 8388608   # 0x6714
+        SETP_LT_U_NP     P0, R0, R9, R3   # 0x671a
+        SEL              R1, 0, R1, R9, R0   # 0x671e
+        MOVI             R8, 0   # 0x6722
+        MOVI             R2, 24   # 0x6726
+        SEL              R3, 0, R2, R8, R0   # 0x672a
+        SHRI             R4, R1, 23   # 0x672e
+        SUB              R3, R4, R3, R0   # 0x6732
+        MOVI48           R2, 8388607   # 0x6736
+        C_AND            R1, R2   # 0x673c
+        ADDI             R3, R3, -127   # 0x673e
+        ANDI             R4, R3, 1   # 0x6742
+        SHLI             R4, R4, 23   # 0x6746
+        C_OR             R1, R4   # 0x674a
+        C_ADD            R1, R10   # 0x674c
+        RSQRT_F32        R4, R1, R0, R0   # 0x674e
+        MOVI             R13, 24   # 0x6752
+        FMUL             R5, R1, R4, R0   # 0x6756
+        MOVI48           R2, 1056964608   # 0x675a
+        C_FMUL           R4, R2   # 0x6760
+        FNEG_F0          R6, R5, R0, R0   # 0x6762
+        FFMA_F0          R6, R6, R4, R2   # 0x6766
+        FFMA_ACC_F0      R5, R5, R6   # 0x676a
+        FNEG_F0          R7, R5, R0, R0   # 0x676c
+        FFMA_ACC_F0      R1, R7, R5   # 0x6770
+        FFMA_ACC_F0      R4, R4, R6   # 0x6772
+        FFMA_F0          R1, R1, R4, R5   # 0x6774
+        ANDI             R3, R3, 1022   # 0x6778
+        SHLI             R3, R3, 22   # 0x677c
+        C_ADD            R1, R3   # 0x6780
+        SETP_EQ_NP       P0, R0, R9, R11   # 0x6782
+        MOV_P            R1, 0, R9, R0, R0   # 0x6786
+        MOVI48           R2, 2147483647   # 0x678a
+        AND              R3, R9, R2, R0   # 0x6790
+        SETP_EQ_NPI      P0, R0, R3, 0   # 0x6794
+        MOV_P            R1, 0, R9, R0, R0   # 0x6798
+        SETP_LT_NPI      P0, R0, R9, 0   # 0x679c
+        SEL              R4, 0, R2, R1, R0   # 0x67a0
+        SETP_NE_NPI      P0, R0, R3, 0   # 0x67a4
+        MOV_P            R1, 0, R4, R0, R0   # 0x67a8
+        LD_LOCAL         R0, 36   # 0x67ac
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x67b0
+        MOVI48           R0, 1059760811   # 0x67b4
+        MOVI48           R4, 1069547520   # 0x67ba
+        SEL              R0, 0, R0, R4, R0   # 0x67c0
+        POR              P1, 0, 0   # 0x67c4
+        ST_PRED_LOCAL    2, 224   # 0x67c6
+        SETP_LT_U_NP     P0, R0, R11, R3   # 0x67ca
+        MOV_P            R1, 0, R2, R0, R0   # 0x67ce
+        LD_LOCAL         R3, 24   # 0x67d2
+        C_FMUL           R3, R0   # 0x67d6
+        LD_LOCAL         R5, 16   # 0x67d8
+        C_FMUL           R5, R0   # 0x67dc
+        LD_LOCAL         R4, 20   # 0x67de
+        C_FMUL           R4, R0   # 0x67e2
+        LD_LOCAL         R2, 28   # 0x67e4
+        C_FMUL           R0, R2   # 0x67e8
+        C_FADD           R0, R1   # 0x67ea
+        FNEG_F0          R1, R0, R0, R0   # 0x67ec
+        MOV_P            R1, 1, R0, R0, R0   # 0x67f0
+        LD_LOCAL         R0, 92   # 0x67f4
+        FMUL             R0, R0, R1, R0   # 0x67f8
+        FSUB             R4, R4, R0, R0   # 0x67fc
+        ST_LOCAL         R4, 16   # 0x6800
+        LD_LOCAL         R0, 88   # 0x6804
+        FMUL             R0, R0, R1, R0   # 0x6808
+        FSUB             R2, R5, R0, R0   # 0x680c
+        C_FMUL           R1, R12   # 0x6810
+        FSUB             R0, R3, R1, R0   # 0x6812
+        MOVI48           R1, 8388608   # 0x6816
+        FMUL             R3, R0, R0, R0   # 0x681c
+        FFMA_ACC_F0      R3, R2, R2   # 0x6820
+        FFMA_F0          R5, R4, R4, R3   # 0x6822
+        MOVI48           R14, 1266679808   # 0x6826
+        FMUL             R3, R5, R14, R0   # 0x682c
+        SETP_LT_U_NP     P0, R0, R5, R1   # 0x6830
+        SEL              R3, 0, R3, R5, R0   # 0x6834
+        SEL              R6, 0, R13, R8, R0   # 0x6838
+        SHRI             R7, R3, 23   # 0x683c
+        SUB              R6, R7, R6, R0   # 0x6840
+        MOVI48           R13, 8388607   # 0x6844
+        C_AND            R3, R13   # 0x684a
+        ADDI             R6, R6, -127   # 0x684c
+        ANDI             R7, R6, 1   # 0x6850
+        SHLI             R7, R7, 23   # 0x6854
+        C_OR             R3, R7   # 0x6858
+        C_ADD            R3, R10   # 0x685a
+        RSQRT_F32        R7, R3, R0, R0   # 0x685c
+        FMUL             R8, R3, R7, R0   # 0x6860
+        MOVI48           R1, 1056964608   # 0x6864
+        C_FMUL           R7, R1   # 0x686a
+        FNEG_F0          R9, R8, R0, R0   # 0x686c
+        FFMA_F0          R9, R9, R7, R1   # 0x6870
+        FFMA_ACC_F0      R8, R8, R9   # 0x6874
+        MOVI48           R4, 1065353216   # 0x6876
+        FNEG_F0          R10, R8, R0, R0   # 0x687c
+        FFMA_ACC_F0      R3, R10, R8   # 0x6880
+        FFMA_ACC_F0      R7, R7, R9   # 0x6882
+        FFMA_F0          R3, R3, R7, R8   # 0x6884
+        ANDI             R6, R6, 1022   # 0x6888
+        SHLI             R6, R6, 22   # 0x688c
+        C_ADD            R3, R6   # 0x6890
+        SETP_EQ_NP       P0, R0, R5, R11   # 0x6892
+        MOV_P            R3, 0, R5, R0, R0   # 0x6896
+        MOVI48           R8, 2147483647   # 0x689a
+        AND              R6, R5, R8, R0   # 0x68a0
+        SETP_EQ_NPI      P0, R0, R6, 0   # 0x68a4
+        MOV_P            R3, 0, R5, R0, R0   # 0x68a8
+        SETP_LT_NPI      P0, R0, R5, 0   # 0x68ac
+        SEL              R5, 0, R8, R3, R0   # 0x68b0
+        SETP_NE_NPI      P0, R0, R6, 0   # 0x68b4
+        MOV_P            R3, 0, R5, R0, R0   # 0x68b8
+        SETP_LT_U_NP     P0, R0, R11, R6   # 0x68bc
+        MOV_P            R3, 0, R8, R0, R0   # 0x68c0
+        AND              R5, R3, R8, R0   # 0x68c4
+        FMUL             R6, R5, R14, R0   # 0x68c8
+        MOVI48           R7, 8388608   # 0x68cc
+        SETP_LT_U_NP     P1, R0, R5, R7   # 0x68d2
+        SEL              R7, 1, R6, R5, R0   # 0x68d6
+        AND              R6, R7, R13, R0   # 0x68da
+        OR               R8, R6, R4, R0   # 0x68de
+        RCP_F32          R9, R8, R0, R0   # 0x68e2
+        FNEG_F0          R6, R8, R0, R0   # 0x68e6
+        FFMA_F0          R10, R6, R9, R4   # 0x68ea
+        FFMA_ACC_F0      R9, R9, R10   # 0x68ee
+        FFMA_F0          R10, R6, R9, R4   # 0x68f0
+        FFMA_ACC_F0      R9, R9, R10   # 0x68f4
+        FFMA_F0          R10, R6, R9, R4   # 0x68f6
+        FFMA_ACC_F0      R9, R10, R9   # 0x68fa
+        ADDI             R10, R9, -1   # 0x68fc
+        FSUB             R11, R9, R10, R0   # 0x6900
+        C_FMUL           R11, R1   # 0x6904
+        FFMA_F0          R12, R6, R9, R4   # 0x6906
+        FFMA_F0          R8, R8, R11, R12   # 0x690a
+        ANDI             R11, R9, 1   # 0x690e
+        SETP_NE_NPI      P2, R0, R11, 0   # 0x6912
+        SEL              R11, 2, R10, R9, R0   # 0x6916
+        SETP_EQ_F_NPI    P0, R0, R8, 0   # 0x691a
+        SEL              R11, 0, R11, R9, R0   # 0x691e
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x6922
+        MOV_P            R11, 0, R10, R0, R0   # 0x6926
+        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x692a
+        SEL              R8, 0, R11, R9, R0   # 0x692e
+        ADDI             R10, R9, 1   # 0x6932
+        FSUB             R9, R10, R9, R0   # 0x6936
+        SEL              R11, 2, R10, R8, R0   # 0x693a
+        C_FMUL           R9, R1   # 0x693e
+        FFMA_F0          R9, R6, R9, R12   # 0x6940
+        SETP_EQ_F_NPI    P0, R0, R9, 0   # 0x6944
+        SEL              R11, 0, R11, R8, R0   # 0x6948
+        MOVI             R1, 0   # 0x694c
+        SETP_LT_F_NP     P0, R0, R1, R9   # 0x6950
+        MOV_P            R11, 0, R10, R0, R0   # 0x6954
+        SETP_LT_F_NP     P0, R0, R1, R12   # 0x6958
+        MOV_P            R8, 0, R11, R0, R0   # 0x695c
+        SHRI             R7, R7, 23   # 0x6960
+        MOVI             R10, 24   # 0x6964
+        SEL              R9, 1, R10, R1, R0   # 0x6968
+        MOVI             R14, 0   # 0x696c
+        SUB              R7, R9, R7, R0   # 0x6970
+        SHRI             R9, R8, 23   # 0x6974
+        C_ADD            R9, R7   # 0x6978
+        MOVI48           R7, 4294967170   # 0x697a
+        C_SUB            R7, R9   # 0x6980
+        SETP_LT_NP       P0, R0, R10, R7   # 0x6982
+        ST_PRED_LOCAL    1, 232   # 0x6986
+        MOVI             R10, 24   # 0x698a
+        MOV_P            R7, 0, R10, R0, R0   # 0x698e
+        ADDI             R10, R7, -1   # 0x6992
+        MOVI             R11, 1   # 0x6996
+        SHL              R10, R11, R10, R0   # 0x699a
+        C_SHL            R11, R7   # 0x699e
+        MOVI48           R1, 8388607   # 0x69a0
+        AND              R12, R8, R1, R0   # 0x69a6
+        MOVI48           R1, 8388608   # 0x69aa
+        OR               R13, R12, R1, R0   # 0x69b0
+        SHR              R7, R13, R7, R0   # 0x69b4
+        ADDI             R11, R11, -1   # 0x69b8
+        C_AND            R11, R13   # 0x69bc
+        SETP_LT_U_NP     P0, R0, R10, R11   # 0x69be
+        ST_PRED_LOCAL    1, 236   # 0x69c2
+        MOVI48           R13, 1056964608   # 0x69c6
+        SETP_EQ_NP       P0, R0, R11, R10   # 0x69cc
+        ST_PRED_LOCAL    1, 240   # 0x69d0
+        SHLI             R10, R9, 23   # 0x69d4
+        C_OR             R10, R12   # 0x69d8
+        FFMA_F0          R6, R6, R8, R4   # 0x69da
+        ANDI             R8, R7, 1   # 0x69de
+        SETP_NE_NPI      P0, R0, R8, 0   # 0x69e2
+        SETP_LT_F_NP     P1, R0, R14, R6   # 0x69e6
+        SETP_EQ_F_NPI    P2, R0, R6, 0   # 0x69ea
+        PAND             P0, 2, 0   # 0x69ee
+        POR              P0, 1, 0   # 0x69f0
+        LD_PRED_LOCAL    2, 236   # 0x69f2
+        PAND             P0, 1, 0   # 0x69f6
+        ADD              R6, R10, R4, R0   # 0x69f8
+        MOVI48           R10, 1065353216   # 0x69fc
+        LD_PRED_LOCAL    2, 232   # 0x6a02
+        POR              P0, 1, 0   # 0x6a06
+        ADDI_P           R7, 0, R7, 1   # 0x6a08
+        LD_PRED_LOCAL    1, 232   # 0x6a0c
+        MOV_P            R7, 0, R14, R0, R0   # 0x6a10
+        MOVI48           R1, 4294967169   # 0x6a14
+        SETP_LT_NP       P0, R0, R1, R9   # 0x6a1a
+        MOV_P            R7, 0, R6, R0, R0   # 0x6a1e
+        MOVI             R1, 127   # 0x6a22
+        SETP_LT_NP       P0, R0, R1, R9   # 0x6a26
+        MOVI48           R1, 2139095040   # 0x6a2a
+        MOV_P            R7, 0, R1, R0, R0   # 0x6a30
+        SETP_EQ_NP       P0, R0, R5, R1   # 0x6a34
+        MOV_P            R7, 0, R14, R0, R0   # 0x6a38
+        SETP_EQ_NPI      P0, R0, R5, 0   # 0x6a3c
+        MOV_P            R7, 0, R1, R0, R0   # 0x6a40
+        SETP_LT_U_NP     P0, R0, R1, R5   # 0x6a44
+        MOVI48           R1, 2147483648   # 0x6a48
+        C_AND            R3, R1   # 0x6a4e
+        C_OR             R3, R7   # 0x6a50
+        MOVI48           R1, 2147483647   # 0x6a52
+        MOV_P            R3, 0, R1, R0, R0   # 0x6a58
+        C_FMUL           R2, R3   # 0x6a5c
+        C_FMUL           R0, R3   # 0x6a5e
+        ST_LOCAL         R0, 24   # 0x6a60
+        LD_LOCAL         R1, 120   # 0x6a64
+        FMUL             R5, R1, R0, R0   # 0x6a68
+        ST_LOCAL         R2, 20   # 0x6a6c
+        LD_LOCAL         R0, 88   # 0x6a70
+        FFMA_ACC_F0      R5, R2, R0   # 0x6a74
+        LD_LOCAL         R0, 16   # 0x6a76
+        C_FMUL           R3, R0   # 0x6a7a
+        LD_LOCAL         R0, 92   # 0x6a7c
+        FFMA_F0          R4, R3, R0, R5   # 0x6a80
+        LD_LOCAL         R0, 28   # 0x6a84
+        FNEG_F0          R2, R0, R0, R0   # 0x6a88
+        LD_PRED_LOCAL    1, 228   # 0x6a8c
+        MOV_P            R4, 0, R2, R0, R0   # 0x6a90
+        LD_LOCAL         R0, 164   # 0x6a94
+        SHLI             R2, R0, 13   # 0x6a98
+        C_XOR            R2, R0   # 0x6a9c
+        SHRI             R5, R2, 17   # 0x6a9e
+        C_XOR            R2, R5   # 0x6aa2
+        SHLI             R5, R2, 5   # 0x6aa4
+        XOR              R0, R5, R2, R0   # 0x6aa8
+        ST_LOCAL         R0, 164   # 0x6aac
+        SHRI             R2, R0, 8   # 0x6ab0
+        CVT_F32_U32      R2, R2, R0, R0   # 0x6ab4
+        MOVI48           R0, 864026624   # 0x6ab8
+        C_FMUL           R2, R0   # 0x6abe
+        FSUB             R5, R10, R4, R0   # 0x6ac0
+        FMUL             R4, R5, R5, R0   # 0x6ac4
+        MOVI48           R0, 1064682127   # 0x6ac8
+        FMUL             R6, R4, R0, R0   # 0x6ace
+        C_FMUL           R4, R6   # 0x6ad2
+        C_FMUL           R4, R5   # 0x6ad4
+        MOVI48           R0, 1025758986   # 0x6ad6
+        C_FADD           R4, R0   # 0x6adc
+        FMUL             R5, R4, R13, R0   # 0x6ade
+        MOVI48           R0, 1048576000   # 0x6ae2
+        C_FADD           R5, R0   # 0x6ae8
+        SETP_LT_F_NP     P0, R0, R2, R5   # 0x6aea
+        BRA_PRED         4, L6d98   # 0x6aee
+        MOVI48           R0, 953267991   # 0x6af2
+        LD_LOCAL         R1, 56   # 0x6af8
+        LD_LOCAL         R2, 64   # 0x6afc
+        FFMA_ACC_F0      R1, R2, R0   # 0x6b00
+        ST_LOCAL         R1, 28   # 0x6b02
+        LD_LOCAL         R1, 52   # 0x6b06
+        LD_LOCAL         R2, 60   # 0x6b0a
+        FFMA_ACC_F0      R1, R2, R0   # 0x6b0e
+        ST_LOCAL         R1, 32   # 0x6b10
+        LD_LOCAL         R1, 48   # 0x6b14
+        LD_LOCAL         R2, 72   # 0x6b18
+        FFMA_F0          R0, R2, R0, R1   # 0x6b1c
+        ST_LOCAL         R0, 36   # 0x6b20
+        FABS_F0          R1, R5, R0, R0   # 0x6b24
+        MOVI48           R7, 1266679808   # 0x6b28
+        C_FMUL           R1, R7   # 0x6b2e
+        MOVI48           R0, 2147483647   # 0x6b30
+        C_AND            R0, R5   # 0x6b36
+        MOVI48           R11, 2147483647   # 0x6b38
+        MOVI48           R2, 8388608   # 0x6b3e
+        SETP_LT_U_NP     P0, R0, R0, R2   # 0x6b44
+        ST_PRED_LOCAL    1, 228   # 0x6b48
+        MOVI48           R12, 8388608   # 0x6b4c
+        SEL              R3, 0, R1, R0, R0   # 0x6b52
+        MOVI48           R14, 8388607   # 0x6b56
+        AND              R1, R3, R14, R0   # 0x6b5c
+        OR               R8, R1, R10, R0   # 0x6b60
+        RCP_F32          R1, R8, R0, R0   # 0x6b64
+        FNEG_F0          R2, R8, R0, R0   # 0x6b68
+        FFMA_F0          R6, R2, R1, R10   # 0x6b6c
+        FFMA_ACC_F0      R1, R1, R6   # 0x6b70
+        FABS_F0          R6, R4, R0, R0   # 0x6b72
+        C_FMUL           R6, R7   # 0x6b76
+        FFMA_F0          R7, R2, R1, R10   # 0x6b78
+        FFMA_F0          R9, R1, R7, R1   # 0x6b7c
+        AND              R1, R4, R11, R0   # 0x6b80
+        SETP_LT_U_NP     P1, R0, R1, R12   # 0x6b84
+        SEL              R7, 1, R6, R1, R0   # 0x6b88
+        AND              R6, R7, R14, R0   # 0x6b8c
+        C_OR             R6, R10   # 0x6b90
+        FMUL             R10, R6, R9, R0   # 0x6b92
+        FFMA_F0          R11, R2, R10, R6   # 0x6b96
+        FFMA_F0          R9, R11, R9, R10   # 0x6b9a
+        ADDI             R10, R9, -1   # 0x6b9e
+        FSUB             R11, R9, R10, R0   # 0x6ba2
+        C_FMUL           R11, R13   # 0x6ba6
+        FFMA_F0          R12, R2, R9, R6   # 0x6ba8
+        FFMA_F0          R8, R8, R11, R12   # 0x6bac
+        ANDI             R11, R9, 1   # 0x6bb0
+        SETP_NE_NPI      P2, R0, R11, 0   # 0x6bb4
+        SEL              R11, 2, R10, R9, R0   # 0x6bb8
+        SETP_EQ_F_NPI    P0, R0, R8, 0   # 0x6bbc
+        SEL              R11, 0, R11, R9, R0   # 0x6bc0
+        SETP_LT_F_NPI    P0, R0, R8, 0   # 0x6bc4
+        MOV_P            R11, 0, R10, R0, R0   # 0x6bc8
+        SETP_LT_F_NPI    P0, R0, R12, 0   # 0x6bcc
+        SEL              R8, 0, R11, R9, R0   # 0x6bd0
+        ADDI             R10, R9, 1   # 0x6bd4
+        FSUB             R9, R10, R9, R0   # 0x6bd8
+        MOVI48           R11, 1056964608   # 0x6bdc
+        C_FMUL           R9, R11   # 0x6be2
+        SEL              R11, 2, R10, R8, R0   # 0x6be4
+        FFMA_F0          R9, R2, R9, R12   # 0x6be8
+        SETP_EQ_F_NPI    P0, R0, R9, 0   # 0x6bec
+        SEL              R11, 0, R11, R8, R0   # 0x6bf0
+        MOVI             R13, 0   # 0x6bf4
+        SETP_LT_F_NP     P0, R0, R13, R9   # 0x6bf8
+        MOV_P            R11, 0, R10, R0, R0   # 0x6bfc
+        SETP_LT_F_NP     P0, R0, R13, R12   # 0x6c00
+        MOV_P            R8, 0, R11, R0, R0   # 0x6c04
+        SHRI             R3, R3, 23   # 0x6c08
+        MOVI             R10, 24   # 0x6c0c
+        LD_PRED_LOCAL    1, 228   # 0x6c10
+        SEL              R9, 0, R10, R13, R0   # 0x6c14
+        SUB              R3, R9, R3, R0   # 0x6c18
+        SHRI             R7, R7, 23   # 0x6c1c
+        SEL              R9, 1, R10, R13, R0   # 0x6c20
+        C_SUB            R7, R9   # 0x6c24
+        C_ADD            R3, R7   # 0x6c26
+        SHRI             R7, R8, 23   # 0x6c28
+        C_ADD            R3, R7   # 0x6c2c
+        MOVI             R11, 1   # 0x6c2e
+        SUB              R7, R11, R3, R0   # 0x6c32
+        SETP_LT_NP       P0, R0, R10, R7   # 0x6c36
+        ST_PRED_LOCAL    1, 228   # 0x6c3a
+        MOV_P            R7, 0, R10, R0, R0   # 0x6c3e
+        FFMA_ACC_F0      R6, R2, R8   # 0x6c42
+        C_AND            R8, R14   # 0x6c44
+        ADDI             R2, R7, -1   # 0x6c46
+        SHL              R2, R11, R2, R0   # 0x6c4a
+        SHL              R9, R11, R7, R0   # 0x6c4e
+        ADDI             R9, R9, -1   # 0x6c52
+        MOVI48           R10, 8388608   # 0x6c56
+        C_OR             R10, R8   # 0x6c5c
+        C_AND            R9, R10   # 0x6c5e
+        SETP_LT_U_NP     P0, R0, R2, R9   # 0x6c60
+        ST_PRED_LOCAL    1, 232   # 0x6c64
+        SETP_EQ_NP       P0, R0, R9, R2   # 0x6c68
+        ST_PRED_LOCAL    1, 236   # 0x6c6c
+        SHR              R2, R10, R7, R0   # 0x6c70
+        MOVI48           R10, 1065353216   # 0x6c74
+        ANDI             R7, R2, 1   # 0x6c7a
+        SETP_NE_NPI      P0, R0, R7, 0   # 0x6c7e
+        SETP_LT_F_NP     P1, R0, R13, R6   # 0x6c82
+        SETP_EQ_F_NPI    P2, R0, R6, 0   # 0x6c86
+        PAND             P0, 2, 0   # 0x6c8a
+        POR              P0, 1, 0   # 0x6c8c
+        LD_PRED_LOCAL    2, 232   # 0x6c8e
+        PAND             P0, 1, 0   # 0x6c92
+        ADDI             R3, R3, -127   # 0x6c94
+        SHLI             R6, R3, 23   # 0x6c98
+        C_OR             R6, R8   # 0x6c9c
+        LD_PRED_LOCAL    2, 228   # 0x6c9e
+        POR              P0, 1, 0   # 0x6ca2
+        C_ADD            R6, R10   # 0x6ca4
+        ADDI_P           R2, 0, R2, 1   # 0x6ca6
+        LD_PRED_LOCAL    1, 228   # 0x6caa
+        MOV_P            R2, 0, R13, R0, R0   # 0x6cae
+        MOVI48           R7, 4294967169   # 0x6cb2
+        SETP_LT_NP       P0, R0, R7, R3   # 0x6cb8
+        MOV_P            R2, 0, R6, R0, R0   # 0x6cbc
+        MOVI             R6, 127   # 0x6cc0
+        SETP_LT_NP       P0, R0, R6, R3   # 0x6cc4
+        MOVI48           R6, 2139095040   # 0x6cc8
+        MOV_P            R2, 0, R6, R0, R0   # 0x6cce
+        SETP_EQ_NP       P0, R0, R0, R6   # 0x6cd2
+        MOV_P            R2, 0, R13, R0, R0   # 0x6cd6
+        SETP_EQ_NPI      P1, R0, R1, 0   # 0x6cda
+        MOV_P            R2, 1, R13, R0, R0   # 0x6cde
+        XOR              R3, R4, R5, R0   # 0x6ce2
+        MOVI48           R4, 2147483648   # 0x6ce6
+        C_AND            R3, R4   # 0x6cec
+        SETP_EQ_NPI      P1, R0, R0, 0   # 0x6cee
+        MOV_P            R2, 1, R6, R0, R0   # 0x6cf2
+        SETP_EQ_NP       P1, R0, R1, R6   # 0x6cf6
+        MOV_P            R2, 1, R6, R0, R0   # 0x6cfa
+        C_OR             R2, R3   # 0x6cfe
+        MOVI48           R3, 2147483647   # 0x6d00
+        SEL              R3, 0, R3, R2, R0   # 0x6d06
+        MOV_P            R2, 1, R3, R0, R0   # 0x6d0a
+        OR               R3, R1, R0, R0   # 0x6d0e
+        SETP_LT_U_NP     P0, R0, R6, R1   # 0x6d12
+        SETP_LT_U_NP     P1, R0, R6, R0   # 0x6d16
+        SETP_EQ_NPI      P2, R0, R3, 0   # 0x6d1a
+        MOVI48           R0, 2147483647   # 0x6d1e
+        MOV_P            R2, 2, R0, R0, R0   # 0x6d24
+        MOV_P            R2, 1, R0, R0, R0   # 0x6d28
+        MOV_P            R2, 0, R0, R0, R0   # 0x6d2c
+        MOVI48           R14, 2147483647   # 0x6d30
+        MOVI             R8, 0   # 0x6d36
+        LD_LOCAL         R12, 96   # 0x6d3a
+        BRA              L7012   # 0x6d3e
+L6d42:  MOVI48           R0, 953267991   # 0x6d42
+        LD_LOCAL         R1, 56   # 0x6d48
+        FFMA_ACC_F0      R1, R5, R0   # 0x6d4c
+        ST_LOCAL         R1, 28   # 0x6d4e
+        LD_LOCAL         R1, 52   # 0x6d52
+        LD_LOCAL         R3, 60   # 0x6d56
+        FFMA_ACC_F0      R1, R3, R0   # 0x6d5a
+        ST_LOCAL         R1, 32   # 0x6d5c
+        LD_LOCAL         R1, 48   # 0x6d60
+        FFMA_F0          R0, R4, R0, R1   # 0x6d64
+        ST_LOCAL         R0, 36   # 0x6d68
+        MOVI             R6, 4   # 0x6d6c
+        MOVI48           R14, 2147483647   # 0x6d70
+        LD_LOCAL         R3, 124   # 0x6d76
+        LD_LOCAL         R4, 128   # 0x6d7a
+        LD_LOCAL         R5, 132   # 0x6d7e
+        MOVI48           R11, 8388607   # 0x6d82
+        LD_LOCAL         R1, 68   # 0x6d88
+        LD_LOCAL         R12, 96   # 0x6d8c
+        MOVI             R8, 0   # 0x6d90
+        BRA              L705a   # 0x6d94
+L6d98:  MOVI48           R0, 3100751639   # 0x6d98
+        LD_LOCAL         R1, 56   # 0x6d9e
+        LD_LOCAL         R2, 64   # 0x6da2
+        FFMA_ACC_F0      R1, R2, R0   # 0x6da6
+        ST_LOCAL         R1, 28   # 0x6da8
+        LD_LOCAL         R1, 52   # 0x6dac
+        LD_LOCAL         R2, 60   # 0x6db0
+        FFMA_ACC_F0      R1, R2, R0   # 0x6db4
+        ST_LOCAL         R1, 32   # 0x6db6
+        LD_LOCAL         R1, 48   # 0x6dba
+        LD_LOCAL         R2, 72   # 0x6dbe
+        FFMA_F0          R0, R2, R0, R1   # 0x6dc2
+        ST_LOCAL         R0, 36   # 0x6dc6
+        FSUB             R1, R10, R5, R0   # 0x6dca
+        ST_LOCAL         R1, 16   # 0x6dce
+        FABS_F0          R2, R1, R0, R0   # 0x6dd2
+        MOVI48           R6, 1266679808   # 0x6dd6
+        C_FMUL           R2, R6   # 0x6ddc
+        MOVI48           R0, 2147483647   # 0x6dde
+        AND              R5, R1, R0, R0   # 0x6de4
+        MOVI48           R13, 2147483647   # 0x6de8
+        MOVI48           R1, 8388608   # 0x6dee
+        SETP_LT_U_NP     P0, R0, R5, R1   # 0x6df4
+        ST_PRED_LOCAL    1, 228   # 0x6df8
+        SEL              R8, 0, R2, R5, R0   # 0x6dfc
+        MOVI48           R0, 8388607   # 0x6e00
+        AND              R2, R8, R0, R0   # 0x6e06
+        MOVI48           R14, 8388607   # 0x6e0a
+        OR               R11, R2, R10, R0   # 0x6e10
+        RCP_F32          R2, R11, R0, R0   # 0x6e14
+        FNEG_F0          R7, R11, R0, R0   # 0x6e18
+        FFMA_F0          R9, R7, R2, R10   # 0x6e1c
+        FFMA_F0          R9, R2, R9, R2   # 0x6e20
+        FSUB             R2, R10, R4, R0   # 0x6e24
+        MOVI48           R0, 1065353216   # 0x6e28
+        FABS_F0          R10, R2, R0, R0   # 0x6e2e
+        C_FMUL           R10, R6   # 0x6e32
+        FFMA_F0          R4, R7, R9, R0   # 0x6e34
+        FFMA_F0          R12, R9, R4, R9   # 0x6e38
+        AND              R4, R2, R13, R0   # 0x6e3c
+        SETP_LT_U_NP     P1, R0, R4, R1   # 0x6e40
+        SEL              R10, 1, R10, R4, R0   # 0x6e44
+        AND              R9, R10, R14, R0   # 0x6e48
+        C_OR             R9, R0   # 0x6e4c
+        MOVI48           R1, 1056964608   # 0x6e4e
+        FMUL             R13, R9, R12, R0   # 0x6e54
+        FFMA_F0          R14, R7, R13, R9   # 0x6e58
+        FFMA_F0          R12, R14, R12, R13   # 0x6e5c
+        ADDI             R13, R12, -1   # 0x6e60
+        FSUB             R14, R12, R13, R0   # 0x6e64
+        C_FMUL           R14, R1   # 0x6e68
+        FFMA_F0          R0, R7, R12, R9   # 0x6e6a
+        FFMA_F0          R11, R11, R14, R0   # 0x6e6e
+        ANDI             R14, R12, 1   # 0x6e72
+        SETP_NE_NPI      P2, R0, R14, 0   # 0x6e76
+        SEL              R14, 2, R13, R12, R0   # 0x6e7a
+        SETP_EQ_F_NPI    P0, R0, R11, 0   # 0x6e7e
+        SEL              R6, 0, R14, R12, R0   # 0x6e82
+        SETP_LT_F_NPI    P0, R0, R11, 0   # 0x6e86
+        MOV_P            R6, 0, R13, R0, R0   # 0x6e8a
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x6e8e
+        SEL              R6, 0, R6, R12, R0   # 0x6e92
+        ADDI             R11, R12, 1   # 0x6e96
+        FSUB             R12, R11, R12, R0   # 0x6e9a
+        C_FMUL           R12, R1   # 0x6e9e
+        SEL              R13, 2, R11, R6, R0   # 0x6ea0
+        FFMA_F0          R12, R7, R12, R0   # 0x6ea4
+        SETP_EQ_F_NPI    P0, R0, R12, 0   # 0x6ea8
+        MOVI             R14, 1   # 0x6eac
+        SEL              R13, 0, R13, R6, R0   # 0x6eb0
+        MOVI             R1, 0   # 0x6eb4
+        SETP_LT_F_NP     P0, R0, R1, R12   # 0x6eb8
+        MOV_P            R13, 0, R11, R0, R0   # 0x6ebc
+        SETP_LT_F_NP     P0, R0, R1, R0   # 0x6ec0
+        MOV_P            R6, 0, R13, R0, R0   # 0x6ec4
+        SHRI             R0, R8, 23   # 0x6ec8
+        MOVI             R11, 24   # 0x6ecc
+        LD_PRED_LOCAL    1, 228   # 0x6ed0
+        SEL              R8, 0, R11, R1, R0   # 0x6ed4
+        SUB              R0, R8, R0, R0   # 0x6ed8
+        SHRI             R8, R10, 23   # 0x6edc
+        SEL              R10, 1, R11, R1, R0   # 0x6ee0
+        C_SUB            R8, R10   # 0x6ee4
+        C_ADD            R0, R8   # 0x6ee6
+        SHRI             R8, R6, 23   # 0x6ee8
+        C_ADD            R0, R8   # 0x6eec
+        SUB              R8, R14, R0, R0   # 0x6eee
+        SETP_LT_NP       P0, R0, R11, R8   # 0x6ef2
+        ST_PRED_LOCAL    1, 228   # 0x6ef6
+        MOV_P            R8, 0, R11, R0, R0   # 0x6efa
+        FFMA_ACC_F0      R9, R7, R6   # 0x6efe
+        MOVI48           R7, 8388607   # 0x6f00
+        C_AND            R6, R7   # 0x6f06
+        ADDI             R7, R8, -1   # 0x6f08
+        SHL              R7, R14, R7, R0   # 0x6f0c
+        SHL              R10, R14, R8, R0   # 0x6f10
+        ADDI             R10, R10, -1   # 0x6f14
+        MOVI48           R11, 8388608   # 0x6f18
+        C_OR             R11, R6   # 0x6f1e
+        C_AND            R10, R11   # 0x6f20
+        SETP_LT_U_NP     P0, R0, R7, R10   # 0x6f22
+        ST_PRED_LOCAL    1, 232   # 0x6f26
+        SETP_EQ_NP       P0, R0, R10, R7   # 0x6f2a
+        ST_PRED_LOCAL    1, 236   # 0x6f2e
+        MOVI48           R10, 1065353216   # 0x6f32
+        SHR              R7, R11, R8, R0   # 0x6f38
+        ANDI             R8, R7, 1   # 0x6f3c
+        SETP_NE_NPI      P0, R0, R8, 0   # 0x6f40
+        SETP_LT_F_NP     P1, R0, R1, R9   # 0x6f44
+        SETP_EQ_F_NPI    P2, R0, R9, 0   # 0x6f48
+        PAND             P0, 2, 0   # 0x6f4c
+        POR              P0, 1, 0   # 0x6f4e
+        LD_PRED_LOCAL    2, 232   # 0x6f50
+        PAND             P0, 1, 0   # 0x6f54
+        ADDI             R0, R0, -127   # 0x6f56
+        SHLI             R8, R0, 23   # 0x6f5a
+        C_OR             R6, R8   # 0x6f5e
+        LD_PRED_LOCAL    2, 228   # 0x6f60
+        POR              P0, 1, 0   # 0x6f64
+        C_ADD            R6, R10   # 0x6f66
+        ADDI_P           R7, 0, R7, 1   # 0x6f68
+        LD_PRED_LOCAL    1, 228   # 0x6f6c
+        MOV_P            R7, 0, R1, R0, R0   # 0x6f70
+        MOVI48           R8, 4294967169   # 0x6f74
+        SETP_LT_NP       P0, R0, R8, R0   # 0x6f7a
+        MOV_P            R7, 0, R6, R0, R0   # 0x6f7e
+        MOVI             R6, 127   # 0x6f82
+        SETP_LT_NP       P0, R0, R6, R0   # 0x6f86
+        MOVI48           R6, 2139095040   # 0x6f8a
+        MOV_P            R7, 0, R6, R0, R0   # 0x6f90
+        SETP_EQ_NP       P0, R0, R5, R6   # 0x6f94
+        MOV_P            R7, 0, R1, R0, R0   # 0x6f98
+        SETP_EQ_NPI      P1, R0, R4, 0   # 0x6f9c
+        MOV_P            R7, 1, R1, R0, R0   # 0x6fa0
+        LD_LOCAL         R0, 16   # 0x6fa4
+        C_XOR            R0, R2   # 0x6fa8
+        MOVI48           R1, 2147483648   # 0x6faa
+        C_AND            R0, R1   # 0x6fb0
+        SETP_EQ_NPI      P1, R0, R5, 0   # 0x6fb2
+        MOV_P            R7, 1, R6, R0, R0   # 0x6fb6
+        SETP_EQ_NP       P1, R0, R4, R6   # 0x6fba
+        MOV_P            R7, 1, R6, R0, R0   # 0x6fbe
+        OR               R2, R7, R0, R0   # 0x6fc2
+        MOVI48           R0, 2147483647   # 0x6fc6
+        SEL              R0, 0, R0, R2, R0   # 0x6fcc
+        MOV_P            R2, 1, R0, R0, R0   # 0x6fd0
+        OR               R0, R4, R5, R0   # 0x6fd4
+        SETP_LT_U_NP     P0, R0, R6, R4   # 0x6fd8
+        SETP_LT_U_NP     P1, R0, R6, R5   # 0x6fdc
+        SETP_EQ_NPI      P2, R0, R0, 0   # 0x6fe0
+        MOVI48           R0, 2147483647   # 0x6fe4
+        MOV_P            R2, 2, R0, R0, R0   # 0x6fea
+        MOV_P            R2, 1, R0, R0, R0   # 0x6fee
+        MOV_P            R2, 0, R0, R0, R0   # 0x6ff2
+        LD_LOCAL         R0, 24   # 0x6ff6
+        ST_LOCAL         R0, 40   # 0x6ffa
+        LD_LOCAL         R0, 20   # 0x6ffe
+        ST_LOCAL         R0, 100   # 0x7002
+        C_MOV            R12, R3   # 0x7006
+        MOVI48           R14, 2147483647   # 0x7008
+        MOVI             R8, 0   # 0x700e
+L7012:  LD_LOCAL         R0, 160   # 0x7012
+        C_FMUL           R0, R2   # 0x7016
+        ST_LOCAL         R0, 160   # 0x7018
+        LD_LOCAL         R0, 156   # 0x701c
+        C_FMUL           R0, R2   # 0x7020
+        ST_LOCAL         R0, 156   # 0x7022
+        LD_LOCAL         R0, 152   # 0x7026
+        C_FMUL           R0, R2   # 0x702a
+        ST_LOCAL         R0, 152   # 0x702c
+        MOVI             R6, 0   # 0x7030
+        MOVI48           R11, 8388607   # 0x7034
+        LD_LOCAL         R3, 124   # 0x703a
+        LD_LOCAL         R4, 128   # 0x703e
+        LD_LOCAL         R5, 132   # 0x7042
+        LD_LOCAL         R7, 108   # 0x7046
+        LD_LOCAL         R9, 112   # 0x704a
+        LD_LOCAL         R1, 68   # 0x704e
+        LD_LOCAL         R13, 76   # 0x7052
+        LD_LOCAL         R2, 100   # 0x7056
+L705a:  LD_LOCAL         R0, 80   # 0x705a
+        SETP_LT_F_NPI    P0, R0, R0, 0   # 0x705e
+        BRA_PRED         0, L706a   # 0x7062
+        MOVI             R6, 0   # 0x7066
+L706a:  LD_LOCAL         R0, 40   # 0x706a
+        ST_LOCAL         R0, 24   # 0x706e
+        ST_LOCAL         R2, 16   # 0x7072
+        ST_LOCAL         R12, 20   # 0x7076
+L707a:  ST_LOCAL         R9, 112   # 0x707a
+        ST_LOCAL         R7, 108   # 0x707e
+        C_FADD           R5, R13   # 0x7082
+        LD_LOCAL         R0, 12   # 0x7084
+        C_FADD           R4, R0   # 0x7088
+        C_FADD           R3, R1   # 0x708a
+        ORI              R0, R6, 4   # 0x708c
+        SETP_EQ_NPI      P0, R0, R0, 4   # 0x7090
+        BRA_PRED         4, L70aa   # 0x7094
+        LD_LOCAL         R0, 116   # 0x7098
+        C_ADDI           R0, 1   # 0x709c
+        ST_LOCAL         R0, 116   # 0x709e
+        SETP_NE_NPI      P0, R0, R0, 8   # 0x70a2
+        BRA_PRED         0, L4134   # 0x70a6
+L70aa:  MOVI             R0, 2   # 0x70aa
+        LD_GLOBAL        R0, R0, 36   # 0x70ae
+        MOVI             R1, 12   # 0x70b2
+        LD_LOCAL         R2, 180   # 0x70b6
+        MAD_ACC          R0, R2, R1   # 0x70ba
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 0   # 0x70bc
+        C_FADD           R5, R1   # 0x70c0
+        ST_GLOBAL_SLOT   R5, 0, R0, 0, 0   # 0x70c2
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 4   # 0x70c6
+        C_FADD           R4, R1   # 0x70ca
+        ST_GLOBAL_SLOT   R4, 0, R0, 0, 4   # 0x70cc
+        LD_GLOBAL_SLOT   R1, 0, R0, 0, 8   # 0x70d0
+        C_FADD           R3, R1   # 0x70d4
+        ST_GLOBAL_SLOT   R3, 0, R0, 0, 8   # 0x70d6
+        LD_LOCAL         R0, 196   # 0x70da
+        LD_LOCAL         R7, 176   # 0x70de
+        C_ADD            R7, R0   # 0x70e2
+        LD_LOCAL         R0, 184   # 0x70e4
+        SETP_LT_NP       P0, R0, R7, R0   # 0x70e8
+        LD_LOCAL         R4, 188   # 0x70ec
+        BRA_PRED         0, L391a   # 0x70f0
+L70f4:  LD_LOCAL         R2, 84   # 0x70f4
+        LD_LOCAL         R0, 44   # 0x70f8
+        C_ADD            R2, R0   # 0x70fc
+        LD_LOCAL         R1, 212   # 0x70fe
+        C_ADDI           R1, 1   # 0x7102
+        LD_LOCAL         R0, 220   # 0x7104
+        ST_LOCAL         R1, 212   # 0x7108
+        SETP_NE_NP       P0, R0, R1, R0   # 0x710c
+        BRA_PRED         4, L711c   # 0x7110
+        BRA              L38e2   # 0x7114
+L7118:  LD_LOCAL         R2, 84   # 0x7118
+L711c:  LD_LOCAL         R1, 224   # 0x711c
+        C_SHLI           R1, 2   # 0x7120
+        MOVI             R0, 2   # 0x7122
+        LD_GLOBAL        R0, R0, 44   # 0x7126
+        C_ADD            R0, R1   # 0x712a
+        ST_GLOBAL_SLOT   R2, 1, R0, 0, 0   # 0x712c
+        C_EXIT           0   # 0x7130

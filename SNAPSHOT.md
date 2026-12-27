@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-27-8f88804
+# Snapshot snapshot-2026-12-27-d6394e3
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `8f8880429ddc28cb83fc1b891d9570df5c788886`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `d6394e3686edfb72c781278b7a66bfe26a505ebc`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -26,6 +26,9 @@ Beyond the source tree at that commit:
 - **`release/kernels-ifcvt/`:** the kernels PF-73 (5)'s if-conversion
   (`-ccv-if-convert`, off by default) changes, compiled with it and each
   checked against its reference, to compare against `kernels/` (AR 647).
+  `kernels/` itself builds pathtrace, pathtrace-spp1, pathtrace-prod and
+  pathtrace-prod-mw with it on, per kernel (Daniel, FA rev 287), so they
+  are not repeated here.
 - **`release/kernels-sched-post/`, `release/kernels-sched-tdpost/`:** the five
   heavy benches under PF-73 (4)'s schedules (off by default): after
   allocation (`-ccv-sched-post`), and top-down before and after it; each
@@ -34,7 +37,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `8f8880429ddc28cb83fc1b891d9570df5c788886` |
+| Source | `ccr-ea1c4e17-tem30u` @ `d6394e3686edfb72c781278b7a66bfe26a505ebc` |
 | Built | 2026-12-27 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -90,7 +93,7 @@ c080470905b9beac1d77af56f45a59f061add29196be99d9bc5694b7976b2a4a  release/bench/
 39a79e48b1e4ff1e1f2f4942fc7d4bec45f08fe8481da2961369616613936f8e  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
 5fa7a17323608df9fa5282242dfaacb99fd3a7ada8ad65932922216271fb8813  release/bin/ccv-sim
-9f079cc3c34692a09b3f075d99c39349ddbcaa25f3b69b14d5cf2f8c0837f148  release/bin/ccv-sim.txt
+1c4bb868b5fab9b158748cac94347c8b668f3158725aa00b25948ecc795d0671  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
@@ -295,7 +298,7 @@ b5d939c29f9587bcbe177a7f125eba4f4184ab3e971a7053d451049323c6f285  release/kernel
 ae0f5db3387e19927bc77bbed19717e25291cdd07d6ffb636216a7b687af386f  release/kernels-base/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels-base/vadd16_loop-128/launch.txt
 2fc89097566002c110c5a04fb8106ea56bf839b7a224c287086fb673768983b8  release/kernels-base/vadd16_loop-128/ops.txt
-ecabfaaae8da51e2c04c772578b7ced225518d00f4de950a72d079a04d4cb562  release/kernels-ifcvt/README.md
+ed398befb38c6317b26644a4a54f376ef23214f4ca2a8ed4adb1318698e70626  release/kernels-ifcvt/README.md
 7d4504783232c4ccb7cc26f583795ad93a330fc9fcc914a3f76ac03d5de02a2a  release/kernels-ifcvt/coremark-derived-pl-fault/fault.txt
 57ed22cec974dc8e061283f81f8bf4bbf42a542a7dd5f2efd0ca21a22aafdc73  release/kernels-ifcvt/coremark-derived-pl-fault/kernel.bin
 06f2bfd99b78d7d4d55f7d448111588e94be89bd0c90544bcf7a56c682cb303c  release/kernels-ifcvt/coremark-derived-pl-fault/kernel.s
@@ -320,22 +323,6 @@ a22769acad64cc537bad0362e649fde8b7712a7f2f7cd5db1e93343893b14bac  release/kernel
 a6d9204f84ded32bcc61fea1e10ee35b9f48db0e361e90d3b8dfdaaf7ce21de2  release/kernels-ifcvt/frontend/kernel.s
 fd2f9d3483734a171eb0e798ac8feccd1986a341b5edf1e8fc300be1a5242fb3  release/kernels-ifcvt/frontend/launch.txt
 e98fcb7090b10dfa50246f0b85a6fc6a2045703238265765a5a961e9f410f728  release/kernels-ifcvt/frontend/ops.txt
-6a2d3a534d95b3aa04c8ad888210a32c0cdc33d1b47e7e1d1a4aac7fdfa14b1d  release/kernels-ifcvt/pathtrace-prod-mw/kernel.bin
-2758e58d1a01b9eeb9cd0043c887011158f1c507e56a1852d50bc28810bcb4f1  release/kernels-ifcvt/pathtrace-prod-mw/kernel.s
-5b09a5366acc84de671ce8e4b1a70d36e617d46316adbed1ccf3374addee9002  release/kernels-ifcvt/pathtrace-prod-mw/launch.txt
-cd665636a60148b37901371171ef2ffc67a6d50f280e86040786a8cd2b038231  release/kernels-ifcvt/pathtrace-prod-mw/ops.txt
-6a2d3a534d95b3aa04c8ad888210a32c0cdc33d1b47e7e1d1a4aac7fdfa14b1d  release/kernels-ifcvt/pathtrace-prod/kernel.bin
-2eacacd9b2f4655adba15f7f8b756357cd1ed13cba04fc23044cf9736a6ed775  release/kernels-ifcvt/pathtrace-prod/kernel.s
-153d34c255f20c25d66d293d7bf81b368cde711268e0cfb6196dc3637ee55d5f  release/kernels-ifcvt/pathtrace-prod/launch.txt
-00c45d601452f9f641d10f9f26bb598f9507147d7d83e4a27280b70cb553078b  release/kernels-ifcvt/pathtrace-prod/ops.txt
-aacbffaa88c6e6a9d921371ed2515f1a9bda5aec91542b73e18aa8a260c3f478  release/kernels-ifcvt/pathtrace-spp1/kernel.bin
-c67edd74d86080db6c6c44fd5d855da1392e649dbc50c1e89bc86b4734de64b5  release/kernels-ifcvt/pathtrace-spp1/kernel.s
-3345140e428bc707f6973f6c399eb1007eb793f7cfe1573e22f5356a3d27ad6e  release/kernels-ifcvt/pathtrace-spp1/launch.txt
-82cea920b6583ee6c5e9b0727091ac6e6b9f94f0e195a9c152dbec3c37291c9c  release/kernels-ifcvt/pathtrace-spp1/ops.txt
-aacbffaa88c6e6a9d921371ed2515f1a9bda5aec91542b73e18aa8a260c3f478  release/kernels-ifcvt/pathtrace/kernel.bin
-ab425df296028af4f4e83239249428b38b5225f04dc9b77b2b53c356ff27ae17  release/kernels-ifcvt/pathtrace/kernel.s
-104f68887de0283bd4a1f320a8841adb1ad7fa05345cc7c04df30af94445cfcc  release/kernels-ifcvt/pathtrace/launch.txt
-a4884a52e293f91d4d1006e0318613fdf80c86c5dac85dd605bf9689d3b3356f  release/kernels-ifcvt/pathtrace/ops.txt
 8b72505b0782f01fb563c7ff2cce7819fd82f6380b89e4647ed298195c94a882  release/kernels-sched-post/README.md
 3007b3f2a06e87bd692026d7f77482aa8b7f740ad835c09c6ee41e4514903c9c  release/kernels-sched-post/coremark-derived-pl/kernel.bin
 5f5f0c98dbd7ce50e1f4f3ac1d8d0929898b3d266f4a9ce6343b69af25abac57  release/kernels-sched-post/coremark-derived-pl/launch.txt
@@ -346,18 +333,18 @@ af5cb5cb105ee82d75e61c736857f6c42ee8ae5751334d93783bae8c44d064ce  release/kernel
 ecfab7b0ca2a035319bac5824f1109065753da1413b214bc38574c3cab48b714  release/kernels-sched-post/frontend/kernel.bin
 b9297a3309c7c321d671a8e0cd82d2075d08e202f2f86f10b7d881d47352d576  release/kernels-sched-post/frontend/launch.txt
 4189a4cb16514e3fb662fe3f96dc19330c18f7d40854e8ec4e21e0ec105a45ee  release/kernels-sched-post/frontend/ops.txt
-d3ee987c4cee6db9ebb15ab77f34981b68f86589fa5a2bedbc5862dafa50bdfa  release/kernels-sched-post/pathtrace-prod-mw/kernel.bin
-e5240807c12ae7e3d2ebdbb9d19461c7e23231e05aa3a5048e60d455176a08f9  release/kernels-sched-post/pathtrace-prod-mw/launch.txt
-06daf2b60bae9173ca466fc693f2316d8bc5c44c08d2ab3a6f8e8d3ad5074547  release/kernels-sched-post/pathtrace-prod-mw/ops.txt
-d3ee987c4cee6db9ebb15ab77f34981b68f86589fa5a2bedbc5862dafa50bdfa  release/kernels-sched-post/pathtrace-prod/kernel.bin
-6f28e65fe1e84a0f50da7b1018d108f39688ca01226150a92bf14b5c5145e089  release/kernels-sched-post/pathtrace-prod/launch.txt
-fc434e1c8ea0411dfd167c5d984a27c293afc7b602ea014c9bb299d300f67bc1  release/kernels-sched-post/pathtrace-prod/ops.txt
-14135c8b305c92d8b5124c810768c275f82cab5b22dbc8156e1dd591416c7c5b  release/kernels-sched-post/pathtrace-spp1/kernel.bin
+c5c97b87e64bd2883c4892255121dc02e8a8d286e8b4875d25898b37bf9101d7  release/kernels-sched-post/pathtrace-prod-mw/kernel.bin
+d92e3f9afa3cd4e12e9134f331387f37a77fda3f099fc7cf8e5082686560730d  release/kernels-sched-post/pathtrace-prod-mw/launch.txt
+0b6ac1b73663c2562278edd30f3632baef25fff2098386d375f85b5e1ddd003d  release/kernels-sched-post/pathtrace-prod-mw/ops.txt
+c5c97b87e64bd2883c4892255121dc02e8a8d286e8b4875d25898b37bf9101d7  release/kernels-sched-post/pathtrace-prod/kernel.bin
+03e5d965f39a481502e273207e1288bf749f3e5d8f8dc7b7a1e96cc12a560824  release/kernels-sched-post/pathtrace-prod/launch.txt
+9bb9715fd14961a8cebd7ffa5562aea1b2c7d786dee6da31999e96d51f0803bb  release/kernels-sched-post/pathtrace-prod/ops.txt
+f458329fdc1bf5414665b660f8bd471c1e67fc722c546a5f42c500e5f8400d84  release/kernels-sched-post/pathtrace-spp1/kernel.bin
 3345140e428bc707f6973f6c399eb1007eb793f7cfe1573e22f5356a3d27ad6e  release/kernels-sched-post/pathtrace-spp1/launch.txt
-733ff40a61ff4ca93618d77211d8e3351f249c73642ee12edaf521943f9786c1  release/kernels-sched-post/pathtrace-spp1/ops.txt
-14135c8b305c92d8b5124c810768c275f82cab5b22dbc8156e1dd591416c7c5b  release/kernels-sched-post/pathtrace/kernel.bin
-9ababa67a7880d131e35a33252abd24cd7376e9ea4d3b26077e8af326a92b858  release/kernels-sched-post/pathtrace/launch.txt
-d932490636b1958b8b214382584e651cd8527beb63012cc4678e4814a7ec285a  release/kernels-sched-post/pathtrace/ops.txt
+24c16370c5b235d5eadc64d0a871369863d34a8f3ac23b550eeac62283049673  release/kernels-sched-post/pathtrace-spp1/ops.txt
+f458329fdc1bf5414665b660f8bd471c1e67fc722c546a5f42c500e5f8400d84  release/kernels-sched-post/pathtrace/kernel.bin
+6b3ddbd2af2daaf80e309dafb383dce35d4381a3dec4ff54d2bdd296caa2abd9  release/kernels-sched-post/pathtrace/launch.txt
+ba260257b9fa981a72fdaf1a87e4f110cec602616f3dc29c600e654886e5f9ef  release/kernels-sched-post/pathtrace/ops.txt
 d84cd4215496b76aee1aab768ebba0c84ed085c8bd3a206f84336d15f0f7417f  release/kernels-sched-tdpost/README.md
 be0361834ecf523ab2866bd2f7503adda3816c56c601a54c53892c96a9bbca54  release/kernels-sched-tdpost/coremark-derived-pl/kernel.bin
 a1b3b8053f941c43dd4f799966e872bf18944122125afd3e745d754c682d4c7b  release/kernels-sched-tdpost/coremark-derived-pl/launch.txt
@@ -368,18 +355,18 @@ c86e6eca9a25cf129820b620330d131a6704d3b3eb6ecb52e021ad30273ad8cb  release/kernel
 619914e94561c78e74204d5ae1e3e95e7b8ff71dc1cd052064758ba7180c97b7  release/kernels-sched-tdpost/frontend/kernel.bin
 f6b4400afad7a854d5819972a65b258eb81a52537eb06c1e36e05feef4feea42  release/kernels-sched-tdpost/frontend/launch.txt
 373119093a6f0565a525d8fd6a7a6cfc84085f63c4a6f8722a9772972b7ae871  release/kernels-sched-tdpost/frontend/ops.txt
-ed20a204907c1162907a01f28429491a219b0582c870556e6d9d70fede5c2ac4  release/kernels-sched-tdpost/pathtrace-prod-mw/kernel.bin
-f9b96ee560acd9ebe35200bec0a14878e8606637623c7ef3e6ca7281795992d7  release/kernels-sched-tdpost/pathtrace-prod-mw/launch.txt
-975937db823880860c4f6cf7ec97c6873c467bf84bb3e4b7bb9c573827dcae5f  release/kernels-sched-tdpost/pathtrace-prod-mw/ops.txt
-ed20a204907c1162907a01f28429491a219b0582c870556e6d9d70fede5c2ac4  release/kernels-sched-tdpost/pathtrace-prod/kernel.bin
-22139e38e021e5cec955bb49f72b5900e140cd1cdd6183ccc838ae735289070b  release/kernels-sched-tdpost/pathtrace-prod/launch.txt
-a2202616da1fb29562a7b42b48c589d7ad0b61a9ecc7f7ccf3dfa5ea6d44a0bf  release/kernels-sched-tdpost/pathtrace-prod/ops.txt
-c2f637c28883a684bf138ecd2dd4e30f9a1b91f5284a654da466c4abae8b4122  release/kernels-sched-tdpost/pathtrace-spp1/kernel.bin
+8f749b494927d3d9c78f45ba10bceff13dc69065c53c5305af0effd2fa6df6b3  release/kernels-sched-tdpost/pathtrace-prod-mw/kernel.bin
+633deeb781bb0dc4c0422dfbb6c6cfdd9fb68875bf6606b4eb569137d516c02b  release/kernels-sched-tdpost/pathtrace-prod-mw/launch.txt
+ef8578155d004a34ebbcd2d43937dc71999d1ea1e7e63458e267201ad7c4a102  release/kernels-sched-tdpost/pathtrace-prod-mw/ops.txt
+8f749b494927d3d9c78f45ba10bceff13dc69065c53c5305af0effd2fa6df6b3  release/kernels-sched-tdpost/pathtrace-prod/kernel.bin
+9b805d7249e67e8c33335fa14add1917c2812704623cf76f4064dab92c92721b  release/kernels-sched-tdpost/pathtrace-prod/launch.txt
+a955f553adf013bec9725524f5f0fa501f2d92afb655d04a535bf298b7fe22e6  release/kernels-sched-tdpost/pathtrace-prod/ops.txt
+cd0e72770ec1a03850d923b36381d1122b9a70abd03d11194157a9a9999de8c5  release/kernels-sched-tdpost/pathtrace-spp1/kernel.bin
 3345140e428bc707f6973f6c399eb1007eb793f7cfe1573e22f5356a3d27ad6e  release/kernels-sched-tdpost/pathtrace-spp1/launch.txt
-bebe3fb73fc93aef80499439ddc2ade484baf6aee0d6669fe864fb2addf1841c  release/kernels-sched-tdpost/pathtrace-spp1/ops.txt
-c2f637c28883a684bf138ecd2dd4e30f9a1b91f5284a654da466c4abae8b4122  release/kernels-sched-tdpost/pathtrace/kernel.bin
-b9654cb5e9c42c1db18c5d41260f87b480b4ab9d274ccf3ea5d9a254ec4787c3  release/kernels-sched-tdpost/pathtrace/launch.txt
-3367032a8889a18605d5b920b9fb7190b32d6106313a428af027a57abae2e2ee  release/kernels-sched-tdpost/pathtrace/ops.txt
+682ec52c48c14110ac8a2aa0abcf3829af98aa967718837b523d9e58cad27052  release/kernels-sched-tdpost/pathtrace-spp1/ops.txt
+cd0e72770ec1a03850d923b36381d1122b9a70abd03d11194157a9a9999de8c5  release/kernels-sched-tdpost/pathtrace/kernel.bin
+be5cd764061c0c89bc4e234b4b3773679f08dfb445b2fec41b580e62f9471fe4  release/kernels-sched-tdpost/pathtrace/launch.txt
+5e3c564e9546ce27867d24410af6f05a015293ff7ad722dfc97e7f1e4c1e8b19  release/kernels-sched-tdpost/pathtrace/ops.txt
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels/barphase/kernel.s
 bba1713fcb75c73e94204837f13ea41e6377aaea8596fd2a1f00a4270b6b4430  release/kernels/barphase/launch.txt
@@ -516,10 +503,10 @@ fe1a1275e417ac769307ad6db2346a57e756de2527161cbfe0e19c96e848ddea  release/kernel
 d954a065fe8922fbca4d8b3db1a927fc7c13e498e01fe729f1158e2be10d1092  release/kernels/m0spm128/kernel.o
 1f4f649ec2c3ff8d8db78d9c7fa0f2067f72b735239338df1d9ecdc626c00dbb  release/kernels/m0spm128/kernel.s
 03d92323a4925116f40af0c3493d4338331ce73c00716f0b9785314bc12272ad  release/kernels/m0spm128/launch.txt
-28f032dc502dc39338df99b818e0e638926935cc7493834e2e01dc59fba7f380  release/kernels/pathtrace-prod-mw/kernel.bin
-ca2f06896469bc5d50cae4194da5cd130adde12d3d3a240bfbac99c960ef77cc  release/kernels/pathtrace-prod-mw/kernel.s
-87f6bd91c7f180c9e1daf67b97c26250e6850a5e8127d21bda86678976debc4a  release/kernels/pathtrace-prod-mw/launch.txt
-d517488261fbd2a581c03fc5751a663c96416307b74a55c14beae25c1673cb61  release/kernels/pathtrace-prod-mw/ops.txt
+6a2d3a534d95b3aa04c8ad888210a32c0cdc33d1b47e7e1d1a4aac7fdfa14b1d  release/kernels/pathtrace-prod-mw/kernel.bin
+2758e58d1a01b9eeb9cd0043c887011158f1c507e56a1852d50bc28810bcb4f1  release/kernels/pathtrace-prod-mw/kernel.s
+5b09a5366acc84de671ce8e4b1a70d36e617d46316adbed1ccf3374addee9002  release/kernels/pathtrace-prod-mw/launch.txt
+cd665636a60148b37901371171ef2ffc67a6d50f280e86040786a8cd2b038231  release/kernels/pathtrace-prod-mw/ops.txt
 68a2da85411f0b1ea043b02939a147c57e0591710853c41afbf487d6d7a0a9a6  release/kernels/pathtrace-prod-pred-mw/kernel.bin
 f5abdb5c91dcf47c798d193b59f45a7a10a554b72aec3b26d4e50c59bff2d0f1  release/kernels/pathtrace-prod-pred-mw/kernel.s
 317bdf8ec2d3253274bfc5dde43ff7c6470660ecbd389f57df0380e94a8a6b99  release/kernels/pathtrace-prod-pred-mw/launch.txt
@@ -528,18 +515,18 @@ f5abdb5c91dcf47c798d193b59f45a7a10a554b72aec3b26d4e50c59bff2d0f1  release/kernel
 44c1a9444cb69498cffe489833547624cb7d69b13ec12ffc9c2aa330ed9fb39b  release/kernels/pathtrace-prod-pred/kernel.s
 f500f91e6823e7d8c93e824b1d5ac1bca874743ff8b877f02e29dc33a6244699  release/kernels/pathtrace-prod-pred/launch.txt
 8e8c41a9853f77a588c4a496c1de32fca7bf86cc65bdb6c4a059960619eae439  release/kernels/pathtrace-prod-pred/ops.txt
-28f032dc502dc39338df99b818e0e638926935cc7493834e2e01dc59fba7f380  release/kernels/pathtrace-prod/kernel.bin
-668b64eea66a561d752503ffa0544d327c209165e6ce72bd574568cfd1600e00  release/kernels/pathtrace-prod/kernel.s
-9c904e1b0f1a818dfa2caff3f86a5fc73b8f1d69f7ef0be7375ed2fe3f605f3a  release/kernels/pathtrace-prod/launch.txt
-d9a882bc0d39081edaf6d9a07df57a85846d0d3401c3731a6efffa5a2fca8190  release/kernels/pathtrace-prod/ops.txt
-eb081eb2470648eaa89d065c00025a4217e5a059f86f2d47d8c3b6b3f155d6ac  release/kernels/pathtrace-spp1/kernel.bin
-12967fa48da97ce6a78716fc61627481e453521ae355b35c778a5187e3a84b88  release/kernels/pathtrace-spp1/kernel.s
+6a2d3a534d95b3aa04c8ad888210a32c0cdc33d1b47e7e1d1a4aac7fdfa14b1d  release/kernels/pathtrace-prod/kernel.bin
+2eacacd9b2f4655adba15f7f8b756357cd1ed13cba04fc23044cf9736a6ed775  release/kernels/pathtrace-prod/kernel.s
+153d34c255f20c25d66d293d7bf81b368cde711268e0cfb6196dc3637ee55d5f  release/kernels/pathtrace-prod/launch.txt
+00c45d601452f9f641d10f9f26bb598f9507147d7d83e4a27280b70cb553078b  release/kernels/pathtrace-prod/ops.txt
+aacbffaa88c6e6a9d921371ed2515f1a9bda5aec91542b73e18aa8a260c3f478  release/kernels/pathtrace-spp1/kernel.bin
+c67edd74d86080db6c6c44fd5d855da1392e649dbc50c1e89bc86b4734de64b5  release/kernels/pathtrace-spp1/kernel.s
 3345140e428bc707f6973f6c399eb1007eb793f7cfe1573e22f5356a3d27ad6e  release/kernels/pathtrace-spp1/launch.txt
-775d3a2cc36e6a1b06119645a230d8b366fcc48610f0c39e0c89169ee398d208  release/kernels/pathtrace-spp1/ops.txt
-eb081eb2470648eaa89d065c00025a4217e5a059f86f2d47d8c3b6b3f155d6ac  release/kernels/pathtrace/kernel.bin
-8a3f849c6d1b01cf46cd926e1ec39945fb67cdf3f0c406f08f366e241f6ab2d2  release/kernels/pathtrace/kernel.s
-6a1840512d7d538a7a20da5238845bf248157c9837aee2182e0074cc83fe988d  release/kernels/pathtrace/launch.txt
-2c3ea56a2b316ced09f1f3bce870ab0d1535b812fe93ef89101fffcba7b08590  release/kernels/pathtrace/ops.txt
+82cea920b6583ee6c5e9b0727091ac6e6b9f94f0e195a9c152dbec3c37291c9c  release/kernels/pathtrace-spp1/ops.txt
+aacbffaa88c6e6a9d921371ed2515f1a9bda5aec91542b73e18aa8a260c3f478  release/kernels/pathtrace/kernel.bin
+ab425df296028af4f4e83239249428b38b5225f04dc9b77b2b53c356ff27ae17  release/kernels/pathtrace/kernel.s
+104f68887de0283bd4a1f320a8841adb1ad7fa05345cc7c04df30af94445cfcc  release/kernels/pathtrace/launch.txt
+a4884a52e293f91d4d1006e0318613fdf80c86c5dac85dd605bf9689d3b3356f  release/kernels/pathtrace/ops.txt
 55692c6f2892911fdb8eea64461959ea7ae998b112c9ab0ccb62ddef4179f955  release/kernels/rope-diverged-128/kernel.bin
 df9c4688ed9321d3f977993f6d03a364d458f8ae35d5186f843b92b76fcaab4a  release/kernels/rope-diverged-128/kernel.s
 cd6e4dd7ad4b66dec0f8fe36db37284e23f73b7fcddc276bc1b5d23abc6e8db6  release/kernels/rope-diverged-128/launch.txt
@@ -611,5 +598,5 @@ c8d8090adf764c21827d11f7303633e760250cac0003dfd387b6b6e802d1a156  release/kernel
 12c2195af34661eabcd050c6caa7216565cc3b04132a4ba43ef709adb46384b1  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 b0448db479d4bd92734cf69ccf63ad05f9e289f9610d0b03c2363a5e42bdf09d  release/kernels/vadd16_loop-128/ops.txt
-df8540e28647a8128295a1a45f595ef3961b83e6cc71b6cd0cb40e8381c8b774  release/verify.log
+ebea46569df3c0608f9e894b6193c860a7601978515a63c5ed94295b68cf5e76  release/verify.log
 ```

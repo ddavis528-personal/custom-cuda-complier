@@ -66,6 +66,20 @@ KINFO = [(0, 0)]                   # the last compile's kernel: .shared bytes, b
 # before PF-73's optimizations, for the -base twin set beside the optimized one.
 LLC_EXTRA = []
 LAYOUT_LOG = [None]                # AR 623: --layout-log's file
+# PF-73 (5) per kernel (Daniel, FA rev 287; CP-142): if-conversion stays off by
+# default and is on for the pathtrace exports, whose shading branches really
+# split the warp (FI: pathtrace-prod -8.6% cycles; coremark32 +2.9%). It rides
+# their two compiles: pathtrace (with pathtrace-spp1, the same image) and
+# pathtrace-prod (with -mw); not the hand-predicated -pred twin, nor the base set.
+PER_KERNEL_IFCVT = ["-ccv-if-convert"]
+
+
+def ifcvt_flags():
+    """The per-kernel if-conversion flag, unless the set already has it or is
+    the base set (the images before PF-73, unchanged)."""
+    if "-ccv-opt-base" in LLC_EXTRA or "-ccv-if-convert" in LLC_EXTRA:
+        return []
+    return PER_KERNEL_IFCVT
 
 
 def kinfo(o):
@@ -1599,7 +1613,7 @@ def export_pathtrace(out, tmp):
     subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", f"-I{D}", "-o",
                     f"{tmp}/pt-host", f"{D}/host.c", "-lm"], check=True)
     o = f"{tmp}/pt.o"
-    llc(f"{tmp}/pt-lowered.ll", o)
+    llc(f"{tmp}/pt-lowered.ll", o, *ifcvt_flags())
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
         subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
                         f"{tmp}/pt.{sec}"], check=True)
@@ -1765,7 +1779,7 @@ def export_pathtrace_prod(out, tmp, pred=False):
         subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", "-DPT_PROD", *P,
                         f"-I{D}", "-o", f"{tmp}/pp-host-pred", f"{D}/host.c", "-lm"], check=True)
     o = f"{tmp}/pp.o"
-    llc(f"{tmp}/pp-lowered.ll", o)
+    llc(f"{tmp}/pp-lowered.ll", o, *([] if pred else ifcvt_flags()))
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
         subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
                         f"{tmp}/pp.{sec}"], check=True)
