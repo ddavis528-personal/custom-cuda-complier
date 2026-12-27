@@ -319,6 +319,13 @@ If a `bar.init`'s count is at or below the arrivals already made in the current 
 phase completes with all of them and none carries into the next (§3, Format E). The carry past
 the nth arrival stays as O-74 has it for arrivals made after the init. No encoding changes.
 
+### `fmin` and `fmax` order −0 below +0 (O-103; LI-1, IS-33, AR 644)
+
+`fmin` and `fmax` order −0 below +0 at every width, whatever the operand order, and a
+signalling NaN operand gives the other operand as a quiet one does: IEEE 754-2019
+minimumNumber and maximumNumber, cited in place of 2008 minNum and maxNum (§4). No encoding
+changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -2362,9 +2369,11 @@ wrapping at 4.
 **Subnormals and NaN selection — normative (O-56; DA's response IS-13, 2026-10-20).** Every
 FP format keeps subnormals, as inputs and as results; there is no flush-to-zero mode
 (invariant 2) and no flushing instruction. A PTX `.ftz` lowers to the non-flushing operation,
-a documented divergence confined to the subnormal range. `fmin` and `fmax` are IEEE 754-2008
-minNum and maxNum: a NaN operand gives the other operand, and two NaNs give NaN. That is
-PTX's `min.f32` and `max.f32`.
+a documented divergence confined to the subnormal range. `fmin` and `fmax` are IEEE 754-2019
+minimumNumber and maximumNumber: a NaN operand, quiet or signalling, gives the other operand,
+and two NaNs give NaN (the canonical one, O-66). −0 orders below +0 at every width, whatever
+the operand order: `fmin(+0, −0)` is −0 and `fmax(+0, −0)` is +0 (O-103). That is PTX's
+`min.f32` and `max.f32`.
 
 **The NaN an operation produces is canonical — normative (O-66).** Every FP operation and
 conversion whose result is NaN gives the destination format's canonical NaN, whatever NaNs its
@@ -3804,6 +3813,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-103 — `fmin` and `fmax` order −0 below +0 — decided in 1.9.** LI-1 (1), from LI for the lane: O-56 made `fmin` and `fmax` IEEE 754-2008 minNum and maxNum, which leave the result unspecified for zeros of opposite sign, and ccv-sim answered two ways: its narrow path ordered −0 below +0, its FP32 path returned the second operand. LI-1 also found the 2008 citation at odds with the stated NaN rule for a signalling NaN (2008 minNum gives NaN there; the ISA said the other operand), and ccv-sim's FP32 path followed the citation. IS put the zero rule to AR first (IS-33); AR 644 supported −0 below +0 at every width: in a sign-magnitude compare it costs LANE nothing, the equal-zeros rule being the one that needs a zero detect, and FP32 should not differ from narrow. Daniel decided it in IS's session on 2026-12-26, answering IS's question: "−0 below +0 (Recommended)". Adopted (§4): `fmin(+0, −0)` is −0 and `fmax(+0, −0)` is +0 at every width, whatever the operand order; the citation moves to IEEE 754-2019 minimumNumber and maximumNumber, which give the other operand for a signalling NaN as for a quiet one, the rule the ISA already stated. ccv-sim's FP32 path follows both (CP). What lost: leaving the zero case unspecified, which builds nothing but lets the result depend on operand order and cannot be checked bit for bit. No encoding changes.
 
 **O-102 — A `bar.init` at or below the arrivals already made completes the phase with all of them — decided in 1.9.** SA-29, from SA: O-74 fixes ascending lane order within one instruction, but when a `bar.init` drops the count below the arrivals already made in the phase, and those came from more than one instruction, the normative text never said which were the first n and which carried. O-74's log called it bounded nondeterminism, and SA showed an observable inversion: B arrives and then signals A, A arrives, and B's arrival carries while A's completes. An arrival is a release (O-95), which orders the warp's earlier accesses, not its later signal, so nothing makes B's arrival reach SYU first. IS put three options to AR and CP (IS-32): (A) any n complete and the rest carry; (B) happens-before order; (C) SA's alternative, where all of them complete and none carries. AR 573 favoured (C): it needs no order list, and (A) would not make SYU's context-ascending interim conform, since that interim can invert a happens-before. Daniel decided it in IS's session on 2026-12-17, answering IS's question: "(C) complete all, carry none (Recommended)". Adopted (§3, Format E): an init whose count is at or below the arrivals already made completes the phase with all of them and carries none; O-74's count rule gains that one exception, where a phase completes with more than n arrivals. Arrivals after the init carry past the nth as before. ccv-sim's initBarrier and SYU follow it. What lost: (B), which needs a fence on every arrive and a per-(slot, id) arrival sequence of up to 1,023 entries; and (A)'s free carry, which is nondeterministic. No encoding changes.
 
