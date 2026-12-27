@@ -23,7 +23,7 @@ exact rationals. Every case must agree bit for bit, F-FORMAT included:
     extreme words and accumulators;
   - F-FORMAT for format code 1 at 32 and 4 bits, compares included.
 
-fmin and fmax follow IS-33 (AR 645; DA rev 177): minimumNumber/maximumNumber, -0 below +0
+fmin and fmax follow O-103 (AR 645): minimumNumber/maximumNumber, -0 below +0
 at every width, a NaN operand (quiet or signalling) giving the other operand
 with its bits kept, an E5M2 infinity unsaturated. FP32's cases run ccv-sim's
 host path, the one a kernel takes.
@@ -31,7 +31,7 @@ host path, the one a kernel takes.
 Controls, which must fail: ccv-sim -fp-cases with -ccv-test-fp-ftz (subnormal
 results flushed), with -ccv-test-fp-no-saturate (narrow overflow wrapping
 to NaN, the rule O-56 rejected), and with -ccv-test-fminmax-std (the fmin/fmax
-IS-33 replaced), which must differ at FP32 and at 8 bits.
+O-103 replaced), which must differ at FP32 and at 8 bits.
 
 Usage: check-narrow-fp.py [--quick]
 """
@@ -307,7 +307,7 @@ def main():
         print(f"  PASS  narrow FP: {len(cases)} cases agree with the reference bit for bit "
               "(every 8- and 4-bit pair, every conversion point, every compare, F-FORMAT)")
         fail = 0
-        # IS-33 (AR 645): the old fmin/fmax must be caught at FP32 (the host
+        # O-103 (AR 645): the old fmin/fmax must be caught at FP32 (the host
         # path: +0 against -0, sNaN) and in the narrow formats (E5M2 Inf).
         g2 = sim("-ccv-test-fminmax-std")
         if g2 is None:

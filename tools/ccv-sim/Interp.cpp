@@ -605,12 +605,12 @@ static uint32_t fpLane(const FpInfo &I, uint8_t WD, uint8_t WA, uint8_t WB,
   case CCV::FSUB: return encode(FD, add(A, neg(B), Round::RN), Round::RN);
   case CCV::FMUL: return encode(FD, mul(A, B), Round::RN);
   case CCV::FMIN: case CCV::FMAX: {
-    // minimumNumber and maximumNumber (O-56; IS-33, AR 645): a NaN operand gives
+    // minimumNumber and maximumNumber (O-56, O-103): a NaN operand gives
     // the other operand, two give the canonical NaN, -0 orders below +0, and
     // the operand chosen comes back with its bits kept (O-66): an E5M2
     // infinity is not saturated (LI-1 (3)).
     if (A.K == Value::NaN && B.K == Value::NaN) return FD.NaN;
-    if (TestMinMaxStd) {                // the rule IS-33 replaced
+    if (TestMinMaxStd) {                // the rule O-103 replaced
       if (A.K == Value::NaN || B.K == Value::NaN)
         return encode(FD, A.K == Value::NaN ? B : A, Round::RN);
       int C = compare(A, B);
@@ -787,7 +787,7 @@ bool Interp::evalFp(unsigned Op, const uint8_t Widths[4], uint32_t X,
     return false;
   auto Elem = [](uint32_t V, uint8_t C) { return C == 0xff ? 0 : narrow(V, C); };
   // FP32 fmin/fmax run the host path in a kernel; -fp-cases holds that path
-  // to the reference too (IS-33, AR 645).
+  // to the reference too (O-103).
   if (I.HostForm && (I.Base == CCV::FMIN || I.Base == CCV::FMAX) && !W[0] &&
       !W[1] && !W[2]) {
     Out = fpRR(I.Base, X, Y);
@@ -889,7 +889,7 @@ static uint32_t aluR(unsigned Op, uint32_t X) {
   llvm_unreachable("not a one-source integer ALU opcode");
 }
 
-/// FP32 fmin/fmax, the narrow formats' rule (O-56; IS-33, AR 645): IEEE
+/// FP32 fmin/fmax, the narrow formats' rule (O-56, O-103): IEEE
 /// 754-2019 minimumNumber/maximumNumber. A NaN operand, quiet or signalling,
 /// gives the other operand (LI-1 (2): std::fmin quiets an sNaN instead); two
 /// NaNs give the canonical NaN; -0 orders below +0 whatever the operand order
