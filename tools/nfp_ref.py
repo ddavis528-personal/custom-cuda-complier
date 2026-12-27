@@ -319,7 +319,7 @@ def op(name, code, wd, wa, wb, wc, x, y, z):
     if name in ("fmin", "fmax"):
         if a.k == NAN and b.k == NAN:
             return FORMATS[fd][6]
-        # O-56, O-103: minimumNumber/maximumNumber, -0 below +0, and the
+        # O-56; IS-33, AR 645: minimumNumber/maximumNumber, -0 below +0, and the
         # operand chosen returned with its bits kept (O-66), never re-encoded.
         yr = raw(y, wb, wd)
         if a.k == NAN:

@@ -53,7 +53,7 @@ static cl::opt<bool> TestFpNoSat("ccv-test-fp-no-saturate", cl::Hidden,
     cl::desc("narrow FP overflow gives NaN, to test that it is caught"));
 static cl::opt<bool> TestFpMinMaxStd("ccv-test-fminmax-std", cl::Hidden,
     cl::desc("FP32 fmin/fmax by std::fmin/fmax, narrow ones re-encoded (the "
-             "rules O-103 replaced), to test that it is caught"));
+             "rules IS-33 replaced), to test that it is caught"));
 static cl::opt<bool> TestFpDpChained("ccv-test-dp-chained", cl::Hidden,
     cl::desc("sum FP dot products by chained adds (IS-30), to test that it is caught"));
 // TI-35: the hardware warp context srd #2 (%lanectx) reports (O-64). The core
