@@ -225,6 +225,12 @@ static uint32_t regOf(const MCInst &MI, unsigned I) {
   return R - CCV::P0; // predicate namespace is separate (invariant 5)
 }
 
+/// O-106 (DA rev 180): a transfer of two or more predicates needs its frame
+/// 16-byte aligned; one predicate is one word, and needs only 4.
+static bool predFrameMisaligned(unsigned PMask, uint64_t Frame) {
+  return !nfp::TestPredFrameAny && llvm::popcount(PMask) >= 2 && (Frame & 15);
+}
+
 /// A predicate qualifier is a 2-bit address plus a negate bit (§1).
 static uint32_t guardMask(const Warp &W, uint32_t Q) {
   uint32_t P = W.Pred[Q & 3];
@@ -1770,6 +1776,16 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
                  : gAddr(W, Base, 0, POff, false) + 4 * P;
     };
     Mem.CurLane = 0;
+    // O-106: two or more predicates need a 16-byte-aligned frame, else
+    // F-ALIGN on every word, so the first faults with nothing moved. rbase's
+    // part is a 64 KiB multiple in both forms, so the frame's alignment is
+    // the offset's. The record's address is the lowest masked word's.
+    if (predFrameMisaligned(PMask, uint64_t(POff))) {
+      Mem.AlignAddr = PA(unsigned(llvm::countr_zero(PMask)));
+      Mem.Refuse = false;
+      Mem.AlignLanes = Mask;
+      break;
+    }
     for (unsigned P = 0; P != kPreds; ++P) {
       if (!(PMask & (1u << P)))
         continue;
@@ -1829,6 +1845,11 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     unsigned PMask = unsigned(MI.getOperand(0).getImm()) & 0xf;
     uint64_t B = uint64_t(MI.getOperand(1).getImm());
     Mem.CurLane = 0;
+    if (predFrameMisaligned(PMask, B)) {   // O-106, as ld.pred's
+      Mem.AlignAddr = localAddr(W, B + 4 * llvm::countr_zero(PMask), 0);
+      Mem.AlignLanes = Mask;
+      break;
+    }
     for (unsigned P = 0; P != kPreds; ++P) {
       if (!(PMask & (1u << P)))
         continue;

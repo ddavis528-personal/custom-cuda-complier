@@ -82,6 +82,25 @@ def ifcvt_flags():
     return PER_KERNEL_IFCVT
 
 
+# PF-73 (4) per kernel (Daniel, DA rev 181; AR 663; FA rev 297): scheduling
+# stays off by default and is top-down before and after allocation for
+# frontend (-0.27% cycles); every other kernel keeps the default. Not in the
+# base set, nor in a PF-73 (4) set, which names its own schedule for every
+# kernel. coremark-derived (-2.92%) was ruled in too but is held at the default
+# (CP-154): pre-RA scheduling there lets block placement's tail duplication
+# make core_list_init's and core_bench_list's CFGs irreducible, so the
+# reconvergence layout (AR 623) cannot order them and check-layout fails.
+PER_KERNEL_TD = ["-ccv-sched", "-misched-topdown", "-ccv-sched-post", "-misched-postra"]
+
+
+def td_flags():
+    """The per-kernel top-down schedule, unless the set is the base set or
+    one of PF-73 (4)'s schedule sets."""
+    if "-ccv-opt-base" in LLC_EXTRA or "-ccv-sched" in LLC_EXTRA or "-ccv-sched-post" in LLC_EXTRA:
+        return []
+    return PER_KERNEL_TD
+
+
 def kinfo(o):
     """The kernels' .ccv_kinfo entries in object o (CP-85): (entry, .shared
     bytes, barrier count) each, from a version-1 header."""
@@ -2345,7 +2364,7 @@ def export_frontend(out, tmp):
                     "-S", f"{tmp}/fe.ll", "-o", f"{tmp}/fe-lowered.ll"], check=True, capture_output=True)
     subprocess.run(["cc", "-O1", f"-I{D}", "-o", f"{tmp}/fe-host", f"{D}/host.c"], check=True)
     o = f"{tmp}/fe.o"
-    llc(f"{tmp}/fe-lowered.ll", o)
+    llc(f"{tmp}/fe-lowered.ll", o, *td_flags())
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
         subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
                         f"{tmp}/fe.{sec}"], check=True)

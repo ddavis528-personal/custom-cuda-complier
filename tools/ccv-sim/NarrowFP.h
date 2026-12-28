@@ -79,6 +79,9 @@ inline bool TestUnballotLowest = false;
 // contiguously, b bytes from its own L-byte block, rather than interleaved.
 inline bool TestPrivLane0 = false;
 inline bool TestPrivContiguous = false;
+// -ccv-test-pred-frame-any: no O-106 check, so a multi-predicate ld.pred or
+// st.pred at a frame that is not 16-byte aligned proceeds word by word.
+inline bool TestPredFrameAny = false;
 /// O-80's control: ld.s8 and ld.s16 zero-extend.
 inline bool TestSizedNoSext = false;
 /// O-81's control: a chwidth from a diverged warp executes, as before.

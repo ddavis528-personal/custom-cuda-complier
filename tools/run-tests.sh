@@ -939,7 +939,9 @@ run_faults() {
               "illegal:FAULT F-ILLEGAL  pc=0x1000  lanes=ffffffff" \
               "format:FAULT F-FORMAT  pc=0x1004  lanes=ffffffff" \
               "fetch:FAULT F-FETCH  pc=0x1001  lanes=ffffffff" \
-              "barrier:FAULT F-BARRIER  pc=0x1000  lanes=ffffffff"; do
+              "barrier:FAULT F-BARRIER  pc=0x1000  lanes=ffffffff" \
+              "pred-frame:FAULT F-ALIGN  pc=0x1004  lanes=ffffffff  addr=0x50000" \
+              "pred-frame-local:FAULT F-ALIGN  pc=0x1000  lanes=ffffffff  addr=0x10000080"; do
     t=${pair%%:*}; want=${pair#*:}
     python3 "$AS" "$JSON" "test/faults/$t.s" "$TMP/f.bin" >/dev/null || { bad=1; continue; }
     extra=; [ "$t" = barrier ] && extra="-barriers 15"
@@ -954,7 +956,18 @@ run_faults() {
     # included -- and nothing before it in these tests touches 0x50000.
     grep -q '\[0x50000\] = 57005' <<< "$out" || { echo "    $t: [0x50000] changed"; bad=1; }
   done
-  [ $bad -eq 0 ] && echo "  PASS  faults: F-ALIGN precise and predicate-gated, F-WIDTH ignores the predicate, F-ILLEGAL, F-FETCH, F-BARRIER" \
+  # O-106's control: without the check, {P1,P2} at 0x4fffc stores P1 (zero)
+  # over 0x50000, and the spill-space form runs.
+  local ctl=0
+  for t in pred-frame pred-frame-local; do
+    python3 "$AS" "$JSON" "test/faults/$t.s" "$TMP/f.bin" >/dev/null || { bad=1; continue; }
+    out=$("$SIM" "$TMP/f.bin" -ccv-test-pred-frame-any -poke 0x50000=57005 -peek 0x50000 2>&1)
+    grep -q FAULT <<< "$out" && continue
+    [ $t = pred-frame-local ] || grep -q '\[0x50000\] = 0$' <<< "$out" || continue
+    ctl=$((ctl + 1))
+  done
+  [ $ctl -eq 2 ] || { echo "    O-106's control -ccv-test-pred-frame-any not caught: $ctl of 2"; bad=1; }
+  [ $bad -eq 0 ] && echo "  PASS  faults: F-ALIGN precise and predicate-gated, a multi-predicate frame 16-byte aligned (O-106), F-WIDTH ignores the predicate, F-ILLEGAL, F-FETCH, F-BARRIER" \
                  || { echo "  FAIL  the fault model"; return 1; }
 }
 # O-98: code bounds are page-granular (64 KiB pages, the core's). An
