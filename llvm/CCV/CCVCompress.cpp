@@ -198,10 +198,10 @@ bool CCVCompress::runOnMachineFunction(MachineFunction &MF) {
           ++Missed;                // the addend is not the destination
           continue;
         }
-        BuildMI(MBB, MI, DL, TII->get(J), Rd)
-            .addReg(Rd)
+        BuildMI(MBB, MI, DL, TII->get(J), Rd)        // ins: rs0, rs1, rd_in
             .addReg(MI.getOperand(1).getReg())
-            .addReg(MI.getOperand(2).getReg());
+            .addReg(MI.getOperand(2).getReg())
+            .addReg(Rd);
         MI.eraseFromParent();
         ++NumCompressed;
         ++Compressed;

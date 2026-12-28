@@ -1595,12 +1595,12 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       op <<= 4;
       Value |= op;
       // op: rs0
-      op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
+      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
       op &= UINT64_C(15);
       op <<= 8;
       Value |= op;
       // op: rs1
-      op = getMachineOpValue(MI, MI.getOperand(3), Fixups, STI);
+      op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
       op &= UINT64_C(15);
       op <<= 12;
       Value |= op;
@@ -2739,10 +2739,10 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       case 0:
         // op: rd
         return 4;
-      case 2:
+      case 1:
         // op: rs0
         return 8;
-      case 3:
+      case 2:
         // op: rs1
         return 12;
       }

@@ -757,7 +757,7 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     46307212U,	// C_XORI
     272798576U,	// DP2_BF16
     272798567U,	// DP2_F16
-    146969651U,	// DP4_ACC
+    4363315U,	// DP4_ACC
     272798518U,	// DP4_E4M3
     272798508U,	// DP4_E5M2
     272799779U,	// DP4_SS
@@ -769,8 +769,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4362569U,	// FADD_F1_W8
     2177585U,	// FADD_P
     4362272U,	// FADD_W8
-    146968595U,	// FFMA_ACC_F0
-    146968892U,	// FFMA_ACC_F1
+    4362259U,	// FFMA_ACC_F0
+    4362556U,	// FFMA_ACC_F1
     272797697U,	// FFMA_F0
     272797994U,	// FFMA_F1
     4362317U,	// FMAX
@@ -812,7 +812,7 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     272800029U,	// MADHI_U
     272799561U,	// MADLO
     2341425U,	// MADLO_P
-    146969660U,	// MAD_ACC
+    4363324U,	// MAD_ACC
     4364311U,	// MAX_S
     2374193U,	// MAX_S_P
     4364311U,	// MAX_S_W16
@@ -2196,7 +2196,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
 
   // Fragment 4 encoded into 1 bits for 2 unique commands.
   if ((Bits >> 27) & 1) {
-    // ADDI_P, ADD_P, DP4_ACC, FFMA_ACC_F0, FFMA_ACC_F1, MAD_ACC, PACKI, SETP...
+    // ADDI_P, ADD_P, PACKI, SETP_EQ_F1_NP, SETP_EQ_F_NP, SETP_EQ_F_NPI, SETP...
     printOperand(MI, 3, O);
     return;
   } else {

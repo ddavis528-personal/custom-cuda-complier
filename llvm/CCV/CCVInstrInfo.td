@@ -1073,14 +1073,18 @@ def PMOV_IMM : FormatIpmov<(outs PR:$pd), (ins uimm32:$lanemask),
 // ---------------------------------------------------------------------------
 // Format J -- compressed accumulate. rd is read and written.
 // ---------------------------------------------------------------------------
+// The ins list the accumulator last, (rs0, rs1, rd_in), as FFMA_F0, MADLO and
+// DP4_SS list theirs: DEC takes source order from this list, and LANE reads
+// the accumulator on port 2 (RA 324, FA rev 289). Encoding and syntax name
+// fields, not positions, so neither changes.
 let Constraints = "$rd = $rd_in" in {
-def FFMA_ACC_F0 : FormatJ<0b00, (outs GPR:$rd), (ins GPR:$rd_in, GPR:$rs0, GPR:$rs1),
+def FFMA_ACC_F0 : FormatJ<0b00, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rd_in),
                           "ffma.acc.f0 $rd, $rs0, $rs1">;
-def FFMA_ACC_F1 : FormatJ<0b01, (outs GPR:$rd), (ins GPR:$rd_in, GPR:$rs0, GPR:$rs1),
+def FFMA_ACC_F1 : FormatJ<0b01, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rd_in),
                           "ffma.acc.f1 $rd, $rs0, $rs1">;
-def DP4_ACC     : FormatJ<0b10, (outs GPR:$rd), (ins GPR:$rd_in, GPR:$rs0, GPR:$rs1),
+def DP4_ACC     : FormatJ<0b10, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rd_in),
                           "dp4.acc $rd, $rs0, $rs1">;
-def MAD_ACC     : FormatJ<0b11, (outs GPR:$rd), (ins GPR:$rd_in, GPR:$rs0, GPR:$rs1),
+def MAD_ACC     : FormatJ<0b11, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rd_in),
                           "mad.acc $rd, $rs0, $rs1">;
 }
 

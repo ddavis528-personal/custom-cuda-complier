@@ -1274,11 +1274,11 @@ static DecodeStatus decodeToMCInst(DecodeStatus S, unsigned Idx, InsnType insn, 
   case 0:
     tmp = fieldFromInstruction(insn, 4, 4);
     if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
-    tmp = fieldFromInstruction(insn, 4, 4);
-    if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
     tmp = fieldFromInstruction(insn, 8, 4);
     if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
     tmp = fieldFromInstruction(insn, 12, 4);
+    if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
+    tmp = fieldFromInstruction(insn, 4, 4);
     if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
     return S;
   case 1:
