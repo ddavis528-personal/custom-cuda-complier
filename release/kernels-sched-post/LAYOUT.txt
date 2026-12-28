@@ -1,0 +1,3 @@
+  PASS  31 functions in 5 compiles: every one of 892 branches' post-dominators and 174 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
+  PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
+  PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them

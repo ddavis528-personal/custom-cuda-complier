@@ -64,7 +64,8 @@ fi
 # -- 2. artifacts ----------------------------------------------------------
 STAGE=$(mktemp -d)
 WT=$(mktemp -d)
-trap 'rm -rf "$STAGE"; git worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"' EXIT
+LAYLOG=$(mktemp -d)
+trap 'rm -rf "$STAGE" "$LAYLOG"; git worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"' EXIT
 git archive "$SHA" | tar -x -C "$STAGE"
 A="$STAGE/release"
 mkdir -p "$STAGE/build/generated" "$A/bin" "$A/bench" "$A/asm"
@@ -100,22 +101,41 @@ done
 python3 tools/export-kernels.py "$A/kernels" >/dev/null || die "export-kernels failed"
 # PF-73 (AR 619 (c)): the code before PF-73 beside the optimized set, checked
 # byte for byte against the images it shipped, each shared input kept once.
-python3 tools/export-kernels.py --base "$A/kernels-base" >/dev/null || die "export-kernels --base failed"
+python3 tools/export-kernels.py --base --layout-log "$LAYLOG/base.log" "$A/kernels-base" >/dev/null || die "export-kernels --base failed"
 python3 tools/check-base-twins.py "$A/kernels-base" --strip "$A/kernels" || die "base twins moved"
 # PF-73 (5) (AR 647; FA rev 273): the kernels -ccv-if-convert changes, each
 # checked against its reference, beside the default set, for FI to price.
-python3 tools/export-kernels.py --ifcvt "$A/kernels-ifcvt" >/dev/null || die "export-kernels --ifcvt failed"
+python3 tools/export-kernels.py --ifcvt --layout-log "$LAYLOG/ifcvt.log" "$A/kernels-ifcvt" >/dev/null || die "export-kernels --ifcvt failed"
 python3 tools/strip-twins.py "$A/kernels-ifcvt" "$A/kernels" -ccv-if-convert "If-converted kernels (PF-73 (5))" || die "if-converted set failed"
 # PF-73 (4) (FA rev 280; CP-138): the five heavy benches under two schedules,
 # for FI to price; without kernel.s, which would take release/ past its cap.
-python3 tools/export-kernels.py --sched-post "$A/kernels-sched-post" >/dev/null || die "export-kernels --sched-post failed"
+python3 tools/export-kernels.py --sched-post --layout-log "$LAYLOG/sched-post.log" "$A/kernels-sched-post" >/dev/null || die "export-kernels --sched-post failed"
 python3 tools/strip-twins.py "$A/kernels-sched-post" "$A/kernels" -ccv-sched-post "Scheduled after allocation (PF-73 (4))" --no-asm || die "sched-post set failed"
-python3 tools/export-kernels.py --sched-tdpost "$A/kernels-sched-tdpost" >/dev/null || die "export-kernels --sched-tdpost failed"
+python3 tools/export-kernels.py --sched-tdpost --layout-log "$LAYLOG/sched-tdpost.log" "$A/kernels-sched-tdpost" >/dev/null || die "export-kernels --sched-tdpost failed"
 python3 tools/strip-twins.py "$A/kernels-sched-tdpost" "$A/kernels" "-ccv-sched -misched-topdown -ccv-sched-post -misched-postra" "Scheduled top-down before and after allocation (PF-73 (4))" --no-asm || die "sched-tdpost set failed"
+# CP-154 (FA rev 298): top-down without block placement's tail duplication,
+# coremark-derived and coremark-derived-pl only, for FI to price.
+python3 tools/export-kernels.py --sched-tdpost-nt --layout-log "$LAYLOG/sched-tdpost-nt.log" "$A/kernels-sched-tdpost-nt" >/dev/null || die "export-kernels --sched-tdpost-nt failed"
+python3 tools/strip-twins.py "$A/kernels-sched-tdpost-nt" "$A/kernels" "-ccv-sched -misched-topdown -ccv-sched-post -misched-postra -tail-dup-placement=false" "Top-down before and after allocation, without tail duplication in placement (CP-154)" --no-asm || die "sched-tdpost-nt set failed"
 
 # AR 656 (PF-76; CP-146): workloads with enough CTAs to fill a core's 32 warp
 # contexts, for IPC at occupancy, each with its operations by class.
-python3 tools/export-kernels.py --occ "$A/kernels-occ" >/dev/null || die "export-kernels --occ failed"
+python3 tools/export-kernels.py --layout-log "$LAYLOG/occ.log" --occ "$A/kernels-occ" >/dev/null || die "export-kernels --occ failed"
+
+# FA rev 298 (CP-155): every set exported for pricing is held to the
+# reconvergence layout (AR 623) as the default set is in the gate, against the
+# base set's log as its control; each set carries the result in LAYOUT.txt.
+# A failure stops the release, but in kernels-sched-tdpost/, whose
+# coremark-derived images fail it (CP-154) and are kept as priced, the record.
+for s in ifcvt sched-post sched-tdpost sched-tdpost-nt occ; do
+  if python3 tools/check-layout.py "$LAYLOG/$s.log" "$LAYLOG/base.log" >"$A/kernels-$s/LAYOUT.txt" 2>&1; then
+    :
+  elif [ "$s" = sched-tdpost ]; then
+    echo "make-release: kernels-$s/ breaks the reconvergence layout (CP-154), recorded in LAYOUT.txt"
+  else
+    cat "$A/kernels-$s/LAYOUT.txt"; die "kernels-$s/ breaks the reconvergence layout"
+  fi
+done
 
 big=$(find "$A" -type f -size +"$MAXFILE"c)
 [ -z "$big" ] || die "artifact over the $((MAXFILE / 1024 / 1024)) MB cap: $big"
@@ -162,7 +182,15 @@ ver() { "$@" 2>&1 | head -1; }
   echo "  The pathtrace kernels in both are if-converted, as in \`kernels/\` (CP-147)."
   echo "  \`kernels/\` itself builds frontend top-down before and after allocation,"
   echo "  per kernel (Daniel, DA rev 181; AR 663), so \`kernels-sched-tdpost/\`"
-  echo "  does not repeat it; coremark-derived waits on CP-154."
+  echo "  does not repeat it; coremark-derived waits on CP-154. The coremark-derived"
+  echo "  images in \`kernels-sched-tdpost/\` break the reconvergence layout (its"
+  echo "  LAYOUT.txt; CP-154)."
+  echo "- **\`release/kernels-sched-tdpost-nt/\`:** coremark-derived and"
+  echo "  coremark-derived-pl top-down before and after allocation, without block"
+  echo "  placement's tail duplication (\`-tail-dup-placement=false\`), which keeps"
+  echo "  their layout whole, for FI to price (CP-154, FA rev 298)."
+  echo "- Each comparison set's \`LAYOUT.txt\` is \`tools/check-layout.py\` on its"
+  echo "  compiles (FA rev 298)."
   echo "- **\`release/kernels-occ/\`:** workloads launched with enough CTAs to"
   echo "  fill a core's 32 warp contexts (AR 656, PF-76), as 8 resident CTAs of"
   echo "  four warps, 128 threads (AR 660): sgemm, transpose, a CTA reduction, a"

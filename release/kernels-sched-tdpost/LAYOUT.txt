@@ -1,0 +1,6 @@
+  FAIL  cm core_list_init: 9 of 33 branches' post-dominators and 4 loop exits sit above their regions, 5 of 7 loops lack one latch at their top, and 0 close more than one source loop (kept)
+  FAIL  cm core_bench_list: 11 of 61 branches' post-dominators and 10 loop exits sit above their regions, 7 of 18 loops lack one latch at their top, and 0 close more than one source loop (kept)
+  FAIL  pl core_list_init: 9 of 33 branches' post-dominators and 4 loop exits sit above their regions, 5 of 7 loops lack one latch at their top, and 0 close more than one source loop (kept)
+  FAIL  pl core_bench_list: 11 of 61 branches' post-dominators and 10 loop exits sit above their regions, 7 of 18 loops lack one latch at their top, and 0 close more than one source loop (kept)
+  PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
+  PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
