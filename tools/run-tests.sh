@@ -791,6 +791,28 @@ run_madhi_width() {
     echo "  FAIL  madhi-width: got '$got', want '3 5 8' (control '$ctl', want '5 6 7')"; return 1
   fi
 }
+# --- operations by class (CP-146, AR 656) -----------------------------------
+run_op_classes() {
+  python3 "$AS" "$JSON" test/op-classes.s "$TMP/oc.bin" >/dev/null || return 1
+  python3 "$AS" "$JSON" test/narrow-fp.s "$TMP/ocnf.bin" >/dev/null || return 1
+  local got nf ctl
+  "$SIM" "$TMP/oc.bin" -op-classes="$TMP/oc.txt" >/dev/null 2>&1
+  got=$(xargs < "$TMP/oc.txt")
+  "$SIM" "$TMP/ocnf.bin" -op-classes="$TMP/ocnf.txt" >/dev/null 2>&1
+  nf=$(xargs < "$TMP/ocnf.txt")
+  # The control: issue lanes at weight 1, so an FMA, a mad and a dot product
+  # count as one operation and a predicated-off lane still counts.
+  "$SIM" "$TMP/oc.bin" -op-classes="$TMP/occ.txt" -ccv-test-op-classes-flat >/dev/null 2>&1
+  ctl=$(xargs < "$TMP/occ.txt")
+  local want="thread-instrs 624 int-ops 720 fp32-ops 96 fp16-ops 128 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 32"
+  local wnf="thread-instrs 1840 int-ops 32 fp32-ops 0 fp16-ops 64 bf16-ops 64 fp8-ops 144 fp64-ops 0 fp-other 0 sfu 0"
+  local wctl="thread-instrs 624 int-ops 224 fp32-ops 64 fp16-ops 32 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 32"
+  if [ "$got" = "$want" ] && [ "$nf" = "$wnf" ] && [ "$ctl" = "$wctl" ]; then
+    echo "  PASS  op classes: FMA 2, mad 2, dp4 8, dp2 4, by format, predicated lanes only (CP-146; control at weight 1 differs)"
+  else
+    echo "  FAIL  op-classes: got '$got' / '$nf' (control '$ctl')"; return 1
+  fi
+}
 # --- a chwidth from a diverged warp (O-81) ----------------------------------
 run_diverged_chwidth() {
   python3 "$AS" "$JSON" test/faults/diverged-chwidth.s "$TMP/dc.bin" >/dev/null || return 1
@@ -901,6 +923,7 @@ run_mov_width || fail=1
 run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
 run_madhi_width || fail=1
+run_op_classes || fail=1
 run_priv || fail=1
 run_load_dump || fail=1
 

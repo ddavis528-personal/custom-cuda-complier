@@ -997,6 +997,371 @@ def export_l1(out, tmp):
     return bad
 
 
+# --- kernels-occ: IPC at occupancy (AR 656, PF-76; CP-146) --------------------
+# Workloads launched with enough CTAs to fill a core's 32 warp contexts, for
+# TI's skeleton to measure IPC at full occupancy: sgemm, transpose, a CTA
+# reduction, a 5-point stencil, the STREAM triad, a 256-bin histogram and the
+# production path tracer. CTA c's warp w runs on hardware context
+# (c mod (32 / warps)) * warps + w, so 32 warps are resident. Each CTA's
+# result is checked bit for bit (inputs are small multiples of 1/8, so every
+# fp32 sum is exact) and fails without its inputs. ops.txt adds the
+# operations by class that ccv-sim -op-classes counts (CP-146: lanes after
+# predication; FMA 2, mad 2, dp2 4, dp4 8; formats from the operand width),
+# summed over the launch's CTAs, for FLOPS and OPS per cycle.
+OCC_RESIDENT = 32
+
+
+def occ_words(want):
+    return [None if v is None else v & 0xffffffff if isinstance(v, int) else f2u(v)
+            for v in want]
+
+
+def occ_l1(gen):
+    def g():
+        T, files, ctas, what = gen()
+        return T, files, [(L, at, occ_words(w)) for L, at, w, _ in ctas], what
+    return g
+
+
+def occ_stencil(nx=256, ny=64):
+    T = 32
+    a = [q8(i, 19, 6) for i in range(nx * ny)]
+    out = []
+    for y in range(ny):
+        for x in range(nx):
+            i = y * nx + x
+            out.append(a[i] if x in (0, nx - 1) or y in (0, ny - 1) else
+                       0.5 * a[i] + 0.125 * (a[i - 1] + a[i + 1] + a[i - nx] + a[i + nx]))
+    ctas = []
+    for y in range(ny):
+        L = Launch(T)
+        L.ptr(32, WC); L.ptr(40, WA); L.word(48, nx); L.word(52, ny)
+        ctas.append((L, (WC << 16) + 4 * y * nx, occ_words(out[y * nx:(y + 1) * nx])))
+    return T, {"in.bin": (WA, fbits(a))}, ctas, \
+        f"stencil.cu, {nx} x {ny}: a CTA a row, each reading the rows above and below"
+
+
+def occ_triad(ncta=32, chunk=1024):
+    T, s = 32, 3.0
+    b = [q8(i, 23, 7) for i in range(ncta * chunk)]
+    c = [q8(i, 29, 3) for i in range(ncta * chunk)]
+    ctas = []
+    for k in range(ncta):
+        L = Launch(T)
+        L.ptr(32, WC); L.ptr(40, WA); L.ptr(48, WB); L.word(56, f2u(s)); L.word(60, chunk)
+        r = range(k * chunk, (k + 1) * chunk)
+        ctas.append((L, (WC << 16) + 4 * k * chunk, occ_words([b[i] + s * c[i] for i in r])))
+    return T, {"b.bin": (WA, fbits(b)), "c.bin": (WB, fbits(c))}, ctas, \
+        f"triad.cu, a = b + 3 c over {ncta * chunk} floats: CTA c the {chunk} from c * {chunk}"
+
+
+def occ_histogram(ncta=32, chunk=1024):
+    T, BINS = 32, 256
+    x = [(i * 2654435761 >> 7) % 100003 for i in range(ncta * chunk)]
+    ctas = []
+    for k in range(ncta):
+        h = [0] * BINS
+        for v in x[k * chunk:(k + 1) * chunk]:
+            h[v & (BINS - 1)] += 1
+        L = Launch(T)
+        L.ptr(32, WC); L.ptr(40, WA); L.word(48, chunk)
+        ctas.append((L, WC << 16, h))
+    return T, {"in.bin": (WA, array.array("I", x))}, ctas, \
+        f"histogram.cu, {ncta * chunk} words into 256 bins: CTA c counts the {chunk} from " \
+        f"c * {chunk} in .shared, then adds its bins to the global histogram. Each CTA is " \
+        f"checked alone, so its dump is its own counts; the launch's histogram is their sum"
+
+
+def occ_cta_reduce(ncta=8):
+    T = 128
+    ctas = []
+    for k in range(ncta):
+        vin = [((i + k * T) * 2654435761) % 1000 + 1 for i in range(T)]
+        total = 0
+        for v in vin:
+            while v > 1:
+                v = 3 * v + 1 if v & 1 else v >> 1
+                total += 1
+        L = Launch(T)
+        L.ptr(32, 0x20 + k); L.ptr(40, 0x40 + k)
+        L.ints(0x20 + k, vin)
+        ctas.append((L, 0x40 + k << 16, [total + t for t in range(T)]))
+    return T, {}, ctas, \
+        f"cta-reduce.cu: {ncta} CTAs of four warps, CTA c's input poked at window " \
+        f"0x{0x20:x} + c and its output at 0x{0x40:x} + c"
+
+
+# name: (source, flags, argument layout, generator)
+KERNELS_OCC = {
+    "sgemm-n256":     ("test/cuda/sgemm.cu", "", "p32,p40,p48,s56,s60",
+                       occ_l1(lambda: l1_sgemm(256, 32))),
+    "transpose-n256": ("test/cuda/transpose32.cu", "-DROWS=1", "p32,p40,s48",
+                       occ_l1(lambda: l1_transpose(256))),
+    "cta-reduce":     ("test/cuda/cta-reduce.cu", "", "p32,p40", occ_cta_reduce),
+    "stencil":        ("test/bench/stencil.cu", "", "p32,p40,s48,s52", occ_stencil),
+    "triad":          ("test/bench/triad.cu", "", "p32,p40,p48,s56,s60", occ_triad),
+    "histogram":      ("test/bench/histogram.cu", "", "p32,p40,s48", occ_histogram),
+}
+OCC_CLASSES = ("thread-instrs", "int-ops", "fp32-ops", "fp16-ops", "bf16-ops", "fp8-ops",
+               "fp64-ops", "fp-other", "sfu")
+
+
+def occ_context(cta, warps):
+    return (cta % (OCC_RESIDENT // warps)) * warps
+
+
+def occ_classes(path, into):
+    for line in open(path):
+        k, v = line.split()
+        into[k] += int(v)
+
+
+def occ_ops_txt(d, name, ncta, warps, issued, ops, classes):
+    with open(f"{d}/ops.txt", "w") as f:
+        f.write(f"# {name}: opcodes issued over the launch's {ncta} CTAs of {warps} warp"
+                f"{'s' if warps > 1 else ''}, by ccv-sim's names; {issued} issue groups\n")
+        f.writelines(f"{n:<18} {c}\n" for n, c in sorted(ops.items()))
+        f.write("# Operations by class over the launch (CP-146, ccv-sim -op-classes): lanes\n"
+                "# after predication; fma and mad 2, dp2 4, dp4 8; see the release README.\n")
+        f.writelines(f"class {k:<14} {classes[k]}\n" for k in OCC_CLASSES)
+
+
+def export_occ(out, tmp):
+    bad = 0
+    for name, (src_path, flags, layout, gen) in KERNELS_OCC.items():
+        dis, image = build128(name, tmp, (src_path, flags, layout, None))
+        T, files, ctas, what = gen()
+        warps = T // 32
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        open(f"{d}/kernel.s", "w").write(
+            f"# {name}: {src_path}{' ' + flags if flags else ''}, compiled; ccv-as source,\n"
+            "# reassembled byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's\n"
+            "# -code-base; entry at offset 0.\n" + dis)
+        open(f"{d}/kernel.bin", "wb").write(image)
+        loads = []
+        for fname, (win, data) in files.items():
+            with open(f"{d}/{fname}", "wb") as f:
+                data.tofile(f)
+            loads += ["-load", f"{win << 16:#x}={d}/{fname}"]
+        ops, issued, wrong = collections.Counter(), 0, []
+        classes = collections.Counter()
+        for cta, (L, at, want) in enumerate(ctas):
+            def go(full, oracle):
+                args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-ctaid", str(cta),
+                        "-context", str(occ_context(cta, warps)), "-max-steps", "200000000",
+                        "-dump", f"{at:#x},{4 * len(want)},{tmp}/dump.bin"]
+                if warps > 1:
+                    args.append("-cta")
+                if oracle:
+                    args += ["-oracle", oracle, f"-op-classes={tmp}/classes.txt"]
+                if full:
+                    args += loads
+                for a, v in L.pokes:
+                    if full or LAUNCH <= a < LAUNCH + 0x100:
+                        args += ["-poke", f"{a:#x}={v}"]
+                r = subprocess.run(args, capture_output=True, text=True)
+                if r.returncode:
+                    return None
+                got = array.array("I")
+                with open(f"{tmp}/dump.bin", "rb") as f:
+                    got.fromfile(f, len(want))
+                return got
+            got = go(True, f"{tmp}/occ.jsonl")
+            if got is None:
+                wrong.append(f"CTA {cta} did not run"); continue
+            occ_classes(f"{tmp}/classes.txt", classes)
+            for w in range(warps):
+                for line in open(f"{tmp}/occ.jsonl" if w == 0 else f"{tmp}/occ.{w}.jsonl"):
+                    if line.startswith('{"seq"'):
+                        issued += 1
+                        ops[json.loads(line)["op"]] += 1
+            bad_at = next((i for i, v in enumerate(want) if v is not None and got[i] != v), None)
+            if bad_at is not None:
+                wrong.append(f"CTA {cta} [{at + 4 * bad_at:#x}] = {got[bad_at]:#x}, "
+                             f"want {want[bad_at]:#x}")
+            got0 = go(False, None)
+            if got0 is not None and all(v is None or got0[i] == v for i, v in enumerate(want)):
+                wrong.append(f"control: CTA {cta} without its inputs still matched")
+        with open(f"{d}/launch.txt", "w") as f:
+            f.write(f"# {name}: {what}.\n"
+                    f"# {len(ctas)} CTAs of {warps} warp{'s' if warps > 1 else ''}, meant to run "
+                    f"{OCC_RESIDENT // warps} resident on a core, filling its {OCC_RESIDENT} warp\n"
+                    f"# contexts (AR 656): CTA c's warp w on context (c mod "
+                    f"{OCC_RESIDENT // warps}) * {warps} + w. Each CTA alone is\n"
+                    f"# ccv-sim kernel.bin -threads {T}{' -cta' if warps > 1 else ''} -ctaid <cta> "
+                    "-context <its warp 0's>, the 'load' lines as\n"
+                    "# -load=<addr>=<file> (files of little-endian words, in this directory), then\n"
+                    "# that CTA's pokes. Results are checked bit for bit (export-kernels.py\n"
+                    "# --occ), and without its inputs each CTA fails.\n")
+            f.write(f"threads {T}\n" + (f"warps {warps}\n" if warps > 1 else "") +
+                    f"resident {OCC_RESIDENT // warps}\nctas {len(ctas)}\n" + frame_line())
+            for fname, (win, data) in files.items():
+                f.write(f"load {win << 16:#x} {fname} {len(data) * 4}\n")
+            for cta, (L, _, _) in enumerate(ctas):
+                f.write(f"cta {cta}\n")
+                f.writelines(f"-poke {a:#x}={v}\n" for a, v in L.pokes)
+        occ_ops_txt(d, name, len(ctas), warps, issued, ops, classes)
+        if wrong:
+            bad = 1
+            print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+        else:
+            print(f"  PASS  {name}: {len(ctas)} CTAs of {warps} warp{'s' if warps > 1 else ''} "
+                  f"exact; {issued} issue groups; {classes['thread-instrs']} thread "
+                  f"instructions, fp32 {classes['fp32-ops']}, int {classes['int-ops']}; "
+                  "without its inputs each fails")
+    return bad
+
+def export_pathtrace_grid(out, tmp, ncta=32, W=32, H=32, SPP=4):
+    """pathtrace-grid (AR 656, CP-146): the production path tracer as ncta
+    one-warp CTAs (test/pathtrace/kernel-grid.cu), CTA c on warp context c, so
+    a core's 32 contexts hold one launch. W x H at SPP samples a pixel; the
+    launch's 32 * ncta threads each render the tiles kernel-prod.cu gives
+    thread t of that many. Each CTA runs alone with every other word of acc
+    and visits zero; their union must equal test/pathtrace/host.c (-DPT_PROD)
+    bit for bit, every CTA must write something, launch.txt alone must
+    reproduce it, and without the scene it must fail."""
+    D, ACC, VIS, NT, name = f"{ROOT}/test/pathtrace", 0x10, 0x40, 32 * ncta, "pathtrace-grid"
+    env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off")
+    subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel-grid.cu", f"{tmp}/pg.ll"],
+                   env=env, check=True, capture_output=True)
+    subprocess.run(["opt", f"-load-pass-plugin={ROOT}/build/CCVLowerKernelArgs.so",
+                    "-passes=function(infer-address-spaces),ccv-lower-kernel-args,"
+                    "function(instcombine,gvn,simplifycfg)",
+                    "-S", f"{tmp}/pg.ll", "-o", f"{tmp}/pg-lowered.ll"], check=True, capture_output=True)
+    subprocess.run(["cc", "-O1", "-ffp-contract=off", "-fno-math-errno", "-DPT_PROD", f"-I{D}",
+                    "-o", f"{tmp}/pg-host", f"{D}/host.c", "-lm"], check=True)
+    o = f"{tmp}/pg.o"
+    llc(f"{tmp}/pg-lowered.ll", o, *ifcvt_flags())
+    for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
+        subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
+                        f"{tmp}/pg.{sec}"], check=True)
+    entry = next(int(l.split()[0], 16) for l in subprocess.run(
+        ["llvm-nm", o], capture_output=True, text=True, check=True).stdout.splitlines()
+        if " T _Z14pathtrace_grid" in l)
+    src = subprocess.run([sys.executable, f"{ROOT}/tools/ccv-dis.py", JSON,
+                          f"{tmp}/pg.text", "--check"],
+                         capture_output=True, text=True, check=True).stdout
+    image = open(f"{tmp}/pg.text", "rb").read()
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    open(f"{d}/kernel.bin", "wb").write(image)
+    launch = [(0, 32), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
+              (48, W), (52, H), (56, SPP), (60, NT)]
+    launch = [(LAUNCH + a, v) for a, v in launch]
+
+    def run(cta, mode, oracle=None):
+        args = [SIM, f"{d}/kernel.bin", "-entry", hex(entry), "-threads", "32",
+                "-ctaid", str(cta), "-context", str(cta % OCC_RESIDENT),
+                "-max-steps", "2000000000",
+                "-dump", f"{ACC << 16:#x},{12 * W * H},{tmp}/pg.acc",
+                "-dump", f"{VIS << 16:#x},{4 * NT},{tmp}/pg.vis"]
+        if oracle:
+            args += ["-oracle", oracle, f"-op-classes={tmp}/classes.txt"]
+        if mode == "data":
+            args += ["-data", f"{tmp}/pg.ccv_data", "-data-info", f"{tmp}/pg.ccv_info"]
+            if os.path.getsize(f"{tmp}/pg.ccv_reloc"):
+                args += ["-data-reloc", f"{tmp}/pg.ccv_reloc"]
+            args += [x for a, v in launch for x in ("-poke", f"{a:#x}={v}")]
+        elif mode == "bare":
+            args += [x for a, v in launch for x in ("-poke", f"{a:#x}={v}")]
+        else:                                    # launch.txt alone: (const, pokes)
+            const, pokes = mode
+            if const:
+                args += ["-const-range", f"{const[0]:#x}:{const[1]:#x}"]
+            args += ["-load", f"{scene[0]:#x}={d}/scene.bin"]
+            args += [x for a, v in pokes for x in ("-poke", f"{a:#x}={v}")]
+        if subprocess.run(args, capture_output=True).returncode:
+            return None
+        return (array.array("I", open(f"{tmp}/pg.acc", "rb").read()),
+                array.array("I", open(f"{tmp}/pg.vis", "rb").read()))
+
+    want = subprocess.run([f"{tmp}/pg-host", str(W), str(H), str(SPP), str(NT)],
+                          capture_output=True, text=True, check=True).stdout.split("\n")[:-1]
+    acc, vis = array.array("I", [0] * (3 * W * H)), array.array("I", [0] * NT)
+    rep_acc, rep_vis = array.array("I", [0] * (3 * W * H)), array.array("I", [0] * NT)
+    ops, issued, classes, wrong, init = collections.Counter(), 0, collections.Counter(), [], None
+    scene, pokes = [], []
+    for cta in range(ncta):
+        got = run(cta, "data", f"{tmp}/pg.jsonl")
+        if got is None:
+            wrong.append(f"CTA {cta} did not run"); continue
+        occ_classes(f"{tmp}/classes.txt", classes)
+        with open(f"{tmp}/pg.jsonl") as f:
+            rec = json.loads(f.readline())["init"]
+            init = init or rec
+            for line in f:
+                i = line.find('"op":"')
+                if i >= 0:
+                    ops[line[i + 6:line.index('"', i + 6)]] += 1
+                    issued += 1
+        wrote = False
+        for into, part in ((acc, got[0]), (vis, got[1])):
+            for i, v in enumerate(part):
+                if v:
+                    if into[i]:
+                        wrong.append(f"CTA {cta} wrote word {i} that another CTA wrote")
+                    into[i] = v
+                    wrote = True
+        if not wrote:
+            wrong.append(f"CTA {cta} wrote nothing")
+        if cta == 0:
+            # The scene, the same for every CTA, ships once as a load file:
+            # the init record's one run of words at the const range.
+            c0, c1 = init["const"]
+            words = [(a, v) for a, v in init["mem"] if c0 <= a < c1]
+            if [a for a, _ in words] != list(range(c0, c0 + 4 * len(words), 4)):
+                sys.exit("export-kernels: pathtrace-grid's scene is not one run of words")
+            scene[:] = [c0, len(words)]
+            with open(f"{d}/scene.bin", "wb") as f:
+                array.array("I", [v for _, v in words]).tofile(f)
+            pokes[:] = [(a, v) for a, v in init["mem"] if not c0 <= a < c1]
+        rep = run(cta, (init.get("const"), pokes))
+        if rep is None or rep != got:
+            wrong.append(f"CTA {cta}: launch.txt alone does not reproduce it")
+        bare = run(cta, "bare")
+        if bare is not None and bare == got:
+            wrong.append(f"control: CTA {cta} without the scene still matched")
+    have = ([" ".join(f"{x:08x}" for x in acc[3 * p:3 * p + 3]) for p in range(W * H)] +
+            [f"v {struct.unpack('<i', struct.pack('<I', v))[0]}" for v in vis])
+    if not wrong and have != want:
+        i = next(i for i in range(len(want)) if have[i] != want[i])
+        wrong.append(f"line {i}: {have[i]}, want {want[i]}")
+    open(f"{d}/kernel.s", "w").write(
+        f"# {name}: test/pathtrace/kernel-grid.cu, compiled; ccv-as source, reassembled\n"
+        "# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
+        f"# the kernel's entry is {entry:#x}.\n" + src)
+    with open(f"{d}/launch.txt", "w") as f:
+        f.write(f"# {name}: the production path tracer (AR 612) as {ncta} one-warp CTAs, meant to\n"
+                f"# run {OCC_RESIDENT} resident on a core (AR 656): CTA c on warp context c mod "
+                f"{OCC_RESIDENT}. Each CTA alone is\n"
+                "# ccv-sim kernel.bin -entry <entry> -threads 32 -ctaid <cta> -context <c mod 32>\n"
+                "# -const-range <const>, the 'load' line as -load=<addr>=scene.bin (the\n"
+                "# module's relocated data image, little-endian words), then its pokes, the\n"
+                "# launch block, the same for every CTA. Launch words:\n"
+                f"# 0x20020 acc's window ({ACC:#x}: W*H pixels of three float sums), 0x20028\n"
+                f"# visits' window ({VIS:#x}: a word a thread), 0x20030 w ({W}), 0x20034 h ({H}),\n"
+                f"# 0x20038 samples a pixel ({SPP}), 0x2003c the launch's threads ({NT}). Thread\n"
+                f"# 32c + l renders kernel-prod.cu's tiles for thread 32c + l of {NT}; the CTAs'\n"
+                "# words together must equal what test/pathtrace/host.c (built -DPT_PROD)\n"
+                f"# prints for '{W} {H} {SPP} {NT}' (export-kernels.py --occ).\n")
+        f.write(f"threads 32\nresident {OCC_RESIDENT}\nctas {ncta}\nentry {entry:#x}\n" + frame_line())
+        if init and "const" in init:
+            f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
+        if scene:
+            f.write(f"load {scene[0]:#x} scene.bin {4 * scene[1]}\n")
+        for cta in range(ncta):
+            f.write(f"cta {cta}\n")
+            f.writelines(f"-poke {a:#x}={v}\n" for a, v in pokes)
+    occ_ops_txt(d, name, ncta, 1, issued, ops, classes)
+    if wrong:
+        print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
+        return 1
+    print(f"  PASS  {name}: {W}x{H} at {SPP} spp on {ncta} one-warp CTAs, bit-exact with the "
+          f"host; {issued} issue groups; {classes['thread-instrs']} thread instructions, fp32 "
+          f"{classes['fp32-ops']}; launch.txt alone reproduces each CTA; without the scene each fails")
+    return 0
+
 # --- colwalk-pP: MIU/DCU Phase 1's stride kernel (AR 373 (2), DA rev 125) ------
 # One CTA of four warps sums a column of 64 rows at row pitch P, twice
 # (test/cuda/colwalk.cu). P = 1 to 32 KiB puts every row of a warp in one bank
@@ -2120,6 +2485,9 @@ def main():
         LLC_EXTRA.extend(SCHED_MODES[args[0]])
         heavy = True
         args = args[1:]
+    if args and args[0] == "--occ":
+        with tempfile.TemporaryDirectory() as tmp:
+            sys.exit(export_occ(args[1], tmp) | export_pathtrace_grid(args[1], tmp))
     if args and args[0] == "--layout-log":
         LAYOUT_LOG[0] = os.path.abspath(args[1])
         args = args[2:]

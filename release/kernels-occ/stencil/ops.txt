@@ -1,0 +1,34 @@
+# stencil: opcodes issued over the launch's 64 CTAs of 1 warp, by ccv-sim's names; 19696 issue groups
+ADD                2000
+ADDI               256
+BRA_PRED           2600
+C_ADD              2528
+C_EXIT             64
+C_FADD             1488
+C_FMUL             496
+C_LD_GLOBAL        64
+C_MUL_LO           128
+C_SHLI             1504
+FFMA_F0            496
+LD_GLOBAL          1648
+LD_GLOBAL_SLOT     2496
+MOVI               64
+MOVI48             560
+MUL_LO             64
+SETP_EQ_NP         1008
+SETP_EQ_NPI        1016
+SETP_LE_NP         64
+SETP_LT_NP         512
+SRD                128
+ST_GLOBAL_SLOT     512
+# Operations by class over the launch (CP-146, ccv-sim -op-classes): lanes
+# after predication; fma and mad 2, dp2 4, dp4 8; see the release README.
+class thread-instrs  627662
+class int-ops        289503
+class fp32-ops       94488
+class fp16-ops       0
+class bf16-ops       0
+class fp8-ops        0
+class fp64-ops       0
+class fp-other       0
+class sfu            0

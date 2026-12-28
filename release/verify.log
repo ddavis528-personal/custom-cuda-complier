@@ -426,6 +426,7 @@ checked 462 instructions
   PASS  add.p and min.s.p read sources at their width, extended to rd's, and write rd's element (O-67; control reads 32 bits)
   PASS  mul.hi.u and mul.hi.s.p at 16 and 8 bits return bits 2w-1:w of the product (O-104; control takes 63:32)
   PASS  mad.hi.u at 16 bits and mad.hi.s/.u at 8 bits add rs2 to bits 2w-1:w of the product, modulo 2^w (O-105; control takes 63:32)
+  PASS  op classes: FMA 2, mad 2, dp4 8, dp2 4, by format, predicated lanes only (CP-146; control at weight 1 differs)
   PASS  interleaved per-thread memory: each lane's own bytes, one line a word, sized in its cell, decided on the lowest issuing lane; F-ADDR past L and in the run's windows (O-83)
   PASS  -load puts a file's words in memory and in the oracle's init record; -dump writes them back (control: without -load, 0)
 

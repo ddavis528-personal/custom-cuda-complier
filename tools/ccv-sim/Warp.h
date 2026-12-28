@@ -239,6 +239,16 @@ struct Counters {
   // designing them should be able to price each separately.
   uint64_t WidthALU[4] = {};
   uint64_t WidthMem[4] = {};
+
+  // Lane-level work by class (CP-146, AR 656): main.cpp's classifyOp has the
+  // table. ThreadInstrs is every issue's lanes after predication, predicate
+  // and control ops included: thread-instructions retired, a GPU's
+  // inst_executed_thread. The rest are operations, each lane's weighted.
+  uint64_t ThreadInstrs = 0;
+  uint64_t OpsInt = 0;
+  uint64_t OpsFp[4] = {};     ///< fp32, fp16, bf16, fp8 operations
+  uint64_t FpOther = 0;       ///< FP lane-instructions that are not operations
+  uint64_t Sfu = 0;           ///< transcendental lane-instructions
 };
 
 struct Warp {
