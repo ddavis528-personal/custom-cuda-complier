@@ -162,7 +162,7 @@ ver() { "$@" 2>&1 | head -1; }
   echo "  The pathtrace kernels in both are if-converted, as in \`kernels/\` (CP-147)."
   echo "  \`kernels/\` itself builds frontend top-down before and after allocation,"
   echo "  per kernel (Daniel, DA rev 181; AR 663), so \`kernels-sched-tdpost/\`"
-  echo "  does not repeat it; coremark-derived waits on CP-153."
+  echo "  does not repeat it; coremark-derived waits on CP-154."
   echo "- **\`release/kernels-occ/\`:** workloads launched with enough CTAs to"
   echo "  fill a core's 32 warp contexts (AR 656, PF-76), as 8 resident CTAs of"
   echo "  four warps, 128 threads (AR 660): sgemm, transpose, a CTA reduction, a"

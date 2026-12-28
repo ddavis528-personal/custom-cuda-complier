@@ -87,7 +87,7 @@ def ifcvt_flags():
 # frontend (-0.27% cycles); every other kernel keeps the default. Not in the
 # base set, nor in a PF-73 (4) set, which names its own schedule for every
 # kernel. coremark-derived (-2.92%) was ruled in too but is held at the default
-# (CP-153): pre-RA scheduling there lets block placement's tail duplication
+# (CP-154): pre-RA scheduling there lets block placement's tail duplication
 # make core_list_init's and core_bench_list's CFGs irreducible, so the
 # reconvergence layout (AR 623) cannot order them and check-layout fails.
 PER_KERNEL_TD = ["-ccv-sched", "-misched-topdown", "-ccv-sched-post", "-misched-postra"]
