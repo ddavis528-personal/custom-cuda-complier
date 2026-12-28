@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-28-f18b9c0
+# Snapshot snapshot-2026-12-28-7410360
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `f18b9c0e55129f6c8f7fde702c69c95f52243ab9`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `74103604f66738820f35be1ca3cf2f593ed51391`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -34,6 +34,9 @@ Beyond the source tree at that commit:
   allocation (`-ccv-sched-post`), and top-down before and after it; each
   checked against its reference; images without kernel.s (FA rev 280).
   The pathtrace kernels in both are if-converted, as in `kernels/` (CP-147).
+  `kernels/` itself builds frontend top-down before and after allocation,
+  per kernel (Daniel, DA rev 181; AR 663), so `kernels-sched-tdpost/`
+  does not repeat it; coremark-derived waits on CP-154.
 - **`release/kernels-occ/`:** workloads launched with enough CTAs to
   fill a core's 32 warp contexts (AR 656, PF-76), as 8 resident CTAs of
   four warps, 128 threads (AR 660): sgemm, transpose, a CTA reduction, a
@@ -66,7 +69,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `f18b9c0e55129f6c8f7fde702c69c95f52243ab9` |
+| Source | `ccr-ea1c4e17-tem30u` @ `74103604f66738820f35be1ca3cf2f593ed51391` |
 | Built | 2026-12-28 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -126,7 +129,7 @@ c080470905b9beac1d77af56f45a59f061add29196be99d9bc5694b7976b2a4a  release/bench/
 d4d94f4529c303582c787a2b043f852e54c6fb5c69ec0cdd66879e0fd7d2ba84  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
 95da98198911e1d350718940e129ff88cdbe5075b6d5917d0c8ca47cc4042f65  release/bin/ccv-sim
-957083777d8fdc65c7ae918bcaf3b9db9b681c1bf34ef16b9c6d861a5f632de2  release/bin/ccv-sim.txt
+64077fc3270765e1bf9c3030df719514e182a99c4b8ed485ba06f1c239821157  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
@@ -352,10 +355,10 @@ ac3d7de5e428878b87904f7be25b96785bac13964db436e0b81b6f13434a4443  release/kernel
 fbba9b6efa575a3ef0580ac422d0c9bdc2411be6482bb435b9e3d564f474e0ac  release/kernels-ifcvt/coremark-derived/kernel.s
 bd00dbb2ba3fe82381c88e6bd459328a9dde9d4a80fe6bdb59e920a28c21adde  release/kernels-ifcvt/coremark-derived/launch.txt
 9f207137fb2f0e1ea2a338f938848c1bc8ba5a7c5e84b29d07967375a2c15620  release/kernels-ifcvt/coremark-derived/ops.txt
-a22769acad64cc537bad0362e649fde8b7712a7f2f7cd5db1e93343893b14bac  release/kernels-ifcvt/frontend/kernel.bin
-a6d9204f84ded32bcc61fea1e10ee35b9f48db0e361e90d3b8dfdaaf7ce21de2  release/kernels-ifcvt/frontend/kernel.s
-fd2f9d3483734a171eb0e798ac8feccd1986a341b5edf1e8fc300be1a5242fb3  release/kernels-ifcvt/frontend/launch.txt
-e98fcb7090b10dfa50246f0b85a6fc6a2045703238265765a5a961e9f410f728  release/kernels-ifcvt/frontend/ops.txt
+64baea039dab6bb67a0c2bb77530a7c0afdee93043bee3d22e6a6e94e033dc98  release/kernels-ifcvt/frontend/kernel.bin
+58c67ec3019bbd9b1d415387a1ace59a231c4122b050565e4dc001e1f9ff0757  release/kernels-ifcvt/frontend/kernel.s
+f9485ae6fe625b8cc738bdbe47544c942a636e9f82c03f02e80a5da81bfb70b6  release/kernels-ifcvt/frontend/launch.txt
+d19d725907e4eafeca8dd53b753d43848e073b9d1b25d6298fff5299958fdb9a  release/kernels-ifcvt/frontend/ops.txt
 0c0f4e28fdd8287095921f3e5b4d2fbe4791641a43958ccb63e988625d6fba81  release/kernels-occ/cta-reduce/in.bin
 6621ace5316c29873b89cc67d548fc91c0b0da7213b4509a2e272efaca1551d2  release/kernels-occ/cta-reduce/kernel.bin
 dd0da063066a26574e8b72f33d3153580ee95e5784ab017a3379649518b17b46  release/kernels-occ/cta-reduce/kernel.s
@@ -415,16 +418,13 @@ f458329fdc1bf5414665b660f8bd471c1e67fc722c546a5f42c500e5f8400d84  release/kernel
 f458329fdc1bf5414665b660f8bd471c1e67fc722c546a5f42c500e5f8400d84  release/kernels-sched-post/pathtrace/kernel.bin
 6b3ddbd2af2daaf80e309dafb383dce35d4381a3dec4ff54d2bdd296caa2abd9  release/kernels-sched-post/pathtrace/launch.txt
 ba260257b9fa981a72fdaf1a87e4f110cec602616f3dc29c600e654886e5f9ef  release/kernels-sched-post/pathtrace/ops.txt
-d84cd4215496b76aee1aab768ebba0c84ed085c8bd3a206f84336d15f0f7417f  release/kernels-sched-tdpost/README.md
+ed3f00a4906c2f637e3dd282855200f9d7992acc8ff5508def9271d7dc1c7f89  release/kernels-sched-tdpost/README.md
 be0361834ecf523ab2866bd2f7503adda3816c56c601a54c53892c96a9bbca54  release/kernels-sched-tdpost/coremark-derived-pl/kernel.bin
 a1b3b8053f941c43dd4f799966e872bf18944122125afd3e745d754c682d4c7b  release/kernels-sched-tdpost/coremark-derived-pl/launch.txt
 c1d966def02f360d2dfbff627cc4449a43b9b606d62730c27775e0f47bada202  release/kernels-sched-tdpost/coremark-derived-pl/ops.txt
 3b7bc9c84bb891d4445cf47fadb687f4fc2655833304edd2143323b56178f91d  release/kernels-sched-tdpost/coremark-derived/kernel.bin
 ca8360962ee5be83023f748cedaf94b2ca4f8d671c03dbd4fbe955285974bdf9  release/kernels-sched-tdpost/coremark-derived/launch.txt
 c86e6eca9a25cf129820b620330d131a6704d3b3eb6ecb52e021ad30273ad8cb  release/kernels-sched-tdpost/coremark-derived/ops.txt
-619914e94561c78e74204d5ae1e3e95e7b8ff71dc1cd052064758ba7180c97b7  release/kernels-sched-tdpost/frontend/kernel.bin
-f6b4400afad7a854d5819972a65b258eb81a52537eb06c1e36e05feef4feea42  release/kernels-sched-tdpost/frontend/launch.txt
-373119093a6f0565a525d8fd6a7a6cfc84085f63c4a6f8722a9772972b7ae871  release/kernels-sched-tdpost/frontend/ops.txt
 8f749b494927d3d9c78f45ba10bceff13dc69065c53c5305af0effd2fa6df6b3  release/kernels-sched-tdpost/pathtrace-prod-mw/kernel.bin
 633deeb781bb0dc4c0422dfbb6c6cfdd9fb68875bf6606b4eb569137d516c02b  release/kernels-sched-tdpost/pathtrace-prod-mw/launch.txt
 ef8578155d004a34ebbcd2d43937dc71999d1ea1e7e63458e267201ad7c4a102  release/kernels-sched-tdpost/pathtrace-prod-mw/ops.txt
@@ -504,10 +504,10 @@ cc492eeabafa4e11f372068ab1433cecddc727587e141911d79efb5d11440e80  release/kernel
 6d865ce488a2c05f970d44379bd0feef88569572c4c74fe139f860d2bc26744d  release/kernels/cta-reduce-128/kernel.s
 6e255a7714c3eca4bf634c45d1a57aa98eabc56cd99991c61728f073629ad059  release/kernels/cta-reduce-128/launch.txt
 33d26277fcab3d1ceab564b45d512f2da5f748ae518570d03a1ab5a7e1489c07  release/kernels/cta-reduce-128/ops.txt
-b1bc0f4a5b688421e651c0dc9910ff417a0a65c24f096109cd52b3ab26b535dd  release/kernels/frontend/kernel.bin
-38dae18b076f478b7164f6dc34aeb5b36300572e6ab0079b5f272e5bce460c96  release/kernels/frontend/kernel.s
-838ef7c53a1eeb875a7a1a222d0ec87b19ae8184c290ccd00da35e7a28ba6b45  release/kernels/frontend/launch.txt
-4189a4cb16514e3fb662fe3f96dc19330c18f7d40854e8ec4e21e0ec105a45ee  release/kernels/frontend/ops.txt
+619914e94561c78e74204d5ae1e3e95e7b8ff71dc1cd052064758ba7180c97b7  release/kernels/frontend/kernel.bin
+615ca646c4660afa4577b3a2b1330395bba241dcda6fb595ef4069c1865172d1  release/kernels/frontend/kernel.s
+f6b4400afad7a854d5819972a65b258eb81a52537eb06c1e36e05feef4feea42  release/kernels/frontend/launch.txt
+373119093a6f0565a525d8fd6a7a6cfc84085f63c4a6f8722a9772972b7ae871  release/kernels/frontend/ops.txt
 cb30dea514db4e9a5cd15b83099c68e4d0bdb80f4ddd179a3d01d41c7a69072d  release/kernels/gemv-128/kernel.bin
 5d13cbf072ea6c36fa3a8fc5d4e8036343575ca18f65c86c6d2f15714beea75a  release/kernels/gemv-128/kernel.s
 a7ff9e0b0a13fbd897885f50e5b3483794a198b5f67cdaa7f5d18415017d2810  release/kernels/gemv-128/launch.txt
@@ -668,5 +668,5 @@ c8d8090adf764c21827d11f7303633e760250cac0003dfd387b6b6e802d1a156  release/kernel
 12c2195af34661eabcd050c6caa7216565cc3b04132a4ba43ef709adb46384b1  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 b0448db479d4bd92734cf69ccf63ad05f9e289f9610d0b03c2363a5e42bdf09d  release/kernels/vadd16_loop-128/ops.txt
-7cd349e6845b0753f504a465129abb30826de46f7612021012a5664db9b9e230  release/verify.log
+dbe1504eda336c3b9117312417fd218912593e0c4d0ca8a359ae733eb0b431b4  release/verify.log
 ```
