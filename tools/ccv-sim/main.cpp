@@ -96,6 +96,9 @@ static cl::opt<unsigned> PrivWindows("priv-windows", cl::init(1),
 static cl::opt<bool> TestPrivLane0("ccv-test-priv-lane0", cl::Hidden,
     cl::desc("decide O-83's interleaving on lane 0's rbase, not the lowest "
              "issuing lane's"));
+static cl::opt<bool> TestPredFrameAny("ccv-test-pred-frame-any", cl::Hidden,
+    cl::desc("skip O-106: let a multi-predicate ld.pred / st.pred use a frame "
+             "that is not 16-byte aligned"));
 static cl::opt<bool> TestPrivContiguous("ccv-test-priv-contiguous", cl::Hidden,
     cl::desc("lay O-83's per-thread regions out contiguously, not interleaved"));
 static cl::opt<bool> TestMovRaw(
@@ -467,6 +470,7 @@ int main(int argc, char **argv) {
   nfp::TestUnballotLowest = TestUnballotLowest;
   nfp::TestPrivLane0 = TestPrivLane0;
   nfp::TestPrivContiguous = TestPrivContiguous;
+  nfp::TestPredFrameAny = TestPredFrameAny;
   nfp::TestSizedNoSext = TestSizedNoSext;
   nfp::TestDivergedChwidth = TestDivergedChwidth;
   nfp::TestFAddDescending = TestFAddDescending;
