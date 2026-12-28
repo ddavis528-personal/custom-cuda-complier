@@ -1,4 +1,4 @@
-# histogram: histogram.cu, 32768 words into 256 bins: CTA c counts the 1024 from c * 1024 in .shared, then stores its 256 bins at hist + 256 c, a partial histogram a CTA (TI-1058: no atomic crosses CTAs); the launch's is their sum.
+# histogram: histogram.cu, 32768 words into 256 bins: CTA c counts the 1024 from c * 1024 in a .shared sub-histogram a warp (TI-1063), then stores their sum at hist + 256 c, a partial histogram a CTA (TI-1058); the launch's is their sum.
 # 32 CTAs of 4 warps, meant to run 8 resident on a core, filling its 32 warp
 # contexts (AR 656): CTA c's warp w on context (c mod 8) * 4 + w. Each CTA alone is
 # ccv-sim kernel.bin -threads 128 -cta -ctaid <cta> -context <its warp 0's>, the 'load' lines as
@@ -13,7 +13,7 @@ ctas 32
 frame 0
 # The kernel's .ccv_kinfo entry (CP-85, WA-1): its .shared bytes, a multiple of
 # 128 (ccv-sim -shared-bytes bounds .shared to it, F-SHARED), and its barriers.
-shared 1024
+shared 4096
 barriers 1
 load 0x200000 in.bin 131072
 cta 0
