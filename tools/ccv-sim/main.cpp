@@ -377,16 +377,19 @@ static OpKind classifyOp(StringRef N) {
       (N.starts_with("SETP_") && (N.contains("_F_") || N.ends_with("_F") ||
                                   N.contains("_F1"))))
     return {OpFpOther, 1, -1, F1};
-  if (N.starts_with("CVT_")) return K;     // conversions: none of the classes
+  // Conversions and sel (data movement, AR 659): none of the classes.
+  if (N.starts_with("CVT_") || N == "SEL") return K;
+  // AR 659: an op's class follows the unit that executes it (core's
+  // params/ops.json byp), so rcp.u32, an SFU op there and in the ISA, is sfu.
   if (is({"RCP_F32", "RSQRT_F32", "SQRT_F32", "SIN_F32", "COS_F32", "EX2_F32",
-          "LG2_F32"}))
+          "LG2_F32", "RCP_U32"}))
     return {OpSfu, 1, 0, false};
   if (is({"MADLO", "MADHI_S", "MADHI_U", "MAD_ACC"})) return {OpInt, 2, -1, false};
   if (is({"ABS", "ADD", "ADDI", "ADDI48", "SUB", "SUBI", "AND", "ANDI", "ANDN",
           "ANDNI", "OR", "ORI", "XOR", "XORI", "NOT", "NEG", "SHL", "SHLI", "SHR",
           "SHRI", "SRA", "SRAI", "MUL_LO", "MULI", "MUL_HI_S", "MUL_HI_U",
-          "MIN_S", "MIN_U", "MAX_S", "MAX_U", "MIN_SI", "MAX_SI", "SEL", "CLZ",
-          "POPC", "BREV", "RCP_U32", "PACKI", "PACKI_Z", "UNPACKI"}) ||
+          "MIN_S", "MIN_U", "MAX_S", "MAX_U", "MIN_SI", "MAX_SI", "CLZ", "POPC",
+          "BREV", "PACKI", "PACKI_Z", "UNPACKI"}) ||
       N.starts_with("SETP_"))
     return {OpInt, 1, -1, false};
   return K;

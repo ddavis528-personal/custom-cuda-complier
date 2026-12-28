@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-28-5475e28
+# Snapshot snapshot-2026-12-28-cb95d9e
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `5475e28cf8d94ae364e2d6c4cf5cf16e1ee94a64`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `cb95d9ef934bc733f75de37354cc0edd83813464`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -33,6 +33,7 @@ Beyond the source tree at that commit:
   heavy benches under PF-73 (4)'s schedules (off by default): after
   allocation (`-ccv-sched-post`), and top-down before and after it; each
   checked against its reference; images without kernel.s (FA rev 280).
+  The pathtrace kernels in both are if-converted, as in `kernels/` (CP-147).
 - **`release/kernels-occ/`:** workloads launched with enough CTAs to
   fill a core's 32 warp contexts (AR 656, PF-76): sgemm, transpose, a CTA
   reduction, a 5-point stencil, the STREAM triad, a 256-bin histogram and
@@ -48,21 +49,22 @@ Beyond the source tree at that commit:
   | | ffma | 2 |
   | | dp2 (fp16, bf16) | 4 |
   | | dp4 (e4m3, e5m2) | 8 |
-  | int-ops | integer ALU, setp, sel, packing | 1 |
+  | int-ops | integer ALU, setp, packing | 1 |
   | | madlo, madhi, mad.acc | 2 |
   | | dp4 (int8), dp4.acc | 8 |
   | fp-other | fmin, fmax, fneg, fabs, float setp | 1 |
-  | sfu | rcp, rsqrt, sqrt, sin, cos, ex2, lg2 | 1 |
+  | sfu | rcp (f32, u32), rsqrt, sqrt, sin, cos, ex2, lg2 | 1 |
   | thread-instrs | every instruction | 1 |
 
   The format is the narrowest operand width (16 bits: fp16, or bf16 by the
-  format bit). Loads, stores, moves, conversions, branches and atomics are
-  in no class but thread-instrs. The ISA has no FP64, so fp64-ops is 0.
+  format bit). Loads, stores, moves, sel, conversions, branches and atomics
+  are in no class but thread-instrs; an op's class follows the unit that
+  executes it (AR 659). The ISA has no FP64, so fp64-ops is 0.
 - **`release/verify.log`:** the gate.
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `5475e28cf8d94ae364e2d6c4cf5cf16e1ee94a64` |
+| Source | `ccr-ea1c4e17-tem30u` @ `cb95d9ef934bc733f75de37354cc0edd83813464` |
 | Built | 2026-12-28 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -120,8 +122,8 @@ c080470905b9beac1d77af56f45a59f061add29196be99d9bc5694b7976b2a4a  release/bench/
 7581f87215a7f3147414176e7594d304aed78977e3610ac7e66ee1d5730ffff3  release/bench/sweep-decode.txt
 94a82ac9db1f2d73bbe8e947d77733d1378a10e0c860d45716243652104b6bfd  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
-2e348e98c5799a183dd7c459f4a2daab586c12717ee32bc4dd0d21a90cc121c6  release/bin/ccv-sim
-13dcc65d9b8fe262f65e9fdc400c52ba7341c47828382e0f04d15c2e8ca45a60  release/bin/ccv-sim.txt
+76d0a81fad50474a04b5434d44315f6368bc9e9c8d5195b3470eaa73d4978c04  release/bin/ccv-sim
+94bcdafb3938e98f16bd5a6cc55ed08522e88c11cc32048617a75b7f442b9f74  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
@@ -363,14 +365,14 @@ c157d766fcf9ad936ae3037236e5c82394891c62758454f78f326e463ab75d7e  release/kernel
 a6773d366e4027c5e3ab4cd2769899bee34304598174d1b21dbcb9330a3978c2  release/kernels-occ/pathtrace-grid/kernel.bin
 671478ecbf12aadd9797b2c0d0e1927a065e4e3c9d208071bc5581e73ad6d9ba  release/kernels-occ/pathtrace-grid/kernel.s
 d65f3e4338de46aad7c9e00c1aa7882c38df8f1ec1e20b8f3679860c2e8e975c  release/kernels-occ/pathtrace-grid/launch.txt
-379d8439550cfca5ce28db21bc113c24f272e1e6791aae6d64f1d83cdd6248c4  release/kernels-occ/pathtrace-grid/ops.txt
+d932c6b645f5a457280e974358132df629b1b28139f7960ab3b0db4c89689caf  release/kernels-occ/pathtrace-grid/ops.txt
 35204b2ce9b225ed0e62e2903ec9071d6d1ac14ddfa3d61ea6e9a598ca139ada  release/kernels-occ/pathtrace-grid/scene.bin
 44d988bf3cee4dd133bfc7a3a023706a979cb4dd9009de312c06830d64e03118  release/kernels-occ/sgemm-n256/A.bin
 ff8079c3355f182d7109b769ae763fa9a1ee3e70db9a7d8f6680926af70aa82d  release/kernels-occ/sgemm-n256/B.bin
 8fad401e9266abd515f291838bd213f0ea4932529e5801f17be20bc568213112  release/kernels-occ/sgemm-n256/kernel.bin
 e56061cdcd5a4ad0f5b6402353c884d65475ba2eef6681cc405d150a54d111c5  release/kernels-occ/sgemm-n256/kernel.s
 766aa1a451014335a8a97e9c766ad6f7c3b28aa1ee7b40f60fd9af092e24b321  release/kernels-occ/sgemm-n256/launch.txt
-4f784d0fcac69b706fd428246882831d2cd2c056d1973d0437ef3307881ac90d  release/kernels-occ/sgemm-n256/ops.txt
+028621ee0f46c16f2cfe7ff482925070d070c203c1ae937122c2110714955347  release/kernels-occ/sgemm-n256/ops.txt
 ce644234ab02f50413e86f74bd80e76564a2f28c2c470a84c787a1547fdbf84a  release/kernels-occ/stencil/in.bin
 ac55a9436df4b83f850dbc454474c4f7ab2c4c8bcabb4152f8a854e27c92e89c  release/kernels-occ/stencil/kernel.bin
 c11a29c9b05cabebbf578bef1562df09ff24483be8f0e14e472ae69716d14f24  release/kernels-occ/stencil/kernel.s
@@ -380,7 +382,7 @@ c11a29c9b05cabebbf578bef1562df09ff24483be8f0e14e472ae69716d14f24  release/kernel
 af3c0afe741383da17526c620f6b6712c641deab9b900e86148877e7bcb9085b  release/kernels-occ/transpose-n256/kernel.bin
 d18e0255a94d307cc2f2ae49ef5de916ef820acb89533e5c5f0bd5ed7c0c8848  release/kernels-occ/transpose-n256/kernel.s
 a931d0be8ca626787985a37e780d052ab9714336531a49e73baa022858edd0ab  release/kernels-occ/transpose-n256/launch.txt
-77b7b949734ea64425290a237508d0354e2fecd4fe463d708df10c2e7208ceb5  release/kernels-occ/transpose-n256/ops.txt
+e4f2fee132d8bea7176b54e130524715b980a74780a4cf12719fa7cc69913a95  release/kernels-occ/transpose-n256/ops.txt
 c668dee64a9d967d5524923e11bff9342607c173fafe35d89048ca915298713e  release/kernels-occ/triad/b.bin
 709a55571c3738fead3116287bdb4599a543acc87f07e3f7a139da93b1f7f778  release/kernels-occ/triad/c.bin
 265901777139d7d466acf8135362544ac0e491a9e59317d2b0319f70b3d34f5e  release/kernels-occ/triad/kernel.bin
@@ -662,5 +664,5 @@ c8d8090adf764c21827d11f7303633e760250cac0003dfd387b6b6e802d1a156  release/kernel
 12c2195af34661eabcd050c6caa7216565cc3b04132a4ba43ef709adb46384b1  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 b0448db479d4bd92734cf69ccf63ad05f9e289f9610d0b03c2363a5e42bdf09d  release/kernels/vadd16_loop-128/ops.txt
-129824845ba62a038de893d8b182491b57618ed51516cee81c27a9c10eb8b55a  release/verify.log
+43972df5891006765fa99594239ed624a2d3acbf1ee2ffd62f1fc3a743d2e4c9  release/verify.log
 ```
