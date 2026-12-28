@@ -568,7 +568,7 @@ static FpInfo fpInfo(unsigned Op) {
     return I;
   case CCV::FFMA_ACC_F0: case CCV::FFMA_ACC_F1:
     I.K = FpInfo::Fma; I.Base = CCV::FFMA_F0; I.Code = Op == CCV::FFMA_ACC_F1;
-    I.D = 0; I.A = 2; I.B = 3; I.C = 0; I.HostForm = !I.Code;
+    I.D = 0; I.A = 1; I.B = 2; I.C = 3; I.HostForm = !I.Code;   // C: the tied rd_in
     return I;
   default:
     break;
@@ -1504,10 +1504,9 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
 
   case CCV::DP4_SS:
   case CCV::DP4_ACC: {
-    bool Acc = Op == CCV::DP4_ACC;
+    // Both list (rs0, rs1, then the addend); DP4_ACC's addend is the tied rd_in.
     unsigned D = regOf(MI, 0);
-    unsigned A = regOf(MI, Acc ? 2 : 1), B = regOf(MI, Acc ? 3 : 2);
-    unsigned C = regOf(MI, Acc ? 1 : 3);
+    unsigned A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
     forEachLane([&](unsigned L) {
       // Signed/signed. The other three signedness combinations have §4 points
       // and no encoding in Format J -- two bits of subop cannot carry them.
@@ -2170,7 +2169,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
 
   // ---- Format J: compressed accumulate (rd read and written) -------------
   case CCV::FFMA_ACC_F0: {
-    unsigned D = regOf(MI, 0), A = regOf(MI, 2), B = regOf(MI, 3);
+    unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2);
     forEachLane([&](unsigned L) {
       W.GPR[D][L] = fpBits(std::fmaf(bitsToFloat(W.GPR[A][L]),
                                           bitsToFloat(W.GPR[B][L]),
@@ -2184,7 +2183,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     // same shape as `ld.shared` vouching for itself in front of a read32
     // (F-67, twice). F-121 gave it a producer, so it is now width-aware and in
     // the width whitelist rather than one of the two.
-    unsigned D = regOf(MI, 0), A = regOf(MI, 2), B = regOf(MI, 3);
+    unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2);
     uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WD = W.ChWidth[D];
     forEachLane([&](unsigned L) {
       uint32_t P = narrow(W.GPR[A][L], WA) * narrow(W.GPR[B][L], WB);
