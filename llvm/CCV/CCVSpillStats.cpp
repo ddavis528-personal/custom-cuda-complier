@@ -120,6 +120,7 @@ bool isAccumulatorOperand(const MachineInstr &MI, unsigned I) {
   switch (MI.getOpcode()) {
   case CCV::FFMA_ACC_F0: case CCV::FFMA_ACC_F1:
   case CCV::MAD_ACC:     case CCV::DP4_ACC:
+    return I == 0 || I == 3;             // rd, and the tied rd_in (last)
   case CCV::C_FADD:
     return I == 0 || I == 1;             // rd, and the tied rd_in
   case CCV::FFMA_F0: case CCV::MADLO: case CCV::DP4_SS:
