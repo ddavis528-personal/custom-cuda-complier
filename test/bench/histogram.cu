@@ -1,6 +1,8 @@
 // A 256-bin histogram (AR 656, PF-76's bench set): each CTA counts its chunk
-// into .shared with atom.add, then merges its bins into the global histogram
-// with atom.add, the privatised form every GPU programming guide gives.
+// into .shared with atom.add, then stores its bins as a partial histogram at
+// hist + 256 * ctaid, the privatised form's first pass; a second pass (or the
+// host) sums the partials. No atomic crosses CTAs, so each CTA's result is its
+// own (TI-1058: the skeleton checks each CTA alone).
 #include "portable.h"
 
 #define BINS 256
@@ -16,6 +18,5 @@ __global__ void histogram(unsigned *ALIGNED hist, const unsigned *ALIGNED in,
     __atomic_fetch_add(&sh[in[i] & (BINS - 1)], 1u, __ATOMIC_RELAXED);
   SYNC();
   for (int b = TID_X; b < BINS; b += NTID_X)
-    if (sh[b])
-      __atomic_fetch_add(&hist[b], sh[b], __ATOMIC_RELAXED);
+    hist[CTAID_X * BINS + b] = sh[b];
 }

@@ -1,5 +1,6 @@
   frames, per thread, every kernel in the corpus (static)
   kernel                              words  frame st  +lane reg
+  test/bench/cta-reduce-grid.cu           0         0          0
   test/bench/dot.cu                       0         0          0
   test/bench/histogram.cu                 0         0          0
   test/bench/reduce.cu                    0         0          0
@@ -54,7 +55,7 @@
   test/cuda/vadd-aligned.cu               0         0          0
   test/cuda/vadd.cu                       0         0          0
   test/coremark-derived                  37       100         97
-  frame words: 0: 45, 1-32: 4, 33-64: 1, >64: 0 of 50 kernels
+  frame words: 0: 46, 1-32: 4, 33-64: 1, >64: 0 of 51 kernels
 
   frame instructions by kind (static), and functions with a frame object
   kernel                              spill  args  object  fns  w/obj
@@ -64,7 +65,7 @@
   test/cuda/ptrlist.cu                    5     0       4    4      1
   test/coremark-derived                  38     3      59   13      2
   total (kernels with a frame)           67    15      95
-  functions in the corpus: 88, with a frame object: 9
+  functions in the corpus: 89, with a frame object: 9
 
   issued, at each kernel's launch (dynamic)
   kernel                 issue   memops   frame  +lane reg  st idx  idx/mem

@@ -1,4 +1,4 @@
-# sgemm-n512: sgemm.cu, N 512: A and B are 1024 KiB each; CTAs 0-15 of 2048, the first row band, so they share A's rows.
+# sgemm-n512: sgemm.cu, N 512, 8 x 4 threads a CTA: A and B are 1024 KiB each; CTAs 0-15 of 2048, row bands 0-0, so 32 CTAs share each band's rows of A.
 # One-warp CTAs, meant to run four resident on a core (CTA c on hardware
 # context c mod 4), so they compete for L1 (AR's rev 229). Each CTA alone is
 # ccv-sim kernel.bin -threads 32 -ctaid <cta> -context <cta mod 4>, the

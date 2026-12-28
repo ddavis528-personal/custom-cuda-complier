@@ -1,12 +1,13 @@
 # triad: triad.cu, a = b + 3 c over 32768 floats: CTA c the 1024 from c * 1024.
-# 32 CTAs of 1 warp, meant to run 32 resident on a core, filling its 32 warp
-# contexts (AR 656): CTA c's warp w on context (c mod 32) * 1 + w. Each CTA alone is
-# ccv-sim kernel.bin -threads 32 -ctaid <cta> -context <its warp 0's>, the 'load' lines as
+# 32 CTAs of 4 warps, meant to run 8 resident on a core, filling its 32 warp
+# contexts (AR 656): CTA c's warp w on context (c mod 8) * 4 + w. Each CTA alone is
+# ccv-sim kernel.bin -threads 128 -cta -ctaid <cta> -context <its warp 0's>, the 'load' lines as
 # -load=<addr>=<file> (files of little-endian words, in this directory), then
 # that CTA's pokes. Results are checked bit for bit (export-kernels.py
 # --occ), and without its inputs each CTA fails.
-threads 32
-resident 32
+threads 128
+warps 4
+resident 8
 ctas 32
 # F: the kernel's frame bytes at the bottom of each thread's O-83 region (IS-25).
 frame 0
@@ -17,7 +18,7 @@ barriers 0
 load 0x200000 b.bin 131072
 load 0x600000 c.bin 131072
 cta 0
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -28,7 +29,7 @@ cta 0
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 1
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -39,7 +40,7 @@ cta 1
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 2
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -50,7 +51,7 @@ cta 2
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 3
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -61,7 +62,7 @@ cta 3
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 4
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -72,7 +73,7 @@ cta 4
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 5
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -83,7 +84,7 @@ cta 5
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 6
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -94,7 +95,7 @@ cta 6
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 7
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -105,7 +106,7 @@ cta 7
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 8
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -116,7 +117,7 @@ cta 8
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 9
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -127,7 +128,7 @@ cta 9
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 10
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -138,7 +139,7 @@ cta 10
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 11
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -149,7 +150,7 @@ cta 11
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 12
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -160,7 +161,7 @@ cta 12
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 13
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -171,7 +172,7 @@ cta 13
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 14
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -182,7 +183,7 @@ cta 14
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 15
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -193,7 +194,7 @@ cta 15
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 16
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -204,7 +205,7 @@ cta 16
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 17
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -215,7 +216,7 @@ cta 17
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 18
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -226,7 +227,7 @@ cta 18
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 19
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -237,7 +238,7 @@ cta 19
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 20
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -248,7 +249,7 @@ cta 20
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 21
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -259,7 +260,7 @@ cta 21
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 22
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -270,7 +271,7 @@ cta 22
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 23
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -281,7 +282,7 @@ cta 23
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 24
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -292,7 +293,7 @@ cta 24
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 25
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -303,7 +304,7 @@ cta 25
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 26
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -314,7 +315,7 @@ cta 26
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 27
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -325,7 +326,7 @@ cta 27
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 28
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -336,7 +337,7 @@ cta 28
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 29
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -347,7 +348,7 @@ cta 29
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 30
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
@@ -358,7 +359,7 @@ cta 30
 -poke 0x20038=1077936128
 -poke 0x2003c=1024
 cta 31
--poke 0x20000=32
+-poke 0x20000=128
 -poke 0x20018=256
 -poke 0x20020=160
 -poke 0x20024=0
