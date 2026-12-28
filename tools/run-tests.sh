@@ -804,11 +804,11 @@ run_op_classes() {
   # count as one operation and a predicated-off lane still counts.
   "$SIM" "$TMP/oc.bin" -op-classes="$TMP/occ.txt" -ccv-test-op-classes-flat >/dev/null 2>&1
   ctl=$(xargs < "$TMP/occ.txt")
-  local want="thread-instrs 624 int-ops 720 fp32-ops 96 fp16-ops 128 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 32"
+  local want="thread-instrs 688 int-ops 720 fp32-ops 96 fp16-ops 128 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 64"
   local wnf="thread-instrs 1840 int-ops 32 fp32-ops 0 fp16-ops 64 bf16-ops 64 fp8-ops 144 fp64-ops 0 fp-other 0 sfu 0"
-  local wctl="thread-instrs 624 int-ops 224 fp32-ops 64 fp16-ops 32 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 32"
+  local wctl="thread-instrs 688 int-ops 224 fp32-ops 64 fp16-ops 32 bf16-ops 0 fp8-ops 0 fp64-ops 0 fp-other 32 sfu 64"
   if [ "$got" = "$want" ] && [ "$nf" = "$wnf" ] && [ "$ctl" = "$wctl" ]; then
-    echo "  PASS  op classes: FMA 2, mad 2, dp4 8, dp2 4, by format, predicated lanes only (CP-146; control at weight 1 differs)"
+    echo "  PASS  op classes: FMA 2, mad 2, dp4 8, dp2 4, by format, sel none, rcp.u32 sfu, predicated lanes only (CP-146, AR 659; control at weight 1 differs)"
   else
     echo "  FAIL  op-classes: got '$got' / '$nf' (control '$ctl')"; return 1
   fi
