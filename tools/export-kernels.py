@@ -865,8 +865,8 @@ def l1_gemv(K):
         f"gemv.cu, K {K}: W is {rows} x {K} floats ({rows * K * 4 // 1024} KiB)"
 
 
-def l1_sgemm(N, NCTA=16):
-    T, BX, BY, TM, TN = 32, 8, 4, 2, 2
+def l1_sgemm(N, NCTA=16, T=32, BX=8, BY=4):
+    TM, TN = 2, 2
     bpr = N // (BX * TN)
     A = [q8(i, 11, 2) for i in range(N * N)]
     B = [q8(i, 13, 5) for i in range(N * N)]
@@ -884,12 +884,13 @@ def l1_sgemm(N, NCTA=16):
         L.ptr(32, WC); L.ptr(40, WA); L.ptr(48, WB); L.word(56, N); L.word(60, bpr)
         ctas.append((L, (WC << 16) + 4 * rows[0] * N, want, 1))
     return T, {"A.bin": (WA, fbits(A)), "B.bin": (WB, fbits(B))}, ctas, \
-        f"sgemm.cu, N {N}: A and B are {N * N * 4 // 1024} KiB each; CTAs 0-{NCTA - 1} of " \
-        f"{(N // (BY * TM)) * bpr}, the first row band, so they share A's rows"
+        f"sgemm.cu, N {N}, {BX} x {BY} threads a CTA: A and B are {N * N * 4 // 1024} KiB each; " \
+        f"CTAs 0-{NCTA - 1} of {(N // (BY * TM)) * bpr}, row bands 0-{(NCTA - 1) // bpr}, so " \
+        f"{bpr} CTAs share each band's rows of A"
 
 
-def l1_transpose(n):
-    T, TILE = 32, 32
+def l1_transpose(n, T=32):
+    TILE = 32
     a = [q8(i, 17, 4) for i in range(n * n)]
     tiles = n // TILE
     ctas = []
@@ -1001,8 +1002,11 @@ def export_l1(out, tmp):
 # Workloads launched with enough CTAs to fill a core's 32 warp contexts, for
 # TI's skeleton to measure IPC at full occupancy: sgemm, transpose, a CTA
 # reduction, a 5-point stencil, the STREAM triad, a 256-bin histogram and the
-# production path tracer. CTA c's warp w runs on hardware context
-# (c mod (32 / warps)) * warps + w, so 32 warps are resident. Each CTA's
+# production path tracer. Every CTA is four warps, 128 threads (AR 660: the
+# core holds 8 resident CTAs, CCV_P_MAX_CTA), and CTA c's warp w runs on
+# hardware context (c mod 8) * 4 + w, so 32 warps are resident. Every CTA
+# reads the same launch block (TI-1058: the skeleton takes one initial memory
+# for the grid) and writes only its own words, so each checks alone. Each CTA's
 # result is checked bit for bit (inputs are small multiples of 1/8, so every
 # fp32 sum is exact) and fails without its inputs. ops.txt adds the
 # operations by class that ccv-sim -op-classes counts (CP-146: lanes after
@@ -1024,7 +1028,7 @@ def occ_l1(gen):
 
 
 def occ_stencil(nx=256, ny=64):
-    T = 32
+    T = 128
     a = [q8(i, 19, 6) for i in range(nx * ny)]
     out = []
     for y in range(ny):
@@ -1042,7 +1046,7 @@ def occ_stencil(nx=256, ny=64):
 
 
 def occ_triad(ncta=32, chunk=1024):
-    T, s = 32, 3.0
+    T, s = 128, 3.0
     b = [q8(i, 23, 7) for i in range(ncta * chunk)]
     c = [q8(i, 29, 3) for i in range(ncta * chunk)]
     ctas = []
@@ -1056,7 +1060,7 @@ def occ_triad(ncta=32, chunk=1024):
 
 
 def occ_histogram(ncta=32, chunk=1024):
-    T, BINS = 32, 256
+    T, BINS = 128, 256
     x = [(i * 2654435761 >> 7) % 100003 for i in range(ncta * chunk)]
     ctas = []
     for k in range(ncta):
@@ -1065,39 +1069,38 @@ def occ_histogram(ncta=32, chunk=1024):
             h[v & (BINS - 1)] += 1
         L = Launch(T)
         L.ptr(32, WC); L.ptr(40, WA); L.word(48, chunk)
-        ctas.append((L, WC << 16, h))
+        ctas.append((L, (WC << 16) + 4 * BINS * k, h))
     return T, {"in.bin": (WA, array.array("I", x))}, ctas, \
         f"histogram.cu, {ncta * chunk} words into 256 bins: CTA c counts the {chunk} from " \
-        f"c * {chunk} in .shared, then adds its bins to the global histogram. Each CTA is " \
-        f"checked alone, so its dump is its own counts; the launch's histogram is their sum"
+        f"c * {chunk} in .shared, then stores its 256 bins at hist + 256 c, a partial " \
+        f"histogram a CTA (TI-1058: no atomic crosses CTAs); the launch's is their sum"
 
 
 def occ_cta_reduce(ncta=8):
     T = 128
+    x = [(i * 2654435761) % 1000 + 1 for i in range(ncta * T)]
     ctas = []
     for k in range(ncta):
-        vin = [((i + k * T) * 2654435761) % 1000 + 1 for i in range(T)]
         total = 0
-        for v in vin:
+        for v in x[k * T:(k + 1) * T]:
             while v > 1:
                 v = 3 * v + 1 if v & 1 else v >> 1
                 total += 1
         L = Launch(T)
-        L.ptr(32, 0x20 + k); L.ptr(40, 0x40 + k)
-        L.ints(0x20 + k, vin)
-        ctas.append((L, 0x40 + k << 16, [total + t for t in range(T)]))
-    return T, {}, ctas, \
-        f"cta-reduce.cu: {ncta} CTAs of four warps, CTA c's input poked at window " \
-        f"0x{0x20:x} + c and its output at 0x{0x40:x} + c"
+        L.ptr(32, WA); L.ptr(40, WC)
+        ctas.append((L, (WC << 16) + 4 * T * k, [total + t for t in range(T)]))
+    return T, {"in.bin": (WA, array.array("I", x))}, ctas, \
+        f"cta-reduce-grid.cu: {ncta} CTAs of four warps, CTA c reducing in[128 c ...] " \
+        f"into out[128 c ...] (TI-1058: one launch block for the grid)"
 
 
 # name: (source, flags, argument layout, generator)
 KERNELS_OCC = {
-    "sgemm-n256":     ("test/cuda/sgemm.cu", "", "p32,p40,p48,s56,s60",
-                       occ_l1(lambda: l1_sgemm(256, 32))),
-    "transpose-n256": ("test/cuda/transpose32.cu", "-DROWS=1", "p32,p40,s48",
-                       occ_l1(lambda: l1_transpose(256))),
-    "cta-reduce":     ("test/cuda/cta-reduce.cu", "", "p32,p40", occ_cta_reduce),
+    "sgemm-n256":     ("test/cuda/sgemm.cu", "-DBX=16 -DBY=8", "p32,p40,p48,s56,s60",
+                       occ_l1(lambda: l1_sgemm(256, 32, 128, 16, 8))),
+    "transpose-n256": ("test/cuda/transpose32.cu", "-DROWS=4", "p32,p40,s48",
+                       occ_l1(lambda: l1_transpose(256, 128))),
+    "cta-reduce":     ("test/bench/cta-reduce-grid.cu", "", "p32,p40", occ_cta_reduce),
     "stencil":        ("test/bench/stencil.cu", "", "p32,p40,s48,s52", occ_stencil),
     "triad":          ("test/bench/triad.cu", "", "p32,p40,p48,s56,s60", occ_triad),
     "histogram":      ("test/bench/histogram.cu", "", "p32,p40,s48", occ_histogram),
@@ -1212,16 +1215,17 @@ def export_occ(out, tmp):
                   "without its inputs each fails")
     return bad
 
-def export_pathtrace_grid(out, tmp, ncta=32, W=32, H=32, SPP=4):
+def export_pathtrace_grid(out, tmp, ncta=8, W=32, H=32, SPP=4, T=128):
     """pathtrace-grid (AR 656, CP-146): the production path tracer as ncta
-    one-warp CTAs (test/pathtrace/kernel-grid.cu), CTA c on warp context c, so
-    a core's 32 contexts hold one launch. W x H at SPP samples a pixel; the
-    launch's 32 * ncta threads each render the tiles kernel-prod.cu gives
+    CTAs of T threads (test/pathtrace/kernel-grid.cu; AR 660: four warps),
+    CTA c's warp w on context (c mod 8) * 4 + w, so a core's 32 contexts hold
+    one launch. W x H at SPP samples a pixel; the launch's T * ncta threads each render the tiles kernel-prod.cu gives
     thread t of that many. Each CTA runs alone with every other word of acc
     and visits zero; their union must equal test/pathtrace/host.c (-DPT_PROD)
     bit for bit, every CTA must write something, launch.txt alone must
     reproduce it, and without the scene it must fail."""
-    D, ACC, VIS, NT, name = f"{ROOT}/test/pathtrace", 0x10, 0x40, 32 * ncta, "pathtrace-grid"
+    D, ACC, VIS, NT, name = f"{ROOT}/test/pathtrace", 0x10, 0x40, T * ncta, "pathtrace-grid"
+    warps = T // 32
     env = dict(os.environ, CCV_CFLAGS=f"-I{ROOT}/test/bench -I{D} -ffp-contract=off")
     subprocess.run([f"{ROOT}/tools/cuda-to-ir.sh", f"{D}/kernel-grid.cu", f"{tmp}/pg.ll"],
                    env=env, check=True, capture_output=True)
@@ -1246,13 +1250,13 @@ def export_pathtrace_grid(out, tmp, ncta=32, W=32, H=32, SPP=4):
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
     open(f"{d}/kernel.bin", "wb").write(image)
-    launch = [(0, 32), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
+    launch = [(0, T), (24, 256), (32, ACC), (36, 0), (40, VIS), (44, 0),
               (48, W), (52, H), (56, SPP), (60, NT)]
     launch = [(LAUNCH + a, v) for a, v in launch]
 
     def run(cta, mode, oracle=None):
-        args = [SIM, f"{d}/kernel.bin", "-entry", hex(entry), "-threads", "32",
-                "-ctaid", str(cta), "-context", str(cta % OCC_RESIDENT),
+        args = [SIM, f"{d}/kernel.bin", "-entry", hex(entry), "-threads", str(T), "-cta",
+                "-ctaid", str(cta), "-context", str(occ_context(cta, warps)),
                 "-max-steps", "2000000000",
                 "-dump", f"{ACC << 16:#x},{12 * W * H},{tmp}/pg.acc",
                 "-dump", f"{VIS << 16:#x},{4 * NT},{tmp}/pg.vis"]
@@ -1332,20 +1336,22 @@ def export_pathtrace_grid(out, tmp, ncta=32, W=32, H=32, SPP=4):
         "# byte for byte by tools/ccv-dis.py --check. Load at ccv-sim's -code-base;\n"
         f"# the kernel's entry is {entry:#x}.\n" + src)
     with open(f"{d}/launch.txt", "w") as f:
-        f.write(f"# {name}: the production path tracer (AR 612) as {ncta} one-warp CTAs, meant to\n"
-                f"# run {OCC_RESIDENT} resident on a core (AR 656): CTA c on warp context c mod "
-                f"{OCC_RESIDENT}. Each CTA alone is\n"
-                "# ccv-sim kernel.bin -entry <entry> -threads 32 -ctaid <cta> -context <c mod 32>\n"
+        f.write(f"# {name}: the production path tracer (AR 612) as {ncta} CTAs of {warps} warps, meant\n"
+                f"# to run {OCC_RESIDENT // warps} resident on a core (AR 656, AR 660): CTA c's warp w on "
+                f"context (c mod {OCC_RESIDENT // warps}) * {warps} + w.\n"
+                f"# Each CTA alone is ccv-sim kernel.bin -entry <entry> -threads {T} -cta -ctaid <cta>\n"
+                "# -context <its warp 0's>\n"
                 "# -const-range <const>, the 'load' line as -load=<addr>=scene.bin (the\n"
                 "# module's relocated data image, little-endian words), then its pokes, the\n"
                 "# launch block, the same for every CTA. Launch words:\n"
                 f"# 0x20020 acc's window ({ACC:#x}: W*H pixels of three float sums), 0x20028\n"
                 f"# visits' window ({VIS:#x}: a word a thread), 0x20030 w ({W}), 0x20034 h ({H}),\n"
                 f"# 0x20038 samples a pixel ({SPP}), 0x2003c the launch's threads ({NT}). Thread\n"
-                f"# 32c + l renders kernel-prod.cu's tiles for thread 32c + l of {NT}; the CTAs'\n"
+                f"# {T}c + l renders kernel-prod.cu's tiles for thread {T}c + l of {NT}; the CTAs'\n"
                 "# words together must equal what test/pathtrace/host.c (built -DPT_PROD)\n"
                 f"# prints for '{W} {H} {SPP} {NT}' (export-kernels.py --occ).\n")
-        f.write(f"threads 32\nresident {OCC_RESIDENT}\nctas {ncta}\nentry {entry:#x}\n" + frame_line())
+        f.write(f"threads {T}\nwarps {warps}\nresident {OCC_RESIDENT // warps}\nctas {ncta}\n"
+                f"entry {entry:#x}\n" + frame_line())
         if init and "const" in init:
             f.write(f"const {init['const'][0]:#x}:{init['const'][1]:#x}\n")
         if scene:
@@ -1353,11 +1359,11 @@ def export_pathtrace_grid(out, tmp, ncta=32, W=32, H=32, SPP=4):
         for cta in range(ncta):
             f.write(f"cta {cta}\n")
             f.writelines(f"-poke {a:#x}={v}\n" for a, v in pokes)
-    occ_ops_txt(d, name, ncta, 1, issued, ops, classes)
+    occ_ops_txt(d, name, ncta, warps, issued, ops, classes)
     if wrong:
         print(f"  FAIL  {name}: {len(wrong)} wrong; {wrong[0]}")
         return 1
-    print(f"  PASS  {name}: {W}x{H} at {SPP} spp on {ncta} one-warp CTAs, bit-exact with the "
+    print(f"  PASS  {name}: {W}x{H} at {SPP} spp on {ncta} CTAs of {warps} warps, bit-exact with the "
           f"host; {issued} issue groups; {classes['thread-instrs']} thread instructions, fp32 "
           f"{classes['fp32-ops']}; launch.txt alone reproduces each CTA; without the scene each fails")
     return 0
