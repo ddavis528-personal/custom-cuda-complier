@@ -1072,8 +1072,8 @@ def occ_histogram(ncta=32, chunk=1024):
         ctas.append((L, (WC << 16) + 4 * BINS * k, h))
     return T, {"in.bin": (WA, array.array("I", x))}, ctas, \
         f"histogram.cu, {ncta * chunk} words into 256 bins: CTA c counts the {chunk} from " \
-        f"c * {chunk} in .shared, then stores its 256 bins at hist + 256 c, a partial " \
-        f"histogram a CTA (TI-1058: no atomic crosses CTAs); the launch's is their sum"
+        f"c * {chunk} in a .shared sub-histogram a warp (TI-1063), then stores their sum " \
+        f"at hist + 256 c, a partial histogram a CTA (TI-1058); the launch's is their sum"
 
 
 def occ_cta_reduce(ncta=8):
