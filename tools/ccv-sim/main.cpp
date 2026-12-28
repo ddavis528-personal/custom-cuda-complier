@@ -265,6 +265,13 @@ static cl::opt<unsigned> Fairness(
              "issued (O-60, FET's CCV_FAIR_N); 0 = strict lowest-PC-first"));
 static cl::opt<bool> Trace("trace", cl::desc("print each issue group"));
 static cl::opt<bool> Stats("counters", cl::desc("print execution counters"));
+static cl::opt<bool> TestOpClassesFlat(
+    "ccv-test-op-classes-flat", cl::Hidden,
+    cl::desc("control: count op classes by issue lanes at weight 1"));
+static cl::opt<std::string> OpClassFile(
+    "op-classes", cl::init(""),
+    cl::desc("write thread-instructions and operations by class to a file "
+             "(CP-146)"));
 static cl::opt<unsigned> MaxSteps("max-steps", cl::init(100000),
                                   cl::desc("issue-group limit"));
 // O-61: a module's data image, loaded at -data-window << 16 with its data
@@ -330,6 +337,61 @@ static bool isPredicateFileOp(unsigned Op) {
   }
 }
 
+// ---- operations by class (CP-146, AR 656: PF-76's IPC comparison) ----------
+//
+// What one lane of an instruction does, in the units a GPU's datasheet uses,
+// so a run here can be set beside a real part's. The table is the release
+// README's, and it follows nvprof's flop_count rule for FP: add, sub and mul
+// are 1, a fused multiply-add 2; min, max, compares, neg, abs and conversions
+// are FP instructions but not FP operations (OpFpOther), and the SFU's
+// transcendentals are their own class. A dot product is its multiplies and
+// adds: dp2 4 at its format, the FP8 dp4 8, and the integer dp4 8 integer
+// operations. An integer multiply-add (mad.lo, mad.hi, mad.acc) is 2. Moves,
+// memory, control, shuffles, votes and predicate-file ops are none of these.
+// The ISA has no FP64, so that class is always 0. An FP instruction's format
+// is its element width (the narrowest operand, as for the width counters),
+// with format code 1 at 16 bits being BF16; the dot products name theirs.
+enum OpClass : uint8_t { OpNone, OpInt, OpFp, OpFpOther, OpSfu };
+struct OpKind { OpClass C = OpNone; uint8_t Weight = 0; int8_t Fmt = -1; bool F1 = false; };
+// Fmt: -1 from the element width; else 0 fp32, 1 fp16, 2 bf16, 3 fp8.
+static OpKind classifyOp(StringRef N) {
+  OpKind K;
+  if (N.starts_with("C_")) N = N.drop_front(2);
+  for (StringRef Suf : {"_W16", "_W8"})
+    if (N.ends_with(Suf)) N = N.drop_back(Suf.size());
+  while (N.ends_with("_P")) N = N.drop_back(2);
+  auto is = [&](std::initializer_list<StringRef> L) {
+    for (StringRef X : L) if (N == X) return true;
+    return false;
+  };
+  if (N == "DP2_F16")  return {OpFp, 4, 1, false};
+  if (N == "DP2_BF16") return {OpFp, 4, 2, false};
+  if (N == "DP4_E4M3" || N == "DP4_E5M2") return {OpFp, 8, 3, false};
+  if (N == "DP4_SS" || N == "DP4_ACC") return {OpInt, 8, -1, false};
+  bool F1 = N.ends_with("_F1") || N.contains("_F1_");
+  if (is({"FADD", "FSUB", "FMUL", "FADD_F1", "FSUB_F1", "FMUL_F1"}))
+    return {OpFp, 1, -1, F1};
+  if (N.starts_with("FFMA")) return {OpFp, 2, -1, F1};
+  if (N.starts_with("FMIN") || N.starts_with("FMAX") || N.starts_with("FNEG") ||
+      N.starts_with("FABS") ||
+      (N.starts_with("SETP_") && (N.contains("_F_") || N.ends_with("_F") ||
+                                  N.contains("_F1"))))
+    return {OpFpOther, 1, -1, F1};
+  if (N.starts_with("CVT_")) return K;     // conversions: none of the classes
+  if (is({"RCP_F32", "RSQRT_F32", "SQRT_F32", "SIN_F32", "COS_F32", "EX2_F32",
+          "LG2_F32"}))
+    return {OpSfu, 1, 0, false};
+  if (is({"MADLO", "MADHI_S", "MADHI_U", "MAD_ACC"})) return {OpInt, 2, -1, false};
+  if (is({"ABS", "ADD", "ADDI", "ADDI48", "SUB", "SUBI", "AND", "ANDI", "ANDN",
+          "ANDNI", "OR", "ORI", "XOR", "XORI", "NOT", "NEG", "SHL", "SHLI", "SHR",
+          "SHRI", "SRA", "SRAI", "MUL_LO", "MULI", "MUL_HI_S", "MUL_HI_U",
+          "MIN_S", "MIN_U", "MAX_S", "MAX_U", "MIN_SI", "MAX_SI", "SEL", "CLZ",
+          "POPC", "BREV", "RCP_U32", "PACKI", "PACKI_Z", "UNPACKI"}) ||
+      N.starts_with("SETP_"))
+    return {OpInt, 1, -1, false};
+  return K;
+}
+
 // ---- oracle records (-oracle) ---------------------------------------------
 //
 // The CCV core's Stage 3 skeleton is a timing model that asks this simulator
@@ -365,6 +427,9 @@ int main(int argc, char **argv) {
   std::unique_ptr<const MCInstrInfo> MII(T->createMCInstrInfo());
   // O-100: the bits of each instruction's fields it never reads (ADD's rs2, a
   // one-source op's rs1, exit's payload, pmov's ps1), which must be zero.
+  std::vector<OpKind> OpKinds(MII->getNumOpcodes());
+  for (unsigned Op = 0, N = MII->getNumOpcodes(); Op != N; ++Op)
+    OpKinds[Op] = classifyOp(MII->getName(Op));
   std::vector<uint64_t> UnreadMask(MII->getNumOpcodes(), 0);
   std::vector<uint32_t> UnreadOps(MII->getNumOpcodes(), 0);
   {
@@ -1141,6 +1206,19 @@ int main(int argc, char **argv) {
     // when measured against the counter rather than against the machine.
     //
     // Counted separately rather than dropped, because it is not free either.
+    {
+      unsigned Lanes = llvm::popcount(R.ActiveSet ? R.Active : Mask);
+      C.ThreadInstrs += Lanes;
+      OpKind K = OpKinds[MI.getOpcode()];
+      if (TestOpClassesFlat) { Lanes = llvm::popcount(Mask); K.Weight = 1; }
+      unsigned Fmt = K.Fmt >= 0 ? unsigned(K.Fmt)
+                     : (R.WidthCode & 3) == 0 ? 0
+                     : (R.WidthCode & 3) == 1 ? (K.F1 ? 2 : 1) : 3;
+      if (K.C == OpInt)            C.OpsInt += uint64_t(K.Weight) * Lanes;
+      else if (K.C == OpFp)        C.OpsFp[Fmt] += uint64_t(K.Weight) * Lanes;
+      else if (K.C == OpFpOther)   C.FpOther += Lanes;
+      else if (K.C == OpSfu)       C.Sfu += Lanes;
+    }
     if (isPredicateFileOp(MI.getOpcode()))
       ++C.PredOps;
     else
@@ -1322,6 +1400,38 @@ int main(int argc, char **argv) {
                        "(of %llu element-work instructions)\n",
                        double(EW - C.WidthALU[0] - C.WidthMem[0]) / double(EW),
                        (unsigned long long)EW);
+    }
+  }
+  // CP-146: the class counts, as "name count" lines (README's table). Printed
+  // with -counters, and written to -op-classes's file for a script to sum.
+  {
+    std::string T;
+    raw_string_ostream OS(T);
+    OS << "thread-instrs " << C.ThreadInstrs << "\n"
+       << "int-ops " << C.OpsInt << "\n"
+       << "fp32-ops " << C.OpsFp[0] << "\n"
+       << "fp16-ops " << C.OpsFp[1] << "\n"
+       << "bf16-ops " << C.OpsFp[2] << "\n"
+       << "fp8-ops " << C.OpsFp[3] << "\n"
+       << "fp64-ops 0\n"
+       << "fp-other " << C.FpOther << "\n"
+       << "sfu " << C.Sfu << "\n";
+    OS.flush();
+    if (Stats) {
+      outs() << "\n  operations by class (CP-146; lanes after predication)\n";
+      StringRef Rest(T);
+      while (!Rest.empty()) {
+        auto [Line, Tail] = Rest.split('\n');
+        auto [K, V] = Line.split(' ');
+        outs() << format("  %-22s %12s\n", K.str().c_str(), V.str().c_str());
+        Rest = Tail;
+      }
+    }
+    if (!OpClassFile.empty()) {
+      std::FILE *Out = std::fopen(OpClassFile.c_str(), "w");
+      if (!Out) { errs() << "error: cannot write " << OpClassFile << "\n"; return 1; }
+      std::fputs(T.c_str(), Out);
+      std::fclose(Out);
     }
   }
   for (const auto &P : Peeks) {

@@ -113,6 +113,10 @@ python3 tools/strip-twins.py "$A/kernels-sched-post" "$A/kernels" -ccv-sched-pos
 python3 tools/export-kernels.py --sched-tdpost "$A/kernels-sched-tdpost" >/dev/null || die "export-kernels --sched-tdpost failed"
 python3 tools/strip-twins.py "$A/kernels-sched-tdpost" "$A/kernels" "-ccv-sched -misched-topdown -ccv-sched-post -misched-postra" "Scheduled top-down before and after allocation (PF-73 (4))" --no-asm || die "sched-tdpost set failed"
 
+# AR 656 (PF-76; CP-146): workloads with enough CTAs to fill a core's 32 warp
+# contexts, for IPC at occupancy, each with its operations by class.
+python3 tools/export-kernels.py --occ "$A/kernels-occ" >/dev/null || die "export-kernels --occ failed"
+
 big=$(find "$A" -type f -size +"$MAXFILE"c)
 [ -z "$big" ] || die "artifact over the $((MAXFILE / 1024 / 1024)) MB cap: $big"
 total=$(du -sb "$A" | cut -f1)
@@ -155,6 +159,31 @@ ver() { "$@" 2>&1 | head -1; }
   echo "  heavy benches under PF-73 (4)'s schedules (off by default): after"
   echo "  allocation (\`-ccv-sched-post\`), and top-down before and after it; each"
   echo "  checked against its reference; images without kernel.s (FA rev 280)."
+  echo "- **\`release/kernels-occ/\`:** workloads launched with enough CTAs to"
+  echo "  fill a core's 32 warp contexts (AR 656, PF-76): sgemm, transpose, a CTA"
+  echo "  reduction, a 5-point stencil, the STREAM triad, a 256-bin histogram and"
+  echo "  the production path tracer over a grid. \`launch.txt\` says \`resident\`"
+  echo "  CTAs and each CTA's warp context; every CTA is checked bit for bit and"
+  echo "  fails without its inputs. \`ops.txt\` adds \`class\` lines: operations by"
+  echo "  class over the launch, from \`ccv-sim -op-classes\` (CP-146), counted in"
+  echo "  lanes after predication, as nvprof's flop_count counts an FMA:"
+  echo
+  echo "  | Class | Instructions | Operations a lane |"
+  echo "  |---|---|---|"
+  echo "  | fp32/fp16/bf16/fp8-ops | fadd, fsub, fmul | 1 |"
+  echo "  | | ffma | 2 |"
+  echo "  | | dp2 (fp16, bf16) | 4 |"
+  echo "  | | dp4 (e4m3, e5m2) | 8 |"
+  echo "  | int-ops | integer ALU, setp, sel, packing | 1 |"
+  echo "  | | madlo, madhi, mad.acc | 2 |"
+  echo "  | | dp4 (int8), dp4.acc | 8 |"
+  echo "  | fp-other | fmin, fmax, fneg, fabs, float setp | 1 |"
+  echo "  | sfu | rcp, rsqrt, sqrt, sin, cos, ex2, lg2 | 1 |"
+  echo "  | thread-instrs | every instruction | 1 |"
+  echo
+  echo "  The format is the narrowest operand width (16 bits: fp16, or bf16 by the"
+  echo "  format bit). Loads, stores, moves, conversions, branches and atomics are"
+  echo "  in no class but thread-instrs. The ISA has no FP64, so fp64-ops is 0."
   echo "- **\`release/verify.log\`:** the gate."
   echo
   echo "| | |"
