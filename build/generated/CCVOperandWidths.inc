@@ -227,6 +227,13 @@ static const CCVOperandInfo Operands_DP4_ACC[] = {{4, false, false}, {4, false, 
 static const CCVOperandInfo Operands_DP4_E4M3[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_DP4_E5M2[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_DP4_SS[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_SU[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_US[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP4_UU[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP8_SS[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP8_SU[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP8_US[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
+static const CCVOperandInfo Operands_DP8_UU[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_EX2_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
 static const CCVOperandInfo Operands_FABS_F0[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
 static const CCVOperandInfo Operands_FABS_F1[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
@@ -315,6 +322,7 @@ static const CCVOperandInfo Operands_PMOV[] = {{2, false, false}, {3, false, fal
 static const CCVOperandInfo Operands_PMOV_IMM[] = {{2, false, false}, {32, false, false}};
 static const CCVOperandInfo Operands_POPC[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
 static const CCVOperandInfo Operands_POR[] = {{2, false, false}, {3, false, false}, {3, false, false}};
+static const CCVOperandInfo Operands_PRMT[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, false}};
 static const CCVOperandInfo Operands_PXOR[] = {{2, false, false}, {3, false, false}, {3, false, false}};
 static const CCVOperandInfo Operands_RCP_F32[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
 static const CCVOperandInfo Operands_RCP_F32_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
@@ -691,6 +699,13 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"DP4_E4M3", 4, Operands_DP4_E4M3, 0x0ull},
   {"DP4_E5M2", 4, Operands_DP4_E5M2, 0x0ull},
   {"DP4_SS", 4, Operands_DP4_SS, 0x0ull},
+  {"DP4_SU", 4, Operands_DP4_SU, 0x0ull},
+  {"DP4_US", 4, Operands_DP4_US, 0x0ull},
+  {"DP4_UU", 4, Operands_DP4_UU, 0x0ull},
+  {"DP8_SS", 4, Operands_DP8_SS, 0x0ull},
+  {"DP8_SU", 4, Operands_DP8_SU, 0x0ull},
+  {"DP8_US", 4, Operands_DP8_US, 0x0ull},
+  {"DP8_UU", 4, Operands_DP8_UU, 0x0ull},
   {"EX2_F32", 4, Operands_EX2_F32, 0x7f80000ull},
   {"FABS_F0", 4, Operands_FABS_F0, 0x7f80000ull},
   {"FABS_F1", 4, Operands_FABS_F1, 0x7f80000ull},
@@ -779,6 +794,7 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"PMOV_IMM", 2, Operands_PMOV_IMM, 0x0ull},
   {"POPC", 4, Operands_POPC, 0x7f80000ull},
   {"POR", 3, Operands_POR, 0x0ull},
+  {"PRMT", 4, Operands_PRMT, 0x0ull},
   {"PXOR", 3, Operands_PXOR, 0x0ull},
   {"RCP_F32", 4, Operands_RCP_F32, 0x7f80000ull},
   {"RCP_F32_P", 5, Operands_RCP_F32_P, 0x7f80000ull},
@@ -934,4 +950,4 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"XOR_P", 5, Operands_XOR_P, 0x7800000ull},
   {"XOR_W16", 4, Operands_XOR_W16, 0x7800000ull},
 };
-static const unsigned CCVNumInstOperands = 462;
+static const unsigned CCVNumInstOperands = 470;

@@ -185,6 +185,12 @@ def MADHI_U : FormatA<aluOpc.MAD_HI_U, (outs GPR:$rd),
                       (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
                       "mad.hi.u $rd, $rs0, $rs1, $rs2">;
 
+// O-107 (IS-36 option A, DA rev 182): PTX's default prmt.b32, at 32 bits only;
+// another operating width raises F-WIDTH. Assembler and simulator only until a
+// kernel's __byte_perm asks for selection (LI-41).
+def PRMT : FormatA<aluOpc.PRMT, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
+                   "prmt $rd, $rs0, $rs1, $rs2">;
+
 // One-source integer. rs1 and rs2 go unread.
 multiclass AluR<int opc, string mnem> {
   def NAME : FormatA<opc, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
@@ -436,6 +442,20 @@ def FFMA_F0 : FormatA<FpOpc<fpOp.FFMA, 0>.V, (outs GPR:$rd),
 // alias a dp opcode. tools/check-encoding.py rejects that.
 def DP4_SS : FormatA<48, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
                      "dp4.ss $rd, $rs0, $rs1, $rs2">;
+
+// The other seven integer dot-product points (§4 48-51, 56-59; LI-41). The
+// suffix's first letter is rs0's signedness, the second rs1's; dp8 is 8xINT4
+// per lane. Assembler and simulator only; only dp4.ss is selected (F-121).
+class DpInt<int opc, string mnem>
+    : FormatA<opc, (outs GPR:$rd), (ins GPR:$rs0, GPR:$rs1, GPR:$rs2),
+              mnem#" $rd, $rs0, $rs1, $rs2">;
+def DP4_SU : DpInt<49, "dp4.su">;
+def DP4_US : DpInt<50, "dp4.us">;
+def DP4_UU : DpInt<51, "dp4.uu">;
+def DP8_SS : DpInt<56, "dp8.ss">;
+def DP8_SU : DpInt<57, "dp8.su">;
+def DP8_US : DpInt<58, "dp8.us">;
+def DP8_UU : DpInt<59, "dp8.uu">;
 
 // O-44: the FP packed dot products. Four of the eight free points at 48-63.
 //

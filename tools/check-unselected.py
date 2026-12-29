@@ -180,6 +180,15 @@ UNREACHABLE = {
     **{n: ("todo", "no ISel pattern for mulh + add yet; ccv-sim runs them "
                    "(test/madhi-width.s); O-105")
        for n in "MADHI_S MADHI_U".split()},
+    # LI-41: the other seven integer dot products. ccv-as and ccv-sim have
+    # them (test/lane-ops.s); ISel forms only dp4.ss, from its idiom. F-121.
+    **{n: ("todo", "no ISel idiom for the mixed-sign or INT4 dot products "
+                   "yet; ccv-sim runs them (test/lane-ops.s); F-121")
+       for n in "DP4_SU DP4_US DP4_UU DP8_SS DP8_SU DP8_US DP8_UU".split()},
+    # O-107: prmt, PTX's default prmt.b32 at 32 bits. ccv-as and ccv-sim have
+    # it (test/lane-ops.s); __byte_perm lowering waits on a kernel asking.
+    "PRMT": ("todo", "no __byte_perm lowering yet; ccv-sim runs it "
+                     "(test/lane-ops.s); O-107"),
     # Format J's second FP format code is BF16/E5M2, and the backend has no
     # bfloat type, so nothing can produce a contract-flagged bf16 multiply-add
     # for CCVCompress to fold. F-121.

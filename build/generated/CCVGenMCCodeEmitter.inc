@@ -521,6 +521,13 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(134219136),	// DP4_E4M3
     UINT64_C(134219200),	// DP4_E5M2
     UINT64_C(134218752),	// DP4_SS
+    UINT64_C(134218816),	// DP4_SU
+    UINT64_C(134218880),	// DP4_US
+    UINT64_C(134218944),	// DP4_UU
+    UINT64_C(134219264),	// DP8_SS
+    UINT64_C(134219328),	// DP8_SU
+    UINT64_C(134219392),	// DP8_US
+    UINT64_C(134219456),	// DP8_UU
     UINT64_C(1073742016),	// EX2_F32
     UINT64_C(134218176),	// FABS_F0
     UINT64_C(134218688),	// FABS_F1
@@ -609,6 +616,7 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(123),	// PMOV_IMM
     UINT64_C(1408),	// POPC
     UINT64_C(246),	// POR
+    UINT64_C(1600),	// PRMT
     UINT64_C(250),	// PXOR
     UINT64_C(1073741824),	// RCP_F32
     UINT64_C(8589934599),	// RCP_F32_P
@@ -1210,6 +1218,13 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     case CCV::DP4_E4M3:
     case CCV::DP4_E5M2:
     case CCV::DP4_SS:
+    case CCV::DP4_SU:
+    case CCV::DP4_US:
+    case CCV::DP4_UU:
+    case CCV::DP8_SS:
+    case CCV::DP8_SU:
+    case CCV::DP8_US:
+    case CCV::DP8_UU:
     case CCV::EX2_F32:
     case CCV::FABS_F0:
     case CCV::FABS_F1:
@@ -1250,6 +1265,7 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     case CCV::OR:
     case CCV::OR_W16:
     case CCV::POPC:
+    case CCV::PRMT:
     case CCV::RCP_F32:
     case CCV::RCP_U32:
     case CCV::RSQRT_F32:
@@ -2372,6 +2388,13 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
     case CCV::DP4_E4M3:
     case CCV::DP4_E5M2:
     case CCV::DP4_SS:
+    case CCV::DP4_SU:
+    case CCV::DP4_US:
+    case CCV::DP4_UU:
+    case CCV::DP8_SS:
+    case CCV::DP8_SU:
+    case CCV::DP8_US:
+    case CCV::DP8_UU:
     case CCV::EX2_F32:
     case CCV::FABS_F0:
     case CCV::FABS_F1:
@@ -2412,6 +2435,7 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
     case CCV::OR:
     case CCV::OR_W16:
     case CCV::POPC:
+    case CCV::PRMT:
     case CCV::RCP_F32:
     case CCV::RCP_U32:
     case CCV::RSQRT_F32:
