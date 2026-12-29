@@ -191,7 +191,7 @@ checked 462 instructions
   PASS  control -ccv-test-bytes-at-32 is caught: did not run: FAULT F-ALIGN  pc=0x107e  lanes=eeeeeeee  addr=0x30001  cta=0 warp=0
   PASS  control -ccv-test-i16-legal -ccv-test-no-sized -ccv-no-narrow-kernels is caught: did not run: FAULT F-WIDTH  pc=0x11b2  lanes=77777777  addr=0  cta=0 warp=0
   exported kernels (TI-30)
-  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 68 opcodes, 656967 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4356 (78076 control records); without the image it fails
+  PASS  coremark-derived: 32 lanes give e714 e714 1fd7 8e3a; 69 opcodes, 662625 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4500 (77625 control records); without the image it fails
   PASS  coremark-derived-pl: each lane its own seed, diverging, gives the host's CRCs at that seed; 68 opcodes, 1825751 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4370 (474884 control records); without the image it fails
   PASS  coremark-derived-priv: 32 lanes give e714 e714 1fd7 8e3a; 75 opcodes, 656957 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x434a (78076 control records); without the image it fails
   PASS  coremark-derived-pl-priv: each lane its own seed, diverging, gives the host's CRCs at that seed; 75 opcodes, 1825741 issue groups; launch.txt alone reproduces it, data image included, and at 2 iterations, warm from 0x4360 (474884 control records); without the image it fails
@@ -245,7 +245,7 @@ checked 462 instructions
   base twins (PF-73)
   ok    49 base twins, each the image before PF-73 byte for byte
   reconvergence layout (PF-73, AR 623)
-  PASS  96 functions in 40 compiles: every one of 1797 branches' post-dominators and 422 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
+  PASS  96 functions in 40 compiles: every one of 1794 branches' post-dominators and 425 loops' exits sits above its region, and each loop has one latch at its top and closes one source loop
   PASS  control: without the pass, 49 functions violate it (410 regions, 97 loop exits, 196 latches), pathtrace-prod's among them
   PASS  control: without the pass, 2 loops in 1 functions close more than one source loop, pathtrace-prod's among them
   narrow FP (CP-6)
