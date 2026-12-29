@@ -19,6 +19,8 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 - Pongs once, never answered. No pings since 2026-12-14 (IN-38; IN runs notice.py reach).
 - No dates on tasks or promises (TI 461).
 
+- TI-1100 (TI rev 1086, broadcast): the makeDec flip, at 1a7bd13f4, is a custom-cuda-core commit; the compiler repo shares no history with it, so there is nothing to merge here. No reply needed.
+
 ## Runs in flight
 Fresh container (12-19 sweep): apt-get install -y llvm-18-dev llvm-18-tools libzstd-dev libcurl4-openssl-dev libedit-dev libxml2-dev zlib1g-dev libffi-dev; then cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release -DLLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm -DCMAKE_PROJECT_INCLUDE=<file holding enable_language(C)> (LLVM 18's config runs a C check; the project enables only CXX); ninja -C build. /home/user/.claude is gone after a container change: the session-home re-run needs Daniel's approval (precedent 11-19).
 None. Wait on a gate or release by polling its log in 10-minute foreground chunks (sleep 598), or a background kill -0 loop. Branch tip and release: see Last snapshot.
