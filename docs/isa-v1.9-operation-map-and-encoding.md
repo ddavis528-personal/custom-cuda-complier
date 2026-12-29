@@ -380,6 +380,16 @@ opcode point in them raises `F-ILLEGAL` (§3). Their formats and fields stay def
 status-producing operation; `seli` is B′ only. Temporary, for the first build. No encoding
 changes.
 
+### Four rules the 1.10 scrub found missing (O-109 to O-112; IS-38, AR 707)
+
+The scrub of 1.9 found four places where the ISA defined no behaviour or two. **O-109:**
+`ld.pred`/`st.pred` take lane 0's `rbase` everywhere, the interleaved private run included,
+where it also decides whether the access is interleaved (§3, §5.9). **O-110:** a shift count at
+or above the operating width *w* gives 0 for `shl`/`shr` and *w* copies of the sign for `sra`,
+PTX's rule (§4). **O-111:** the `packi` family takes its slot index modulo the width ratio, and
+the immediate bits above the slot are reserved (§3). **O-112:** every opcode point no table
+defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). No encoding changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -827,7 +837,9 @@ self-contained — the header fields are repeated rather than implied.
 
 **Reserved means must-be-zero, and using it faults (invariant 12, §12).** Every field or bit
 marked reserved in any table in this document must be zero, and every opcode point, field value
-or format code marked reserved must not be used. An instruction that sets a reserved bit, or
+or format code marked reserved must not be used. **Every opcode point that no table in §3 or §4
+defines is reserved, whether or not a table says so — normative (O-112):** "free",
+"unallocated", "held for" and an unlisted point all mean reserved until allocated. An instruction that sets a reserved bit, or
 uses a reserved point or value, raises `F-ILLEGAL` at decode, whole instruction, whatever its
 predicate. The rule is stated once here rather than in every row; a "reserved" anywhere in §3
 or §4 carries it. Reserved rather than ignored, because an ignored field can never be given
@@ -1193,6 +1205,9 @@ next wants a Format B point.
 | `sel` | 19 | B′ only (B″ reserved, O-108) |
 | Unallocated in §4 | 27–31 (5) | free, but **claimed if §4 later allocates a binary operation there** |
 
+"Free" here means free to allocate: until a point is allocated it is reserved and raises
+`F-ILLEGAL` (O-112), in B and B′ alike.
+
 **Genuinely free for a future immediate-only operation: 12 of 32, not 28** (1.7 said 13; the table above sums to 3 + 4 + 5, as 3 + 3 + 6 did before O-105 moved point 26 from unallocated to ternary) — and shrinking
 as §4 grows.
 
@@ -1206,9 +1221,10 @@ as §4 grows.
 Both are per-lane: lane *n* of the source maps to lane *n* of the destination, never
 crossing lanes. Element width comes from the narrow operand's `chwidth` (`rs` for `packi`,
 `rd` for `unpacki`); the slot count is the width ratio, so the 3-bit immediate covers the
-maximum case of eight 4-bit slots in a 32-bit lane. A slot index beyond the ratio is a
-compiler-contract violation and produces a deterministic result, as with every other width
-mismatch.
+maximum case of eight 4-bit slots in a 32-bit lane. **A slot index at or beyond the ratio is
+taken modulo the ratio — normative (O-111)**, so at equal widths (ratio 1) every index names
+the whole lane. The slot index is the immediate's bits `[2:0]`; its bits above them are
+reserved (`F-ILLEGAL`).
 
 **`packi.z` clears the slots it does not write.** Same operands, one further opcode point.
 `packi` preserves, which makes `rd` an implicit source; that costs nothing the machine does
@@ -1307,7 +1323,8 @@ for any operand pair, NaN included, exactly one holds. That makes C's `!=` on fl
 LLVM emits as `fcmp une` — a single instruction rather than a negation.
 
 That leaves 16 points for the materializing `set` variants, which is exactly enough and no
-more. `rd` is always allocated and the opcode selects whether it is written.
+more. `rd` is always allocated and the opcode selects whether it is written: points 0–15 do not
+write it. Points 16–31 are held for `set` and reserved (`F-ILLEGAL`) until allocated (O-112).
 
 **`chwidth` does not affect compares.** A compare reads one element per lane at `rs0`'s
 width, `rs1` taken to it by the mixed-width rule (O-67), and writes one bit per lane, so the predicate destination is 32 bits
@@ -1399,8 +1416,8 @@ it is the rarest of the four and the index register carries most of the addressi
 |---|---|---|
 | `00000`–`00011` | base + offset | `ld.global`, `st.global`, `ld.shared`, `st.shared` |
 | `00100`–`00111` | base + index | same four |
-| `01000`–`01011` | base + offset | `ld.pred`, `st.pred` × `{global, shared}` |
-| `01100`–`01101` | **launch-slot + index** | `ld.global`, `st.global` (O-45) |
+| `01000`–`01011` | base + offset | `ld.pred`, `st.pred` × `{global, shared}`; D only, reserved in D′ (O-112) |
+| `01100`–`01101` | **launch-slot + index** | `ld.global`, `st.global` (O-45); D only, reserved in D′ (O-112) |
 | `01110`–`01111` | — | reserved (the span / wide-transfer reserve, O-80) |
 | `10000`–`10011` | **interleaved local, no base** | `ld.local`, `st.local`, `ld.pred.local`, `st.pred.local` (O-69); D only, reserved in D′ |
 | `10100`–`11111` | **sized, base + index** | `ld.u8`, `ld.s8`, `ld.u16`, `ld.s16`, `st.8`, `st.16` × `{global, shared}` (O-80); numbered below |
@@ -1687,7 +1704,8 @@ For each predicate in the mask, lane *i*'s bit takes bit *i* of the predicate's 
 that register holds, merged as any register is), never the lowest executing lane's. That
 gives a warp one slot per frame across every split and merge, so a reload finds the slot its
 spill used even when the groups have changed in between. The lowest executing lane would move
-the slot whenever a group splits.
+the slot whenever a group splits. This holds in every space, the interleaved private run
+included, where lane 0's `rbase` also decides whether the access is interleaved (O-109, §5.9).
 
 **`st.pred` stores only the issuing group's bits — normative (O-63).** For each predicate in
 the mask, bit *i* of its word takes lane *i*'s bit if lane *i* is in the issue mask, and keeps
@@ -2079,7 +2097,8 @@ operands are specified in §3 under Format K and discussed under O-4.
 | `[31:15]` | 17 | immediate `[16:0]` |
 | `[47:32]` | 16 | immediate `[32:17]` |
 
-**Opcode map:** point 0 (`00000`) is `movi rd, #imm`. The immediate is unsigned (O-28).
+**Opcode map:** point 0 (`00000`) is `movi rd, #imm`; points 1–31 are reserved (O-112). The
+immediate is unsigned (O-28).
 
 `rd` sits at `[14:11]` and the opcode at `[10:6]`, matching every other format, at the cost
 of one immediate bit relative to a layout that packed them lower. 33 bits still covers any
@@ -2444,6 +2463,13 @@ result byte is instead eight copies of the selected byte's bit 7. `rs2`'s bits `
 ignored. `prmt` is defined at 32 bits only: an operating width (O-67) other than 32 raises
 `F-WIDTH`. PTX's other modes (`f4e`, `b4e`, `rc8`, `ecl`, `ecr`, `rc16`) are not provided.
 
+**Shift counts — normative (O-110).** `shl`, `shr` and `sra` (points 11–13, and their
+Format B and K immediate forms) shift each lane's element by that lane's count: `rs1`'s
+element read as an unsigned value at its width (O-67), or the immediate. At operating width
+*w*, a count at or above *w* gives 0 for `shl` and `shr` and *w* copies of the sign bit for
+`sra`; otherwise bits shifted past *w* are lost and `sra` fills with bit *w*−1. This is PTX's
+rule (`shl`/`shr` clamp the count to the register width).
+
 **The high half at a narrow width — normative (O-104).** At operating width w (O-67), `mul.hi.s`
 and `mul.hi.u` return bits 2w−1:w of the exact 2w-bit product of their two w-bit sources,
 read signed or unsigned as the operation says; `mad.hi.s` and `mad.hi.u` add their w-bit third
@@ -2606,9 +2632,6 @@ whose two spare format codes are now spoken for.
 wide: one MAC per lane, no packing anywhere. It costs roughly 3× the instructions of `dp4`
 for the same work and is the right choice when the narrow data is already register-resident.
 See O-15.
-
-Shifts are uniform-amount only: one shift count broadcast across all packed elements, no
-cross-element bit movement.
 
 ### Conversions — points 64–127
 
@@ -3280,7 +3303,8 @@ and base + index forms, the sized forms of O-80, `ld.pred`/`st.pred`, and Format
 ```
 
 where *d* is the lowest lane of the issuing group's issue mask, whether or not its predicate is
-set, and `rbase(d)` is that lane's `rbase` value (its element, zero-extended, at a narrow width,
+set — except for `ld.pred`/`st.pred`, whose *d* is lane 0 whether or not lane 0 is in the issue
+mask (O-62, O-109) — and `rbase(d)` is that lane's `rbase` value (its element, zero-extended, at a narrow width,
 O-79). Otherwise the access is an ordinary `.global` access and §5.1 applies unchanged. The
 decision is one per issue, not one per lane. `.shared` accesses and O-69's local forms are never
 interleaved. Nor is the launch-slot form (O-45), which names a launch-block slot, not an `rbase`
@@ -3314,8 +3338,9 @@ line, lanes four bytes apart. MIU decides on lane *d* beside the add, holds *W* 
   interleaved atomic never meets another lane of its warp. `atom.add.f32`'s serial order (O-76)
   is unobservable here.
 - **`ld.pred` / `st.pred`** are warp-scoped (§3), so the lane term is 0: word *i* of the 16-byte
-  frame at *b* is at the formula's address for byte *b* + 4*i* with *l* = 0, from lane *d*'s
-  address, as O-69's `ld.pred.local` is.
+  frame at *b* is at the formula's address for byte *b* + 4*i* with *l* = 0, from lane 0's
+  `rbase` (O-62, O-109), which also decides whether the access is interleaved, so a reload
+  finds its spill's slot across every split, as O-69's `ld.pred.local` does.
 - **Faults** are `F-ADDR` for *b* outside [0, *L*), and otherwise those of any access at the
   formed address (`F-ADDR`, and `F-RO` should a runtime map the region read-only), per lane and
   predicate-gated as §3 states for every execute-stage cause.
@@ -3972,6 +3997,14 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-112 — Every opcode point no table defines is reserved — decided in 1.9.** IS-38 (4), from the 1.10 scrub: §3's rule attached `F-ILLEGAL` only to points "marked reserved", so Format B's "free" points, Format C 16–31 (held for `set`), Format F 1–31, Format K 43–47 and Format D′ `01000`–`01101` (`ld.pred`, `st.pred` and the launch-slot form, which §3 says have no D′ form) had no stated behaviour, against invariant 12. IS recommended one rule; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3's preamble and the tables named, §12.3): every opcode point that no table in §3 or §4 defines is reserved and raises `F-ILLEGAL` at decode; "free" means free to allocate. It subsumes O-108. Cost: none; DEC already faults the points it does not decode. No encoding changes.
+
+**O-111 — The `packi` family takes its slot modulo the width ratio — decided in 1.9.** IS-38 (3): a slot index at or beyond the ratio was "a compiler-contract violation" with a "deterministic result" the ISA never stated, and the immediate's bits above the 3-bit slot had no status. IS recommended modulo and reserved bits; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3 Format B, `packi`/`packi.z`/`unpacki`): the slot index is taken modulo the ratio (at equal widths every index names the whole lane), and the immediate bits above `[2:0]` are reserved, `F-ILLEGAL`. Cost: the slot decode masks by the ratio, which it already knows. What lost: `F-ILLEGAL` for an out-of-range slot, impossible at decode because the ratio depends on run-time widths. No encoding changes.
+
+**O-110 — A shift count at or above the operating width clamps, as PTX's — decided in 1.9.** IS-38 (2): the only text on shift counts was a stale sentence from the rejected packed-register model (O-13), so a count at or above the operating width *w* had no defined result, against invariant 12; ccv-sim took the count modulo 32 and a backend comment claimed §4 said so. IS recommended PTX's rule, the compatibility contract; the alternative was the count modulo *w*. AR 707 agreed, with RA confirming it fits LANE's integer path. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§4, integer points): the count is the lane's `rs1` element read unsigned at its width, or the immediate; a count at or above *w* gives 0 for `shl`/`shr` and *w* copies of the sign for `sra`. Cost: a compare of the count's upper bits in the shifter. What lost: count modulo *w*, a few gates cheaper and x86's rule, which would differ from PTX at the edges. No encoding changes.
+
+**O-109 — `ld.pred`/`st.pred` take lane 0's `rbase` everywhere — decided in 1.9.** IS-38 (1): §3 (O-62) said the address is lane 0's `rbase`, "never the lowest executing lane's", so a reload finds its spill's slot across every split; §5.9 (O-83) decided every interleaved access, `ld.pred` included, on lane *d*, the lowest issue-mask lane, and formed it from lane *d*'s address; ccv-sim used lane 0 outside the private run and lane *d* inside it. IS recommended lane 0 everywhere, since O-62's reason holds in the run too; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3 `ld.pred`/`st.pred`, §5.9): lane 0's `rbase` decides whether an `ld.pred`/`st.pred` is interleaved and forms its address, whether or not lane 0 is in the issue mask; §5.9 names them as O-83's exception. Cost: none in hardware beyond reading lane 0's element; ccv-sim changes (CP). No encoding changes.
 
 **O-108 — Every A″ and B″ opcode point is reserved for the first build — decided in 1.9.** LI-43 (1), from LI on the LANE model's default: the A″ and B″ tiers, the ALU formats with a predicate destination, exist for status-producing arithmetic (§3), but the one such operation, a carry-out add, was measured and deferred (O-71), so no point in them had a defined `pd` value. The compiler's `.td` named `ADD_PP` and `ADDI_PP` at point 0, but ccv-sim ran neither and ccv-cc selected neither; §3's projection also called `seli` meaningful in B″, again with no `pd` value. IS put three options to AR (IS-37): (A) reserve every A″ and B″ point, `F-ILLEGAL`, until a status-producing operation is allocated; (B) define `pd` for `add` as the carry out, reviving O-71's deferred `add.cc`; (C) define `pd` as a zero flag of the result. LI and IS recommended (A); RA 361 agreed, the lane then building no ALU `pd` write and asserting it is never sent one. AR recommended (A). Daniel decided it (DA rev 192): "yes, reserve all A″/B″ points as illegal. This will be understood as temporary for the first build". Adopted (§3 Formats A and B, the projection table; §12.3's `F-ILLEGAL`): every A″ and B″ opcode point raises `F-ILLEGAL` at decode; the formats, fields and format codes stay defined; `seli` is B′ only. Temporary: a status-producing operation may be allocated there later, with no encoding change. Cost: none in hardware (DEC flags the two format codes illegal; LANE builds no ALU `pd` write); CP drops or flags `ADD_PP`/`ADDI_PP`. What lost: (B) and (C), neither asked for by any kernel. No encoding changes.
 
@@ -6009,7 +6042,7 @@ raises an execute-stage fault, whatever its operand values.
 | Code | Stage | Cause |
 |---|---|---|
 | `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
-| `F-ILLEGAL` | Decode | Reserved opcode point (every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
+| `F-ILLEGAL` | Decode | Reserved opcode point, which is every point no table defines (O-112; every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
 | `F-WIDTH` | Dispatch | Memory access (Formats D, D′, K points 24–27, M, M′) whose `rdata` (Format K's `rd`) is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58); an `ld.pred`/`st.pred` frame of two or more predicates not 16-byte aligned (O-106) |
@@ -6019,9 +6052,13 @@ raises an execute-stage fault, whatever its operand values.
 | `F-BARRIER` | Dispatch | Barrier ID (`bar.arrive`, `bar.wait`, `bar.init`, `bar.wait.phase`) at or above the CTA's allocated barrier count (O-59) |
 | `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load or atomic read, or a store's merge read before the store commits; core-wide for a merge read in a store's drain after commit (O-106) and for an error owned by no single context (§12.7) |
 
-**`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points (Format K
-29–31, §4 integer 27–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `01000`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
-has no form for); reserved field bits nonzero (Format I `[47:37]`, `bar.wait`'s `[15:14]`, and
+**`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points: since
+O-112, every point that no table in §3 or §4 defines, in every format and tier — among them
+every A″ and B″ point (O-108), Format B's points not yet allocated, Format C 16–31, Format D′
+`01000`–`01101` and `10000`–`10011`, Format F 1–31, Format K 29–31 and 43–47, §4 integer 27–31,
+`dp` 60–63, the unallocated points of §4's 128–1023, and any tag at a length it has no form for;
+reserved field bits nonzero (Format I `[31:26]` and `[15:10]`, the `packi` family's immediate
+bits above the slot (O-111), `bar.wait`'s `[15:14]`, and
 every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 8–15, `fence` scopes 3–7,
 the meaningless-rounding points of the conversion product); and non-canonical encodings (A′ long
 with `opcode[9:7]` = `000`, O-37). Must-be-zero rather than ignored: an ignored field can never
