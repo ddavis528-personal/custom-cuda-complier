@@ -113,6 +113,10 @@ static cl::opt<bool> TestMulHiWide(
     "ccv-test-mulhi-wide", cl::Hidden,
     cl::desc("mul.hi takes bits 63:32 of the product at every width, as before "
              "O-104, rather than bits 2w-1:w"));
+static cl::opt<bool> TestUnaryWide(
+    "ccv-test-unary-wide", cl::Hidden,
+    cl::desc("neg, abs, not, popc, clz and brev work on all 32 bits of the "
+             "source, as before LI-41, rather than at the destination's width"));
 static cl::opt<bool> TestPmovAllLanes(
     "ccv-test-pmov-all-lanes", cl::Hidden,
     cl::desc("pmov #lanemask writes all 32 lanes, as before RA-19, rather "
@@ -348,8 +352,8 @@ static bool isPredicateFileOp(unsigned Op) {
 // are 1, a fused multiply-add 2; min, max, compares, neg, abs and conversions
 // are FP instructions but not FP operations (OpFpOther), and the SFU's
 // transcendentals are their own class. A dot product is its multiplies and
-// adds: dp2 4 at its format, the FP8 dp4 8, and the integer dp4 8 integer
-// operations. An integer multiply-add (mad.lo, mad.hi, mad.acc) is 2. Moves,
+// adds: dp2 4 at its format, the FP8 dp4 8, the integer dp4 8 and dp8 16
+// integer operations. An integer multiply-add (mad.lo, mad.hi, mad.acc) is 2. Moves,
 // memory, control, shuffles, votes and predicate-file ops are none of these.
 // The ISA has no FP64, so that class is always 0. An FP instruction's format
 // is its element width (the narrowest operand, as for the width counters),
@@ -370,7 +374,10 @@ static OpKind classifyOp(StringRef N) {
   if (N == "DP2_F16")  return {OpFp, 4, 1, false};
   if (N == "DP2_BF16") return {OpFp, 4, 2, false};
   if (N == "DP4_E4M3" || N == "DP4_E5M2") return {OpFp, 8, 3, false};
-  if (N == "DP4_SS" || N == "DP4_ACC") return {OpInt, 8, -1, false};
+  if (N == "DP4_SS" || N == "DP4_SU" || N == "DP4_US" || N == "DP4_UU" ||
+      N == "DP4_ACC")
+    return {OpInt, 8, -1, false};
+  if (N.starts_with("DP8_")) return {OpInt, 16, -1, false};
   bool F1 = N.ends_with("_F1") || N.contains("_F1_");
   if (is({"FADD", "FSUB", "FMUL", "FADD_F1", "FSUB_F1", "FMUL_F1"}))
     return {OpFp, 1, -1, F1};
@@ -392,7 +399,7 @@ static OpKind classifyOp(StringRef N) {
           "ANDNI", "OR", "ORI", "XOR", "XORI", "NOT", "NEG", "SHL", "SHLI", "SHR",
           "SHRI", "SRA", "SRAI", "MUL_LO", "MULI", "MUL_HI_S", "MUL_HI_U",
           "MIN_S", "MIN_U", "MAX_S", "MAX_U", "MIN_SI", "MAX_SI", "CLZ", "POPC",
-          "BREV", "PACKI", "PACKI_Z", "UNPACKI"}) ||
+          "BREV", "PRMT", "PACKI", "PACKI_Z", "UNPACKI"}) ||
       N.starts_with("SETP_"))
     return {OpInt, 1, -1, false};
   return K;
@@ -464,6 +471,7 @@ int main(int argc, char **argv) {
   nfp::TestMovRaw = TestMovRaw;
   nfp::TestPredAluRaw = TestPredAluRaw;
   nfp::TestMulHiWide = TestMulHiWide;
+  nfp::TestUnaryWide = TestUnaryWide;
   nfp::TestPmovAllLanes = TestPmovAllLanes;
   nfp::TestShflWrap = TestShflWrap;
   nfp::TestCollectiveIssue = TestCollectiveIssue;
