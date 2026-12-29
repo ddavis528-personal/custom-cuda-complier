@@ -13,8 +13,8 @@ PTX or SASS encoding constraints. A purpose-built CUDA compiler is the bridge.
 
 All bit maps in §3 have been checked for field-width mismatch, overlap and gaps, and are
 checked mechanically rather than by reading. One parameter remains provisional — the
-predicate count — and is marked as such in §1. §8 holds the open items and every decision
-since 1.6 (O-40 onward), and §9 the earlier decision log; §10 and §11 hold what is out of scope and what is deferred.
+predicate count — and is marked as such in §1. §9 is the decision log recording what was
+settled and why; §10 and §11 hold what is out of scope and what is deferred.
 
 **§1a states four obligations this specification places on the implementation** and cannot
 check from the compiler side. One of them is a security requirement. Read that section
@@ -26,13 +26,9 @@ before building anything.
 
 **1.8 is frozen** at its content of 20 October 2026, including the amendments it took after its
 first cut. Changes through 1.8 are recorded there. This revision adopts the **fault model**,
-IS-2, now that DA's one sub-question is answered, and every decision since, O-57 to O-108.
-Encoding changes: `srd` selectors 2–7 (O-64, O-83, O-97); compare format bit `[23]` (O-65);
-Format D `10000`–`10011` (O-69) and `10100`–`11111` (O-80); Format M's base + index layout and its
-numbers (O-72, O-73, O-76); the register-index shuffle field (O-85); Format E `00101`–`00111`
-(O-97); integer point 26 (O-105). Every other bit map, opcode point and format tag is as 1.8 left
-it. What the fault model changes is that every encoding, and every encoding meeting
-architectural state, now has defined behaviour.
+IS-2, now that DA's one sub-question is answered. No encoding changes but one: every bit map, opcode
+point and format tag is as 1.8 left it, and `srd` selector 2 is now defined (O-64). What changes is that every encoding, and every
+encoding meeting architectural state, now has defined behaviour.
 
 ### The fault model is adopted (O-57; IS-2)
 
@@ -40,8 +36,7 @@ architectural state, now has defined behaviour.
 an encoding with architectural state, gives a result or a defined fault; nothing is undefined.
 §12 is the fault model: four detection stages, nine causes (ten with O-86's `F-MACHINE`), precise faults taken at
 retirement, a sticky per-context record, and containment between contexts per O-38. It is
-`fault-model-spec.md` as adopted, with three corrections made since that document was written,
-and its open questions answered:
+`fault-model-spec.md` as adopted, with four corrections made since that document was written:
 
 - **A fatal fault terminates the context, not the grid** (DA's response IS-2, 2026-10-20, on
   AR's recommendation). Grid scope could turn a fault into a host sync hang, and CUDA
@@ -104,12 +99,13 @@ predicate spill slot is per-lane storage, and diverged groups can share it.
 
 O-30's frames aliased between resident CTAs, since each CTA's thread *t* used window
 `local_base + t`. A frame is now `local_base + %lanectx`, a new `srd` selector, 2, unique
-among the device's live lanes. An encoding change: a reserved selector value becomes defined.
+among the device's live lanes. It is the one encoding change in 1.9: a reserved selector value
+becomes defined.
 
 ### Narrow FP compares, integer narrowing and the canonical NaN (O-65, O-66; CP-12)
 
-An FP compare's format comes from a bit the register forms reserved (O-65), an encoding
-change. An integer narrowing conversion saturates, and truncation is a `chwidth`. A NaN
+An FP compare's format comes from a bit the register forms reserved (O-65), the second encoding
+change in 1.9. An integer narrowing conversion saturates, and truncation is a `chwidth`. A NaN
 result is the canonical one, NVIDIA's (O-66).
 
 ### The mixed-width rule is written (O-67; IS-20)
@@ -118,26 +114,13 @@ Invariant 3 promised a deterministic result for a width mismatch without saying 
 does: raw fields, zero-extended or truncated to the operating width, never converted. It is
 §3's shuffle rule applied everywhere, and what the lanes' operand path delivers (OA).
 
-### An FP8 dot product contracts to `dp4.e4m3`/`dp4.e5m2` (O-68; CP-20)
-
-CUDA's float-converted FP8 dot product contracts to one `dp4` under C's contraction rule, with
-contraction permitted on every absorbed operation, products exact in FP32, and an opt-out. §5.8
-states it apart from the exact contractions: it removes roundings, so it can change the last
-place. No encoding changes.
-
 ### An interleaved spill space (O-69; IS-19)
 
 Adopted by DA on 2026-10-23. Four Format D points, `ld.local`, `st.local`, `ld.pred.local` and
 `st.pred.local`, address a warp-private, lane-interleaved spill frame with no base register. A
 warp's spill of one word is one line and one page, where O-30's per-thread windows made it 32 of
-each. R15 is reserved only where an address-taken object or a stack argument needs a frame
-(recursion is refused, O-84). This is an encoding change: four reserved points become defined.
-
-### 64-bit integers are 32-bit pairs (O-71; IS-13)
-
-64-bit integers compile and run as 32-bit register pairs, and the carry-producing add (`add.cc` /
-`addc`) stays unallocated: it removed 4.9% of instructions on the first 64-bit kernel, too little
-for two A″ points. §11 records the trigger for revisiting. No encoding changes.
+each. R15 is reserved only where an address-taken object, a stack argument or recursion needs
+O-30's frame. This is an encoding change: four reserved points become defined.
 
 ### Atomics take the base + index address (O-72; IS-21)
 
@@ -369,7 +352,7 @@ unchanged. No encoding changes.
 ### `prmt` is PTX's default `prmt.b32`, 32-bit only (O-107; LI-23, IS-36, AR 664)
 
 Integer point 25, allocated but never defined, is PTX's default byte permute: each result byte
-is one of the eight bytes of `rs1:rs0` (`rs0` bytes 0–3), chosen by a nibble of `rs2`, optionally replaced by its
+is one of the eight bytes of `rs0:rs1`, chosen by a nibble of `rs2`, optionally replaced by its
 sign (§3, integer points). At any operating width but 32 it raises `F-WIDTH` (§12.3). No
 encoding changes.
 
@@ -379,16 +362,6 @@ The predicate-destination tiers A″ and B″ define no operation and no `pd` va
 opcode point in them raises `F-ILLEGAL` (§3). Their formats and fields stay defined for a later
 status-producing operation; `seli` is B′ only. Temporary, for the first build. No encoding
 changes.
-
-### Four rules the 1.10 scrub found missing (O-109 to O-112; IS-38, AR 707)
-
-The scrub of 1.9 found four places where the ISA defined no behaviour or two. **O-109:**
-`ld.pred`/`st.pred` take lane 0's `rbase` everywhere, the interleaved private run included,
-where it also decides whether the access is interleaved (§3, §5.9). **O-110:** a shift count at
-or above the operating width *w* gives 0 for `shl`/`shr` and *w* copies of the sign for `sra`,
-PTX's rule (§4). **O-111:** the `packi` family takes its slot index modulo the width ratio, and
-the immediate bits above the slot are reserved (§3). **O-112:** every opcode point no table
-defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). No encoding changes.
 
 ### Still open
 
@@ -403,11 +376,11 @@ Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (
 | Logical GPRs | 16 (`R0`–`R15`), 4-bit field | **settled** — see the note below and O-25 |
 | Logical predicates | 4 (`P0`–`P3`) | provisional, pending compiler data |
 | Address width | 48 bits | settled |
-| Effective address | `.global`: `(rbase << 16) + (rindex << scale) + disp`, 48 bits; `.shared` flat 32-bit (§5.1) | settled |
+| Effective address | `(rbase << 16) + roffset`, `.global` only | settled |
 | Base shift `S` | 16 | settled |
 | Predicate qualifier field | 3 bits (2-bit address + 1 negate) | settled |
 | Predicate destination field | 2 bits (no negate — write side) | settled |
-| Max GPR sources | 3 per uop, all independent of dest; CAS reads 4, as two slots under one ROB entry (O-72) | settled |
+| Max GPR sources | 3, all independent of dest | settled |
 | Element width | per-register state via `chwidth`, **not** an instruction field | settled |
 | Width codes | `00`=32b, `01`=16b, `10`=8b, `11`=4b | settled |
 | FP format | per-instruction, folded into opcode space | settled |
@@ -432,7 +405,7 @@ O-25 for the full record.
 Format J carries three register fields in the twelve bits left after the class code and
 subop; at five bits each that is nineteen bits in a sixteen-bit instruction. It does not
 shrink, it ceases to exist. Format A″ falls to two opcode points against the thirty-two it
-reaches today, and Format A's map already allocates 127 points into a space that would drop to 64.
+needs, and Format A's map already allocates 194 points into a space that would drop to 64.
 Recovering all of that means a second compressed encoding over a 16-register subset, plus
 relocating conversions and SFU into a 48-bit Format A form — three coordinated changes, not
 one field widening.
@@ -455,7 +428,7 @@ here:
    folded in-window offset, and only until its access.
 4. *8 of 16 live in the elementwise prologue.* **Retired — the measurement was wrong.**
    That figure came from a hand-written listing that held all six pointer halves live at
-   once. Real codegen peaks at **4 of 16 unaligned and 4 of 16 aligned** (§5.5, §5.6), since
+   once. Real codegen peaks at **4 of 16 unaligned and 3 of 16 aligned** (§5.5, §5.6), since
    no pointer base occupies a register at all under O-45. Neither number is evidence of
    pressure. *(1.7 said 5 and 4, figures from before the slot form that the prose kept
    after the generated listings moved on; corrected in 1.8.)*
@@ -497,9 +470,8 @@ that follow throughout this document:
   resident warps and reused across kernel launches, so bits left over from whatever last
   occupied that slice are another warp's data or the previous kernel's. See O-38.
 - **No register has sub-lane structure.** A register's elements are one per lane, always.
-  Several instructions do address positions inside a lane — `packi`, `unpacki`,
-  `dp2`/`dp4`/`dp8` and `prmt` — but they do so from an opcode, an immediate or (`prmt`) a
-  selector operand, on ordinary full-width registers. The
+  Three instructions do address positions inside a lane — `packi`, `unpacki` and `dp4`/`dp8`
+  — but they do so from an opcode or an immediate, on ordinary full-width registers. The
   sub-lane view exists for the duration of the instruction and is invisible to allocation,
   renaming, predicates and shuffles. That is the line: **packing may live in an instruction,
   never in a register.**
@@ -566,7 +538,7 @@ predicates already do, would keep the merge value off both lane buses at a PRF r
 that is a perf-register candidate for AR and RCU, not a first-build change.
 
 `ccv-mask-uniform` runs warp-uniform work on lane 0 and broadcasts the result, which cut
-lane-activations by 14% and 21.5% on the two kernels O-33 measures. Those are ALU lane-activations; they do not count the merge traffic above. Gating only the *write* is
+lane-activations by 14% and 21.5% on the two kernels O-33 measures. Those are ALU lane-activations; they do not count the merge traffic below. Gating only the *write* is
 not enough: the extra issued lane slots buy nothing and the whole saving collapses into a
 code-size regression.
 
@@ -762,15 +734,12 @@ therefore always determined inside the **first halfword**: bits `[1:0]` in every
 **the same tag as its 32-bit sibling**. Tag `0011` means "B family, register-immediate" at
 either length; only bits `[1:0]` differ, and they say how wide the immediate is. Format
 decode is therefore length-independent — the tag decoder does not care, and neither does
-anything downstream of it except the immediate's sign-extension mux. Three tags are
-exceptions, and decode for them depends on length: M′ (CAS) is its own layout, not RMW plus a
-halfword (§3 Formats M/M′); Format I's 48-bit form is a different subop (`pmov`); and tag
-`1111` is C″ at 32 bits and H at 48.
+anything downstream of it except the immediate's sign-extension mux.
 
 The consequence that matters: **a 48-bit instruction is its 32-bit sibling with 16 more
-bits at `[47:32]`.** In the sibling formats those bits carry an immediate in B, B′, B″, C′, D,
-D′ and F, and an opcode extension in A′ (O-37) — the rule is about the halfword, not about what
-goes in it. Bits `[31:6]` are laid out identically. Every register field, the opcode, the predicate
+bits at `[47:32]`.** Those bits carry an immediate in B, B′, B″, C′, D, D′ and F, and an
+opcode extension in A′ (O-37) — the rule is about the halfword, not about what goes in it.
+Bits `[31:6]` are laid out identically. Every register field, the opcode, the predicate
 qualifier and the predicate destination stay exactly where they are in the 32-bit form, so
 invariant 8 holds across lengths and not just across tiers.
 
@@ -793,9 +762,9 @@ several of them have no slack at all.
 | `0111` | C′ | Compare, register-immediate |
 | `1000` | D | Load / store |
 | `1001` | M | Atomic (RMW and CAS) |
-| `1010` | E | Control flow, barrier, wait (O-97) |
+| `1010` | E | Control flow, barrier, fence |
 | `1011` | F | Wide immediate |
-| `1100` | G | Warp-collective, predicated (unpredicated `vote`/`ballot` live in K) |
+| `1100` | G | Warp-collective (predicated forms; unpredicated live in K) |
 | `1101` | D′ | Load / store, predicated |
 | `1110` | I | Register / predicate metadata (`chwidth.multi`, `pmov`) |
 | `1111` | C″ / H | **32-bit: unpredicated compare (O-32)**; 48-bit: escape / tensor, reserved |
@@ -806,7 +775,7 @@ several of them have no slack at all.
 |---|---|---|
 | `0000` | A | — (already carries the full 10-bit opcode) |
 | `0001` | A′ | **A′ long** — opcode extension, not an immediate (O-37) |
-| `0010` | A″ | — (5-bit opcode reaches 0–31; every point reserved, O-108) |
+| `0010` | A″ | — (reaches 0–31, which is where its subset lives) |
 | `0011`–`0101` | B / B′ / B″ | wide-immediate siblings |
 | `0110` | C | — |
 | `0111` | C′ | wide-immediate sibling |
@@ -825,8 +794,8 @@ C″ and a 48-bit H are never candidates for the same decode.
 
 Eleven of sixteen tags have a 48-bit form and none of them needed a new tag to get one. The
 formats with nothing to lengthen — A, A″, C, E, G — have no 48-bit rendering at all,
-consistent with invariant 7. A is already at its full 10-bit opcode and A″'s reach is
-0–31 (every point reserved for the first build, O-108), so neither is short of reach; C, E and G carry no immediate worth widening.
+consistent with invariant 7. A is already at its full 10-bit opcode and A″'s bounded subset
+lives in 0–31, so neither is short of reach; C, E and G carry no immediate worth widening.
 
 ---
 
@@ -837,9 +806,7 @@ self-contained — the header fields are repeated rather than implied.
 
 **Reserved means must-be-zero, and using it faults (invariant 12, §12).** Every field or bit
 marked reserved in any table in this document must be zero, and every opcode point, field value
-or format code marked reserved must not be used. **Every opcode point that no table in §3 or §4
-defines is reserved, whether or not a table says so — normative (O-112):** "free",
-"unallocated", "held for" and an unlisted point all mean reserved until allocated. An instruction that sets a reserved bit, or
+or format code marked reserved must not be used. An instruction that sets a reserved bit, or
 uses a reserved point or value, raises `F-ILLEGAL` at decode, whole instruction, whatever its
 predicate. The rule is stated once here rather than in every row; a "reserved" anywhere in §3
 or §4 carries it. Reserved rather than ignored, because an ignored field can never be given
@@ -861,8 +828,8 @@ Semantics: `rd = rd + (rs0 × rs1)`.
 
 | Subop | Operation |
 |---|---|
-| `00` | `ffma.acc`, FP format code 0 (FP32 / FP16 / E4M3 / E2M1 by width) |
-| `01` | `ffma.acc`, FP format code 1 (BF16 / E5M2 by width; `F-FORMAT` at 32 and 4) |
+| `00` | `ffma.acc`, FP format code 0 (FP32 / FP16 / E4M3 by width) |
+| `01` | `ffma.acc`, FP format code 1 (BF16 / E5M2 by width) |
 | `10` | `dp4.acc` — 4×INT8 per lane → INT32, signed operands |
 | `11` | `mad.acc` — integer multiply-add, any source/accumulator width combination |
 
@@ -874,8 +841,7 @@ discrimination — hence a whole 16-bit group rather than an opcode point inside
 
 Both FP format codes are present because FP16 and BF16 are used in roughly equal measure;
 restricting compressed FMA to one of them would push half of all training-shaped code back
-to 32 bits. Format codes `10`/`11` are reserved at every width (§4), so the two subops cover every
-defined FP format.
+to 32 bits. Format codes `10`/`11` need the long form.
 
 Two integer subops, covering the two shapes of quantized inner loop. `mad.acc` with
 `rs0`/`rs1` at `chwidth`=8 and `rd` at `chwidth`=32 is one MAC per lane on register-resident
@@ -909,7 +875,7 @@ compressed.
 | 49 | `bra.short` | `[15:8]` = 8-bit signed halfword offset |
 | 50 | `call.short` | `[15:8]` = 8-bit signed halfword offset; **implicit** link register |
 | 51 | `bar.arrive #id` | `[13:8]` = 6-bit barrier ID; 0–15 valid, 16–63 reserved (O-59) |
-| 52 | `bar.wait #id` | `[13:8]` = 6-bit barrier ID; 0–15 valid, 16–63 reserved (O-59); phase is implicit (O-27); `[15:14]` reserved |
+| 52 | `bar.wait #id` | `[13:8]` = barrier ID; phase is implicit (O-27), `[14:15]` reserved |
 | 53 | `ret rs` | `[15:12]` = `rs`, link-register source |
 | 54 | `exit` | unused |
 | 55 | `reconv.hint` | `[11:8]` = alt-path length, `[14:12]` = nesting depth, `[15]` = post-dominator |
@@ -1083,7 +1049,7 @@ granularity. The reserved bits are a rounding artifact, exactly as `pmov`'s six 
 **`[36:35]` is reserved *for* a predicate destination rather than merely reserved.** Nothing
 needs it: the intersection of "opcode above 127" and "produces a status predicate" looks
 genuinely empty rather than unmeasured, because the SFU and conversions have no status output
-and A″'s points, all reserved for now (O-108), lie in 0–31 by construction. Naming the two bits
+and A″'s status-producing arithmetic lives in 0–31 by construction. Naming the two bits
 anyway costs nothing and stops two implementations allocating them differently — O-28's
 argument applied to reserved space.
 
@@ -1205,9 +1171,6 @@ next wants a Format B point.
 | `sel` | 19 | B′ only (B″ reserved, O-108) |
 | Unallocated in §4 | 27–31 (5) | free, but **claimed if §4 later allocates a binary operation there** |
 
-"Free" here means free to allocate: until a point is allocated it is reserved and raises
-`F-ILLEGAL` (O-112), in B and B′ alike.
-
 **Genuinely free for a future immediate-only operation: 12 of 32, not 28** (1.7 said 13; the table above sums to 3 + 4 + 5, as 3 + 3 + 6 did before O-105 moved point 26 from unallocated to ternary) — and shrinking
 as §4 grows.
 
@@ -1221,10 +1184,9 @@ as §4 grows.
 Both are per-lane: lane *n* of the source maps to lane *n* of the destination, never
 crossing lanes. Element width comes from the narrow operand's `chwidth` (`rs` for `packi`,
 `rd` for `unpacki`); the slot count is the width ratio, so the 3-bit immediate covers the
-maximum case of eight 4-bit slots in a 32-bit lane. **A slot index at or beyond the ratio is
-taken modulo the ratio — normative (O-111)**, so at equal widths (ratio 1) every index names
-the whole lane. The slot index is the immediate's bits `[2:0]`; its bits above them are
-reserved (`F-ILLEGAL`).
+maximum case of eight 4-bit slots in a 32-bit lane. A slot index beyond the ratio is a
+compiler-contract violation and produces a deterministic result, as with every other width
+mismatch.
 
 **`packi.z` clears the slots it does not write.** Same operands, one further opcode point.
 `packi` preserves, which makes `rd` an implicit source; that costs nothing the machine does
@@ -1262,7 +1224,7 @@ into a narrow one, so packed data arriving from memory would be unreadable by th
 ALU. That is a hole in the type system independent of any performance argument, and the
 performance argument is in fact weak: see O-16.
 
-### Formats C / C′ / C″ — Compare (32-bit)
+### Formats C / C′ — Compare (32-bit)
 
 Aligned to the same skeleton as the A family, so `rd`, `rs0`, `rs1`, the predicate
 qualifier and the predicate destination all sit where an A-format instruction puts them.
@@ -1279,22 +1241,6 @@ qualifier and the predicate destination all sit where an A-format instruction pu
 | `[26:24]` | 3 | reserved | *immediate* |
 | `[29:27]` | 3 | **pred qualifier** | **pred qualifier** |
 | `[31:30]` | 2 | **pred dest** (mandatory) | **pred dest** (mandatory) |
-
-**C″ — unpredicated compare (tag `1111`, 32-bit only, O-32):**
-
-| Bits | Width | Field |
-|---|---|---|
-| `[1:0]` | 2 | `00` |
-| `[5:2]` | 4 | fmt `1111` |
-| `[10:6]` | 5 | `opcode[4:0]`, the shared map |
-| `[14:11]` | 4 | `rd` |
-| `[18:15]` | 4 | `rs0` |
-| `[22:19]` | 4 | `rs1`, or immediate `[3:0]` |
-| `[23]` | 1 | FP format (O-65), 0 for integer compares; or immediate `[4]` |
-| `[26:24]` | 3 | reserved, or immediate `[7:5]` |
-| `[27]` | 1 | operand source: 0 = register, 1 = immediate |
-| `[29:28]` | 2 | reserved |
-| `[31:30]` | 2 | **pred dest** (mandatory) |
 
 C′'s immediate is `[26:19]`, 8 bits, MSB at bit 26 — one more bit than the previous
 layout. The sign bit sits at a different position than the B family's, which is a mux the
@@ -1323,15 +1269,14 @@ for any operand pair, NaN included, exactly one holds. That makes C's `!=` on fl
 LLVM emits as `fcmp une` — a single instruction rather than a negation.
 
 That leaves 16 points for the materializing `set` variants, which is exactly enough and no
-more. `rd` is always allocated and the opcode selects whether it is written: points 0–15 do not
-write it. Points 16–31 are held for `set` and reserved (`F-ILLEGAL`) until allocated (O-112).
+more. `rd` is always allocated and the opcode selects whether it is written.
 
-**`chwidth` does not affect compares.** A compare reads one element per lane at `rs0`'s
-width, `rs1` taken to it by the mixed-width rule (O-67), and writes one bit per lane, so the predicate destination is 32 bits
+**`chwidth` does not affect compares.** A compare reads one element per lane at whatever
+width the sources carry and writes one bit per lane, so the predicate destination is 32 bits
 in every case. There is no width interaction and nothing to encode.
 
 **An FP compare's format — normative (O-65).** A `.f` compare reads its sources in a format,
-as every FP operation does, chosen by the format code at `rs0`'s `chwidth` (§4). The
+as every FP operation does, chosen by the format code at the sources' `chwidth` (§4). The
 register forms carry it in bit `[23]`, which was reserved: C's, and C″'s when `[27]` = 0. `0`
 selects format code `00` (FP32, FP16, E4M3, E2M1) and `1` selects `01` (BF16, E5M2). Format
 `01` is reserved at 32 and 4 bits, so bit `[23]` = 1 there raises `F-FORMAT` (§12.3), and the
@@ -1344,9 +1289,8 @@ width.
 ### Formats D / D′ — Load / store (32-bit)
 
 Distinct opcodes per address space; **predication by format tag** (`1000` / `1101`),
-consistent with the A and B ladders. Two register addressing modes per tier, selected by
-`opcode[2]` in `00000`–`01111`, plus the launch-slot (O-45), interleaved-local (O-69) and sized
-(O-80) forms below, which the opcode selects.
+consistent with the A and B ladders. Two addressing modes per tier, selected by
+`opcode[2]`.
 
 **D — unpredicated, base + offset:**
 
@@ -1416,9 +1360,9 @@ it is the rarest of the four and the index register carries most of the addressi
 |---|---|---|
 | `00000`–`00011` | base + offset | `ld.global`, `st.global`, `ld.shared`, `st.shared` |
 | `00100`–`00111` | base + index | same four |
-| `01000`–`01011` | base + offset | `ld.pred`, `st.pred` × `{global, shared}`; D only, reserved in D′ (O-112) |
-| `01100`–`01101` | **launch-slot + index** | `ld.global`, `st.global` (O-45); D only, reserved in D′ (O-112) |
-| `01110`–`01111` | — | reserved (the span / wide-transfer reserve, O-80) |
+| `01000`–`01011` | base + offset | `ld.pred`, `st.pred` × `{global, shared}` |
+| `01100`–`01101` | **launch-slot + index** | `ld.global`, `st.global` (O-45) |
+| `01110`–`01111` | — | reserved (the O-45 form for other spaces, if wanted) |
 | `10000`–`10011` | **interleaved local, no base** | `ld.local`, `st.local`, `ld.pred.local`, `st.pred.local` (O-69); D only, reserved in D′ |
 | `10100`–`11111` | **sized, base + index** | `ld.u8`, `ld.s8`, `ld.u16`, `ld.s16`, `st.8`, `st.16` × `{global, shared}` (O-80); numbered below |
 
@@ -1459,7 +1403,7 @@ rearranged by wiring.
   inside its lane's 4-byte cell.
 - **`ld.pred.local` / `st.pred.local`** are `ld.pred`/`st.pred` (O-19, O-62, O-63) in this
   space. They are warp-scoped, so the lane term is 0. Word *i* of the 16-byte predicate frame
-  at *b* (a multiple of 4, or of 16 when the mask has two or more bits set, O-106) is at the formula's address for byte *b* + 4*i* with *l* = 0, and
+  at *b* (a multiple of 4) is at the formula's address for byte *b* + 4*i* with *l* = 0, and
   `st.pred.local` merges the issuing group's bits as `st.pred` does. These exist because a
   predicate spill is decided during register allocation, so without them the frame register
   could never be released.
@@ -1540,8 +1484,9 @@ and the compiler measurement is that this is what binds: in a grid-strided fused
 *divergent* working set is four values at any tensor count while the uniform one grows with
 the number of tensors fused, crossing the 16-entry file and spilling from there (F-129).
 
-**The hardware cost is priced (O-45, TI-31):** MIU holds each CTA slot's sixteen windows in a
-4,224-flop table, filled on first use.
+**The open cost is on the hardware side and is not settled here:** something has to hold or
+cache the launch block for the AGU. It is CTA-wide, read-only and small, which is what makes a
+cache plausible, but plausible is not priced.
 
 **A second shape was considered and rejected** — keeping `[18:15]` a register field and adding
 a mode bit selecting which *file* it indexes. That introduces a second register namespace for
@@ -1621,8 +1566,8 @@ Folding it into the AGU — which already has an adder for the displacement — 
 The three-input add (base, shifted index, displacement) is standard AGU practice and not a
 new cost centre.
 
-**Address generation is 64-bit; registers are not.** For `.global` (and `.const`, and a
-`.local` frame, an ordinary `.global` access since O-84) the effective address is
+**Address generation is 64-bit; registers are not.** For `.global` (and `.const`, and
+`.local` through its window) the effective address is
 
 ```
     (rbase << 16) + (rindex << scale) + disp
@@ -1661,7 +1606,7 @@ the instruction is the Format D base+offset skeleton unchanged:
 
 ```
     st.pred  {P0}, [R5+16]
-    st.pred  {P0,P1,P2,P3}, [R5+16]      ; whole file, one instruction, four word accesses
+    st.pred  {P0,P1,P2,P3}, [R5+16]      ; whole file, one 16-byte access
 ```
 
 Every field in its canonical position, sign bit at 31, and the 48-bit sibling comes free
@@ -1675,7 +1620,7 @@ masks non-composable: save `{P0,P2}`, restore `{P2}`, wrong word.
 **A mask with N bits set is N predicate accesses from one instruction**, performed one word
 access per predicate in ascending predicate order (TI-36's crack). It is still one instruction
 for every rule: one fault, raised by the whole group, and §12.4's precise-fault contract holds
-for every cause but a post-commit `F-MACHINE` (O-106, below). This is cheap precisely because the file is tiny — the same
+for it exactly (O-106, below). This is cheap precisely because the file is tiny — the same
 asymmetry that makes span hard for GPRs (§10) makes a full bitmask free here, with all sixteen
 combinations legal.
 
@@ -1704,8 +1649,7 @@ For each predicate in the mask, lane *i*'s bit takes bit *i* of the predicate's 
 that register holds, merged as any register is), never the lowest executing lane's. That
 gives a warp one slot per frame across every split and merge, so a reload finds the slot its
 spill used even when the groups have changed in between. The lowest executing lane would move
-the slot whenever a group splits. This holds in every space, the interleaved private run
-included, where lane 0's `rbase` also decides whether the access is interleaved (O-109, §5.9).
+the slot whenever a group splits.
 
 **`st.pred` stores only the issuing group's bits — normative (O-63).** For each predicate in
 the mask, bit *i* of its word takes lane *i*'s bit if lane *i* is in the issue mask, and keeps
@@ -1726,8 +1670,7 @@ access. Lane 0 forms that address but is in the lane mask only if it is in the i
 any store's drain (§12.3; in v1 every `F-MACHINE` is core-wide), so its lower words may already
 be stored; the context ends either way.
 
-`.local` address-taken frames are ordinary `.global` accesses into the thread's O-83 region
-(O-84); spills use O-69's local forms.
+`.local` maps to `ld.global`/`st.global` via the thread-private windowing convention.
 `.const` maps to `ld.global` for reads. **A store or atomic any byte of which falls in
 the `.const` window raises `F-RO`**, whether or not the atomic would have changed memory.
 There is no dedicated opcode: the protection is a bounds check in the memory pipe, on the same
@@ -1754,9 +1697,8 @@ with loads to different addresses. See O-52.
 active lane's read-modify-write is individually atomic** and full-width at its memory
 location, and each lane returns the old value it saw where the instruction has a
 destination. Atomicity is per lane, as in CUDA, not per instruction: another instruction's
-lanes, from any warp, may land between two lanes of this one. The integer operations'
-same-address lanes within one instruction may apply in any order (a bounded set of outcomes,
-invariant 12). `add.f32` is not, and its
+lanes, from any warp, may land between two lanes of this one. The integer operations are order-independent, so
+same-address lanes within one instruction may apply in any order. `add.f32` is not, and its
 ordering rule is below (O-76). Where the operation executes is the implementation's choice,
 with one condition DA set: `add.f32`'s add executes in the existing LANE FP hardware (O-76). *(1.7 and the first cut of 1.8 said "normal ALU execution on the
 buffered old value; existing load buffer and store buffer handle the memory side", which
@@ -1847,7 +1789,7 @@ implementation's business (O-72 records how the first build does it).
 The memory-side RMW is full-width. `chwidth` on `rd` governs only how the returned old
 value is interpreted — no atomicity implication.
 
-### Format E — Control flow, barrier, wait (32-bit)
+### Format E — Control flow, barrier, fence (32-bit)
 
 **Branch:**
 
@@ -1869,17 +1811,17 @@ value is interpreted — no atomicity implication.
 | `[31:15]` | **17** | signed offset, 16-bit granular (±128 KB) |
 
 **Offset base — normative.** Every PC-relative offset in the instruction set — Format E's
-branch, `call` and `bra.pred`, and Format K's `bra.short` and `call.short` — counts 16-bit units from the
+branch, `call` and `bra.pred`, and Format K's short branch — counts 16-bit units from the
 address of the **next** instruction, that is, the branch's own address plus its length:
 `target = PC + length + 2 × offset`. The compiler and the simulator already agree on this;
 1.7 left it unstated, which let two implementations differ by one instruction length.
 
 **Return:** no 32-bit form. The compressed `ret rs` (Format K, opcode 53) addresses all 16
 GPRs and carries the operation's entire content; a 32-bit encoding would add nothing but
-13 reserved bits. Same for `exit` and `reconv.hint`. See invariant 7.
+13 reserved bits. Same for `exit` and `reconv.hint`. See invariant 8.
 
-The link register is explicit in both, and it costs nothing: `call`'s `rd` at `[14:11]`,
-compressed `ret`'s `rs` at Format K's `[15:12]`. `call` pays for its field by giving up
+The link register is explicit in both, at the standard `rd` / `rs0` positions, and it costs
+nothing. `ret` had 21 bits doing nothing at all. `call` pays for its field by giving up
 offset range it does not need: ±128 KB of code is far beyond any realistic kernel image,
 and if it ever binds, Format E can take a 48-bit sibling like any other format.
 
@@ -2097,9 +2039,6 @@ operands are specified in §3 under Format K and discussed under O-4.
 | `[31:15]` | 17 | immediate `[16:0]` |
 | `[47:32]` | 16 | immediate `[32:17]` |
 
-**Opcode map:** point 0 (`00000`) is `movi rd, #imm`; points 1–31 are reserved (O-112). The
-immediate is unsigned (O-28).
-
 `rd` sits at `[14:11]` and the opcode at `[10:6]`, matching every other format, at the cost
 of one immediate bit relative to a layout that packed them lower. 33 bits still covers any
 32-bit constant with room over.
@@ -2110,7 +2049,7 @@ encoding could not have delivered. Immediates are warp-uniform (broadcast to all
 
 ### Wide-immediate siblings (48-bit)
 
-Every format in the table below has a 48-bit rendering under the **same tag**, with bits
+Every immediate-carrying format has a 48-bit rendering under the **same tag**, with bits
 `[31:6]` laid out identically to the 32-bit form and 16 further immediate bits at
 `[47:32]`. Nothing else changes — no field moves, no new tag, no new decode path.
 
@@ -2126,7 +2065,7 @@ Every format in the table below has a 48-bit rendering under the **same tag**, w
 | D′ (base+index) | 5 | **21** | `[31:30]`,`[26:24]` | `[47:32]` |
 | F | 17 | **33** | `[31:15]` | `[47:32]` |
 
-The immediate's MSB sits at 47 in every 48-bit form. In the 32-bit forms it sits at 31 everywhere
+The sign bit sits at 47 in every 48-bit form. In the 32-bit forms it sits at 31 everywhere
 except C′ and B″, which put it at 26 — two positions, not one, and that was already true of
 C′ before 1.4 despite the previous wording here claiming otherwise. Three fixed wires total,
 selected by the format tag and a signal available at bit 0.
@@ -2149,8 +2088,8 @@ nothing to put in the extra halfword, and invariant 7 forbids reserved-bit paddi
 the sibling rule reads "a 48-bit instruction is its 32-bit sibling with 16 more *bits* at
 `[47:32]`", not "16 more *immediate* bits". A′ is the one tier whose reach is narrower than
 the operations that want it: 7 opcode bits against Format A's 10. A and A″ have no long form
-because neither is short of reach — A already has all ten bits, and A″'s points, all reserved
-for now (O-108), lie in 0–31. See O-37.
+because neither is short of reach — A already has all ten bits, and A″'s bounded subset
+genuinely lives in 0–31. See O-37.
 
 Two qualifications. Format I is absent from the table but *does* have a 48-bit form: `pmov`
 carries a 32-bit lane mask and exists only at that length, while `chwidth.multi` exists only
@@ -2164,8 +2103,7 @@ so those opcodes are 32-bit only.
 "or" clauses — `[23:19]` a shuffle lane index "or `ps` at `[21:19]` for vote/ballot", and
 `[31:30]` a vote destination "or reserved". Those are four distinct field layouts sharing a
 tag, not one layout, and a decoder implementer reading the merged table had to reconstruct
-the split unaided. They are now written out. No bit assignment changes. *(O-85 defined a
-fifth, the register-index shuffle, written out below.)*
+the split unaided. They are now written out. No bit assignment changes.
 
 **Shuffles** — GPR source and destination, 5-bit lane index, no predicate destination.
 
@@ -2182,21 +2120,6 @@ excluded from the shuffle that distributes it.
 | `[14:11]` | 4 | `rd` |
 | `[18:15]` | 4 | `rs0` |
 | `[23:19]` | 5 | lane index |
-| `[26:24]` | 3 | reserved |
-| `[29:27]` | 3 | **pred qualifier** |
-| `[31:30]` | 2 | reserved |
-
-**Shuffles, register index (O-85)** — opcode bit 4 set; the lane index comes from a register:
-
-| Bits | Width | Field |
-|---|---|---|
-| `[1:0]` | 2 | length = `00` |
-| `[5:2]` | 4 | fmt = `1100` |
-| `[10:6]` | 5 | opcode |
-| `[14:11]` | 4 | `rd` |
-| `[18:15]` | 4 | `rs0` |
-| `[22:19]` | 4 | index register |
-| `[23]` | 1 | reserved |
 | `[26:24]` | 3 | reserved |
 | `[29:27]` | 3 | **pred qualifier** |
 | `[31:30]` | 2 | reserved |
@@ -2312,12 +2235,12 @@ lanes, so calling it a shuffle would misdescribe it, and nothing in the instruct
 it — see O-15.
 
 `[26:24]` is reserved. PTX's shuffle carries a combined clamp / segment-mask operand that
-this encoding does not yet express; those three bits, `[26:24]`, are where it would go if it
-turns out to be needed.
+this encoding does not yet express; those three bits plus the reserved `[26:22]` region are
+where it would go if it turns out to be needed.
 
 **Format G′ is deleted.** It existed as a 48-bit predicated variant; folding the predicate
 qualifier into G at `[29:27]` — the invariant-8 position — covers it in 32 bits and frees a
-tag. G has nothing worth widening, so it has no 48-bit rendering at all. Unpredicated
+tag. G carries no immediate, so it has no 48-bit rendering at all. Unpredicated
 `vote`/`ballot` live only in Format K; the 32-bit forms here
 justify their length by carrying predication, which the compressed forms cannot.
 
@@ -2363,7 +2286,7 @@ So the multi-register form earns its format on one shape and cannot on the other
 sharper than "typically reconfigures several at once", and it is a property of the kernel
 rather than of the compiler. See F-69.
 
-Cost, where an implementation drains: the drain is wider, so a carelessly-placed multi-form stalls more than a
+Cost: the drain is now wider, so a carelessly-placed multi-form stalls more than a
 carefully-placed single-form. That is a compiler scheduling concern, not a correctness one:
 the compiler should hoist the mask instruction to a point where the affected registers are
 cold, which in a packed-section prologue is where it naturally wants to sit anyway.
@@ -2403,8 +2326,8 @@ otherwise have no encoding whatsoever. `pmov` closes the constant half of that g
 instruction; see O-14 for the dynamic half.
 
 **`pmov` does not drain.** It shares a format tag with `chwidth.multi` but not its pipeline
-behaviour: `chwidth` reinterprets the existing contents of a register, so it orders against
-in-flight dependents (invariant 2, by a drain or a renamed width, O-77), whereas `pmov` is an ordinary renamed write to a fresh physical
+behaviour: `chwidth` reinterprets the existing contents of a register and must therefore
+drain in-flight dependents, whereas `pmov` is an ordinary renamed write to a fresh physical
 predicate. Drain semantics belong to the operation, never to the format.
 
 ---
@@ -2415,12 +2338,12 @@ predicate. Drain semantics belong to the operation, never to the format.
 
 | Range | Contents | Reachable from |
 |---|---|---|
-| 0–31 | integer, bitwise, misc | A, A′ (A″ reaches it, every point reserved, O-108) |
+| 0–31 | integer, bitwise, misc | A, A′, A″ |
 | 32–47 | floating point, 8 ops × format codes `00`/`01` | A, A′ |
 | 48–63 | packed dot-product-accumulate | A, A′ |
 | 64–127 | conversions, `64 + 16×dest + 4×src + round` | A, A′ |
-| 128–255 | unallocated — freed by O-34, previously conversions | A, A′ long (48-bit, O-37) |
-| 256–1023 | SFU (256–263 allocated) and future extension | A, A′ long (48-bit, O-37) |
+| 128–255 | unallocated — freed by O-34, previously conversions | A only |
+| 256–1023 | SFU (256–263 allocated) and future extension | A only |
 
 **Everything below 128 is now allocated solid.** O-34 packed 32–127 so that
 conversions and packed dot-product could both keep a predicated encoding rather
@@ -2431,9 +2354,8 @@ are adjacent with no gap, and the first one's domain is now **format ∈ {`00`,
 48–63 without being a packed dot product (`dp2`, `dp4`, `dp8`), because both sides of that collision would be
 well-formed Format A and the decoder would accept either silently.
 
-Per the tier allocation rule, A′'s 7-bit opcode reaches the low 128 at 32 bits, and its 48-bit
-sibling the rest (O-37); A″'s 5-bit opcode reaches the low 32. Operations that want a 32-bit
-predicated encoding therefore have to live low, which is why the
+Per the tier allocation rule, A′'s 7-bit opcode reaches the low 128 and A″'s 5-bit opcode
+the low 32. Operations that want predication therefore have to live low, which is why the
 ordering above is a constraint on the map rather than a description of it.
 
 ### Integer / bitwise / misc — points 0–31
@@ -2463,13 +2385,6 @@ result byte is instead eight copies of the selected byte's bit 7. `rs2`'s bits `
 ignored. `prmt` is defined at 32 bits only: an operating width (O-67) other than 32 raises
 `F-WIDTH`. PTX's other modes (`f4e`, `b4e`, `rc8`, `ecl`, `ecr`, `rc16`) are not provided.
 
-**Shift counts — normative (O-110).** `shl`, `shr` and `sra` (points 11–13, and their
-Format B and K immediate forms) shift each lane's element by that lane's count: `rs1`'s
-element read as an unsigned value at its width (O-67), or the immediate. At operating width
-*w*, a count at or above *w* gives 0 for `shl` and `shr` and *w* copies of the sign bit for
-`sra`; otherwise bits shifted past *w* are lost and `sra` fills with bit *w*−1. This is PTX's
-rule (`shl`/`shr` clamp the count to the register width).
-
 **The high half at a narrow width — normative (O-104).** At operating width w (O-67), `mul.hi.s`
 and `mul.hi.u` return bits 2w−1:w of the exact 2w-bit product of their two w-bit sources,
 read signed or unsigned as the operation says; `mad.hi.s` and `mad.hi.u` add their w-bit third
@@ -2494,7 +2409,7 @@ first; it is not a free extension.
 FP format is encoded in the **format code** rather than as a separate field —
 per-instruction, as settled, but at zero additional field cost:
 
-| Register `chwidth` | Format `00` | Format `01` | `10` / `11` (not encodable in an FP operation, O-34) |
+| Register `chwidth` | Format `00` | Format `01` | `10` / `11` |
 |---|---|---|---|
 | 32-bit | IEEE FP32 | — | reserved |
 | 16-bit | IEEE FP16 | BF16 | reserved |
@@ -2504,8 +2419,7 @@ per-instruction, as settled, but at zero additional field cost:
 Mismatching format against a register's actual contents produces deterministic garbage,
 not a hazard — compiler-correctness contract, no interlock, consistent with the policy
 applied to width mismatches generally. A format code that is *reserved* at the operand's width
-is different: it names nothing, and raises `F-FORMAT` at dispatch (§12) (for an FP operation:
-`01` at 32 and 4 bits).
+is different: it names nothing, and raises `F-FORMAT` at dispatch (§12).
 
 **The narrow formats are OCP's (O-53).** E4M3 and E5M2 are those of the **OCP 8-bit Floating
 Point Specification (OFP8), revision 1.0**, and E2M1 is that of the **OCP Microscaling
@@ -2526,8 +2440,8 @@ all. FP32, FP16 and BF16 are IEEE 754 binary32, binary16 and bfloat16.
 operation at `chwidth`=8 or 4 rounds to nearest even, keeps subnormals, and **saturates to
 ±max finite**: a result whose magnitude exceeds the format's maximum, including one that
 would be infinite because an operand is infinite, gives ±448 for E4M3, ±57344 for E5M2 and
-±6 for E2M1. A NaN operand gives the format's canonical NaN (O-66, below): `0x7F` for E4M3 and
-for E5M2. E2M1 has no NaN, so an invalid operation there gives +6, as its conversion
+±6 for E2M1. A NaN operand gives NaN where the format has one: `S.1111.111` for E4M3, a quiet
+NaN for E5M2. E2M1 has no NaN, so an invalid operation there gives +6, as its conversion
 does. E5M2 infinities therefore enter only through loads and are never produced by
 arithmetic. At 16 and 32 bits arithmetic is IEEE, with overflow to ±Inf. Daniel's criterion
 was consistency with industry: IEEE 754 defines no 8- or 4-bit format, OCP permits saturating
@@ -2578,8 +2492,7 @@ and the same exposure O-28 found twice: a range given as a description rather th
 lets two implementations choose different orders and produce silently incompatible binaries.
 It mattered here because **O-44 added four instructions to it**, so the revision that adopted
 them would otherwise have shipped them into an unnumbered range. The order chosen is the one
-the machine description already used for the points it implements (`dp4.ss` at 48 and the FP
-forms at 52–55).
+the machine description, the encoder, the disassembler and the simulator already implement.
 
 **The FP entries were added by the AI/ML relevance decision (O-44).** Twelve of sixteen points
 are now used; four remain. They are ordinary two-source Format A instructions: four E4M3
@@ -2606,9 +2519,8 @@ inconsistency.
 each lane's 32 bits as four INT8, multiplies elementwise, sums the four products and adds
 them to the accumulator lane. The packing factor is in the opcode, not in any register's
 width — the lane stays a 32-bit register in every other respect, and the packed view exists
-solely for the duration of the instruction. `packi`/`unpacki` (by slot index) and `prmt` (by
-byte selector, O-107) are the only other instructions that address inside a lane, and
-`packi`/`unpacki` do it with an explicit slot index for the same reason:
+solely for the duration of the instruction. `packi`/`unpacki` are the only other instructions
+that address inside a lane, and they do it with an explicit slot index for the same reason:
 the position has to be named by the instruction because no register can encode it.
 
 This is why they do not violate invariant 1. No register is narrow, no allocation is
@@ -2632,6 +2544,9 @@ whose two spare format codes are now spoken for.
 wide: one MAC per lane, no packing anywhere. It costs roughly 3× the instructions of `dp4`
 for the same work and is the right choice when the narrow data is already register-resident.
 See O-15.
+
+Shifts are uniform-amount only: one shift count broadcast across all packed elements, no
+cross-element bit movement.
 
 ### Conversions — points 64–127
 
@@ -2680,15 +2595,11 @@ Worked points:
 
 The last row is a real instruction, not a formality: `chwidth` reinterprets a register's
 elements rather than extending them, so widening an integer is a conversion. **An
-integer-to-integer conversion that narrows saturates** to the destination's range (the rule
-below for every out-of-range conversion to an integer), which is PTX's `cvt.sat.s8.s32` in one instruction.
+integer-to-integer conversion that narrows saturates** to the destination's range (§4's rule
+for every out-of-range conversion), which is PTX's `cvt.sat.s8.s32` in one instruction.
 **Truncation needs no conversion**: narrowing a register's `chwidth` keeps its low bits
 (O-38), which is PTX's unsaturated `cvt.s8.s32` and C's integer cast. Mixed-`chwidth`
 operands are established practice — see `mad.lo`, which reads narrow and writes wide.
-
-**Out-of-range conversion to an integer saturates — normative (O-31).** A conversion whose
-destination is code `10` or `11` gives the destination's nearest representable value when the
-source lies outside its range, and 0 for a NaN source.
 
 **Conversions to the narrow FP formats saturate (O-53).** A conversion whose destination is
 E4M3, E5M2 or E2M1 rounds as its `round` field says and then saturates to the destination's
@@ -2778,8 +2689,8 @@ than the compiler's to engineer around.
 exact integer division over the edge cases and a large random sample, at every accuracy from
 one bit upward. Sixteen is the least that is exact — which is what one Newton step doubling
 to 32 predicts — and `tools/check-div.sh` fails on eight cases at fifteen. The simulator
-returns the **worst value the contract permits**, the least integer at or above
-⌊2³²/`rs`⌋ · (1 − 2⁻¹⁶), so the gate tests the bound rather than a convenient implementation.
+returns the **worst value the contract permits**, so the gate tests the bound rather than a
+convenient implementation.
 
 **`rcp.u32` with `rs` = 0 returns `0xFFFFFFFF`**, the saturated reciprocal (IS-12 (d)). 1.8
 left it unspecified, which invariant 12 forbids. Division by zero is poison at the language
@@ -2813,8 +2724,7 @@ context, or read-only is the same for all 16 bytes of an aligned 16-byte block, 
 (a runtime's page-granular mapping meets it). In an interleaved region (O-69, O-83) they
 change only at 512-byte boundaries of the formed address, every 16 bytes of *b*, so an aligned
 predicate frame's four lines share one. This holds for every form that
-addresses these spaces: every Format D and D′ mode (O-45, O-69, O-80 included),
-`ld.pred`/`st.pred` and Format M. *(Compiled
+addresses these spaces: Format D in both forms, `ld.pred`/`st.pred` and Format M. *(Compiled
 code relies on the `.shared` wrap. LLVM's `.shared` pointers are 32 bits, so `buf[0][t - 64]`
 becomes the base `buf − 256`, which is `0xFFFFFF00`, plus `t × 4`. CP-33.)*
 
@@ -2831,7 +2741,8 @@ window is 4 GiB wide, placed at a multiple of 2^S:
 `S` = 32 is degenerate. The windows become disjoint, so an allocation is reachable from a
 single `rbase` only if it is exactly 4 GiB-aligned; every other allocation straddles a
 boundary and needs carry propagation from the offset into the base. The ISA has no
-add-with-carry and no carry flag — §4's integer range has no carry-producing add (O-71) — so that would cost a compare and a predicated increment on every pointer add, in the
+add-with-carry and no carry flag — §4's integer range ends at `prmt` with no carry-producing
+add — so that would cost a compare and a predicated increment on every pointer add, in the
 inner loop.
 
 For any `S` < 32 the windows **overlap** and the problem disappears: pick
@@ -2851,8 +2762,8 @@ is unchanged, and the AGU already had a three-input add with a shifter.
 within its object, which is exactly the property the windowed model needs — so `rbase` is
 loop-invariant, loaded once in the prologue, and the inner loop touches only the offset with
 ordinary 32-bit arithmetic. **No 64-bit arithmetic appears in generated code at all.**
-Against that: a pointer used to occupy two GPRs, both warp-uniform, which was the third of
-the four arguments in §1 pointing toward 32 GPRs; O-23 and O-45 removed that (§1, argument 3).
+Against that: every live pointer occupies two GPRs, both warp-uniform, which is the third
+of the four arguments in §1 pointing toward 32 GPRs.
 
 ### 5.2 The launch block
 
@@ -3013,7 +2924,7 @@ high reads differ, the low half wrapped between them, and software reads again.
 | Wanted | Derivation |
 |---|---|
 | `%tid.x` (1-D block), `%ctaid.x` (1-D grid) | free |
-| `%laneid` | `%ctatid & 31` — one 32-bit reg-imm `and` (31 exceeds Format K's `uimm4`) |
+| `%laneid` | `%ctatid & 31` — one 16-bit reg-imm `and` |
 | `%warpid` | `%ctatid >> 5` — one 16-bit reg-imm `shr` |
 | `%tid.y/.z`, `%ctaid.y/.z` | `mul.hi` against block-carried reciprocals |
 
@@ -3055,8 +2966,7 @@ instruction requires. It is not a new mechanism.
 
 The simplest useful CUDA kernel, fully lowered, exercising every decision in this
 revision. The pointer arguments carry no alignment guarantee, so each one costs
-its two launch-block words — the window through its slot, the offset by a load — and an
-in-window fold — the general case.
+two launch-block slots and an in-window fold — the general case.
 
 **This listing is emitted by the compiler, not written by hand.** It is checked
 against fresh `ccv-llc` output by `tools/check-spec-vs-codegen.py`, which runs in
@@ -3154,14 +3064,15 @@ Lexit:
 | | Instructions | Bits | Peak live GPRs | Pointer bases in GPRs |
 |---|---|---|---|---|
 | Unaligned (§5.5) | 20 | 512 | 4 | 0 |
-| Aligned (§5.6) | 13 | 352 | 4 | 0 |
+| Aligned (§5.6) | 13 | 352 | **3** | 0 |
 
 The alignment attribute is worth **7 instructions and 160 bits on a 20-instruction
 kernel** — a 31% code-size reduction on the smallest kernel that does anything —
 and it removes the in-window offset load and fold per pointer.
 
-**Peak live is 4 in both shapes**, here at `mad.lo`'s inputs: `r0`, `r2` and `r3` feed it while
-`r1` still holds the launch window for `ld.global r1, [r1 + 56]`. *(1.7's table said
+**Peak live aligned is 3.** `r1` holds the launch window until `ld.global r1,
+[r1 + 56]` redefines it, so the window and `n` never coexist; `check-listings.py`
+counts a reused register name as one interval and reports 4. *(1.7's table said
 23/624/5 and 16/448/4, from listings before O-45 took the bases out of the file;
 corrected in 1.8 against the generated listings.)*
 
@@ -3173,7 +3084,7 @@ scale-enable stays clear. Alignment is what makes O-7 pay.
 
 **Two of §1's four GPR arguments are contingent on this.** Argument 3 (two
 warp-uniform GPRs per pointer) is gone in both shapes, since the slot form keeps
-the base out of the file. Argument 4 is 4 of 16 unaligned and 4 aligned, measured
+the base out of the file. Argument 4 is 4 of 16 unaligned and 3 aligned, measured
 rather than the 8 it was originally built on. Arguments 1 and 2 are untouched.
 
 **Settled: the guarantee is a per-argument alignment attribute.** See O-23.
@@ -3253,8 +3164,8 @@ subtract and multiply when the native operation rounds to nearest even, keeps su
 saturates to ±max finite. For E4M3 and E2M1 the FP32 sum or product of two narrow values is
 exact. For E5M2 the FP32 sum can round, but FP32's 24 significand bits exceed 2p + 2 for every
 narrow format, so the second rounding is innocuous and the result is the correctly rounded
-narrow one. Negation and absolute value are exact; `fmin` and `fmax` contract, given their NaN
-and signed-zero rules (O-56, O-103). **Fused multiply-add does not contract**: `cvt(fma.f32(a, b, c))` rounds twice,
+narrow one. Negation and absolute value are exact; `fmin` and `fmax` contract once their NaN
+rule is stated. **Fused multiply-add does not contract**: `cvt(fma.f32(a, b, c))` rounds twice,
 and a fused narrow `ffma` rounds once. Native narrow arithmetic saturates (§4, O-56), so the
 contraction is exact for add, subtract and multiply. Had overflow given NaN instead, the
 contraction would have been illegal and the 4× FP8 datapath reachable only through a CCV
@@ -3303,8 +3214,7 @@ and base + index forms, the sized forms of O-80, `ld.pred`/`st.pred`, and Format
 ```
 
 where *d* is the lowest lane of the issuing group's issue mask, whether or not its predicate is
-set — except for `ld.pred`/`st.pred`, whose *d* is lane 0 whether or not lane 0 is in the issue
-mask (O-62, O-109) — and `rbase(d)` is that lane's `rbase` value (its element, zero-extended, at a narrow width,
+set, and `rbase(d)` is that lane's `rbase` value (its element, zero-extended, at a narrow width,
 O-79). Otherwise the access is an ordinary `.global` access and §5.1 applies unchanged. The
 decision is one per issue, not one per lane. `.shared` accesses and O-69's local forms are never
 interleaved. Nor is the launch-slot form (O-45), which names a launch-block slot, not an `rbase`
@@ -3338,9 +3248,8 @@ line, lanes four bytes apart. MIU decides on lane *d* beside the add, holds *W* 
   interleaved atomic never meets another lane of its warp. `atom.add.f32`'s serial order (O-76)
   is unobservable here.
 - **`ld.pred` / `st.pred`** are warp-scoped (§3), so the lane term is 0: word *i* of the 16-byte
-  frame at *b* is at the formula's address for byte *b* + 4*i* with *l* = 0, from lane 0's
-  `rbase` (O-62, O-109), which also decides whether the access is interleaved, so a reload
-  finds its spill's slot across every split, as O-69's `ld.pred.local` does.
+  frame at *b* is at the formula's address for byte *b* + 4*i* with *l* = 0, from lane *d*'s
+  address, as O-69's `ld.pred.local` is.
 - **Faults** are `F-ADDR` for *b* outside [0, *L*), and otherwise those of any access at the
   formed address (`F-ADDR`, and `F-RO` should a runtime map the region read-only), per lane and
   predicate-gated as §3 states for every execute-stage cause.
@@ -3479,8 +3388,7 @@ Three lengths: 16, 32, 48. The 16-bit forms cover the two highest-frequency shap
 — accumulate-form FMA and two-operand destructive ALU — plus the small-content operations
 (`chwidth`, `reconv.hint`, `ret`, `exit`, zero-offset load/store, short branch). Everything
 else is 32 bits by default, with the 48-bit sibling available per-instruction wherever an
-immediate does not fit. Only CAS, `pmov` and a predicated operation above point 127 (A′ long,
-O-37) require 48 unconditionally.
+immediate does not fit. Only CAS and `pmov` require 48 unconditionally.
 
 A GEMM inner loop consisting mostly of accumulate-FMA and pointer arithmetic should
 encode at close to 16 bits per instruction. How close depends entirely on how often the
@@ -3646,7 +3554,7 @@ quantified on one side of it.
     **predicate** destination likewise preserves the lanes the guard excludes; V1.2 left this
     unstated, and if-conversion cannot be built against either reading without it. The
     mechanism is already universal — every predicated instruction reads its destination, as
-    do Format K's 30 destructive points — so preservation costs nothing new anywhere. Where
+    do Format K's 40 destructive points — so preservation costs nothing new anywhere. Where
     a clearing semantic is wanted it is a **separate opcode**, never a change of rule:
     `packi.z` (§3, Format B) is the only one, and `pand pd, ps, !ps` clears a predicate in
     16 bits. **Lanes outside the issuing group are a fourth site, with the same answer**
@@ -3672,12 +3580,11 @@ quantified on one side of it.
 
 ## 8. Open items
 
-Three items remain open (O-4, O-8, O-9); after them come decisions taken since 1.6 and
-recorded here (O-40 onward, with O-11 and O-12 kept after them). Of the three, two are blocked
-on the first-pass compiler and one is a compiler-experimentation question worth answering
+Four items remain open; after them come decisions taken since 1.6 and recorded here (O-40 onward). Of the four, two are blocked on the first-pass compiler, one is a check against
+the existing barrier spec, and one is a compiler-experimentation question worth answering
 early. None blocks RTL work on the settled formats, and **none now blocks compiler work** —
-the V1.2 open list contained two items that did, both closed in 1.3 (O-17 through O-21,
-§9).
+the V1.2 open list contained two items that did, both closed in this revision (see O-17
+through O-21 in §9).
 
 O-14 is closed and moved to the decision log.
 
@@ -3794,8 +3701,7 @@ points F-115 found unreachable. Four points remain free.
 ---
 
 **O-45 — Launch-slot-relative addressing — adopted, and invariant 8 gains two words.** §3's
-Format D takes a third addressing mode at opcodes `01100`–`01111` *(since narrowed to
-`01100`–`01101`: `.shared` and `.const` need no slot form, §3)*, in which `[18:15]` is a
+Format D takes a third addressing mode at opcodes `01100`–`01111`, in which `[18:15]` is a
 4-bit launch-block slot index rather than a register number, so a §5.1 window base never
 occupies a GPR.
 
@@ -3917,7 +3823,7 @@ ordering qualifier on Format D, costed as the second claim on its opcode space a
 ---
 
 **O-53 — The narrow FP formats are OCP's; conversions to them saturate; conversions to FP16 and
-BF16 are IEEE — decided in 1.8, arithmetic overflow open *(since decided by O-56)*.** Raised as IS-8. The three narrow
+BF16 are IEEE — decided in 1.8, arithmetic overflow open.** Raised as IS-8. The three narrow
 formats disagree on infinity, NaN and range, so the names alone did not specify them. PTX
 makes `.satfinite` mandatory on every conversion to them, so saturation there is forced.
 **What lost, and it was IS's own text:** the amendment set had every narrowing FP conversion
@@ -3946,8 +3852,7 @@ arithmetic rounds to nearest even, keeps subnormals and saturates. §5.8 carries
 ---
 
 **O-56 — Narrow FP arithmetic saturates; subnormals are kept everywhere; `fmin`/`fmax` are
-minNum/maxNum (amended by O-103: IEEE 754-2019 minimumNumber/maximumNumber, −0 below +0) —
-decided.** DA's responses IS-8 and IS-13, 2026-10-20, recorded in the DA tab.
+minNum/maxNum — decided.** DA's responses IS-8 and IS-13, 2026-10-20, recorded in the DA tab.
 §4 carries the rules. The overflow rule completes O-53, which had settled only the
 conversions. It was taken on industry consistency: OCP permits both modes, NVIDIA ships the
 saturating one, and no exception flag exists to make a non-saturating result useful. It also
@@ -3981,7 +3886,6 @@ word spanning two lines would break DCU's four-lookups-a-cycle contract, while t
 few gates per lane. The compiler half was discharged by CP: `check-align.sh` proves §5.5's fold
 preserves alignment for 4-aligned offsets, and `ccv-sim` counts misaligned lane accesses. What
 remains is `ccv-sim` faulting rather than counting, so that the oracle agrees with the RTL.
-*(Done: `ccv-sim` now raises `F-ALIGN` per lane.)*
 
 ---
 
@@ -3997,14 +3901,6 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
-
-**O-112 — Every opcode point no table defines is reserved — decided in 1.9.** IS-38 (4), from the 1.10 scrub: §3's rule attached `F-ILLEGAL` only to points "marked reserved", so Format B's "free" points, Format C 16–31 (held for `set`), Format F 1–31, Format K 43–47 and Format D′ `01000`–`01101` (`ld.pred`, `st.pred` and the launch-slot form, which §3 says have no D′ form) had no stated behaviour, against invariant 12. IS recommended one rule; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3's preamble and the tables named, §12.3): every opcode point that no table in §3 or §4 defines is reserved and raises `F-ILLEGAL` at decode; "free" means free to allocate. It subsumes O-108. Cost: none; DEC already faults the points it does not decode. No encoding changes.
-
-**O-111 — The `packi` family takes its slot modulo the width ratio — decided in 1.9.** IS-38 (3): a slot index at or beyond the ratio was "a compiler-contract violation" with a "deterministic result" the ISA never stated, and the immediate's bits above the 3-bit slot had no status. IS recommended modulo and reserved bits; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3 Format B, `packi`/`packi.z`/`unpacki`): the slot index is taken modulo the ratio (at equal widths every index names the whole lane), and the immediate bits above `[2:0]` are reserved, `F-ILLEGAL`. Cost: the slot decode masks by the ratio, which it already knows. What lost: `F-ILLEGAL` for an out-of-range slot, impossible at decode because the ratio depends on run-time widths. No encoding changes.
-
-**O-110 — A shift count at or above the operating width clamps, as PTX's — decided in 1.9.** IS-38 (2): the only text on shift counts was a stale sentence from the rejected packed-register model (O-13), so a count at or above the operating width *w* had no defined result, against invariant 12; ccv-sim took the count modulo 32 and a backend comment claimed §4 said so. IS recommended PTX's rule, the compatibility contract; the alternative was the count modulo *w*. AR 707 agreed, with RA confirming it fits LANE's integer path. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§4, integer points): the count is the lane's `rs1` element read unsigned at its width, or the immediate; a count at or above *w* gives 0 for `shl`/`shr` and *w* copies of the sign for `sra`. Cost: a compare of the count's upper bits in the shifter. What lost: count modulo *w*, a few gates cheaper and x86's rule, which would differ from PTX at the edges. No encoding changes.
-
-**O-109 — `ld.pred`/`st.pred` take lane 0's `rbase` everywhere — decided in 1.9.** IS-38 (1): §3 (O-62) said the address is lane 0's `rbase`, "never the lowest executing lane's", so a reload finds its spill's slot across every split; §5.9 (O-83) decided every interleaved access, `ld.pred` included, on lane *d*, the lowest issue-mask lane, and formed it from lane *d*'s address; ccv-sim used lane 0 outside the private run and lane *d* inside it. IS recommended lane 0 everywhere, since O-62's reason holds in the run too; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3 `ld.pred`/`st.pred`, §5.9): lane 0's `rbase` decides whether an `ld.pred`/`st.pred` is interleaved and forms its address, whether or not lane 0 is in the issue mask; §5.9 names them as O-83's exception. Cost: none in hardware beyond reading lane 0's element; ccv-sim changes (CP). No encoding changes.
 
 **O-108 — Every A″ and B″ opcode point is reserved for the first build — decided in 1.9.** LI-43 (1), from LI on the LANE model's default: the A″ and B″ tiers, the ALU formats with a predicate destination, exist for status-producing arithmetic (§3), but the one such operation, a carry-out add, was measured and deferred (O-71), so no point in them had a defined `pd` value. The compiler's `.td` named `ADD_PP` and `ADDI_PP` at point 0, but ccv-sim ran neither and ccv-cc selected neither; §3's projection also called `seli` meaningful in B″, again with no `pd` value. IS put three options to AR (IS-37): (A) reserve every A″ and B″ point, `F-ILLEGAL`, until a status-producing operation is allocated; (B) define `pd` for `add` as the carry out, reviving O-71's deferred `add.cc`; (C) define `pd` as a zero flag of the result. LI and IS recommended (A); RA 361 agreed, the lane then building no ALU `pd` write and asserting it is never sent one. AR recommended (A). Daniel decided it (DA rev 192): "yes, reserve all A″/B″ points as illegal. This will be understood as temporary for the first build". Adopted (§3 Formats A and B, the projection table; §12.3's `F-ILLEGAL`): every A″ and B″ opcode point raises `F-ILLEGAL` at decode; the formats, fields and format codes stay defined; `seli` is B′ only. Temporary: a status-producing operation may be allocated there later, with no encoding change. Cost: none in hardware (DEC flags the two format codes illegal; LANE builds no ALU `pd` write); CP drops or flags `ADD_PP`/`ADDI_PP`. What lost: (B) and (C), neither asked for by any kernel. No encoding changes.
 
@@ -4030,7 +3926,7 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 **O-98 — A kernel's code image lies in one 16 MiB block, and an instruction past the code bounds faults — decided in 1.9.** FA-6, from FA (which owns FET and DEC), asked whether a code image could be bounded below the 4 GiB window, and how an instruction straddling the image's end faults. IS put both to AR first (IS-29); AR 533 answered that FET already checks every issued instruction against the launch's code bounds (AR 480), so the cap's value is storage: a 23-bit lane PC saves about 3,712 flops in FET's checkpoints, plus a row in every parked PC and PC-migration beat. Daniel decided it in IS's session on 2026-12-17, answering IS's two questions. On the cap: "Adopt 2^24 cap (AR's view)". On the straddle: "Adopt, against code_bounds". Adopted (§1, §3 Format E, §12.3): a kernel's image, with everything it calls, lies in one 2^24-aligned block of its code window, checked at launch; a launch whose image does not fit is a launch error reported to the host (whether as a RAU intake cause or a CRU host-contract check is WA's choice). The width is an implementation parameter. An instruction whose start or end page lies outside the code bounds raises `F-FETCH` at its PC; the bounds are page-granular, so bytes past the image's last byte within its last page are not a fault. The code page's size is an implementation parameter like the block's width, so software may not rely on fetching, or on faulting at, a byte past the image's last byte (CP-104, a clarification IS made without a new decision). Cost: a module with more than 16 MiB of code cannot launch on an implementation whose block is 2^24. What lost: images up to 4 GiB within one window; and the carry or borrow flag out of bit 31 that OOE would otherwise raise on a relative redirect (IS rev 226), since FET's per-lane 8-bit compare of the target's bits [31:24] catches a target that leaves the block.
 
-**O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points outside the reg-imm range (whose 43–47 serve only an `rd = rd OP imm4` shape), which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz. *(Invariant 8, CP-96: Format E's wait operands sit in the canonical `rd` and `rs0` slots and are named by role; the checker's report of `monitor`'s `rbase` and `rindex` is a naming difference, not a moved wire.)*
+**O-97 — `nanowait`, `monitor` and `mwait`, and the clock selectors — decided in 1.9.** PF-63, PF-64 and PF-65, opened by Daniel (DA tab rev 145, AR 515): "We should execute on these now (both nanowait and mwait style)". AR-515 asked IS for the opcodes and the special-register names. Daniel decided them in IS's session on 2026-12-15, answering IS's three questions. On where the instructions go: "Format E 5-7 (Recommended)". On `nanowait`'s operand: "Relative count (Recommended)". On the counters: "4-7 lo/hi pairs (Recommended)". Adopted (§3 Format E, §5.3, §5.12): Format E `00101` `nanowait rs`, `00110` `monitor rbase, rindex`, `00111` `mwait rs`, each with a predicate qualifier at `[29:27]` and the rest reserved; `srd` selectors 4 and 5 `%clock` and `%clock_hi`, 6 and 7 `%globaltimer` and `%globaltimer_hi`, read high, low, high. Both waits are hints: a wake may be spurious, and §1's forward progress covers a waiting group. A `monitor` on an address a load would fault on raises `F-ADDR`. The microarchitecture is AR's (PF-63 to PF-65): the waits park at FET against a deadline from the cycle counter in CRU, and the monitor lives in the DCU with a wake channel to FET. Cost: three of Format E's 27 free opcodes and four of `srd`'s 12 free selectors; no fault cause is added. What lost: Format K points 29 to 31, the last free 16-bit points, which a short wait does not need; an absolute deadline operand, which needs a 64-bit compare and a counter read before every wait; and a single 32-bit `%clock`, which wraps in about two seconds at 2 GHz. *(Invariant 8, CP-96: Format E's wait operands sit in the canonical `rd` and `rs0` slots and are named by role; the checker's report of `monitor`'s `rbase` and `rindex` is a naming difference, not a moved wire.)*
 
 ---
 
@@ -4632,7 +4528,6 @@ decision on every future audit. Nothing references O-11 and nothing should.
 ---
 
 **O-12 — Barrier operand split — decided; one assumption to confirm against the barrier spec.**
-*(It failed, and O-27 replaced it; below.)*
 
 The three barrier operations need very different amounts of operand, and the previous split
 had them backwards:
@@ -5395,9 +5290,6 @@ makes length decodable from `[1:0]` before the tag is read, so a 32-bit `1111` a
 | `[29:28]` | 2 | reserved |
 | `[31:30]` | 2 | `pd` — mandatory, same position as C and C′ |
 
-*(Bit `[23]` of the register form has since become O-65's FP format bit; §3's Formats C / C′ /
-C″ carries the current table.)*
-
 **One tag covers both operand shapes**, where the predicated forms needed two. Dropping the
 qualifier frees `[29:27]`, and one of those bits selects register versus immediate. The
 immediate lands at `[26:19]`, exactly where C′ puts it, so the decoder's immediate extraction
@@ -5879,8 +5771,8 @@ zero-extended, so the register-sharing consequence is withdrawn.)*
 
 ## 10. Explicitly out of scope for V1
 
-- **Format H (tensor/MMA)** — register-group operand model undesigned. The 48-bit (`11`)
-  rendering of format tag `1111` is reserved for it; the 32-bit `1111` is C″ (O-32).
+- **Format H (tensor/MMA)** — register-group operand model undesigned. The `11` length escape
+  and the `1111` format tag are reserved for it.
 
   **Design input, recorded by O-44's review:** an MMA accumulator fragment is **4–8 registers
   per thread** depending on tile geometry — 4 for an m16n8k16-shaped output, 8 for m16n16k16.
@@ -5926,11 +5818,9 @@ zero-extended, so the register-sharing consequence is withdrawn.)*
   2. `chwidth` already covers the narrow-data case. A 32-bit register at `chwidth`=8 holds
      four INT8 elements, so a quantized kernel's vector load is an ordinary scalar load.
      Span only matters for FP32-width data.
-  3. At 16 GPRs the register group is structurally awkward — see O-25 (§9) and §1's GPR-count
-     note.
+  3. At 16 GPRs the register group is structurally awkward — see the GPR-count note in §11.
 
-  Format D opcode points `01110`–`01111` stay reserved (`01100`–`01101` went to O-45's
-  launch-slot form, `10000`–`11111` to O-69's local and O-80's sized forms) — re-based from `01000`+ in 1.3, since
+  Format D opcode points `01110`+ stay reserved (`01100`–`01101` went to O-45's launch-slot form) — re-based from `01000`+ in 1.3, since
   `01000`–`01011` now carry predicate transfer (O-19). Span was unspecified, so re-basing
   its reservation cost nothing. Register-group addressing is the same
   mechanism Format H needs for MMA fragment operands; if span is ever revived it should
@@ -5954,22 +5844,19 @@ zero-extended, so the register-sharing consequence is withdrawn.)*
   open strategy question is now placement, measured as footprint width (§1a.4).
 - Physical row subdivision / anti-fragmentation allocation
 - Speculative exclusive-ownership contention between concurrent atomics
-- **Launch-block layout** — the byte-level contract for the block described in §5.2, everything
-  it does not fix (it fixes byte offsets 24, 28 and `OffArgs` = 32, and the 8-byte slot stride,
-  O-50/O-61): header field offsets, the argument area, alignment, and the reciprocal-constant
-  slots. An ABI
+- **Launch-block layout** — the byte-level contract for the block described in §5.2: header
+  field offsets, the argument area, alignment, and the reciprocal-constant slots. An ABI
   document, not an encoding question. Blocked on nothing.
 - **Kernel-pointer alignment — settled in 1.4 as a per-argument attribute (O-23).** What
   remains is the ABI document's job: naming the attribute spelling kernels should use, and
   specifying the launch-time validation that catches a false declaration. Neither is
   encoding-blocking. The measurement consequence stands: register-pressure data has to
-  report aligned and unaligned kernels separately: on the simplest kernel there is both peak at 4
-  live registers, but they differ in instruction count and launch-block loads (§5.6).
+  report aligned and unaligned kernels separately, since the two shapes differ by three live
+  registers on the simplest kernel there is.
 
-- **Carry-producing add — measured and deferred (O-71).** §4's integer range has 5
-  unallocated points in the low 32 (27–31; O-105 took 26), the A″-reachable range where a
-  carry-out predicate destination would live; every A″ point is reserved for the first build
-  (O-108). 64-bit integers are in scope as 32-bit pairs: an add or subtract is
+- **Carry-producing add — measured and deferred (O-71).** §4's integer range has 6
+  unallocated points in the low 32, the A″-reachable range where a carry-out predicate
+  destination would live. 64-bit integers are in scope as 32-bit pairs: an add or subtract is
   4 instructions (`add`, `setp.lt.u`, `add`, a predicated `add` of ±1). CP measured `add.cc` /
   `addc` on splitmix64 and FNV-1a (CP-27): they remove 4.9% of instructions, while the same
   kernel spends 18.5% on spills, because each 64-bit value holds two of 16 GPRs. The points stay
@@ -6016,7 +5903,7 @@ the core-wide case of §12.7.
 |---|---|---|---|
 | **Fetch** | The selected PC | Lanes at that PC (the issue mask) | No — nothing is decoded yet |
 | **Decode** | Encoding bits alone | Whole instruction | No |
-| **Dispatch** | Encoding plus register state in program order (invariant 2), and the CTA's barrier allocation (`F-BARRIER`) | Whole instruction | **No** |
+| **Dispatch** | Encoding plus register state in program order (invariant 2) | Whole instruction | **No** |
 | **Execute** | Per-lane operand values | **Per lane** | **Yes** — issue mask ∩ predicate |
 
 **Dispatch-stage faults are predicate-independent** because the predicate is a renamed source
@@ -6042,23 +5929,19 @@ raises an execute-stage fault, whatever its operand values.
 | Code | Stage | Cause |
 |---|---|---|
 | `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
-| `F-ILLEGAL` | Decode | Reserved opcode point, which is every point no table defines (O-112; every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
-| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, K points 24–27, M, M′) whose `rdata` (Format K's `rd`) is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
+| `F-ILLEGAL` | Decode | Reserved opcode point (every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
+| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, M, M′) whose `rdata` is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58); an `ld.pred`/`st.pred` frame of two or more predicates not 16-byte aligned (O-106) |
 | `F-ADDR` | Execute | Effective address not mapped, or not permitted for the context; an interleaved access whose per-thread offset *b* lies outside [0, *L*) (O-83) |
 | `F-SHARED` | Execute | `.shared` access outside the CTA's allocation, the size its kernel's object records (O-89) |
-| `F-RO` | Execute | Store or atomic any byte of which lies in read-only memory: the whole launch window (§5.2, O-61) and `.const` (O-51) |
+| `F-RO` | Execute | Store or atomic any byte of which lies in read-only memory: the launch block and `.const` (§5.2, O-51) |
 | `F-BARRIER` | Dispatch | Barrier ID (`bar.arrive`, `bar.wait`, `bar.init`, `bar.wait.phase`) at or above the CTA's allocated barrier count (O-59) |
-| `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load or atomic read, or a store's merge read before the store commits; core-wide for a merge read in a store's drain after commit (O-106) and for an error owned by no single context (§12.7) |
+| `F-MACHINE` | Execute, or none | An uncorrectable hardware error (O-86): precise, in data a lane's load, store merge or atomic read; or core-wide, owned by no single context (§12.7) |
 
-**`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points: since
-O-112, every point that no table in §3 or §4 defines, in every format and tier — among them
-every A″ and B″ point (O-108), Format B's points not yet allocated, Format C 16–31, Format D′
-`01000`–`01101` and `10000`–`10011`, Format F 1–31, Format K 29–31 and 43–47, §4 integer 27–31,
-`dp` 60–63, the unallocated points of §4's 128–1023, and any tag at a length it has no form for;
-reserved field bits nonzero (Format I `[31:26]` and `[15:10]`, the `packi` family's immediate
-bits above the slot (O-111), `bar.wait`'s `[15:14]`, and
+**`F-ILLEGAL` covers every encoding that names no operation.** Reserved opcode points (Format K
+29–31, §4 integer 27–31, `dp` 60–63, Format D `01110`–`01111`, the local forms `10000`–`10011` in D′, Format E `01000`+, Format M 10–15 and 26–31, M′ other than 16–17, any tag at a length it
+has no form for); reserved field bits nonzero (Format I `[47:37]`, `bar.wait`'s `[14:15]`, and
 every other field §3 marks reserved); reserved values in defined fields (`srd` selectors 8–15, `fence` scopes 3–7,
 the meaningless-rounding points of the conversion product); and non-canonical encodings (A′ long
 with `opcode[9:7]` = `000`, O-37). Must-be-zero rather than ignored: an ignored field can never
@@ -6091,7 +5974,7 @@ warps have cached.
 
 ### 12.4 Precision and speculation
 
-**Every fault but a core-wide `F-MACHINE` (§12.7) is precise and taken at retirement.** A fault is recorded on the instruction's
+**All faults are precise and taken at retirement.** A fault is recorded on the instruction's
 ROB entry at the stage that detects it and taken when that entry retires. Every older
 instruction has committed; no younger one has affected architectural state; the faulting
 instruction has no architectural effect. **Speculative faults are therefore discarded**: a
@@ -6132,7 +6015,7 @@ faults do not overwrite it.
 | Cause | One of §12.3's codes |
 | PC | The faulting instruction's address |
 | Lane mask | Fetch, decode, dispatch: the issue mask. Execute: issue mask ∩ predicate ∩ faulting lanes |
-| Address | Execute-stage memory causes: the address of the lowest lane raising the reported cause, as generated, in full — including any bits above 48 that made it non-canonical (`F-ADDR`); for `ld.pred`/`st.pred`, the faulting word's address (§3, O-106) |
+| Address | Execute-stage memory causes: the address of the lowest lane raising the reported cause, as generated, in full — including any bits above 48 that made it non-canonical (`F-ADDR`) |
 | CTA ID, warp ID, grid tag | The faulting warp's location: `%ctaid`, its index in its CTA, and its grid's launch tag (O-90) |
 
 A core-wide `F-MACHINE` (§12.7) has no instruction: its record holds the cause, and its other
