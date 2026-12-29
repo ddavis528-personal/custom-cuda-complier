@@ -356,6 +356,13 @@ is one of the eight bytes of `rs0:rs1`, chosen by a nibble of `rs2`, optionally 
 sign (§3, integer points). At any operating width but 32 it raises `F-WIDTH` (§12.3). No
 encoding changes.
 
+### Every A″ and B″ point is reserved for the first build (O-108; LI-43, IS-37, AR 705)
+
+The predicate-destination tiers A″ and B″ define no operation and no `pd` value, so every
+opcode point in them raises `F-ILLEGAL` (§3). Their formats and fields stay defined for a later
+status-producing operation; `seli` is B′ only. Temporary, for the first build. No encoding
+changes.
+
 ### Still open
 
 Nothing from IS-2, IS-12 or IS-16 remains open. The SFU bound table is written (O-70).
@@ -747,10 +754,10 @@ several of them have no slack at all.
 |---|---|---|
 | `0000` | A | ALU register-register |
 | `0001` | A′ | ALU reg-reg, predicated |
-| `0010` | A″ | ALU reg-reg, predicated + predicate-dest |
+| `0010` | A″ | ALU reg-reg, predicated + predicate-dest (every point reserved, O-108) |
 | `0011` | B | ALU register-immediate |
 | `0100` | B′ | ALU reg-imm, predicated |
-| `0101` | B″ | ALU reg-imm, predicated + predicate-dest |
+| `0101` | B″ | ALU reg-imm, predicated + predicate-dest (every point reserved, O-108) |
 | `0110` | C | Compare, register-register |
 | `0111` | C′ | Compare, register-immediate |
 | `1000` | D | Load / store |
@@ -1112,6 +1119,13 @@ Immediate signedness remains opcode-defined.
 B″ is a bounded subset of it — only status-producing arithmetic has any use for a predicate
 destination. `packi`/`unpacki` exist in B and B′ and have no B″ form.
 
+**Every A″ and B″ opcode point is reserved in v1 — normative (O-108).** No status-producing
+operation is allocated (O-71 deferred the carry-out add), so no A″ or B″ point has a defined
+`pd` value, and every one of them raises `F-ILLEGAL` at decode. The formats, their fields and
+their format codes stay defined, so a status-producing operation can be allocated there later
+without an encoding change. This is a first-build measure, not a permanent position. `seli`
+is a B′ operation only.
+
 ### Format B opcode map — the projection rule (O-41)
 
 Until 1.6 this range was described but never enumerated: §3 said "thirty-two points is
@@ -1141,7 +1155,8 @@ Unary: 18, 20–24. Ternary: 5 (`mad.lo`), 6 (`mad.hi.s`), 25 (`prmt`), 26 (`mad
 binary in register operands** — `rd = pq ? rs0 : rs1`, with the condition taken from the
 predicate qualifier field rather than a third register — so the rule projects it. But a
 qualifier is exactly what plain Format B lacks, so **`seli` is meaningful only in the B′
-and B″ tiers**, and point 19 is unallocated in B itself. That is the one place where the
+tier** (B″, which would also carry one, is reserved by O-108), and point 19 is unallocated in B
+itself. That is the one place where the
 projection is tier-dependent.
 
 **What the projection costs: Format B's points are no longer independently allocatable.**
@@ -1153,7 +1168,7 @@ next wants a Format B point.
 | Binary | 0–4, 7–17 (16) | **claimed by the rule.** 10 defined above; 6 reserved — `mul.hi.s`/`u`, `min.s`/`u`, `max.s`/`u` |
 | Unary | 18, 20–24 (6) | free for immediate-only; 3 used by the `packi` family |
 | Ternary | 5, 6, 25, 26 (4) | free for immediate-only |
-| `sel` | 19 | B′/B″ only |
+| `sel` | 19 | B′ only (B″ reserved, O-108) |
 | Unallocated in §4 | 27–31 (5) | free, but **claimed if §4 later allocates a binary operation there** |
 
 **Genuinely free for a future immediate-only operation: 12 of 32, not 28** (1.7 said 13; the table above sums to 3 + 4 + 5, as 3 + 3 + 6 did before O-105 moved point 26 from unallocated to ternary) — and shrinking
@@ -3887,6 +3902,8 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
+**O-108 — Every A″ and B″ opcode point is reserved for the first build — decided in 1.9.** LI-43 (1), from LI on the LANE model's default: the A″ and B″ tiers, the ALU formats with a predicate destination, exist for status-producing arithmetic (§3), but the one such operation, a carry-out add, was measured and deferred (O-71), so no point in them had a defined `pd` value. The compiler's `.td` named `ADD_PP` and `ADDI_PP` at point 0, but ccv-sim ran neither and ccv-cc selected neither; §3's projection also called `seli` meaningful in B″, again with no `pd` value. IS put three options to AR (IS-37): (A) reserve every A″ and B″ point, `F-ILLEGAL`, until a status-producing operation is allocated; (B) define `pd` for `add` as the carry out, reviving O-71's deferred `add.cc`; (C) define `pd` as a zero flag of the result. LI and IS recommended (A); RA 361 agreed, the lane then building no ALU `pd` write and asserting it is never sent one. AR recommended (A). Daniel decided it (DA rev 192): "yes, reserve all A″/B″ points as illegal. This will be understood as temporary for the first build". Adopted (§3 Formats A and B, the projection table; §12.3's `F-ILLEGAL`): every A″ and B″ opcode point raises `F-ILLEGAL` at decode; the formats, fields and format codes stay defined; `seli` is B′ only. Temporary: a status-producing operation may be allocated there later, with no encoding change. Cost: none in hardware (DEC flags the two format codes illegal; LANE builds no ALU `pd` write); CP drops or flags `ADD_PP`/`ADDI_PP`. What lost: (B) and (C), neither asked for by any kernel. No encoding changes.
+
 **O-107 — `prmt` is PTX's default `prmt.b32`, 32-bit only — decided in 1.9.** LI-23, from LI for the lane: integer point 25, `prmt`, was allocated as a ternary operation but never defined, and nothing implemented it (the compiler named `PRMT = 25`; ccv-as, ccv-sim and `ops.json` had none). LI proposed CUDA's default mode and asked whether it is 32-bit only; its permute costs 387 cells and 32 flops a lane, shared with `packi`, `packi.z` and `unpacki`, with no added depth. IS put three options to AR and CP (IS-36): (A) PTX's default `prmt.b32`, 32-bit only, `F-WIDTH` otherwise; (B) the same at every width; (C) reserve point 25. CP-153: no corpus kernel uses `__byte_perm`; a few byte idioms it could serve (CoreMark's byte replicate, `fp8.cu`'s halfword pack, signed-byte extracts in `dp4`, `gemv8` and `igemm`) are not hot. AR 664 supported (A). Daniel decided it in AR's session (DA rev 182): "Yes I approve prmt as 32b only". Adopted (§3, integer points; §12.3's `F-WIDTH`): result byte *i* is byte `rs2[4i+2:4i]` of `rs1:rs0`, or eight copies of its bit 7 when `rs2[4i+3]` is set; `rs2[31:16]` is ignored; a destination at any `chwidth` but 32 raises `F-WIDTH`. PTX's other modes need mode bits Format A lacks and are not provided. Cost: LI's shared permute; CP adds `prmt` to ccv-as and ccv-sim, and may lower `__byte_perm` to it. What lost: a width-generic `prmt` (B), of little use below 16 bits, and reserving the point (C). No encoding changes.
 
 **O-106 — A frame moved by two or more predicates is 16-byte aligned — decided in 1.9.** OA 868 (4), from OA: DEC cracks an `ld.pred`/`st.pred` mask into one word access per predicate (TI-36), and the ISA asked only 4-byte alignment, so a frame could straddle a fault boundary (`.shared`'s end, 2^48, a read-only region's edge). Word k then faults after the words below it have retired, and a `st.pred` has stored its lower words, against §12.4's "the faulting instruction has no architectural effect". Faults are fatal (§12.6), so only a reader of memory after the fault could see it, and only an erroneous program reaches it. FA agreed (FA rev 294) and raised the fault record's address. AR 661 priced three options: (A) an ISA note admitting the partial store; (B) holding every word's store until the last retires, a real cost in DEC, OOE and MIU; (C) requiring a multi-predicate frame to be 16-byte aligned, so `F-ALIGN`, the highest execute-stage cause, takes the first word with nothing stored. IS confirmed (IS rev 259) that every fault edge the ISA defines is 16-byte aligned except `.const`'s limit, which is harmless because its read-only side lies below it, and that (C) needs the mapping granularity stated. CP-151: every transfer ccv-cc emits is single-bit. Daniel decided it in AR's session (DA rev 180), answering AR's question "Do you approve requiring 16-byte alignment for ld.pred and st.pred only when they move two or more predicates, with IS adding the mapping-granularity sentence and the two notes?": "Yes I approve". Adopted (§3 `ld.pred`/`st.pred`, §5.1, §12.3): a mask of two or more bits requires the frame 16-byte aligned, else `F-ALIGN` on every word access; mapping and protection change only at 16-byte boundaries; the transfer is one word access per predicate, ascending, still one fault for the group; the fault record's address is the faulting word's; an `F-MACHINE` on `st.pred`'s merge read after commit is not precise, as for any store's drain. Cost: MIU compares the word address's bits [3:2] with its predicate index when the mask has two or more bits (AR 662, MA), and ccv-sim adds the check (CP); the compiler and corpus change nothing. What lost: (A), which leaves §12.4 with an exception, and (B), exact but costly for a broken program. No encoding changes. *(Clarified after the ruling, MA 722, IS rev 261: in the interleaved spaces the frame address is the logical offset *b*, whose aligned frame's words fill one 512-byte block, so mapping and protection there change only at 512-byte boundaries. This applies the ruling's purpose, that an aligned frame never straddles a fault boundary; it is not a new decision.)*
@@ -5912,7 +5929,7 @@ raises an execute-stage fault, whatever its operand values.
 | Code | Stage | Cause |
 |---|---|---|
 | `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
-| `F-ILLEGAL` | Decode | Reserved opcode point; reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
+| `F-ILLEGAL` | Decode | Reserved opcode point (every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
 | `F-WIDTH` | Dispatch | Memory access (Formats D, D′, M, M′) whose `rdata` is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58); an `ld.pred`/`st.pred` frame of two or more predicates not 16-byte aligned (O-106) |
