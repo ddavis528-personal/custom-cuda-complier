@@ -26,8 +26,9 @@ twice from one image, at 4 samples a pixel and at 1 (its first pass), its
 results bit-exact with test/pathtrace/host.c. Results are checked to a relative 1e-5, since ccv-sim's
 rsqrt and the fused multiply-adds round differently from Python's doubles.
 
-Usage: export-kernels.py [--base | --ifcvt | --sched-post | --sched-tdpost]
-                         [--layout-log FILE] <out-dir>
+Usage: export-kernels.py [--base | --ifcvt]
+                         [--sched-post | --sched-tdpost | --sched-tdpost-nt]
+                         [--layout-log FILE] [--occ] <out-dir>
        (exit 1 if any kernel's results are wrong)
 
 --base compiles with every PF-73 optimization off (-ccv-opt-base), the code
@@ -44,10 +45,12 @@ by default): -ccv-sched-post, the machine scheduler after allocation; and
 and after it. Each exports only the five heavy benches (coremark-derived,
 coremark-derived-pl, pathtrace, pathtrace-prod, frontend) for FI to price
 (FA rev 280, CP-138), each launch checked against its reference.
+--sched-tdpost-nt is --sched-tdpost with -tail-dup-placement=false, for
+coremark-derived and coremark-derived-pl only (CP-154, FA rev 298).
 
 --layout-log FILE appends each compile's reconvergence-layout report
 (-ccv-layout-report, AR 623) to FILE, one line a function, for
-tools/check-layout.py.
+tools/check-layout.py; it goes before --occ.
 """
 import collections, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
@@ -86,19 +89,21 @@ def ifcvt_flags():
 # stays off by default and is top-down before and after allocation for
 # frontend (-0.27% cycles); every other kernel keeps the default. Not in the
 # base set, nor in a PF-73 (4) set, which names its own schedule for every
-# kernel. coremark-derived (-2.92%) was ruled in too but is held at the default
-# (CP-154): pre-RA scheduling there lets block placement's tail duplication
-# make core_list_init's and core_bench_list's CFGs irreducible, so the
-# reconvergence layout (AR 623) cannot order them and check-layout fails.
+# kernel. coremark-derived is top-down too, without block placement's tail
+# duplication (AR 669; FI-43: -2.88% cycles; CP-154): with it, pre-RA
+# scheduling lets tail duplication make core_list_init's and core_bench_list's
+# CFGs irreducible, so the reconvergence layout (AR 623) cannot order them.
+# coremark-derived-pl and the -priv forms keep the default (AR 640).
 PER_KERNEL_TD = ["-ccv-sched", "-misched-topdown", "-ccv-sched-post", "-misched-postra"]
+PER_KERNEL_TD_NT = PER_KERNEL_TD + ["-tail-dup-placement=false"]
 
 
-def td_flags():
+def td_flags(no_tail_dup=False):
     """The per-kernel top-down schedule, unless the set is the base set or
     one of PF-73 (4)'s schedule sets."""
     if "-ccv-opt-base" in LLC_EXTRA or "-ccv-sched" in LLC_EXTRA or "-ccv-sched-post" in LLC_EXTRA:
         return []
-    return PER_KERNEL_TD
+    return PER_KERNEL_TD_NT if no_tail_dup else PER_KERNEL_TD
 
 
 def kinfo(o):
@@ -374,7 +379,7 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
              for t in range(128 if per_lane else 1)]    # AR-20's largest shape
     want = wants[:threads] if per_lane else wants * threads
     o = f"{tmp}/{mod}.o"
-    llc(f"{tmp}/{mod}-lowered.ll", o)
+    llc(f"{tmp}/{mod}-lowered.ll", o, *(td_flags(no_tail_dup=True) if mod == "cm" else ()))
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
         subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
                         f"{tmp}/cm.{sec}"], check=True)
@@ -2494,7 +2499,13 @@ SCHED_MODES = {
     "--sched-post": ["-ccv-sched-post"],
     "--sched-tdpost": ["-ccv-sched", "-misched-topdown", "-ccv-sched-post",
                        "-misched-postra"],
+    # CP-154, FA rev 298: top-down without block placement's tail duplication,
+    # which keeps coremark-derived's CFGs reducible, for FI to price.
+    "--sched-tdpost-nt": ["-ccv-sched", "-misched-topdown", "-ccv-sched-post",
+                          "-misched-postra", "-tail-dup-placement=false"],
 }
+# The sets that export only coremark-derived and coremark-derived-pl.
+CM_ONLY = {"--sched-tdpost-nt"}
 
 
 def main():
@@ -2505,26 +2516,27 @@ def main():
     elif args and args[0] == "--ifcvt":
         LLC_EXTRA.append("-ccv-if-convert")
         args = args[1:]
-    heavy = False
+    heavy = cm_only = False
     if args and args[0] in SCHED_MODES:
         LLC_EXTRA.extend(SCHED_MODES[args[0]])
-        heavy = True
+        heavy, cm_only = True, args[0] in CM_ONLY
         args = args[1:]
-    if args and args[0] == "--occ":
-        with tempfile.TemporaryDirectory() as tmp:
-            sys.exit(export_occ(args[1], tmp) | export_pathtrace_grid(args[1], tmp))
     if args and args[0] == "--layout-log":
         LAYOUT_LOG[0] = os.path.abspath(args[1])
         args = args[2:]
+    if args and args[0] == "--occ":
+        with tempfile.TemporaryDirectory() as tmp:
+            sys.exit(export_occ(args[1], tmp) | export_pathtrace_grid(args[1], tmp))
     out = args[0]
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         if heavy:
             bad |= export_coremark(out, tmp)
             bad |= export_coremark(out, tmp, per_lane=True)
-            bad |= export_pathtrace(out, tmp)
-            bad |= export_pathtrace_prod(out, tmp)
-            bad |= export_frontend(out, tmp)
+            if not cm_only:
+                bad |= export_pathtrace(out, tmp)
+                bad |= export_pathtrace_prod(out, tmp)
+                bad |= export_frontend(out, tmp)
             sys.exit(bad)
         bad |= export_coremark(out, tmp)
         bad |= export_coremark(out, tmp, per_lane=True)
