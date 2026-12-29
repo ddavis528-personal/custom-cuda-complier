@@ -52,7 +52,9 @@ where it also decides whether the access is interleaved (§3, §5.9). **O-110:**
 or above the operating width *w* gives 0 for `shl`/`shr` and *w* copies of the sign for `sra`,
 PTX's rule (§4). **O-111:** the `packi` family takes its slot index modulo the width ratio, and
 the immediate bits above the slot are reserved (§3). **O-112:** every opcode point no table
-defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). No encoding changes.
+defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). **O-113** (IS-40): a shift's
+immediate count is unsigned and its whole value is the count, so 32 or more clamps by O-110
+(§4). No encoding changes.
 
 ### Still open
 
@@ -2491,7 +2493,8 @@ ignored. `prmt` is defined at 32 bits only: an operating width (O-67) other than
 Format B and K immediate forms) shift each lane's element by that lane's count: `rs1`'s
 element taken at the operating width *w* and read as an unsigned value (O-67; not PTX's
 32-bit count, which the compiler clamps in software where a narrow shift needs it, AR 709), or
-the immediate. At operating width
+the immediate. **A shift's immediate is unsigned, and its whole value is the count (O-113):** it
+is not taken at *w*, so an immediate of 32 or more clamps as below. At operating width
 *w*, a count at or above *w* gives 0 for `shl` and `shr` and *w* copies of the sign bit for
 `sra`; otherwise bits shifted past *w* are lost and `sra` fills with bit *w*−1. This is PTX's
 rule (`shl`/`shr` clamp the count to the register width).
@@ -4023,6 +4026,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-113 — A shift's immediate count is unsigned, and its whole value is the count — decided in 1.10.** IS-40, from LI-44 (2): §3 left Format B's immediate signedness "opcode-defined" and never defined it for `shl`/`shr`/`sra`, and B's 13 bits, B′'s 10 and the 48-bit form's 29 can encode a count of 32 or more, which had no meaning (the compiler encodes `uimm5`). IS put three options to AR: (A) unsigned, the whole value is the count, so a count at or above *w* clamps by O-110; (B) taken at *w*, as a register count (O-67, AR 709), so `#256` at *w* = 8 shifts by 0; (C) reserve immediates above 31. IS recommended (A); AR 710 agreed. Daniel decided it (DA rev 194), on AR 710: "yes, approve the unsigned whole-value shift immediate". Adopted (§4, shift counts): a shift's immediate, in Formats B and K, is unsigned and is the count whole; at or above *w* it gives 0 for `shl`/`shr` and the sign for `sra`, as PTX's immediate shift does. Cost: DEC saturates the immediate to 32 at decode, so the lane sees the count a register shift would. What lost: (B), which treats both counts alike but surprises, and (C), an `F-ILLEGAL` for a meaningful encoding. No encoding changes.
 
 **O-112 — Every opcode point no table defines is reserved — decided in 1.10.** IS-38 (4), from the 1.10 scrub: §3's rule attached `F-ILLEGAL` only to points "marked reserved", so Format B's "free" points, Format C 16–31 (held for `set`), Format F 1–31, Format K 43–47 and Format D′ `01000`–`01101` (`ld.pred`, `st.pred` and the launch-slot form, which §3 says have no D′ form) had no stated behaviour, against invariant 12. IS recommended one rule; AR 707 agreed. Daniel decided all four (DA rev 193), on AR 707: "I agree with all of your recommendations". Adopted (§3's preamble and the tables named, §12.3): every opcode point that no table in §3 or §4 defines is reserved and raises `F-ILLEGAL` at decode; "free" means free to allocate. It subsumes O-108. Cost: none; DEC already faults the points it does not decode. No encoding changes.
 
