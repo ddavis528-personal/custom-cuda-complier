@@ -1354,7 +1354,9 @@ write it. Points 16–31 are held for `set` and reserved (`F-ILLEGAL`) until all
 
 **`chwidth` does not affect compares.** A compare reads one element per lane at `rs0`'s
 width, `rs1` taken to it by the mixed-width rule (O-67), and writes one bit per lane, so the predicate destination is 32 bits
-in every case. There is no width interaction and nothing to encode.
+in every case. An immediate (C′, C″) is an operand like `rs1`: extended by its opcode's rule,
+then taken at `rs0`'s width, so an immediate that does not fit compares as its low bits (LI-46;
+a shift's count is the one immediate taken whole, O-113). There is no width interaction and nothing to encode.
 
 **An FP compare's format — normative (O-65).** A `.f` compare reads its sources in a format,
 as every FP operation does, chosen by the format code at `rs0`'s `chwidth` (§4). The
