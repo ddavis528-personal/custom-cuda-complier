@@ -791,6 +791,23 @@ run_madhi_width() {
     echo "  FAIL  madhi-width: got '$got', want '3 5 8' (control '$ctl', want '5 6 7')"; return 1
   fi
 }
+# --- LI-41: lane ops at width, packi, the integer dot products, prmt ---------
+run_lane_ops() {
+  python3 "$AS" "$JSON" test/lane-ops.s "$TMP/lo.bin" >/dev/null || return 1
+  python3 "$AS" "$JSON" test/faults/prmt-width.s "$TMP/pw.bin" >/dev/null || return 1
+  local args="" k got ctl fault
+  for k in $(seq 0 4 92); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
+  local want="8 128 251 5 8 240 128 296432452 43776 2952790016 287454020 51 4386 0 96 608 864 1376 96 128 144 176 1432778632 4278190097"
+  got=$("$SIM" "$TMP/lo.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: the one-source ops at all 32 bits, as before LI-41.
+  ctl=$("$SIM" "$TMP/lo.bin" $args -ccv-test-unary-wide 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  fault=$("$SIM" "$TMP/pw.bin" 2>&1 | grep -c 'FAULT F-WIDTH')
+  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ] && [ "$fault" = 1 ]; then
+    echo "  PASS  neg/abs/not/popc/clz/brev at the destination's width, packi/packi.z/unpacki, dp4/dp8 at every signedness, prmt, and F-WIDTH for a narrow prmt (LI-41, O-107; control works at 32 bits)"
+  else
+    echo "  FAIL  lane-ops: got '$got', want '$want' (control '$ctl', F-WIDTH $fault)"; return 1
+  fi
+}
 # --- operations by class (CP-146, AR 656) -----------------------------------
 run_op_classes() {
   python3 "$AS" "$JSON" test/op-classes.s "$TMP/oc.bin" >/dev/null || return 1
@@ -923,6 +940,7 @@ run_mov_width || fail=1
 run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
 run_madhi_width || fail=1
+run_lane_ops || fail=1
 run_op_classes || fail=1
 run_priv || fail=1
 run_load_dump || fail=1

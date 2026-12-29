@@ -367,6 +367,11 @@ static bool isWidthAware(unsigned Op) {
   case CCV::CVT_SEXT:
   case CCV::ADDI: case CCV::MUL_LO:
   case CCV::MADHI_S: case CCV::MADHI_U:   // O-105
+  // One-source integer at the destination's width, packi's family, and prmt,
+  // whose narrow operating width faults F-WIDTH at dispatch (LI-41).
+  case CCV::NEG: case CCV::ABS: case CCV::POPC: case CCV::CLZ: case CCV::BREV:
+  case CCV::C_NEG: case CCV::C_NOT: case CCV::C_ABS:
+  case CCV::PACKI: case CCV::PACKI_Z: case CCV::UNPACKI: case CCV::PRMT:
   case CCV::SUBI: case CCV::MULI: case CCV::ANDI: case CCV::ORI:
   case CCV::XORI: case CCV::ANDNI: case CCV::SHLI: case CCV::SHRI:
   case CCV::SRAI:
@@ -898,15 +903,22 @@ static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned HiW = 32) {
   llvm_unreachable("not a two-source integer ALU opcode");
 }
 
-static uint32_t aluR(unsigned Op, uint32_t X) {
+/// One-source integer at operating width Bits (O-67; LI-41). X is the source's
+/// element at that width, zero-extended to 32, as opnd() reads it; the result's
+/// bits at and above Bits are discarded by writeElem. So neg and abs take their
+/// sign from bit Bits-1, popc counts the field, clz counts from the field's top
+/// (a zero field gives Bits), and brev reverses within the field.
+static uint32_t aluR(unsigned Op, uint32_t X, unsigned Bits) {
+  if (nfp::TestUnaryWide)
+    Bits = 32;
+  uint32_t Sign = 1u << (Bits - 1);
   switch (Op) {
-  case CCV::NEG:  case CCV::C_NEG: return uint32_t(-int32_t(X));
+  case CCV::NEG:  case CCV::C_NEG: return 0u - X;
   case CCV::C_NOT:                 return ~X;
-  case CCV::ABS:  case CCV::C_ABS:
-    return int32_t(X) < 0 ? uint32_t(-int32_t(X)) : X;
+  case CCV::ABS:  case CCV::C_ABS: return (X & Sign) ? 0u - X : X;
   case CCV::POPC: return llvm::popcount(X);
-  case CCV::CLZ:  return X ? llvm::countl_zero(X) : 32;
-  case CCV::BREV: return llvm::reverseBits<uint32_t>(X);
+  case CCV::CLZ:  return X ? llvm::countl_zero(X) - (32 - Bits) : Bits;
+  case CCV::BREV: return llvm::reverseBits<uint32_t>(X) >> (32 - Bits);
   }
   llvm_unreachable("not a one-source integer ALU opcode");
 }
@@ -1207,6 +1219,15 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     }
     break;
   }
+  // O-107 (IS-36 option A): prmt is defined at 32 bits only.
+  case CCV::PRMT:
+    if (W.ChWidth[regOf(MI, 0)] != 0) {
+      Result F{Result::Fault, 0};
+      F.Cause = "F-WIDTH";
+      F.TakenMask = Mask;
+      return F;
+    }
+    break;
   default:
     break;
   }
@@ -1384,8 +1405,69 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // ---- Format A: integer, one source (§4 points 20-24) -------------------
   case CCV::NEG: case CCV::ABS: case CCV::POPC:
   case CCV::CLZ: case CCV::BREV: {
+    // At the destination's width, the source zero-extended or truncated to it
+    // (O-67; LI-41): clz of a zero byte is 8, brev reverses within the field.
     unsigned D = regOf(MI, 0), A = regOf(MI, 1);
-    forEachLane([&](unsigned L) { W.GPR[D][L] = aluR(Op, W.GPR[A][L]); });
+    uint8_t WA = W.ChWidth[A], WD = W.ChWidth[D];
+    forEachLane([&](unsigned L) {
+      uint32_t X = opnd(W.GPR[A][L], WA, WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluR(Op, X, widthBits(WD)), WD);
+    });
+    break;
+  }
+
+  // ---- packi / packi.z / unpacki (Format B 20-22; LI-41) -----------------
+  // The element width is the narrow operand's chwidth (rs for packi, rd for
+  // unpacki), and slot s is bits [s*w+w-1 : s*w] of the wide operand's lane.
+  // A slot past the width ratio is a compiler-contract violation with a
+  // deterministic result: packi writes nothing there (packi.z leaves only
+  // zeros), and unpacki reads zero.
+  case CCV::PACKI: case CCV::PACKI_Z: {
+    unsigned D = regOf(MI, 0);
+    unsigned S = regOf(MI, Op == CCV::PACKI ? 2 : 1);
+    unsigned Slot = unsigned(MI.getOperand(Op == CCV::PACKI ? 3 : 2).getImm());
+    uint8_t WS = W.ChWidth[S], WD = W.ChWidth[D];
+    unsigned EW = widthBits(WS), Sh = Slot * EW;
+    uint32_t M = Sh < 32 ? (((EW >= 32) ? ~0u : (1u << EW) - 1) << Sh) : 0;
+    forEachLane([&](unsigned L) {
+      uint32_t Old = Op == CCV::PACKI ? narrow(W.GPR[D][L], WD) : 0;
+      uint32_t E = Sh < 32 ? narrow(W.GPR[S][L], WS) << Sh : 0;
+      W.GPR[D][L] = writeElem(W.GPR[D][L], (Old & ~M) | (E & M), WD);
+    });
+    break;
+  }
+  case CCV::UNPACKI: {
+    unsigned D = regOf(MI, 0), S = regOf(MI, 1);
+    unsigned Slot = unsigned(MI.getOperand(2).getImm());
+    uint8_t WS = W.ChWidth[S], WD = W.ChWidth[D];
+    unsigned Sh = Slot * widthBits(WD);
+    forEachLane([&](unsigned L) {
+      uint32_t E = Sh < 32 ? narrow(W.GPR[S][L], WS) >> Sh : 0;
+      W.GPR[D][L] = writeElem(W.GPR[D][L], E, WD);
+    });
+    break;
+  }
+
+  // ---- prmt (§4 point 25; O-107, IS-36 option A) --------------------------
+  // PTX's default prmt.b32 at 32 bits only; any other operating width faulted
+  // F-WIDTH at dispatch, above. Bytes 0-3 are rs0's, 4-7 rs1's; result byte i
+  // is chosen by rs2's nibble i, its top bit replicating the byte's bit 7.
+  case CCV::PRMT: {
+    unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
+    uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WC = W.ChWidth[C];
+    forEachLane([&](unsigned L) {
+      uint64_t Pair = uint64_t(opnd(W.GPR[A][L], WA, 0)) |
+                      uint64_t(opnd(W.GPR[B][L], WB, 0)) << 32;
+      uint32_t Sel = opnd(W.GPR[C][L], WC, 0), R = 0;
+      for (unsigned I = 0; I < 4; ++I) {
+        unsigned N = (Sel >> (4 * I)) & 0xF;
+        uint32_t Byte = uint32_t(Pair >> (8 * (N & 7))) & 0xFF;
+        if (N & 8)
+          Byte = (Byte & 0x80) ? 0xFF : 0;
+        R |= Byte << (8 * I);
+      }
+      W.GPR[D][L] = R;
+    });
     break;
   }
 
@@ -1508,18 +1590,31 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     break;
   }
 
-  case CCV::DP4_SS:
+  case CCV::DP4_SS: case CCV::DP4_SU: case CCV::DP4_US: case CCV::DP4_UU:
+  case CCV::DP8_SS: case CCV::DP8_SU: case CCV::DP8_US: case CCV::DP8_UU:
   case CCV::DP4_ACC: {
-    // Both list (rs0, rs1, then the addend); DP4_ACC's addend is the tied rd_in.
+    // All list (rs0, rs1, then the addend); DP4_ACC's addend is the tied rd_in
+    // and is dp4.ss's (Format J's two subop bits hold no other signedness).
+    // dp4 is 4xINT8 and dp8 8xINT4 per lane, summed exactly into INT32; the
+    // suffix's first letter is rs0's signedness, the second rs1's (LI-41).
     unsigned D = regOf(MI, 0);
     unsigned A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
+    bool Dp8 = Op == CCV::DP8_SS || Op == CCV::DP8_SU || Op == CCV::DP8_US ||
+               Op == CCV::DP8_UU;
+    bool SX = Op == CCV::DP4_SS || Op == CCV::DP4_SU || Op == CCV::DP8_SS ||
+              Op == CCV::DP8_SU || Op == CCV::DP4_ACC;
+    bool SY = Op == CCV::DP4_SS || Op == CCV::DP4_US || Op == CCV::DP8_SS ||
+              Op == CCV::DP8_US || Op == CCV::DP4_ACC;
+    unsigned EW = Dp8 ? 4 : 8, N = 32 / EW;
+    auto Elem = [EW](uint32_t V, unsigned K, bool Signed) {
+      uint32_t U = (V >> (EW * K)) & ((1u << EW) - 1);
+      return Signed ? int64_t(int32_t(U << (32 - EW)) >> (32 - EW)) : int64_t(U);
+    };
     forEachLane([&](unsigned L) {
-      // Signed/signed. The other three signedness combinations have §4 points
-      // and no encoding in Format J -- two bits of subop cannot carry them.
-      int32_t Sum = int32_t(W.GPR[C][L]);
+      int64_t Sum = int32_t(W.GPR[C][L]);
       uint32_t X = W.GPR[A][L], Y = W.GPR[B][L];
-      for (unsigned K = 0; K < 4; ++K)
-        Sum += int32_t(int8_t(X >> (8 * K))) * int32_t(int8_t(Y >> (8 * K)));
+      for (unsigned K = 0; K < N; ++K)
+        Sum += Elem(X, K, SX) * Elem(Y, K, SY);
       W.GPR[D][L] = uint32_t(Sum);
     });
     break;
@@ -2171,7 +2266,11 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   }
   case CCV::C_NEG: case CCV::C_NOT: case CCV::C_ABS: {
     unsigned D = regOf(MI, 0), Sx = regOf(MI, 1);
-    forEachLane([&](unsigned L) { W.GPR[D][L] = aluR(Op, W.GPR[Sx][L]); });
+    uint8_t WS = W.ChWidth[Sx], WD = W.ChWidth[D];
+    forEachLane([&](unsigned L) {
+      uint32_t X = opnd(W.GPR[Sx][L], WS, WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluR(Op, X, widthBits(WD)), WD);
+    });
     break;
   }
   case CCV::C_MOV: {
