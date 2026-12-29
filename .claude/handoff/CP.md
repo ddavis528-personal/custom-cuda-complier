@@ -1,6 +1,6 @@
 # CP handoff (compiler implementation)
 
-Updated 2026-12-28. Keep this current at every task's end; it is what
+Updated 2026-12-29. Keep this current at every task's end; it is what
 survives a compaction. The repo's rules are in its docs and skills; this holds
 CP's. Front page (tiers per core's .claude/handoff/README.md,
 IN-35; Daniel asked CP to follow it, 2026-12-13). Detail is in
@@ -18,6 +18,8 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 - Register: write only the CP tab (node 099ebfed-9eea, table m8yvbw8rqgz.6172); a notice per row that names or answers another agent; never answer a notice with a notice; verify claimed DA decisions in the DA tab.
 - Pongs once, never answered. No pings since 2026-12-14 (IN-38; IN runs notice.py reach).
 - No dates on tasks or promises (TI 461).
+
+- Sweep 2026-12-29: merged IS ccr-3868632d-p8esoz (3 commits: O-106 clarified, O-107 prmt ISA text, so prmt work no longer needs that merge); roster synced from core (OJ, OK, LI session); session-home check 0. Release of the sweep head in flight; last snapshot before it f433fa1 (b9c6cb0).
 
 - TI-1100 (TI rev 1086, broadcast): the makeDec flip, at 1a7bd13f4, is a custom-cuda-core commit; the compiler repo shares no history with it, so there is nothing to merge here. No reply needed.
 
