@@ -89,19 +89,21 @@ def ifcvt_flags():
 # stays off by default and is top-down before and after allocation for
 # frontend (-0.27% cycles); every other kernel keeps the default. Not in the
 # base set, nor in a PF-73 (4) set, which names its own schedule for every
-# kernel. coremark-derived (-2.92%) was ruled in too but is held at the default
-# (CP-154): pre-RA scheduling there lets block placement's tail duplication
-# make core_list_init's and core_bench_list's CFGs irreducible, so the
-# reconvergence layout (AR 623) cannot order them and check-layout fails.
+# kernel. coremark-derived is top-down too, without block placement's tail
+# duplication (AR 669; FI-43: -2.88% cycles; CP-154): with it, pre-RA
+# scheduling lets tail duplication make core_list_init's and core_bench_list's
+# CFGs irreducible, so the reconvergence layout (AR 623) cannot order them.
+# coremark-derived-pl and the -priv forms keep the default (AR 640).
 PER_KERNEL_TD = ["-ccv-sched", "-misched-topdown", "-ccv-sched-post", "-misched-postra"]
+PER_KERNEL_TD_NT = PER_KERNEL_TD + ["-tail-dup-placement=false"]
 
 
-def td_flags():
+def td_flags(no_tail_dup=False):
     """The per-kernel top-down schedule, unless the set is the base set or
     one of PF-73 (4)'s schedule sets."""
     if "-ccv-opt-base" in LLC_EXTRA or "-ccv-sched" in LLC_EXTRA or "-ccv-sched-post" in LLC_EXTRA:
         return []
-    return PER_KERNEL_TD
+    return PER_KERNEL_TD_NT if no_tail_dup else PER_KERNEL_TD
 
 
 def kinfo(o):
@@ -377,7 +379,7 @@ def export_coremark(out, tmp, per_lane=False, priv=False):
              for t in range(128 if per_lane else 1)]    # AR-20's largest shape
     want = wants[:threads] if per_lane else wants * threads
     o = f"{tmp}/{mod}.o"
-    llc(f"{tmp}/{mod}-lowered.ll", o)
+    llc(f"{tmp}/{mod}-lowered.ll", o, *(td_flags(no_tail_dup=True) if mod == "cm" else ()))
     for sec in ("text", "ccv_data", "ccv_reloc", "ccv_info"):
         subprocess.run(["llvm-objcopy", "-O", "binary", f"--only-section=.{sec}", o,
                         f"{tmp}/cm.{sec}"], check=True)
