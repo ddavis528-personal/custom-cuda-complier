@@ -344,9 +344,17 @@ reserved. Encoding change: point 26 is allocated.
 An `ld.pred` or `st.pred` whose mask has two or more bits needs its 16-byte frame 16-byte
 aligned, else `F-ALIGN` on its first word access with nothing stored (§3). Mapping and
 protection change only at 16-byte boundaries (§5.1). The transfer is described as one word
-access per predicate, ascending; the fault record's address is the faulting word's; an
+access per predicate, ascending; in the interleaved spaces the alignment is of *b*, with
+512-byte mapping granularity there (MA 722); the fault record's address is the faulting word's; an
 `F-MACHINE` on `st.pred`'s merge read after commit is not precise. A single-bit transfer is
 unchanged. No encoding changes.
+
+### `prmt` is PTX's default `prmt.b32`, 32-bit only (O-107; LI-23, IS-36, AR 664)
+
+Integer point 25, allocated but never defined, is PTX's default byte permute: each result byte
+is one of the eight bytes of `rs0:rs1`, chosen by a nibble of `rs2`, optionally replaced by its
+sign (§3, integer points). At any operating width but 32 it raises `F-WIDTH` (§12.3). No
+encoding changes.
 
 ### Still open
 
@@ -1604,7 +1612,11 @@ combinations legal.
 `F-ALIGN`, so the first faults with nothing loaded or stored. A mask with one bit set needs only
 its word's natural 4-byte alignment (O-58). Because every fault boundary is 16-byte aligned
 (§5.1's mapping granularity, O-106), an aligned frame never straddles one, so a fault on a
-multi-predicate transfer is taken on its first word access, before any word is stored.
+multi-predicate transfer is taken on its first word access, before any word is stored. In the interleaved spaces (`ld.pred.local`/`st.pred.local`, O-69,
+and an interleaved private window, O-83) the frame address is the logical offset *b*: a frame of
+two or more predicates needs *b* a multiple of 16. Its four words then lie in the four 128-byte
+lines of one 512-byte-aligned block, and mapping and protection there change only at such
+blocks (§5.1).
 
 **`rbase` must be warp-uniform.** A predicate is warp-scoped state and `rbase` is 32 lanes
 wide; the address is taken from lane 0 and a non-uniform `rbase` produces a deterministic
@@ -2347,6 +2359,14 @@ ordering above is a constraint on the map rather than a description of it.
 unsigned as the suffix says, the sum taken modulo 2^w. Unlike `mad.lo` they do not mix widths:
 every source and the result are at the operating width (O-67). They are PTX's `mad.hi.s32`/`.u32`.
 
+**`prmt` — normative (O-107).** `prmt rd, rs0, rs1, rs2` (point 25) is PTX's default
+`prmt.b32`. Number the eight bytes of the pair with `rs0` as bytes 0–3 and `rs1` as bytes 4–7,
+each in little-endian order. Result byte *i* (0–3) is chosen by `rs2`'s nibble *i*, bits
+`[4i+3:4i]`: its low three bits select one of the eight bytes, and if its top bit is set the
+result byte is instead eight copies of the selected byte's bit 7. `rs2`'s bits `[31:16]` are
+ignored. `prmt` is defined at 32 bits only: an operating width (O-67) other than 32 raises
+`F-WIDTH`. PTX's other modes (`f4e`, `b4e`, `rc8`, `ecl`, `ecr`, `rc16`) are not provided.
+
 **The high half at a narrow width — normative (O-104).** At operating width w (O-67), `mul.hi.s`
 and `mul.hi.u` return bits 2w−1:w of the exact 2w-bit product of their two w-bit sources,
 read signed or unsigned as the operation says; `mad.hi.s` and `mad.hi.u` add their w-bit third
@@ -2683,7 +2703,9 @@ unsigned 32-bit values and `disp` is signed. A `.shared` effective address is
 or at or above 2^48 is not mapped, so it raises `F-ADDR`. **Mapping and protection change only
 at 16-byte boundaries — normative (O-106):** whether an address is mapped, permitted to the
 context, or read-only is the same for all 16 bytes of an aligned 16-byte block, in every space
-(a runtime's page-granular mapping meets it). This holds for every form that
+(a runtime's page-granular mapping meets it). In an interleaved region (O-69, O-83) they
+change only at 512-byte boundaries of the formed address, every 16 bytes of *b*, so an aligned
+predicate frame's four lines share one. This holds for every form that
 addresses these spaces: Format D in both forms, `ld.pred`/`st.pred` and Format M. *(Compiled
 code relies on the `.shared` wrap. LLVM's `.shared` pointers are 32 bits, so `buf[0][t - 64]`
 becomes the base `buf − 256`, which is `0xFFFFFF00`, plus `t × 4`. CP-33.)*
@@ -3862,7 +3884,9 @@ path back to OOE. No encoding changes: the field stays 6 bits, its top values re
 
 ---
 
-**O-106 — A frame moved by two or more predicates is 16-byte aligned — decided in 1.9.** OA 868 (4), from OA: DEC cracks an `ld.pred`/`st.pred` mask into one word access per predicate (TI-36), and the ISA asked only 4-byte alignment, so a frame could straddle a fault boundary (`.shared`'s end, 2^48, a read-only region's edge). Word k then faults after the words below it have retired, and a `st.pred` has stored its lower words, against §12.4's "the faulting instruction has no architectural effect". Faults are fatal (§12.6), so only a reader of memory after the fault could see it, and only an erroneous program reaches it. FA agreed (FA rev 294) and raised the fault record's address. AR 661 priced three options: (A) an ISA note admitting the partial store; (B) holding every word's store until the last retires, a real cost in DEC, OOE and MIU; (C) requiring a multi-predicate frame to be 16-byte aligned, so `F-ALIGN`, the highest execute-stage cause, takes the first word with nothing stored. IS confirmed (IS rev 259) that every fault edge the ISA defines is 16-byte aligned except `.const`'s limit, which is harmless because its read-only side lies below it, and that (C) needs the mapping granularity stated. CP-151: every transfer ccv-cc emits is single-bit. Daniel decided it in AR's session (DA rev 180), answering AR's question "Do you approve requiring 16-byte alignment for ld.pred and st.pred only when they move two or more predicates, with IS adding the mapping-granularity sentence and the two notes?": "Yes I approve". Adopted (§3 `ld.pred`/`st.pred`, §5.1, §12.3): a mask of two or more bits requires the frame 16-byte aligned, else `F-ALIGN` on every word access; mapping and protection change only at 16-byte boundaries; the transfer is one word access per predicate, ascending, still one fault for the group; the fault record's address is the faulting word's; an `F-MACHINE` on `st.pred`'s merge read after commit is not precise, as for any store's drain. Cost: MIU compares the word address's bits [3:2] with its predicate index when the mask has two or more bits (AR 662, MA), and ccv-sim adds the check (CP); the compiler and corpus change nothing. What lost: (A), which leaves §12.4 with an exception, and (B), exact but costly for a broken program. No encoding changes.
+**O-107 — `prmt` is PTX's default `prmt.b32`, 32-bit only — decided in 1.9.** LI-23, from LI for the lane: integer point 25, `prmt`, was allocated as a ternary operation but never defined, and nothing implemented it (the compiler named `PRMT = 25`; ccv-as, ccv-sim and `ops.json` had none). LI proposed CUDA's default mode and asked whether it is 32-bit only; its permute costs 387 cells and 32 flops a lane, shared with `packi`, `packi.z` and `unpacki`, with no added depth. IS put three options to AR and CP (IS-36): (A) PTX's default `prmt.b32`, 32-bit only, `F-WIDTH` otherwise; (B) the same at every width; (C) reserve point 25. CP-153: no corpus kernel uses `__byte_perm`; a few byte idioms it could serve (CoreMark's byte replicate, `fp8.cu`'s halfword pack, signed-byte extracts in `dp4`, `gemv8` and `igemm`) are not hot. AR 664 supported (A). Daniel decided it in AR's session (DA rev 182): "Yes I approve prmt as 32b only". Adopted (§3, integer points; §12.3's `F-WIDTH`): result byte *i* is byte `rs2[4i+2:4i]` of `rs1:rs0`, or eight copies of its bit 7 when `rs2[4i+3]` is set; `rs2[31:16]` is ignored; a destination at any `chwidth` but 32 raises `F-WIDTH`. PTX's other modes need mode bits Format A lacks and are not provided. Cost: LI's shared permute; CP adds `prmt` to ccv-as and ccv-sim, and may lower `__byte_perm` to it. What lost: a width-generic `prmt` (B), of little use below 16 bits, and reserving the point (C). No encoding changes.
+
+**O-106 — A frame moved by two or more predicates is 16-byte aligned — decided in 1.9.** OA 868 (4), from OA: DEC cracks an `ld.pred`/`st.pred` mask into one word access per predicate (TI-36), and the ISA asked only 4-byte alignment, so a frame could straddle a fault boundary (`.shared`'s end, 2^48, a read-only region's edge). Word k then faults after the words below it have retired, and a `st.pred` has stored its lower words, against §12.4's "the faulting instruction has no architectural effect". Faults are fatal (§12.6), so only a reader of memory after the fault could see it, and only an erroneous program reaches it. FA agreed (FA rev 294) and raised the fault record's address. AR 661 priced three options: (A) an ISA note admitting the partial store; (B) holding every word's store until the last retires, a real cost in DEC, OOE and MIU; (C) requiring a multi-predicate frame to be 16-byte aligned, so `F-ALIGN`, the highest execute-stage cause, takes the first word with nothing stored. IS confirmed (IS rev 259) that every fault edge the ISA defines is 16-byte aligned except `.const`'s limit, which is harmless because its read-only side lies below it, and that (C) needs the mapping granularity stated. CP-151: every transfer ccv-cc emits is single-bit. Daniel decided it in AR's session (DA rev 180), answering AR's question "Do you approve requiring 16-byte alignment for ld.pred and st.pred only when they move two or more predicates, with IS adding the mapping-granularity sentence and the two notes?": "Yes I approve". Adopted (§3 `ld.pred`/`st.pred`, §5.1, §12.3): a mask of two or more bits requires the frame 16-byte aligned, else `F-ALIGN` on every word access; mapping and protection change only at 16-byte boundaries; the transfer is one word access per predicate, ascending, still one fault for the group; the fault record's address is the faulting word's; an `F-MACHINE` on `st.pred`'s merge read after commit is not precise, as for any store's drain. Cost: MIU compares the word address's bits [3:2] with its predicate index when the mask has two or more bits (AR 662, MA), and ccv-sim adds the check (CP); the compiler and corpus change nothing. What lost: (A), which leaves §12.4 with an exception, and (B), exact but costly for a broken program. No encoding changes. *(Clarified after the ruling, MA 722, IS rev 261: in the interleaved spaces the frame address is the logical offset *b*, whose aligned frame's words fill one 512-byte block, so mapping and protection there change only at 512-byte boundaries. This applies the ruling's purpose, that an aligned frame never straddles a fault boundary; it is not a new decision.)*
 
 **O-105 — `mad.hi` is split into `mad.hi.s` and `mad.hi.u` — decided in 1.9.** CP-139, from CP while implementing O-104: integer point 6, `mad.hi`, was allocated and O-104 defined its narrow result, but it had no signedness (`mul.hi` has `.s` and `.u` at points 3 and 4), and nothing implemented it: the compiler only named `MAD_HI = 6` and never emitted it, and ccv-as and ccv-sim had no instruction. IS put three options to AR and CP (IS-35): (A) reserve point 6 until a kernel needs it; (B) define it as unsigned; (C) split it into `.s` and `.u`, taking a free point for the second. CP-140 agreed with (A): the exports hold one `mad.hi.u` shape, the udiv-by-variable reciprocal step in 7 kernels, about 0.01% of issue groups. AR 653 supported (A): nothing emits it, it saves one add over `mul.hi` and `add`, and an unsigned form costs LANE about 16 NGD of pre-adder in E1 (LANE spec B5); (A) is reversible. IS also recommended (A). Daniel decided it in IS's session on 2026-12-27, answering IS's question: "Split into .s and .u". Adopted (§3, integer points; §3 Format B arity; §12's reserved list): point 6 is `mad.hi.s` and point 26 is `mad.hi.u`, each `rd = hi(rs0 × rs1) + rs2` at the operating width, modulo 2^w, the high half per O-104; integer points 27–31 stay reserved, and Format B's ternary set gains point 26 (its free count stays 12). Cost: LANE's pre-adder in E1 (AR 653), and CP adds both to ccv-as and ccv-sim; the compiler may use `mad.hi.u` for the reciprocal step. What lost: reserving point 6, which was free and reversible, and a single unsigned `mad.hi`, which keeps point 26 free. Encoding change: point 26 allocated, point 6 renamed.
 
@@ -5886,7 +5910,7 @@ raises an execute-stage fault, whatever its operand values.
 |---|---|---|
 | `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
 | `F-ILLEGAL` | Decode | Reserved opcode point; reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
-| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, M, M′) whose `rdata` is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81) |
+| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, M, M′) whose `rdata` is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58); an `ld.pred`/`st.pred` frame of two or more predicates not 16-byte aligned (O-106) |
 | `F-ADDR` | Execute | Effective address not mapped, or not permitted for the context; an interleaved access whose per-thread offset *b* lies outside [0, *L*) (O-83) |
