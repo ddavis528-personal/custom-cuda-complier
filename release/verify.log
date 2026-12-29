@@ -34,8 +34,8 @@ checked 462 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -335,7 +335,7 @@ checked 462 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  37 documents: paths resolve, 236 findings and 106 decisions all defined, no duplicate tracking rows
+  PASS  37 documents: paths resolve, 236 findings and 107 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
