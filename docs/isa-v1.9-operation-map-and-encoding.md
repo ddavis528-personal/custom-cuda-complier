@@ -888,7 +888,10 @@ coalesced kernels to be worth four opcode points.
 Points 32–47: `add`, `sub`, `and`, `or`, `xor`, `shl`, `shr`, `sra`, `min.s`, `max.s`,
 `mov` (small constant materialization), and 5 reserved. Every Format K immediate is a
 zero-extended `uimm4`, 0–15, whatever its op (O-101); `min.s` and `max.s` compare signed
-against that zero-extended value, so a negative bound takes the 32-bit form.
+against that zero-extended value, so a negative bound takes the 32-bit form. Like every operand,
+the zero-extended value is then taken at the operating width (O-67), and the signed compare is
+made at that width: at `chwidth`=4, `#8`–`#15` are the patterns `1000`–`1111`, so they compare as
+−8 to −1 (LI-43).
 
 **Bits of `[15:8]` that a row leaves unallocated are reserved (O-100).** They are
 `chwidth`'s `[15:14]`, `bar.arrive`'s `[15:14]`, `ret`'s `[11:8]`, all of `exit`'s `[15:8]`,
