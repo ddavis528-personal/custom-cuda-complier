@@ -12,10 +12,8 @@ static const CCVOperandInfo Operands_ADD[] = {{4, false, false}, {4, false, fals
 static const CCVOperandInfo Operands_ADDI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
 static const CCVOperandInfo Operands_ADDI48[] = {{4, false, false}, {4, false, false}, {29, false, false}};
 static const CCVOperandInfo Operands_ADDI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
-static const CCVOperandInfo Operands_ADDI_PP[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {8, true, false}};
 static const CCVOperandInfo Operands_ADDI_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
 static const CCVOperandInfo Operands_ADD_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
-static const CCVOperandInfo Operands_ADD_PP[] = {{4, false, false}, {2, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
 static const CCVOperandInfo Operands_ADD_W16[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
 static const CCVOperandInfo Operands_AND[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
 static const CCVOperandInfo Operands_ANDI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
@@ -484,10 +482,8 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"ADDI", 3, Operands_ADDI, 0x0ull},
   {"ADDI48", 3, Operands_ADDI48, 0x0ull},
   {"ADDI_P", 4, Operands_ADDI_P, 0x0ull},
-  {"ADDI_PP", 5, Operands_ADDI_PP, 0x0ull},
   {"ADDI_W16", 3, Operands_ADDI_W16, 0x0ull},
   {"ADD_P", 5, Operands_ADD_P, 0x7800000ull},
-  {"ADD_PP", 6, Operands_ADD_PP, 0x7800000ull},
   {"ADD_W16", 4, Operands_ADD_W16, 0x7800000ull},
   {"AND", 4, Operands_AND, 0x7800000ull},
   {"ANDI", 3, Operands_ANDI, 0x0ull},
@@ -950,4 +946,4 @@ static const CCVInstOperands CCVInstOperandTable[] = {
   {"XOR_P", 5, Operands_XOR_P, 0x7800000ull},
   {"XOR_W16", 4, Operands_XOR_W16, 0x7800000ull},
 };
-static const unsigned CCVNumInstOperands = 470;
+static const unsigned CCVNumInstOperands = 468;

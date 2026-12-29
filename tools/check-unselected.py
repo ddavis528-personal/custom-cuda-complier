@@ -222,12 +222,6 @@ UNREACHABLE = {
     **{n: ("todo", "no packed-memory lowering; a lane still holds one element "
                    "at every width (O-13); F-122")
        for n in "PACKI PACKI_Z UNPACKI".split()},
-    # Carry-out arithmetic. Format A''/B'' write a predicate beside the
-    # result, which is what multi-precision addition wants; nothing lowers
-    # i64 arithmetic yet. F-123.
-    **{n: ("todo", "no multi-precision lowering to consume the carry "
-                   "predicate; F-123")
-       for n in "ADD_PP ADDI_PP".split()},
     "C_RECONV": ("todo", "reconvergence is opportunistic and the compiler emits "
                          "no hint; F-124"),
 }

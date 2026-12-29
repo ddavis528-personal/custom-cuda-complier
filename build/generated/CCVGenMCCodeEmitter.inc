@@ -306,10 +306,8 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
     UINT64_C(12),	// ADDI
     UINT64_C(15),	// ADDI48
     UINT64_C(16),	// ADDI_P
-    UINT64_C(20),	// ADDI_PP
     UINT64_C(12),	// ADDI_W16
     UINT64_C(4),	// ADD_P
-    UINT64_C(8),	// ADD_PP
     UINT64_C(0),	// ADD_W16
     UINT64_C(448),	// AND
     UINT64_C(460),	// ANDI
@@ -1499,34 +1497,6 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       Value |= op;
       break;
     }
-    case CCV::ADDI_PP: {
-      // op: rd
-      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 11;
-      Value |= op;
-      // op: rs0
-      op = getMachineOpValue(MI, MI.getOperand(3), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 15;
-      Value |= op;
-      // op: pq
-      op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
-      op &= UINT64_C(7);
-      op <<= 27;
-      Value |= op;
-      // op: pd
-      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
-      op &= UINT64_C(3);
-      op <<= 30;
-      Value |= op;
-      // op: imm
-      op = getMachineOpValue(MI, MI.getOperand(4), Fixups, STI);
-      op &= UINT64_C(255);
-      op <<= 19;
-      Value |= op;
-      break;
-    }
     case CCV::MOV_P: {
       // op: rd
       op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
@@ -1552,39 +1522,6 @@ uint64_t CCVMCCodeEmitter::getBinaryCodeForInstr(const MCInst &MI,
       op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
       op &= UINT64_C(7);
       op <<= 27;
-      Value |= op;
-      break;
-    }
-    case CCV::ADD_PP: {
-      // op: rd
-      op = getMachineOpValue(MI, MI.getOperand(0), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 11;
-      Value |= op;
-      // op: rs0
-      op = getMachineOpValue(MI, MI.getOperand(3), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 15;
-      Value |= op;
-      // op: rs1
-      op = getMachineOpValue(MI, MI.getOperand(4), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 19;
-      Value |= op;
-      // op: rs2
-      op = getMachineOpValue(MI, MI.getOperand(5), Fixups, STI);
-      op &= UINT64_C(15);
-      op <<= 23;
-      Value |= op;
-      // op: pq
-      op = getMachineOpValue(MI, MI.getOperand(2), Fixups, STI);
-      op &= UINT64_C(7);
-      op <<= 27;
-      Value |= op;
-      // op: pd
-      op = getMachineOpValue(MI, MI.getOperand(1), Fixups, STI);
-      op &= UINT64_C(3);
-      op <<= 30;
       Value |= op;
       break;
     }
@@ -2678,49 +2615,6 @@ uint32_t CCVMCCodeEmitter::getOperandBitOffset(const MCInst &MI,
       case 6:
         // op: disp
         return 37;
-      }
-      break;
-    }
-    case CCV::ADDI_PP: {
-      switch (OpNum) {
-      case 0:
-        // op: rd
-        return 11;
-      case 3:
-        // op: rs0
-        return 15;
-      case 2:
-        // op: pq
-        return 27;
-      case 1:
-        // op: pd
-        return 30;
-      case 4:
-        // op: imm
-        return 19;
-      }
-      break;
-    }
-    case CCV::ADD_PP: {
-      switch (OpNum) {
-      case 0:
-        // op: rd
-        return 11;
-      case 3:
-        // op: rs0
-        return 15;
-      case 4:
-        // op: rs1
-        return 19;
-      case 5:
-        // op: rs2
-        return 23;
-      case 2:
-        // op: pq
-        return 27;
-      case 1:
-        // op: pd
-        return 30;
       }
       break;
     }

@@ -554,10 +554,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4363340U,	// ADDI
     4363340U,	// ADDI48
     147012207U,	// ADDI_P
-    16992879U,	// ADDI_PP
     4363340U,	// ADDI_W16
     147012207U,	// ADD_P
-    16992879U,	// ADD_PP
     4363340U,	// ADD_W16
     4363604U,	// AND
     4363604U,	// ANDI
@@ -567,35 +565,35 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     309871U,	// ANDNI_P
     277103U,	// AND_P
     4363604U,	// AND_W16
-    88217095U,	// ATOM_ADD_F_G
-    88216657U,	// ATOM_ADD_F_S
-    88217116U,	// ATOM_ADD_G
-    88216678U,	// ATOM_ADD_S
-    88217144U,	// ATOM_AND_G
-    88216738U,	// ATOM_AND_S
-    88217161U,	// ATOM_EXCH_G
-    88216755U,	// ATOM_EXCH_S
-    88217231U,	// ATOM_MAX_S_G
-    88216825U,	// ATOM_MAX_S_S
-    88217280U,	// ATOM_MAX_U_G
-    88216874U,	// ATOM_MAX_U_S
-    88217212U,	// ATOM_MIN_S_G
-    88216806U,	// ATOM_MIN_S_S
-    88217261U,	// ATOM_MIN_U_G
-    88216855U,	// ATOM_MIN_U_S
-    88217179U,	// ATOM_OR_G
-    88216773U,	// ATOM_OR_S
-    88217195U,	// ATOM_XOR_G
-    88216789U,	// ATOM_XOR_S
+    84022791U,	// ATOM_ADD_F_G
+    84022353U,	// ATOM_ADD_F_S
+    84022812U,	// ATOM_ADD_G
+    84022374U,	// ATOM_ADD_S
+    84022840U,	// ATOM_AND_G
+    84022434U,	// ATOM_AND_S
+    84022857U,	// ATOM_EXCH_G
+    84022451U,	// ATOM_EXCH_S
+    84022927U,	// ATOM_MAX_S_G
+    84022521U,	// ATOM_MAX_S_S
+    84022976U,	// ATOM_MAX_U_G
+    84022570U,	// ATOM_MAX_U_S
+    84022908U,	// ATOM_MIN_S_G
+    84022502U,	// ATOM_MIN_S_S
+    84022957U,	// ATOM_MIN_U_G
+    84022551U,	// ATOM_MIN_U_S
+    84022875U,	// ATOM_OR_G
+    84022469U,	// ATOM_OR_S
+    84022891U,	// ATOM_XOR_G
+    84022485U,	// ATOM_XOR_S
     342639U,	// BALLOT
     37918813U,	// BAR_INIT
-    383599U,	// BAR_WAIT_PHASE
+    379503U,	// BAR_WAIT_PHASE
     5156U,	// BRA
-    416367U,	// BRA_PRED
+    412271U,	// BRA_PRED
     37919141U,	// BREV
     37918493U,	// CALL
-    445039U,	// CAS_G
-    477807U,	// CAS_S
+    449135U,	// CAS_G
+    481903U,	// CAS_S
     37918181U,	// CHWIDTH_MULTI
     37919188U,	// CLZ
     37917429U,	// COS_F32
@@ -732,8 +730,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     46307119U,	// C_FMIN
     46307107U,	// C_FMUL
     46305663U,	// C_FMUL_F1
-    25302573U,	// C_LD_GLOBAL
-    25302167U,	// C_LD_SHARED
+    21108269U,	// C_LD_GLOBAL
+    21107863U,	// C_LD_SHARED
     46307351U,	// C_MAX_S
     46307351U,	// C_MAX_SI
     46307710U,	// C_MAX_U
@@ -755,8 +753,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     46307188U,	// C_SHRI
     46306345U,	// C_SRA
     46306345U,	// C_SRAI
-    25302690U,	// C_ST_GLOBAL
-    25302284U,	// C_ST_SHARED
+    21108386U,	// C_ST_GLOBAL
+    21107980U,	// C_ST_SHARED
     46306350U,	// C_SUB
     46306350U,	// C_SUBI
     37918481U,	// C_VOTE_ALL
@@ -805,21 +803,21 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     2243183U,	// FSUB_P
     4362250U,	// FSUB_W8
     136749U,	// LD_GLOBAL
-    121771565U,	// LD_GLOBAL_IDX
-    121771565U,	// LD_GLOBAL_IDX_W16
-    121771565U,	// LD_GLOBAL_IDX_W8
+    117577261U,	// LD_GLOBAL_IDX
+    117577261U,	// LD_GLOBAL_IDX_W16
+    117577261U,	// LD_GLOBAL_IDX_W8
     2275951U,	// LD_GLOBAL_P
     2299437U,	// LD_GLOBAL_SLOT
     2299437U,	// LD_GLOBAL_SLOT_W16
     2299437U,	// LD_GLOBAL_SLOT_W8
     136749U,	// LD_GLOBAL_W16
     136749U,	// LD_GLOBAL_W8
-    25302769U,	// LD_LOCAL
+    21108465U,	// LD_LOCAL
     136511U,	// LD_PRED_G
-    25302739U,	// LD_PRED_LOCAL
+    21108435U,	// LD_PRED_LOCAL
     136311U,	// LD_PRED_S
     136343U,	// LD_SHARED
-    121771159U,	// LD_SHARED_IDX
+    117576855U,	// LD_SHARED_IDX
     136343U,	// LD_SHARED_W16
     136343U,	// LD_SHARED_W8
     37917393U,	// LG2_F32
@@ -838,10 +836,10 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4364295U,	// MIN_S_W16
     4364623U,	// MIN_U
     2472559U,	// MIN_U_P
-    2513519U,	// MONITOR
+    2509423U,	// MONITOR
     37918196U,	// MOVI
     37917648U,	// MOVI48
-    248431U,	// MOV_P
+    252527U,	// MOV_P
     4364113U,	// MULI
     2538095U,	// MULI_P
     4364285U,	// MUL_HI_S
@@ -849,8 +847,8 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     4364613U,	// MUL_HI_U
     2603631U,	// MUL_HI_U_P
     4364113U,	// MUL_LO
-    2644591U,	// MWAIT
-    2677359U,	// NANOWAIT
+    2640495U,	// MWAIT
+    2673263U,	// NANOWAIT
     37918158U,	// NEG
     4364162U,	// OR
     4364162U,	// ORI
@@ -871,80 +869,80 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     37917475U,	// RCP_U32
     37917438U,	// RSQRT_F32
     2767471U,	// SEL
-    2804335U,	// SETP_EQ
-    2837103U,	// SETP_EQ_F
-    2869871U,	// SETP_EQ_F1
+    2808431U,	// SETP_EQ
+    2841199U,	// SETP_EQ_F
+    2873967U,	// SETP_EQ_F1
     146968977U,	// SETP_EQ_F1_NP
-    2837103U,	// SETP_EQ_F_I
+    2841199U,	// SETP_EQ_F_I
     146970029U,	// SETP_EQ_F_NP
     146970029U,	// SETP_EQ_F_NPI
-    2804335U,	// SETP_EQ_I
+    2808431U,	// SETP_EQ_I
     146970475U,	// SETP_EQ_NP
     146970475U,	// SETP_EQ_NPI
-    2902639U,	// SETP_GE
-    2935407U,	// SETP_GE_F
-    2968175U,	// SETP_GE_F1
+    2906735U,	// SETP_GE
+    2939503U,	// SETP_GE_F
+    2972271U,	// SETP_GE_F1
     146968914U,	// SETP_GE_F1_NP
-    2935407U,	// SETP_GE_F_I
+    2939503U,	// SETP_GE_F_I
     146969996U,	// SETP_GE_F_NP
     146969996U,	// SETP_GE_F_NPI
-    2902639U,	// SETP_GE_I
+    2906735U,	// SETP_GE_I
     146969957U,	// SETP_GE_NP
     146969957U,	// SETP_GE_NPI
-    3000943U,	// SETP_GE_U
-    3000943U,	// SETP_GE_U_I
+    3005039U,	// SETP_GE_U
+    3005039U,	// SETP_GE_U_I
     146970917U,	// SETP_GE_U_NP
     146970917U,	// SETP_GE_U_NPI
-    3033711U,	// SETP_GT
-    3066479U,	// SETP_GT_F
-    3099247U,	// SETP_GT_F1
+    3037807U,	// SETP_GT
+    3070575U,	// SETP_GT_F
+    3103343U,	// SETP_GT_F1
     146968998U,	// SETP_GT_F1_NP
-    3066479U,	// SETP_GT_F_I
+    3070575U,	// SETP_GT_F_I
     146970040U,	// SETP_GT_F_NP
     146970040U,	// SETP_GT_F_NPI
-    3033711U,	// SETP_GT_I
+    3037807U,	// SETP_GT_I
     146970698U,	// SETP_GT_NP
     146970698U,	// SETP_GT_NPI
-    3132015U,	// SETP_GT_U
-    3132015U,	// SETP_GT_U_I
+    3136111U,	// SETP_GT_U
+    3136111U,	// SETP_GT_U_I
     146970975U,	// SETP_GT_U_NP
     146970975U,	// SETP_GT_U_NPI
-    3164783U,	// SETP_LE
-    3197551U,	// SETP_LE_F
-    3230319U,	// SETP_LE_F1
+    3168879U,	// SETP_LE
+    3201647U,	// SETP_LE_F
+    3234415U,	// SETP_LE_F1
     146968926U,	// SETP_LE_F1_NP
-    3197551U,	// SETP_LE_F_I
+    3201647U,	// SETP_LE_F_I
     146970007U,	// SETP_LE_F_NP
     146970007U,	// SETP_LE_F_NPI
-    3164783U,	// SETP_LE_I
+    3168879U,	// SETP_LE_I
     146969966U,	// SETP_LE_NP
     146969966U,	// SETP_LE_NPI
-    3263087U,	// SETP_LE_U
-    3263087U,	// SETP_LE_U_I
+    3267183U,	// SETP_LE_U
+    3267183U,	// SETP_LE_U_I
     146970928U,	// SETP_LE_U_NP
     146970928U,	// SETP_LE_U_NPI
-    3295855U,	// SETP_LT
-    3328623U,	// SETP_LT_F
-    3361391U,	// SETP_LT_F1
+    3299951U,	// SETP_LT
+    3332719U,	// SETP_LT_F
+    3365487U,	// SETP_LT_F1
     146969010U,	// SETP_LT_F1_NP
-    3328623U,	// SETP_LT_F_I
+    3332719U,	// SETP_LT_F_I
     146970051U,	// SETP_LT_F_NP
     146970051U,	// SETP_LT_F_NPI
-    3295855U,	// SETP_LT_I
+    3299951U,	// SETP_LT_I
     146970727U,	// SETP_LT_NP
     146970727U,	// SETP_LT_NPI
-    3394159U,	// SETP_LT_U
-    3394159U,	// SETP_LT_U_I
+    3398255U,	// SETP_LT_U
+    3398255U,	// SETP_LT_U_I
     146970986U,	// SETP_LT_U_NP
     146970986U,	// SETP_LT_U_NPI
-    3426927U,	// SETP_NE
-    3459695U,	// SETP_NE_F
-    3492463U,	// SETP_NE_F1
+    3431023U,	// SETP_NE
+    3463791U,	// SETP_NE_F
+    3496559U,	// SETP_NE_F1
     146968938U,	// SETP_NE_F1_NP
-    3459695U,	// SETP_NE_F_I
+    3463791U,	// SETP_NE_F_I
     146970018U,	// SETP_NE_F_NP
     146970018U,	// SETP_NE_F_NPI
-    3426927U,	// SETP_NE_I
+    3431023U,	// SETP_NE_I
     146969975U,	// SETP_NE_NP
     146969975U,	// SETP_NE_NPI
     3521135U,	// SHFL_BFLY
@@ -971,20 +969,20 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     3717743U,	// SRA_P
     37918041U,	// SRD
     136866U,	// ST_GLOBAL
-    121771682U,	// ST_GLOBAL_IDX
-    121771682U,	// ST_GLOBAL_IDX_W16
-    121771682U,	// ST_GLOBAL_IDX_W8
+    117577378U,	// ST_GLOBAL_IDX
+    117577378U,	// ST_GLOBAL_IDX_W16
+    117577378U,	// ST_GLOBAL_IDX_W8
     2299554U,	// ST_GLOBAL_SLOT
     2299554U,	// ST_GLOBAL_SLOT_W16
     2299554U,	// ST_GLOBAL_SLOT_W8
     136866U,	// ST_GLOBAL_W16
     136866U,	// ST_GLOBAL_W8
-    25302779U,	// ST_LOCAL
+    21108475U,	// ST_LOCAL
     136522U,	// ST_PRED_G
-    25302754U,	// ST_PRED_LOCAL
+    21108450U,	// ST_PRED_LOCAL
     136327U,	// ST_PRED_S
     136460U,	// ST_SHARED
-    121771276U,	// ST_SHARED_IDX
+    117576972U,	// ST_SHARED_IDX
     136460U,	// ST_SHARED_W16
     136460U,	// ST_SHARED_W8
     4363310U,	// SUB
@@ -992,24 +990,24 @@ std::pair<const char *, uint64_t> CCVInstPrinter::getMnemonic(const MCInst *MI) 
     3750511U,	// SUBI_P
     3750511U,	// SUB_P
     4363310U,	// SUB_W16
-    121770889U,	// SZ_GLOBAL_LD_S16
-    121770889U,	// SZ_GLOBAL_LD_S16_W16
-    121770979U,	// SZ_GLOBAL_LD_S8
-    121770979U,	// SZ_GLOBAL_LD_S8_W16
-    121770919U,	// SZ_GLOBAL_LD_U16
-    121770919U,	// SZ_GLOBAL_LD_U16_W16
-    121771007U,	// SZ_GLOBAL_LD_U8
-    121771007U,	// SZ_GLOBAL_LD_U8_W16
-    121770830U,	// SZ_GLOBAL_ST_16
-    121770830U,	// SZ_GLOBAL_ST_16_W16
-    121770947U,	// SZ_GLOBAL_ST_8
-    121770947U,	// SZ_GLOBAL_ST_8_W16
-    121770874U,	// SZ_SHARED_LD_S16
-    121770965U,	// SZ_SHARED_LD_S8
-    121770904U,	// SZ_SHARED_LD_U16
-    121770993U,	// SZ_SHARED_LD_U8
-    121770816U,	// SZ_SHARED_ST_16
-    121770934U,	// SZ_SHARED_ST_8
+    117576585U,	// SZ_GLOBAL_LD_S16
+    117576585U,	// SZ_GLOBAL_LD_S16_W16
+    117576675U,	// SZ_GLOBAL_LD_S8
+    117576675U,	// SZ_GLOBAL_LD_S8_W16
+    117576615U,	// SZ_GLOBAL_LD_U16
+    117576615U,	// SZ_GLOBAL_LD_U16_W16
+    117576703U,	// SZ_GLOBAL_LD_U8
+    117576703U,	// SZ_GLOBAL_LD_U8_W16
+    117576526U,	// SZ_GLOBAL_ST_16
+    117576526U,	// SZ_GLOBAL_ST_16_W16
+    117576643U,	// SZ_GLOBAL_ST_8
+    117576643U,	// SZ_GLOBAL_ST_8_W16
+    117576570U,	// SZ_SHARED_LD_S16
+    117576661U,	// SZ_SHARED_LD_S8
+    117576600U,	// SZ_SHARED_LD_U16
+    117576689U,	// SZ_SHARED_LD_U8
+    117576512U,	// SZ_SHARED_ST_16
+    117576630U,	// SZ_SHARED_ST_8
     3783279U,	// UNBALLOT
     4363740U,	// UNPACKI
     3816047U,	// VOTE_ALL
@@ -1062,12 +1060,12 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printPredQual(MI, 1, O);
     break;
   case 4:
-    // ADDI_PP, ADD_PP, CAS_G, CAS_S, MOV_P, SETP_EQ, SETP_EQ_F, SETP_EQ_F1, ...
-    printPredQual(MI, 2, O);
-    break;
-  case 5:
     // BAR_WAIT_PHASE, BRA_PRED, MONITOR, MWAIT, NANOWAIT
     printPredQual(MI, 0, O);
+    break;
+  case 5:
+    // CAS_G, CAS_S, MOV_P, SETP_EQ, SETP_EQ_F, SETP_EQ_F1, SETP_EQ_F_I, SETP...
+    printPredQual(MI, 2, O);
     break;
   }
 
@@ -1110,7 +1108,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     O << ", ";
     break;
   case 6:
-    // PSEUDO_PADDI, ADDI_P, ADDI_PP, ADD_P, ADD_PP
+    // PSEUDO_PADDI, ADDI_P, ADD_P
     O << " add ";
     printOperand(MI, 0, O);
     O << ", ";
@@ -2134,7 +2132,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
   }
 
 
-  // Fragment 2 encoded into 3 bits for 7 unique commands.
+  // Fragment 2 encoded into 3 bits for 6 unique commands.
   switch ((Bits >> 22) & 7) {
   default: llvm_unreachable("Invalid command number.");
   case 0:
@@ -2160,15 +2158,6 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     printOperand(MI, 2, O);
     break;
   case 4:
-    // ADDI_PP, ADD_PP
-    printOperand(MI, 3, O);
-    O << ", ";
-    printOperand(MI, 4, O);
-    O << ", ";
-    printOperand(MI, 1, O);
-    return;
-    break;
-  case 5:
     // ATOM_ADD_F_G, ATOM_ADD_F_S, ATOM_ADD_G, ATOM_ADD_S, ATOM_AND_G, ATOM_A...
     O << ", ";
     printOperand(MI, 2, O);
@@ -2177,7 +2166,7 @@ void CCVInstPrinter::printInstruction(const MCInst *MI, uint64_t Address, raw_os
     O << ", ";
     printOperand(MI, 4, O);
     break;
-  case 6:
+  case 5:
     // C_LD_GLOBAL, C_LD_SHARED, C_ST_GLOBAL, C_ST_SHARED, LD_LOCAL, LD_PRED_...
     O << ']';
     return;

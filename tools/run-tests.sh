@@ -808,6 +808,49 @@ run_lane_ops() {
     echo "  FAIL  lane-ops: got '$got', want '$want' (control '$ctl', F-WIDTH $fault)"; return 1
   fi
 }
+# The rest of LI-41's list at a narrow width (rev 86): register shifts and
+# andn, the _P forms, sel, mov.p, mad.lo, the integer dp and srd (O-67, O-15).
+run_lane_ops_narrow() {
+  python3 "$AS" "$JSON" test/lane-ops-narrow.s "$TMP/lon.bin" >/dev/null || return 1
+  local args="" k got ctl
+  for k in $(seq 0 4 72); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
+  local want="64 192 240 228 248 52 9029 52 781 781 104 252 12288 2 1 1 0 15 13"
+  local wctl="192 64 240 36 248 4660 9029 4660 1293 1293 1124 252 12288 2 0 0 1 5 9"
+  got=$("$SIM" "$TMP/lon.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: these ops read and write all 32 bits raw, as before.
+  ctl=$("$SIM" "$TMP/lon.bin" $args -ccv-test-lane-width-raw 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "$want" ] && [ "$ctl" = "$wctl" ]; then
+    echo "  PASS  shifts and andn by register, the _P forms, sel, mov.p, mad.lo, dp4, srd and immediate compares, Format K min.s/max.s at 4 bits, at a narrow width (LI-41 rev 86, LI-43, O-67, O-15; control reads all 32 bits raw)"
+  else
+    echo "  FAIL  lane-ops-narrow: got '$got', want '$want' (control '$ctl', want '$wctl')"; return 1
+  fi
+}
+run_reserved_app() {
+  # DA rev 192 (IS-37): every Format A'' (tag 0010) and B'' (tag 0101) point is
+  # reserved for the first build, F-ILLEGAL at decode. Point 0 of each (the
+  # retired ADD_PP/ADDI_PP) and a nonzero point, each with a predicate, ahead
+  # of a store that would otherwise land. Control: the same program with the
+  # word replaced by an ordinary Format A add runs to the store.
+  local bad=0 out rc w
+  printf 'C_EXIT 0\n' > "$TMP/ra.s"
+  python3 "$AS" "$JSON" "$TMP/ra.s" "$TMP/ra-exit.bin" >/dev/null || return 1
+  printf 'ADD R1, R1, R1, R1\nC_EXIT 0\n' > "$TMP/rc.s"
+  python3 "$AS" "$JSON" "$TMP/rc.s" "$TMP/rc.bin" >/dev/null || return 1
+  for w in 0x08 0x8848 0x14 0x9d454; do
+    python3 -c "import struct,sys;open(sys.argv[1],'wb').write(struct.pack('<I',int(sys.argv[2],0))+open(sys.argv[3],'rb').read())" \
+      "$TMP/ra.bin" "$w" "$TMP/ra-exit.bin" || return 1
+    out=$("$SIM" "$TMP/ra.bin" 2>&1); rc=$?
+    if [ $rc -ne 3 ] || ! grep -qF 'FAULT F-ILLEGAL  pc=0x1000' <<< "$out"; then
+      echo "    reserved A''/B'' word $w: want F-ILLEGAL at 0x1000, got status $rc: $out"; bad=1
+    fi
+  done
+  out=$("$SIM" "$TMP/rc.bin" 2>&1); rc=$?
+  if [ $rc -ne 0 ] || grep -q FAULT <<< "$out"; then
+    echo "    reserved A''/B'' control: an ordinary add faulted: $out"; bad=1; fi
+  [ $bad -eq 0 ] && echo "  PASS  Format A''/B'' reserved, F-ILLEGAL at decode (DA rev 192, IS-37)"
+  return $bad
+}
+
 # --- operations by class (CP-146, AR 656) -----------------------------------
 run_op_classes() {
   python3 "$AS" "$JSON" test/op-classes.s "$TMP/oc.bin" >/dev/null || return 1
@@ -941,6 +984,8 @@ run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
 run_madhi_width || fail=1
 run_lane_ops || fail=1
+run_reserved_app || fail=1
+run_lane_ops_narrow || fail=1
 run_op_classes || fail=1
 run_priv || fail=1
 run_load_dump || fail=1
