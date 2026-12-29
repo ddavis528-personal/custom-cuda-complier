@@ -542,9 +542,11 @@ defm FMUL_P : FpRRP<fpOp.FMUL, "fmul">;
 def SEL : FormatAp<aluOpc.SEL, (outs GPR:$rd),
                    (ins pqual:$pq, GPR:$rs0, GPR:$rs1, GPR:$rs2),
                    "@$pq sel $rd, $rs0, $rs1">;
-def ADD_PP : FormatApp<0, (outs GPR:$rd, PR:$pd),
-                       (ins pqual:$pq, GPR:$rs0, GPR:$rs1, GPR:$rs2),
-                       "@$pq add $rd, $rs0, $rs1, $pd">;
+// Format A'' (tag 0010) and B'' (tag 0101) define no operation for the first
+// build: every point is reserved and decodes F-ILLEGAL (DA rev 192, on
+// IS-37 and LI-43 (1)). ADD_PP and ADDI_PP, which named point 0 of each with
+// nothing saying what pd holds, are gone; FormatApp and FormatBpp stay in
+// CCVInstrFormats.td because the formats and fields stay defined.
 
 // ---------------------------------------------------------------------------
 // Format B -- ALU register-immediate, and its 48-bit sibling.
@@ -555,9 +557,6 @@ def ADDI48 : FormatB48<0, (outs GPR:$rd), (ins GPR:$rs0, uimm29:$imm),
                        "add $rd, $rs0, $imm">;
 def ADDI_P : FormatBp<0, (outs GPR:$rd), (ins pqual:$pq, GPR:$rs0, simm10:$imm),
                       "@$pq add $rd, $rs0, $imm">;
-def ADDI_PP : FormatBpp<0, (outs GPR:$rd, PR:$pd),
-                        (ins pqual:$pq, GPR:$rs0, simm8:$imm),
-                        "@$pq add $rd, $rs0, $imm, $pd">;
 
 // O-41's projection: Format B point n is §4 point n with the second source
 // replaced by the immediate. The numbering is not invented here -- it is §4's,

@@ -372,6 +372,30 @@ static bool isWidthAware(unsigned Op) {
   case CCV::NEG: case CCV::ABS: case CCV::POPC: case CCV::CLZ: case CCV::BREV:
   case CCV::C_NEG: case CCV::C_NOT: case CCV::C_ABS:
   case CCV::PACKI: case CCV::PACKI_Z: case CCV::UNPACKI: case CCV::PRMT:
+  // LI-41 (rev 86): the rest of the integer points the ISA allows narrow,
+  // which is all of them but prmt (O-67; §12.3's F-WIDTH list is exhaustive).
+  // andn and the register shifts share Format A's two-source path with add;
+  // sel, mov.p and srd write at rd's width; mad.lo mixes widths as O-67 reads
+  // it; the integer dot products read their packed sources at 32 (O-15).
+  case CCV::ANDN: case CCV::SHL: case CCV::SHR: case CCV::SRA:
+  case CCV::C_ANDN: case CCV::C_SHL: case CCV::C_SHR: case CCV::C_SRA:
+  case CCV::SHL_P: case CCV::SHR_P: case CCV::SRA_P:
+  case CCV::ADDI_P: case CCV::SUBI_P: case CCV::MULI_P: case CCV::ANDI_P:
+  case CCV::ORI_P: case CCV::XORI_P: case CCV::ANDNI_P: case CCV::SHLI_P:
+  case CCV::SHRI_P: case CCV::SRAI_P: case CCV::ADDI48:
+  case CCV::SEL: case CCV::MOV_P: case CCV::SRD:
+  case CCV::MADLO: case CCV::MADLO_P:
+  case CCV::DP4_SS: case CCV::DP4_SU: case CCV::DP4_US: case CCV::DP4_UU:
+  case CCV::DP8_SS: case CCV::DP8_SU: case CCV::DP8_US: case CCV::DP8_UU:
+  case CCV::DP4_ACC:
+  // LI-43: Format C's guarded immediate compares share the code of the C"
+  // immediate forms (SETP_*_NPI, already here through baseCompare).
+  case CCV::SETP_LT_I: case CCV::SETP_LE_I: case CCV::SETP_EQ_I:
+  case CCV::SETP_NE_I: case CCV::SETP_GT_I: case CCV::SETP_GE_I:
+  case CCV::SETP_LT_U_I: case CCV::SETP_LE_U_I: case CCV::SETP_GT_U_I:
+  case CCV::SETP_GE_U_I: case CCV::SETP_LT_F_I: case CCV::SETP_LE_F_I:
+  case CCV::SETP_EQ_F_I: case CCV::SETP_NE_F_I: case CCV::SETP_GT_F_I:
+  case CCV::SETP_GE_F_I:
   case CCV::SUBI: case CCV::MULI: case CCV::ANDI: case CCV::ORI:
   case CCV::XORI: case CCV::ANDNI: case CCV::SHLI: case CCV::SHRI:
   case CCV::SRAI:
@@ -903,6 +927,23 @@ static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned HiW = 32) {
   llvm_unreachable("not a two-source integer ALU opcode");
 }
 
+/// mad.lo in lane L: rd = rs0 * rs1 + rs2, the low w bits, w rd's width. It is
+/// the ISA's mixed-width operation (§3: "reads narrow and writes wide"), and
+/// O-67 reads it as every other: each source its own element zero-extended or
+/// truncated to w, so a narrow rs0/rs1 into a wide rd multiplies as unsigned
+/// (LI-41; CP-158 asks IS whether that is the intent). The result goes into
+/// rd's element only.
+static uint32_t madLo(const Warp &W, unsigned D, unsigned A, unsigned B,
+                      unsigned C, unsigned L) {
+  if (nfp::TestLaneWidthRaw)
+    return W.GPR[A][L] * W.GPR[B][L] + W.GPR[C][L];
+  uint8_t WD = W.ChWidth[D];
+  uint32_t X = opnd(W.GPR[A][L], W.ChWidth[A], WD);
+  uint32_t Y = opnd(W.GPR[B][L], W.ChWidth[B], WD);
+  uint32_t Z = opnd(W.GPR[C][L], W.ChWidth[C], WD);
+  return writeElem(W.GPR[D][L], X * Y + Z, WD);
+}
+
 /// One-source integer at operating width Bits (O-67; LI-41). X is the source's
 /// element at that width, zero-extended to 32, as opnd() reads it; the result's
 /// bits at and above Bits are discarded by writeElem. So neg and abs take their
@@ -1043,6 +1084,10 @@ static bool fpCompareElem(unsigned Rel, unsigned Code, uint8_t WA, uint32_t X,
 static bool isSignedCompare(unsigned Op) {
   switch (baseCompare(Op)) {
   case CCV::SETP_LT: case CCV::SETP_LE: case CCV::SETP_GT: case CCV::SETP_GE:
+  // baseCompare folds only Format C"'s twins; Format C''s immediate forms
+  // keep their own opcode (LI-43: a narrow lt.i compared unsigned).
+  case CCV::SETP_LT_I: case CCV::SETP_LE_I: case CCV::SETP_GT_I:
+  case CCV::SETP_GE_I:
     return true;
   default:
     return false;
@@ -1056,6 +1101,18 @@ static uint32_t cmpOperand(uint32_t V, uint8_t Code, bool Signed) {
   if (Code == 0)
     return V;
   return Signed ? uint32_t(sextTo32(V, Code)) : narrow(V, Code);
+}
+
+/// An integer compare's immediate: sign-extended from its field, then, as any
+/// operand, truncated to the operating width, rs0's (O-67), and read signed
+/// there for a signed relation. At 32 bits it is the immediate itself. Before
+/// LI-43 a narrow compare met the 32-bit value, so `setp.eq` of a byte 0xFF
+/// against -1 was false; the control restores that.
+static uint32_t cmpImm(int32_t IV, uint8_t WA, bool Sgn) {
+  if (WA == 0 || nfp::TestLaneWidthRaw)
+    return uint32_t(IV);
+  uint32_t N = narrow(uint32_t(IV), WA);
+  return Sgn ? sextTo32(N, WA) : N;
 }
 
 static bool compare(unsigned Op, uint32_t XB, uint32_t YB) {
@@ -1394,7 +1451,13 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WD = W.ChWidth[D];
     bool Signed = Op == CCV::MIN_S || Op == CCV::MAX_S || Op == CCV::SRA ||
                   Op == CCV::MUL_HI_S;
+    bool Raw = nfp::TestLaneWidthRaw && (Op == CCV::ANDN || Op == CCV::SHL ||
+                                         Op == CCV::SHR || Op == CCV::SRA);
     forEachLane([&](unsigned L) {
+      if (Raw) {
+        W.GPR[D][L] = aluRR(Op, W.GPR[A][L], W.GPR[B][L]);
+        return;
+      }
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
       uint32_t Y = Signed ? opndS(W.GPR[B][L], WB, WD) : opnd(W.GPR[B][L], WB, WD);
       W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y, widthBits(WD)), WD);
@@ -1476,8 +1539,17 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   case CCV::SEL: {
     unsigned D = regOf(MI, 0), A = regOf(MI, 2), B = regOf(MI, 3);
     uint32_t G = guardMask(W, uint32_t(MI.getOperand(1).getImm()));
+    // The chosen source at its own width, zero-extended or truncated to rd's,
+    // into rd's element (O-67; LI-41).
+    uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WD = W.ChWidth[D];
     forEachLane([&](unsigned L) {
-      W.GPR[D][L] = ((G >> L) & 1) ? W.GPR[A][L] : W.GPR[B][L];
+      bool T = (G >> L) & 1;
+      if (nfp::TestLaneWidthRaw) {
+        W.GPR[D][L] = T ? W.GPR[A][L] : W.GPR[B][L];
+        return;
+      }
+      uint32_t V = T ? opnd(W.GPR[A][L], WA, WD) : opnd(W.GPR[B][L], WB, WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], V, WD);
     });
     break;
   }
@@ -1520,7 +1592,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   case CCV::MADLO: {
     unsigned D = regOf(MI, 0), A = regOf(MI, 1), B = regOf(MI, 2), C = regOf(MI, 3);
     forEachLane([&](unsigned L) {
-      W.GPR[D][L] = W.GPR[A][L] * W.GPR[B][L] + W.GPR[C][L];
+      W.GPR[D][L] = madLo(W, D, A, B, C, L);
     });
     break;
   }
@@ -1610,12 +1682,24 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       uint32_t U = (V >> (EW * K)) & ((1u << EW) - 1);
       return Signed ? int64_t(int32_t(U << (32 - EW)) >> (32 - EW)) : int64_t(U);
     };
+    // O-15: the packed sources are read at 32 bits (a narrow one zero-extended,
+    // O-67), the addend at rd's width, and the sum, modulo 2^w, written into
+    // rd's element (LI-41). An addend's sign cannot matter modulo 2^w.
+    uint8_t WA = W.ChWidth[A], WB = W.ChWidth[B], WC = W.ChWidth[C],
+            WD = W.ChWidth[D];
     forEachLane([&](unsigned L) {
-      int64_t Sum = int32_t(W.GPR[C][L]);
-      uint32_t X = W.GPR[A][L], Y = W.GPR[B][L];
+      if (nfp::TestLaneWidthRaw) {
+        int64_t Sum = int32_t(W.GPR[C][L]);
+        for (unsigned K = 0; K < N; ++K)
+          Sum += Elem(W.GPR[A][L], K, SX) * Elem(W.GPR[B][L], K, SY);
+        W.GPR[D][L] = uint32_t(Sum);
+        return;
+      }
+      uint32_t X = opnd(W.GPR[A][L], WA, 0), Y = opnd(W.GPR[B][L], WB, 0);
+      int64_t Sum = opnd(W.GPR[C][L], WC, WD);
       for (unsigned K = 0; K < N; ++K)
         Sum += Elem(X, K, SX) * Elem(Y, K, SY);
-      W.GPR[D][L] = uint32_t(Sum);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], uint32_t(Sum), WD);
     });
     break;
   }
@@ -1760,8 +1844,10 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     }
     forEachLane([&](unsigned L) {
       if (!((G >> L) & 1)) return;   // invariant 10: excluded lanes preserved
-      uint32_t X = cmpOperand(W.GPR[A][L], WA, Sgn);
-      uint32_t Y = Imm ? uint32_t(IV)
+      // The control (LI-43): a guarded immediate compare reads rs0's raw word.
+      uint32_t X = nfp::TestLaneWidthRaw && Imm ? W.GPR[A][L]
+                                                : cmpOperand(W.GPR[A][L], WA, Sgn);
+      uint32_t Y = Imm ? cmpImm(IV, WA, Sgn)
                        : Sgn ? opndS(W.GPR[B][L], WB, WA) : opnd(W.GPR[B][L], WB, WA);
       bool T = compare(Op, X, Y);
       W.Pred[P] = (W.Pred[P] & ~(1u << L)) | (uint32_t(T) << L);
@@ -1816,7 +1902,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     }
     forEachLane([&](unsigned L) {
       uint32_t X = cmpOperand(W.GPR[A][L], WA, Sgn);
-      uint32_t Y = Imm ? uint32_t(IV)
+      uint32_t Y = Imm ? cmpImm(IV, WA, Sgn)
                        : Sgn ? opndS(W.GPR[B][L], WB, WA) : opnd(W.GPR[B][L], WB, WA);
       bool T = compare(Base, X, Y);
       W.Pred[P] = (W.Pred[P] & ~(1u << L)) | (uint32_t(T) << L);
@@ -2247,6 +2333,12 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     // compare is signed, the immediate 0-15 (CP-112 asks IS to confirm).
     if (TestKSignedImm && (Op == CCV::C_MIN_SI || Op == CCV::C_MAX_SI))
       Imm = uint32_t(int32_t(Imm << 28) >> 28);
+    // IS, answering LI-43 (2) (O-101 with O-67): the immediate is an operand
+    // like any other, truncated to the operating width, so a 4-bit min.s/max.s
+    // reads #8-15 as -8..-1. At 8 bits and wider 0-15 is unchanged.
+    if ((RR == CCV::C_MIN_S || RR == CCV::C_MAX_S) && !nfp::TestLaneWidthRaw &&
+        !TestKSignedImm)
+      Imm = sextTo32(narrow(Imm, WD), WD);
     forEachLane([&](unsigned L) {
       bool S = RR == CCV::C_SRA || RR == CCV::C_MIN_S || RR == CCV::C_MAX_S;
       uint32_t X = S ? sextTo32(W.GPR[D][L], WD) : narrow(W.GPR[D][L], WD);
@@ -2494,7 +2586,8 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       // whatever they held, to be overwritten by the broadcast.
       if (!((G >> L) & 1))
         return;
-      if (nfp::TestPredAluRaw) {
+      // -ccv-test-lane-width-raw (LI-41's control) takes the same raw path.
+      if (nfp::TestPredAluRaw || nfp::TestLaneWidthRaw) {
         W.GPR[D][L] = aluRR(Base, W.GPR[A][L], W.GPR[Bx][L]);
         return;
       }
@@ -2513,8 +2606,14 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     uint32_t G = guardMask(W, uint32_t(MI.getOperand(2).getImm())) & Mask;
     R.Active = G; R.ActiveSet = true;
     forEachLane([&](unsigned L) {
-      if ((G >> L) & 1)
-        W.GPR[D][L] = W.GPR[A][L];
+      if (!((G >> L) & 1))
+        return;
+      // O-79: the source's element, zero-extended or truncated to rd's width.
+      W.GPR[D][L] = nfp::TestLaneWidthRaw
+                        ? W.GPR[A][L]
+                        : writeElem(W.GPR[D][L],
+                                    opnd(W.GPR[A][L], W.ChWidth[A], W.ChWidth[D]),
+                                    W.ChWidth[D]);
     });
     break;
   }
@@ -2537,7 +2636,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     R.Active = G; R.ActiveSet = true;
     forEachLane([&](unsigned L) {
       if ((G >> L) & 1)
-        W.GPR[D][L] = W.GPR[A][L] * W.GPR[Bx][L] + W.GPR[C][L];
+        W.GPR[D][L] = madLo(W, D, A, Bx, C, L);
     });
     break;
   }

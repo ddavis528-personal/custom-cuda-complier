@@ -66,6 +66,10 @@ inline bool TestPredAluRaw = false;
 inline bool TestMulHiWide = false;
 /// LI-41 control: one-source integer ops at 32 bits whatever the width.
 inline bool TestUnaryWide = false;
+// LI-41 (rev 86): sel, srd, mov.p, mad.lo, the integer dot products and the
+// register shifts and andn read and write all 32 bits raw, as before they took
+// narrow operands. The control for test/lane-ops.s's width cases.
+inline bool TestLaneWidthRaw = false;
 // -ccv-test-pmov-all-lanes: pmov #lanemask writes all 32 lanes, as ccv-sim did
 // before RA-19, rather than only the issuing group's (invariant 10).
 inline bool TestPmovAllLanes = false;

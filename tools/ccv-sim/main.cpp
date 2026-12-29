@@ -113,6 +113,10 @@ static cl::opt<bool> TestMulHiWide(
     "ccv-test-mulhi-wide", cl::Hidden,
     cl::desc("mul.hi takes bits 63:32 of the product at every width, as before "
              "O-104, rather than bits 2w-1:w"));
+static cl::opt<bool> TestLaneWidthRaw(
+    "ccv-test-lane-width-raw", cl::Hidden,
+    cl::desc("CONTROL: sel, srd, mov.p, mad.lo, the integer dp and the register "
+             "shifts and andn read and write all 32 bits raw (LI-41)"));
 static cl::opt<bool> TestUnaryWide(
     "ccv-test-unary-wide", cl::Hidden,
     cl::desc("neg, abs, not, popc, clz and brev work on all 32 bits of the "
@@ -471,6 +475,7 @@ int main(int argc, char **argv) {
   nfp::TestMovRaw = TestMovRaw;
   nfp::TestPredAluRaw = TestPredAluRaw;
   nfp::TestMulHiWide = TestMulHiWide;
+  nfp::TestLaneWidthRaw = TestLaneWidthRaw;
   nfp::TestUnaryWide = TestUnaryWide;
   nfp::TestPmovAllLanes = TestPmovAllLanes;
   nfp::TestShflWrap = TestShflWrap;
