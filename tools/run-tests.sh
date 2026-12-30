@@ -881,7 +881,7 @@ run_madlo_zext() {
     echo "  FAIL  madlo-zext: got '$got', want '762 8355841 762 30' (control '$ctl')"; return 1
   fi
 }
-# --- LI-53 (DA rev 196): a dot product with a narrow rd raises F-WIDTH -------
+# --- O-115 (LI-53, DA rev 196): a dot product with a narrow rd raises F-WIDTH -------
 run_dp_width() {
   local op got ctl n=0 c=0
   for op in DP4_SS DP4_SU DP4_US DP4_UU DP8_SS DP8_SU DP8_US DP8_UU \
@@ -899,7 +899,7 @@ run_dp_width() {
   python3 "$AS" "$JSON" test/faults/dp-width.s "$TMP/dw.bin" >/dev/null || return 1
   got=$("$SIM" "$TMP/dw.bin" -ccv-test-dp-narrow-rd -peek 0x90000 2>&1 | grep -oP '\] = \K\d+')
   if [ $n = 13 ] && [ $c = 13 ] && [ "$got" = 252 ]; then
-    echo "  PASS  F-WIDTH for each of the 13 dot products with rd at 8 bits (LI-53, DA rev 196; control writes the low bits, dp4.ss 508 -> 252)"
+    echo "  PASS  F-WIDTH for each of the 13 dot products with rd at 8 bits (O-115, LI-53, DA rev 196; control writes the low bits, dp4.ss 508 -> 252)"
   else
     echo "  FAIL  dp-width: $n of 13 faulted, control ran $c of 13 clean, dp4.ss gave '$got' (want 252)"; return 1
   fi

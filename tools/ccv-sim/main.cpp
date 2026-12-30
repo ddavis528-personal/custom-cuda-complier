@@ -140,7 +140,7 @@ static cl::opt<bool> TestB48Unsigned(
 static cl::opt<bool> TestDpNarrowRd(
     "ccv-test-dp-narrow-rd", cl::Hidden,
     cl::desc("CONTROL: a dot product with rd below chwidth 32 writes the "
-             "sum's low bits rather than raising F-WIDTH (LI-53)"));
+             "sum's low bits rather than raising F-WIDTH (O-115, LI-53)"));
 static cl::opt<bool> TestMadLoSext(
     "ccv-test-madlo-sext", cl::Hidden,
     cl::desc("CONTROL: mad.lo sign-extends a narrow source to rd's width "

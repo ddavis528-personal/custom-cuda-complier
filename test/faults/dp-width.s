@@ -1,4 +1,4 @@
-# LI-53 (DA rev 196): a dot product whose rd is not at chwidth 32 raises
+# O-115 (LI-53, DA rev 196): a dot product whose rd is not at chwidth 32 raises
 # F-WIDTH at dispatch, as prmt does (O-107). This was lane-ops-narrow.s's
 # 0x9002c: dp4.ss with rd at 8, 1,1,1,1 times 127 each. The control
 # -ccv-test-dp-narrow-rd writes the sum's low bits, 508 mod 256 = 0xFC, to
