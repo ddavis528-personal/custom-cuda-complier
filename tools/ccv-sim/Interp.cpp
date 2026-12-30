@@ -373,7 +373,8 @@ static bool isWidthAware(unsigned Op) {
   case CCV::C_NEG: case CCV::C_NOT: case CCV::C_ABS:
   case CCV::PACKI: case CCV::PACKI_Z: case CCV::UNPACKI: case CCV::PRMT:
   // LI-41 (rev 86): the rest of the integer points the ISA allows narrow,
-  // which is all of them but prmt (O-67; §12.3's F-WIDTH list is exhaustive).
+  // which is all of them but prmt and, by LI-53 (DA rev 196), a dot product's rd
+  // (O-67; §12.3's F-WIDTH list is exhaustive).
   // andn and the register shifts share Format A's two-source path with add;
   // sel, mov.p and srd write at rd's width; mad.lo mixes widths as O-67 reads
   // it; the integer dot products read their packed sources at 32 (O-15).
@@ -1328,6 +1329,19 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // O-107 (IS-36 option A): prmt is defined at 32 bits only.
   case CCV::PRMT:
     if (W.ChWidth[regOf(MI, 0)] != 0) {
+      Result F{Result::Fault, 0};
+      F.Cause = "F-WIDTH";
+      F.TakenMask = Mask;
+      return F;
+    }
+    break;
+  // LI-53 (DA rev 196): a dot product whose rd is not at chwidth 32 raises
+  // F-WIDTH, as prmt does. Its sources are packed and read at 32 (O-15).
+  case CCV::DP4_SS: case CCV::DP4_SU: case CCV::DP4_US: case CCV::DP4_UU:
+  case CCV::DP8_SS: case CCV::DP8_SU: case CCV::DP8_US: case CCV::DP8_UU:
+  case CCV::DP2_BF16: case CCV::DP2_F16: case CCV::DP4_E4M3:
+  case CCV::DP4_E5M2: case CCV::DP4_ACC:
+    if (!nfp::TestDpNarrowRd && W.ChWidth[regOf(MI, 0)] != 0) {
       Result F{Result::Fault, 0};
       F.Cause = "F-WIDTH";
       F.TakenMask = Mask;
