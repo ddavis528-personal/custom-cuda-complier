@@ -17,7 +17,9 @@
 #   0x90028 dp4.uu at 32 with a 16-bit rs0 holding 0xFFFF0101 raw: O-15 reads
 #           it at 32, zero-extended, so bytes 1,1,0,0 times 2,2,2,2 + 100 = 104
 #                                                                         (ctl 1124)
-#   0x9002c dp4.ss at 8, 1,1,1,1 times 127 each: 508 mod 256 = 0xFC
+#   0x9002c dp4.ss at 32, 1,1,1,1 times 127 each: 508. Its rd at 8 was this
+#           case (508 mod 256 = 0xFC) until it became F-WIDTH by
+#           LI-53 (DA rev 196): test/faults/dp-width.s
 #   0x90030 srd %privoff (3 * 4096 = 0x3000) at 16: 0x3000
 #   0x90034 shl at 8, 0x81 << 1: 0x02
 #   0x90038 setp.eq guarded, an 8-bit rs0 (raw 0x1FF) against -1: the
@@ -116,9 +118,7 @@
         MOVI48     R6, 2139062143      # 0x7F7F7F7F
         MOVI       R12, 0
         MOVI       R13, 0
-        C_CHWIDTH  R13, 2
         DP4_SS     R13, R5, R6, R12
-        C_CHWIDTH  R13, 0
         ST_GLOBAL  R13, R9, 44
         # srd and shl
         MOVI       R3, 0

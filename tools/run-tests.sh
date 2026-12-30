@@ -881,6 +881,29 @@ run_madlo_zext() {
     echo "  FAIL  madlo-zext: got '$got', want '762 8355841 762 30' (control '$ctl')"; return 1
   fi
 }
+# --- LI-53 (DA rev 196): a dot product with a narrow rd raises F-WIDTH -------
+run_dp_width() {
+  local op got ctl n=0 c=0
+  for op in DP4_SS DP4_SU DP4_US DP4_UU DP8_SS DP8_SU DP8_US DP8_UU \
+            DP2_BF16 DP2_F16 DP4_E4M3 DP4_E5M2; do
+    sed "s/DP4_SS /$op /" test/faults/dp-width.s > "$TMP/dw.s"
+    python3 "$AS" "$JSON" "$TMP/dw.s" "$TMP/dw.bin" >/dev/null || return 1
+    case "$("$SIM" "$TMP/dw.bin" 2>&1)" in *"FAULT F-WIDTH"*) n=$((n+1)) ;; esac
+    case "$("$SIM" "$TMP/dw.bin" -ccv-test-dp-narrow-rd 2>&1)" in *FAULT*) ;; *) c=$((c+1)) ;; esac
+  done
+  # dp4.acc (Format J) has no rs2; its addend is rd itself.
+  sed "s/DP4_SS     R13, R5, R6, R12/DP4_ACC    R13, R5, R6/" test/faults/dp-width.s > "$TMP/dw.s"
+  python3 "$AS" "$JSON" "$TMP/dw.s" "$TMP/dw.bin" >/dev/null || return 1
+  case "$("$SIM" "$TMP/dw.bin" 2>&1)" in *"FAULT F-WIDTH"*) n=$((n+1)) ;; esac
+  case "$("$SIM" "$TMP/dw.bin" -ccv-test-dp-narrow-rd 2>&1)" in *FAULT*) ;; *) c=$((c+1)) ;; esac
+  python3 "$AS" "$JSON" test/faults/dp-width.s "$TMP/dw.bin" >/dev/null || return 1
+  got=$("$SIM" "$TMP/dw.bin" -ccv-test-dp-narrow-rd -peek 0x90000 2>&1 | grep -oP '\] = \K\d+')
+  if [ $n = 13 ] && [ $c = 13 ] && [ "$got" = 252 ]; then
+    echo "  PASS  F-WIDTH for each of the 13 dot products with rd at 8 bits (LI-53, DA rev 196; control writes the low bits, dp4.ss 508 -> 252)"
+  else
+    echo "  FAIL  dp-width: $n of 13 faulted, control ran $c of 13 clean, dp4.ss gave '$got' (want 252)"; return 1
+  fi
+}
 # --- LI-47: ccv-as refuses an immediate that does not fit its field ---------
 run_as_range() {
   local l bad=0 ok=0 ctl=0
@@ -930,8 +953,8 @@ run_lane_ops_narrow() {
   python3 "$AS" "$JSON" test/lane-ops-narrow.s "$TMP/lon.bin" >/dev/null || return 1
   local args="" k got ctl
   for k in $(seq 0 4 72); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
-  local want="64 192 240 228 248 52 9029 52 781 781 104 252 12288 2 1 1 0 15 13"
-  local wctl="192 64 240 36 248 4660 9029 4660 1293 1293 1124 252 12288 2 0 0 1 5 9"
+  local want="64 192 240 228 248 52 9029 52 781 781 104 508 12288 2 1 1 0 15 13"
+  local wctl="192 64 240 36 248 4660 9029 4660 1293 1293 1124 508 12288 2 0 0 1 5 9"
   got=$("$SIM" "$TMP/lon.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
   # The control: these ops read and write all 32 bits raw, as before.
   ctl=$("$SIM" "$TMP/lon.bin" $args -ccv-test-lane-width-raw 2>&1 | grep -oP '\] = \K\d+' | xargs)
@@ -1119,6 +1142,7 @@ run_mulhi_width || fail=1
 run_madhi_width || fail=1
 run_madlo_zext || fail=1
 run_as_range || fail=1
+run_dp_width || fail=1
 run_lane_ops || fail=1
 run_reserved_app || fail=1
 run_lane_ops_narrow || fail=1
