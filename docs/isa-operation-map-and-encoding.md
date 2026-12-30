@@ -55,7 +55,8 @@ the immediate bits above the slot are reserved (§3). **O-112:** every opcode po
 defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). **O-113** (IS-40): a shift's
 immediate count is unsigned and its whole value is the count, so 32 or more clamps by O-110
 (§4). **O-114** (IS-41): `mad.lo`'s narrow sources are zero-extended to `rd`'s width, with no
-signed/unsigned split (§4). No encoding changes.
+signed/unsigned split (§4). **O-115** (LI-53): a dot product whose `rd` is not at `chwidth`=32
+raises `F-WIDTH` (§4, §12.3). No encoding changes.
 
 ### Still open
 
@@ -2611,6 +2612,10 @@ and `fmin`/`fmax`, which return an operand unchanged when one is not NaN.
 INT32; `dp2.*` is 2×BF16 or 2×FP16 per lane → **FP32**; `dp4.e4m3`/`dp4.e5m2` are 4×FP8 per
 lane → **FP32**.
 
+**Every dot product is 32-bit only in its destination — normative (O-115).** A `dp2.*`,
+`dp4.*` or `dp8.*` whose `rd` is at any `chwidth` but 32 raises `F-WIDTH` (§12.3), as `prmt`
+does (O-107). Its result is an INT32 or FP32 by definition, and PTX has no narrower form.
+
 **The numbering is normative, and enumerating it is new in 1.7 (O-47).** Through 1.6 this
 block was a list with no point column — the same shape §3's Format B range had before O-41,
 and the same exposure O-28 found twice: a range given as a description rather than a table
@@ -4036,6 +4041,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-115 — A dot product's destination is 32-bit only — decided in 1.10.** LI-53, from LI for the lane: the ISA defines `dp4.*` and `dp8.*` as into INT32 and `dp2.*`, `dp4.e4m3` and `dp4.e5m2` as into FP32, yet a 16-, 8- or 4-bit `rd` raised nothing, and ccv-sim kept the sum's low bits. In RTL a narrow result needs up to four more legs in E2's field select after the 95-bit add, the lane's tightest integer stage, for a result PTX has no form of. LI asked for O-107's rule for `prmt`. AR 718 recommended it, on AR's read of ccv-cc and CP-160's confirmation that no compiled kernel gives a dot product a narrow `rd`. Daniel decided it (DA rev 196): "Yes I approve". Adopted (§4, points 48–63; §12.3's `F-WIDTH`): a `dp2.*`, `dp4.*` or `dp8.*` whose `rd` is at any `chwidth` but 32 raises `F-WIDTH` at dispatch. Cost: none to the compiler; CP adds the check to ccv-sim. What lost: narrow dot-product results, which wrap the sum silently and serve no CUDA source. No encoding changes.
 
 **O-114 — `mad.lo` zero-extends its narrow sources — decided in 1.10.** IS-41, from CP-158: O-67 exempted `mad.lo` ("The operations defined to mix widths keep their definitions"), and §4 said only that it "reads narrow and writes wide", never whether a narrow `rs0`/`rs1` is sign- or zero-extended to `rd`'s width. Equal widths do not care; a widening multiply does (8-bit −1 × 1 into 32 bits is `0xFFFFFFFF` signed, `0x000000FF` unsigned). ccv-sim zero-extended. IS put three options: (A) zero-extend, as O-67 reads every other source; (B) sign-extend; (C) split into `mad.lo.u` (point 5) and `mad.lo.s` (point 27), as O-105 split `mad.hi`. CP-159: ccv-cc never emits narrow-source `mad.lo`, so (A) costs the compiler nothing. IS and AR 713 recommended (A). Daniel decided it (DA rev 195): "Yes I approve". Adopted (§4, integer points): `mad.lo` computes `lo(rs0 × rs1) + rs2` modulo 2^w at `rd`'s width, a narrow `rs0` or `rs1` zero-extended first. Cost: a signed narrow multiply-accumulate widens its sources first or uses `dp4.ss`. What lost: (B), which suits CUDA's mostly signed int8 data but which `dp4.ss` already serves, and (C), which costs point 27 and a sign-extend select in LANE. Point 27 stays free. No encoding changes.
 
@@ -6086,7 +6093,7 @@ raises an execute-stage fault, whatever its operand values.
 |---|---|---|
 | `F-FETCH` | Fetch | Selected PC outside the kernel's code image, or not 16-bit aligned (including a `ret` to an odd offset, §3 Format E); an instruction whose start or end page lies outside the kernel's code bounds (O-98) |
 | `F-ILLEGAL` | Decode | Reserved opcode point, which is every point no table defines (O-112; every A″ and B″ point, O-108); reserved field bit nonzero; reserved value in a defined field; non-canonical encoding |
-| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, K points 24–27, M, M′) whose `rdata` (Format K's `rd`) is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107) |
+| `F-WIDTH` | Dispatch | Memory access (Formats D, D′, K points 24–27, M, M′) whose `rdata` (Format K's `rd`) is at `chwidth`=4; sized access (O-80) whose transfer is wider than `rdata`'s `chwidth`; `chwidth` or `chwidth.multi` whose issue mask is not every live lane of the warp (O-81); `prmt` whose destination is not at `chwidth`=32 (O-107); dot product (`dp2.*`, `dp4.*`, `dp8.*`) whose `rd` is not at `chwidth`=32 (O-115) |
 | `F-FORMAT` | Dispatch | FP or `cvt` format code reserved at its operand register's `chwidth` |
 | `F-ALIGN` | Execute | A lane's effective address not a multiple of its transfer size (O-58); an `ld.pred`/`st.pred` frame of two or more predicates not 16-byte aligned (O-106) |
 | `F-ADDR` | Execute | Effective address not mapped, or not permitted for the context; an interleaved access whose per-thread offset *b* lies outside [0, *L*) (O-83) |
