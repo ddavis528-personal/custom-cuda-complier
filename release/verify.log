@@ -34,8 +34,8 @@ checked 468 instructions
   INVARIANT-8  CAS_G: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  CAS_S: rindex (slot rs1) at [35:32], invariant 8 says [22:19]
   INVARIANT-8  C_BALLOT: rd (slot rd) at [15:12], invariant 8 says [11:8]
-  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
   INVARIANT-8  MONITOR: rindex (slot rs1) at [18:15], invariant 8 says [22:19]
+  INVARIANT-8  MONITOR: rbase (slot rs0) at [14:11], invariant 8 says [18:15]
 
 0 error(s), 25 invariant-8 deviation(s)
   worked-listing arithmetic
@@ -335,7 +335,7 @@ checked 468 instructions
   PASS  an emit gated on an unreachable trigger is not a production path
   PASS  an ungated emit makes the declaration stale, and it is caught
   documentation structure
-  PASS  38 documents: paths resolve, 236 findings and 114 decisions all defined, no duplicate tracking rows
+  PASS  38 documents: paths resolve, 236 findings and 115 decisions all defined, no duplicate tracking rows
   spec cross-table consistency
   PASS  9 sibling rows agree with their bit maps, 11 48-bit tags agree with §2/§3 prose, 4 obligations agree with §1a, no forward version citations, 12 dp points agree with the machine description, 5 §4 blocks each enumerated
   walkthrough prose vs its own listings
@@ -431,7 +431,7 @@ checked 468 instructions
   PASS  mad.hi.u at 16 bits and mad.hi.s/.u at 8 bits add rs2 to bits 2w-1:w of the product, modulo 2^w (O-105; control takes 63:32)
   PASS  mad.lo and mad.lo.p zero-extend a narrow negative source at 8, 16 and 4 bits (O-114; control sign-extends)
   PASS  ccv-as refuses 4 immediates outside their field and takes its 4 edges (LI-47; control --no-range-check cuts all 4)
-  PASS  F-WIDTH for each of the 13 dot products with rd at 8 bits (LI-53, DA rev 196; control writes the low bits, dp4.ss 508 -> 252)
+  PASS  F-WIDTH for each of the 13 dot products with rd at 8 bits (O-115, LI-53, DA rev 196; control writes the low bits, dp4.ss 508 -> 252)
   PASS  neg/abs/not/popc/clz/brev at the destination's width, packi/packi.z/unpacki with the slot modulo the width ratio, dp4/dp8 at every signedness, prmt, and F-WIDTH for a narrow prmt (LI-41, O-107, O-111; controls work at 32 bits and drop a slot past the ratio)
   PASS  Format A''/B'' reserved, F-ILLEGAL at decode (DA rev 192, IS-37)
   PASS  shifts and andn by register, the _P forms, sel, mov.p, mad.lo, dp4, srd and immediate compares, Format K min.s/max.s at 4 bits, at a narrow width (LI-41 rev 86, LI-43, O-67, O-15; control reads all 32 bits raw)

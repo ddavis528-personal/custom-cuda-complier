@@ -19,7 +19,7 @@
 #                                                                         (ctl 1124)
 #   0x9002c dp4.ss at 32, 1,1,1,1 times 127 each: 508. Its rd at 8 was this
 #           case (508 mod 256 = 0xFC) until it became F-WIDTH by
-#           LI-53 (DA rev 196): test/faults/dp-width.s
+#           O-115 (LI-53, DA rev 196): test/faults/dp-width.s
 #   0x90030 srd %privoff (3 * 4096 = 0x3000) at 16: 0x3000
 #   0x90034 shl at 8, 0x81 << 1: 0x02
 #   0x90038 setp.eq guarded, an 8-bit rs0 (raw 0x1FF) against -1: the
