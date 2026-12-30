@@ -110,6 +110,9 @@ inline bool TestB48Unsigned = false;
 // O-114's control: mad.lo sign-extends a narrow source to rd's width rather
 // than zero-extending it.
 inline bool TestMadLoSext = false;
+// O-115's (LI-53) control: a dot product with a narrow rd writes the sum's low bits
+// rather than raising F-WIDTH.
+inline bool TestDpNarrowRd = false;
 // Mutation control for test/atomics.s: add.f32's lanes in descending order.
 inline bool TestFAddDescending = false;
 
