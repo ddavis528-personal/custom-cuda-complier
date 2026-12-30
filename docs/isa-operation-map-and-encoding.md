@@ -3465,7 +3465,10 @@ WA-25). The ISA had left each unsaid, which invariant 12 forbids.
 - **The host writes a running grid's memory only between launches (O-116), in V1.** Host
   reads may run at any time and are coherent with the core's caches (AR 484 (3)). Host writes
   and host atomics to memory a running grid reads or writes are allowed only between launches;
-  one made while the grid runs leaves that grid's results undefined. So a scope-2 fence orders
+  one made while the grid runs leaves that grid's results undefined. "Uses" is judged by the
+  byte, the ISA's memory location, not by the line (XA-17): a host write to bytes the grid
+  neither reads nor writes lands intact, and the grid's own stores to the same line are not
+  lost. So a scope-2 fence orders
   the grid's accesses against the host's reads, and acquires nothing the host wrote during the
   grid. There is no uncached, device or non-idempotent `.global` address: the ISA has no memory
   type, and device registers are host-only configuration (§5.11). This is a V1 limit, not a
