@@ -881,6 +881,28 @@ run_madlo_zext() {
     echo "  FAIL  madlo-zext: got '$got', want '762 8355841 762 30' (control '$ctl')"; return 1
   fi
 }
+# --- LI-47: ccv-as refuses an immediate that does not fit its field ---------
+run_as_range() {
+  local l bad=0 ok=0 ctl=0
+  # Each must be refused; --no-range-check (the control) cuts it silently.
+  for l in "SETP_LT_U_I P2, R14, 1, R1, 0x111" "SETP_LT_U_I P2, R14, 1, R1, -129" \
+           "ADDI R1, R2, 70000" "ADDI R1, R2, -4097"; do
+    printf '%s\n' "$l" > "$TMP/rg.s"
+    python3 "$AS" "$JSON" "$TMP/rg.s" "$TMP/rg.bin" >/dev/null 2>&1 || bad=$((bad+1))
+    python3 "$AS" --no-range-check "$JSON" "$TMP/rg.s" "$TMP/rg.bin" >/dev/null 2>&1 && ctl=$((ctl+1))
+  done
+  # The field's edges, signed and unsigned, are taken.
+  for l in "SETP_LT_U_I P2, R14, 1, R1, 255" "SETP_LT_U_I P2, R14, 1, R1, -128" \
+           "ADDI R1, R2, 8191" "ADDI R1, R2, -4096"; do
+    printf '%s\n' "$l" > "$TMP/rg.s"
+    python3 "$AS" "$JSON" "$TMP/rg.s" "$TMP/rg.bin" >/dev/null 2>&1 && ok=$((ok+1))
+  done
+  if [ $bad = 4 ] && [ $ok = 4 ] && [ $ctl = 4 ]; then
+    echo "  PASS  ccv-as refuses 4 immediates outside their field and takes its 4 edges (LI-47; control --no-range-check cuts all 4)"
+  else
+    echo "  FAIL  as-range: refused $bad of 4, took $ok of 4 edges, control cut $ctl of 4"; return 1
+  fi
+}
 # --- LI-41: lane ops at width, packi, the integer dot products, prmt ---------
 run_lane_ops() {
   python3 "$AS" "$JSON" test/lane-ops.s "$TMP/lo.bin" >/dev/null || return 1
@@ -1096,6 +1118,7 @@ run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
 run_madhi_width || fail=1
 run_madlo_zext || fail=1
+run_as_range || fail=1
 run_lane_ops || fail=1
 run_reserved_app || fail=1
 run_lane_ops_narrow || fail=1

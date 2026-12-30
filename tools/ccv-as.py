@@ -18,7 +18,13 @@ a one-source op's rs1: O-100). Such a field encodes as zero, which the
 decoder requires (F-ILLEGAL otherwise). --raw-unread encodes it as written,
 which only ccv-sim's negative tests want.
 
-Usage: ccv-as.py [--raw-unread] <ccv.json> <input.s> <output.bin>
+A value must fit its field (LI-47): a field of n bits takes -2^(n-1) through
+2^n - 1, either the field read signed or its bit pattern read unsigned, and
+anything else is an error rather than cut to its low n bits (setp.lt.u's
+8-bit immediate refuses 0x111, which used to encode 17). --no-range-check
+cuts it as before, which only the check's negative control wants.
+
+Usage: ccv-as.py [--raw-unread] [--no-range-check] <ccv.json> <input.s> <output.bin>
 """
 import json, re, sys
 
@@ -49,16 +55,28 @@ def load(jsonpath):
         alltied = {n for c in re.findall(r'\$(\w+)\s*=\s*\$(\w+)',
                                          v.get("Constraints", "")) for n in c}
         unread = {o for o in ops if o not in spelled and o not in alltied}
+        # Each field's width: its bits are the value's bits 0..n-1.
+        width = {}
+        for b in v["Inst"]:
+            if isinstance(b, dict) and b.get("kind") == "varbit":
+                width[b["var"]] = max(width.get(b["var"], 0), b["index"] + 1)
         insts[k] = {"size": v["Size"], "bits": v["Inst"], "ops": ops, "tied": tied,
-                    "unread": unread}
+                    "unread": unread, "width": width}
     return insts
 
 RAW_UNREAD = False
+RANGE_CHECK = True
 
 def encode(inst, values):
     """Place operand values into the instruction's bit map."""
     if not RAW_UNREAD:
         values = {k: (0 if k in inst["unread"] else v) for k, v in values.items()}
+    if RANGE_CHECK:
+        for k, v in values.items():
+            n = inst["width"].get(k)
+            if n and not -(1 << (n - 1)) <= v < (1 << n):
+                raise AsmError(f"{k}: {v} does not fit its {n}-bit field "
+                               f"({-(1 << (n - 1))} to {(1 << n) - 1})")
     word = 0
     for i, b in enumerate(inst["bits"]):
         if isinstance(b, int):
@@ -149,13 +167,16 @@ def assemble(insts, text):
     return bytes(out)
 
 def main():
-    global RAW_UNREAD
+    global RAW_UNREAD, RANGE_CHECK
     args = sys.argv[1:]
-    if args and args[0] == "--raw-unread":
-        RAW_UNREAD = True
+    while args and args[0] in ("--raw-unread", "--no-range-check"):
+        if args[0] == "--raw-unread":
+            RAW_UNREAD = True
+        else:
+            RANGE_CHECK = False
         args = args[1:]
     if len(args) != 3:
-        print("usage: ccv-as.py [--raw-unread] <ccv.json> <input.s> <output.bin>",
+        print("usage: ccv-as.py [--raw-unread] [--no-range-check] <ccv.json> <input.s> <output.bin>",
               file=sys.stderr)
         return 2
     insts = load(args[0])
