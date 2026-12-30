@@ -948,17 +948,21 @@ static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned Wd = 32) {
 /// mad.lo in lane L: rd = rs0 * rs1 + rs2, the low w bits, w rd's width. It is
 /// the ISA's mixed-width operation (§3: "reads narrow and writes wide"), and
 /// O-67 reads it as every other: each source its own element zero-extended or
-/// truncated to w, so a narrow rs0/rs1 into a wide rd multiplies as unsigned
-/// (LI-41; CP-158 asks IS whether that is the intent). The result goes into
-/// rd's element only.
+/// truncated to w, so a narrow rs0/rs1 into a wide rd multiplies as unsigned.
+/// O-114 (DA rev 195) rules it so: zero-extended, no signed/unsigned split.
+/// The result goes into rd's element only.
 static uint32_t madLo(const Warp &W, unsigned D, unsigned A, unsigned B,
                       unsigned C, unsigned L) {
   if (nfp::TestLaneWidthRaw)
     return W.GPR[A][L] * W.GPR[B][L] + W.GPR[C][L];
   uint8_t WD = W.ChWidth[D];
-  uint32_t X = opnd(W.GPR[A][L], W.ChWidth[A], WD);
-  uint32_t Y = opnd(W.GPR[B][L], W.ChWidth[B], WD);
-  uint32_t Z = opnd(W.GPR[C][L], W.ChWidth[C], WD);
+  // O-114's control: a narrower source sign-extended instead.
+  auto Rd = [&](unsigned R) {
+    uint8_t WS = W.ChWidth[R];
+    return nfp::TestMadLoSext && WS > WD ? sextTo32(W.GPR[R][L], WS)
+                                         : opnd(W.GPR[R][L], WS, WD);
+  };
+  uint32_t X = Rd(A), Y = Rd(B), Z = Rd(C);
   return writeElem(W.GPR[D][L], X * Y + Z, WD);
 }
 

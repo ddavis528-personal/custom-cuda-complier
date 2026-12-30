@@ -868,6 +868,19 @@ run_madhi_width() {
     echo "  FAIL  madhi-width: got '$got', want '3 5 8' (control '$ctl', want '5 6 7')"; return 1
   fi
 }
+# --- O-114 (DA rev 195; AR 716): mad.lo zero-extends narrow sources --------
+run_madlo_zext() {
+  python3 "$AS" "$JSON" test/madlo-zext.s "$TMP/mz.bin" >/dev/null || return 1
+  local pk="-peek 0x90000 -peek 0x90004 -peek 0x90008 -peek 0x9000c" got ctl
+  got=$("$SIM" "$TMP/mz.bin" $pk 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control sign-extends a narrow source instead.
+  ctl=$("$SIM" "$TMP/mz.bin" $pk -ccv-test-madlo-sext 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "762 8355841 762 30" ] && [ "$ctl" = "4294967290 32769 4294967290 65534" ]; then
+    echo "  PASS  mad.lo and mad.lo.p zero-extend a narrow negative source at 8, 16 and 4 bits (O-114; control sign-extends)"
+  else
+    echo "  FAIL  madlo-zext: got '$got', want '762 8355841 762 30' (control '$ctl')"; return 1
+  fi
+}
 # --- LI-41: lane ops at width, packi, the integer dot products, prmt ---------
 run_lane_ops() {
   python3 "$AS" "$JSON" test/lane-ops.s "$TMP/lo.bin" >/dev/null || return 1
@@ -1082,6 +1095,7 @@ run_mov_width || fail=1
 run_pred_alu_width || fail=1
 run_mulhi_width || fail=1
 run_madhi_width || fail=1
+run_madlo_zext || fail=1
 run_lane_ops || fail=1
 run_reserved_app || fail=1
 run_lane_ops_narrow || fail=1
