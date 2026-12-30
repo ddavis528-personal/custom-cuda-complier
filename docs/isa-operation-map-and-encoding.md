@@ -54,7 +54,8 @@ PTX's rule (§4). **O-111:** the `packi` family takes its slot index modulo the 
 the immediate bits above the slot are reserved (§3). **O-112:** every opcode point no table
 defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). **O-113** (IS-40): a shift's
 immediate count is unsigned and its whole value is the count, so 32 or more clamps by O-110
-(§4). No encoding changes.
+(§4). **O-114** (IS-41): `mad.lo`'s narrow sources are zero-extended to `rd`'s width, with no
+signed/unsigned split (§4). No encoding changes.
 
 ### Still open
 
@@ -2478,6 +2479,13 @@ ordering above is a constraint on the map rather than a description of it.
 | 5 | `mad.lo` | 12 | `shr` | 19 | `sel` | 26 | `mad.hi.u` |
 | 6 | `mad.hi.s` | 13 | `sra` | 20 | `abs` | 27–31 | free |
 
+**`mad.lo` — normative (O-114).** `mad.lo rd, rs0, rs1, rs2` (point 5) computes
+`rd = lo(rs0 × rs1) + rs2` modulo 2^w at `rd`'s width *w*. It may mix widths: `rs0` and `rs1`
+may be narrower than `rd`, and each is then **zero-extended** to *w*, as O-67 reads every
+source, before the multiply; `rs2` is at *w*. A narrow multiply-accumulate on signed data widens
+its sources first (`cvt`) or uses `dp4.ss`. At equal widths the low half does not depend on
+signedness, so one opcode serves both, and there is no `.s`/`.u` split.
+
 **`mad.hi.s` and `mad.hi.u` — normative (O-105).** `mad.hi.s rd, rs0, rs1, rs2` (point 6) and
 `mad.hi.u` (point 26) compute `rd = hi(rs0 × rs1) + rs2`, the product's sources read signed or
 unsigned as the suffix says, the sum taken modulo 2^w. Unlike `mad.lo` they do not mix widths:
@@ -4028,6 +4036,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-114 — `mad.lo` zero-extends its narrow sources — decided in 1.10.** IS-41, from CP-158: O-67 exempted `mad.lo` ("The operations defined to mix widths keep their definitions"), and §4 said only that it "reads narrow and writes wide", never whether a narrow `rs0`/`rs1` is sign- or zero-extended to `rd`'s width. Equal widths do not care; a widening multiply does (8-bit −1 × 1 into 32 bits is `0xFFFFFFFF` signed, `0x000000FF` unsigned). ccv-sim zero-extended. IS put three options: (A) zero-extend, as O-67 reads every other source; (B) sign-extend; (C) split into `mad.lo.u` (point 5) and `mad.lo.s` (point 27), as O-105 split `mad.hi`. CP-159: ccv-cc never emits narrow-source `mad.lo`, so (A) costs the compiler nothing. IS and AR 713 recommended (A). Daniel decided it (DA rev 195): "Yes I approve". Adopted (§4, integer points): `mad.lo` computes `lo(rs0 × rs1) + rs2` modulo 2^w at `rd`'s width, a narrow `rs0` or `rs1` zero-extended first. Cost: a signed narrow multiply-accumulate widens its sources first or uses `dp4.ss`. What lost: (B), which suits CUDA's mostly signed int8 data but which `dp4.ss` already serves, and (C), which costs point 27 and a sign-extend select in LANE. Point 27 stays free. No encoding changes.
 
 **O-113 — A shift's immediate count is unsigned, and its whole value is the count — decided in 1.10.** IS-40, from LI-44 (2): §3 left Format B's immediate signedness "opcode-defined" and never defined it for `shl`/`shr`/`sra`, and B's 13 bits, B′'s 10 and the 48-bit form's 29 can encode a count of 32 or more, which had no meaning (the compiler encodes `uimm5`). IS put three options to AR: (A) unsigned, the whole value is the count, so a count at or above *w* clamps by O-110; (B) taken at *w*, as a register count (O-67, AR 709), so `#256` at *w* = 8 shifts by 0; (C) reserve immediates above 31. IS recommended (A); AR 710 agreed. Daniel decided it (DA rev 194), on AR 710: "yes, approve the unsigned whole-value shift immediate". Adopted (§4, shift counts): a shift's immediate, in Formats B and K, is unsigned and is the count whole; at or above *w* it gives 0 for `shl`/`shr` and the sign for `sra`, as PTX's immediate shift does. Cost: DEC saturates the immediate to 32 at decode, so the lane sees the count a register shift would. What lost: (B), which treats both counts alike but surprises, and (C), an `F-ILLEGAL` for a meaningful encoding. No encoding changes.
 
