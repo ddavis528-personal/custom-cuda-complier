@@ -137,6 +137,10 @@ static cl::opt<bool> TestB48Unsigned(
     "ccv-test-b48-unsigned", cl::Hidden,
     cl::desc("CONTROL: add's 48-bit sibling reads its 29-bit immediate "
              "unsigned, as before IS-39, rather than signed at bit 47"));
+static cl::opt<bool> TestMadLoSext(
+    "ccv-test-madlo-sext", cl::Hidden,
+    cl::desc("CONTROL: mad.lo sign-extends a narrow source to rd's width "
+             "rather than zero-extending it (O-114)"));
 static cl::opt<bool> TestUnaryWide(
     "ccv-test-unary-wide", cl::Hidden,
     cl::desc("neg, abs, not, popc, clz and brev work on all 32 bits of the "
@@ -502,6 +506,7 @@ int main(int argc, char **argv) {
   nfp::TestPredLaneD = TestPredLaneD;
   nfp::TestWidthGapsLegal = TestWidthGapsLegal;
   nfp::TestB48Unsigned = TestB48Unsigned;
+  nfp::TestMadLoSext = TestMadLoSext;
   nfp::TestPmovAllLanes = TestPmovAllLanes;
   nfp::TestShflWrap = TestShflWrap;
   nfp::TestCollectiveIssue = TestCollectiveIssue;

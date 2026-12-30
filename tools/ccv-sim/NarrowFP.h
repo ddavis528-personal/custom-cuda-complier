@@ -107,6 +107,9 @@ inline bool TestWidthGapsLegal = false;
 // IS-39's control: add's 48-bit sibling reads its 29-bit immediate unsigned,
 // as the .td did before, rather than with its sign at bit 47.
 inline bool TestB48Unsigned = false;
+// O-114's control: mad.lo sign-extends a narrow source to rd's width rather
+// than zero-extending it.
+inline bool TestMadLoSext = false;
 // Mutation control for test/atomics.s: add.f32's lanes in descending order.
 inline bool TestFAddDescending = false;
 
