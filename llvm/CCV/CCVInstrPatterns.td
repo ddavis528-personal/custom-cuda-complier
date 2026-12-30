@@ -100,7 +100,7 @@ def : Pat<(xor GPR:$a, (i32 -1)), (C_NOT GPR:$a)>;
 def : Pat<(mul GPR:$a, GPR:$b), (MUL_LO GPR:$a, GPR:$b, GPR:$b)>;
 def : Pat<(add (mul GPR:$a, GPR:$b), GPR:$c), (MADLO GPR:$a, GPR:$b, GPR:$c)>;
 // §3 gives Format B's immediate THIRTEEN bits, signed, and B48's TWENTY-NINE,
-// unsigned. This pattern carried no predicate at all, so any larger constant
+// signed too, its MSB at bit 47 (ISA 1.10; IS-39: this read them unsigned). This pattern carried no predicate at all, so any larger constant
 // was selected into ADDI and the encoder rejected it -- a hard error where a
 // register-form add was available. It is the same defect as F-43 below, one
 // line above the comment that describes F-43, and it went unnoticed because
@@ -110,11 +110,11 @@ def : Pat<(add (mul GPR:$a, GPR:$b), GPR:$c), (MADLO GPR:$a, GPR:$b, GPR:$c)>;
 // Out of range for both, the constant goes to a register through MOVI48 and
 // the reg-reg add selects; no fallback pattern is needed for that.
 def simm13_imm : ImmLeaf<i32, [{ return isInt<13>(Imm); }]>;
-def uimm29_imm : ImmLeaf<i32, [{ return Imm >= 0 && isUInt<29>(Imm); }]>;
+def simm29_imm : ImmLeaf<i32, [{ return isInt<29>(Imm); }]>;
 let AddedComplexity = 10 in
 def : Pat<(add GPR:$a, (i32 simm13_imm:$i)), (ADDI GPR:$a, imm:$i)>;
 let AddedComplexity = 5 in
-def : Pat<(add GPR:$a, (i32 uimm29_imm:$i)), (ADDI48 GPR:$a, imm:$i)>;
+def : Pat<(add GPR:$a, (i32 simm29_imm:$i)), (ADDI48 GPR:$a, imm:$i)>;
 
 // §3: Format K's register-immediate forms carry FOUR bits, unsigned. Without
 // this predicate the encoder silently truncates -- a shift by 31 became a shift

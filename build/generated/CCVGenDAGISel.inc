@@ -1132,13 +1132,13 @@ void DAGISEL_CLASS_COLONCOLON SelectCode(SDNode *N)
               // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm13_imm>>:$i) - Complexity = 17
               // Dst: (ADDI:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
 /*  1882*/   /*Scope*/ 12, /*->1895*/
-/*  1883*/    OPC_CheckPredicate, 18, // Predicate_uimm29_imm
+/*  1883*/    OPC_CheckPredicate, 18, // Predicate_simm29_imm
 /*  1885*/    OPC_MoveParent,
 /*  1886*/    OPC_CheckTypeI32,
 /*  1887*/    OPC_EmitConvertToTarget1,
 /*  1888*/    OPC_MorphNodeTo1None, TARGET_VAL(CCV::ADDI48),
                   MVT::i32, 2/*#Ops*/, 0, 2, 
-              // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_uimm29_imm>>:$i) - Complexity = 12
+              // Src: (add:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] })<<P:Predicate_simm29_imm>>:$i) - Complexity = 12
               // Dst: (ADDI48:{ *:[i32] } GPR:{ *:[i32] }:$a, (imm:{ *:[i32] }):$i)
 /*  1895*/   /*Scope*/ 15, /*->1911*/
 /*  1896*/    OPC_CheckPredicate, 12, // Predicate_simm13_imm16
@@ -2179,9 +2179,9 @@ return true;
 
   }
   case 18: {
-    // Predicate_uimm29_imm
+    // Predicate_simm29_imm
     int64_t Imm = cast<ConstantSDNode>(Node)->getSExtValue();
- return Imm >= 0 && isUInt<29>(Imm); 
+ return isInt<29>(Imm); 
   }
   case 19: {
     // Predicate_uimm17_imm

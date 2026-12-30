@@ -92,6 +92,21 @@ inline bool TestPredFrameAny = false;
 inline bool TestSizedNoSext = false;
 /// O-81's control: a chwidth from a diverged warp executes, as before.
 inline bool TestDivergedChwidth = false;
+// DA rev 193-194 controls. -ccv-test-shift-mod32: shifts take their count
+// modulo 32 of the raw rs1 word or immediate, as before O-110/O-113, rather
+// than PTX's clamp at w. -ccv-test-packi-nowrap: a packi slot past the ratio
+// writes nothing and unpacki reads 0, as before O-111, rather than modulo the
+// ratio. -ccv-test-pred-lane-d: ld.pred/st.pred in the private run decide and
+// address on the lowest issuing lane, as before O-109, rather than lane 0.
+inline bool TestShiftMod32 = false;
+inline bool TestPackiNoWrap = false;
+inline bool TestPredLaneD = false;
+// IS-39's control: Format K's ld/st.shared and the atomics (Formats M, M')
+// with rdata at 4 bits execute, as before, rather than fault F-WIDTH.
+inline bool TestWidthGapsLegal = false;
+// IS-39's control: add's 48-bit sibling reads its 29-bit immediate unsigned,
+// as the .td did before, rather than with its sign at bit 47.
+inline bool TestB48Unsigned = false;
 // Mutation control for test/atomics.s: add.f32's lanes in descending order.
 inline bool TestFAddDescending = false;
 

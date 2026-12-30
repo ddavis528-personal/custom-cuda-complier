@@ -10,7 +10,7 @@ struct CCVInstOperands { const char *Inst; unsigned NumOperands;
 static const CCVOperandInfo Operands_ABS[] = {{4, false, false}, {4, false, false}, {4, false, true}, {4, false, true}};
 static const CCVOperandInfo Operands_ADD[] = {{4, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};
 static const CCVOperandInfo Operands_ADDI[] = {{4, false, false}, {4, false, false}, {13, true, false}};
-static const CCVOperandInfo Operands_ADDI48[] = {{4, false, false}, {4, false, false}, {29, false, false}};
+static const CCVOperandInfo Operands_ADDI48[] = {{4, false, false}, {4, false, false}, {29, true, false}};
 static const CCVOperandInfo Operands_ADDI_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {10, true, false}};
 static const CCVOperandInfo Operands_ADDI_W16[] = {{4, false, false}, {4, false, false}, {13, true, false}};
 static const CCVOperandInfo Operands_ADD_P[] = {{4, false, false}, {3, false, false}, {4, false, false}, {4, false, false}, {4, false, true}};

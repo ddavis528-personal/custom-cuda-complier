@@ -1,7 +1,7 @@
-# Snapshot snapshot-2026-12-29-6b11fa6
+# Snapshot snapshot-2026-12-30-cf625a1
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `6b11fa643043367376925257f9ce695cc478d00c`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `cf625a18b1e1d7f08af81ebc3e99a15efcfe53c9`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -78,8 +78,8 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `6b11fa643043367376925257f9ce695cc478d00c` |
-| Built | 2026-12-29 (UTC) |
+| Source | `ccr-ea1c4e17-tem30u` @ `cf625a18b1e1d7f08af81ebc3e99a15efcfe53c9` |
+| Built | 2026-12-30 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
 | LLVM | 18.1.3 |
@@ -115,7 +115,7 @@ f2b86d6cbcf8fcbe5a78c096eb11b0e8292ceaa357ed17f42cc607ba91b4c68b  release/asm/cu
 782509c5a90c15fed19fd022d5c5b09da6dd5f8781b6e87d98e3833eeb8f5812  release/asm/cuda-gemv.s
 3eedd87535c401798a48eb4938e137930ed0c019175d9ab602d3fe351583a656  release/asm/cuda-gemv8.s
 558d2acbe66640493135538b7882bd278574c30cb6b02f0cd9bf171437cd813b  release/asm/cuda-globals.s
-cf1c53bd5154e848c555cc5510c4683956a91c00bfb5b0ca9ccaadefd601d6aa  release/asm/cuda-hash64.s
+4a53b0bf1b4a4f4e83052e231f980840c664e6f0c813229323413131af06b2b1  release/asm/cuda-hash64.s
 a8dcd1278e2d2742cbd46b925977cff7c1e00024704f8802e329e93b1f6c05cd  release/asm/cuda-igemm.s
 25c290f21aadf499689b4b14f6ca63d61859bcbb4f85e0151f2ec4bcb5023947  release/asm/cuda-int64.s
 63578afb74d9176069112d64bb66fd3364e98666451f78ce345b2c36ce18185b  release/asm/cuda-m0.s
@@ -137,8 +137,8 @@ c080470905b9beac1d77af56f45a59f061add29196be99d9bc5694b7976b2a4a  release/bench/
 7581f87215a7f3147414176e7594d304aed78977e3610ac7e66ee1d5730ffff3  release/bench/sweep-decode.txt
 d4d94f4529c303582c787a2b043f852e54c6fb5c69ec0cdd66879e0fd7d2ba84  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
-b6b3fdda0daefcc1e065a59a8531f26dcccd4a0343001006b3981384d8b628b0  release/bin/ccv-sim
-d2fce5e0b62d258004c49b5b60c2be51c8e8cb170cd8fbc89492f5696bf32501  release/bin/ccv-sim.txt
+68344cb91f6fc7dcea6ef733c3daf10be738233dba3df0f4f63495c7c59b4f54  release/bin/ccv-sim
+8197647f6ca1961434f61512d550e829e41806e4eb2c624a4e997a6e5ccb75a9  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
@@ -152,30 +152,30 @@ e3ea5b49e2a10c6b09cc1094c4e6acea8104b368edd25c8f0a5857cf53cca0c0  release/kernel
 de4015fe6e193c21841ac71f5a9c6dc49a7bde850fd30d7bce9f198863897d69  release/kernels-base/colwalk-p128b/kernel.s
 66dd47d45b6cd32453bc16094d90e1925d1146af36743239e5db4f0e15c6661c  release/kernels-base/colwalk-p128b/launch.txt
 05dcefc233d617d0b245114a521b76da5f2e464ab975959fc30cfa41ad0bd598  release/kernels-base/colwalk-p128b/ops.txt
-99584a0c66d99101d5fa656ca6b415b7fb3ac1a974f24c334d5e2f9363e10b86  release/kernels-base/colwalk-p16k/kernel.bin
-b07ea95dddc2e305e3d6eb05c975140d9ae10e2a0bcaf6763faa1b3c95361ca3  release/kernels-base/colwalk-p16k/kernel.s
+18bf90cfebb6c2d2dba92d0959cd4260b6913b2aa0318816983c1964ff3b4b30  release/kernels-base/colwalk-p16k/kernel.bin
+7eb2bbde903ca71b47d5807ba29316cbad4eb213c3e8544a859084db9125d2fe  release/kernels-base/colwalk-p16k/kernel.s
 24d71b910966a85e26eecde2a7b63e3bbb525283ecd869a2ffa41d1fc9a5fcab  release/kernels-base/colwalk-p16k/launch.txt
-46187df50f9486fbbb5d5aaca27ccdb1d31387c8f2762b2ced43442001e8e27c  release/kernels-base/colwalk-p16k/ops.txt
-42c12c009e325567507542797cdd6125b602b2e1d11add8e7cdd448f7093447b  release/kernels-base/colwalk-p1k/kernel.bin
-a3986e9e210a14d1ac726693316f6c46d20b489005cbd7f9af89aa1f1b810477  release/kernels-base/colwalk-p1k/kernel.s
+0d4a62726fa2b7c0bd2d311199acaf8279aa372ff2d683f36ea75eb01c0e78b8  release/kernels-base/colwalk-p16k/ops.txt
+89f3b5ab2d5b5a11a3a6f713f7950d64bb31176cc95f3b8d83ce5c7fcef3aa1c  release/kernels-base/colwalk-p1k/kernel.bin
+4d5e9d95493e16227ed422676476b8a16d9a6d71f809bb0988ed7301735fb2d4  release/kernels-base/colwalk-p1k/kernel.s
 b54569993cb9334eba542c7384fb6ad93792f8caac22c383ce13ca4952d28acf  release/kernels-base/colwalk-p1k/launch.txt
-f506a0872c711c164315d056731fb4f09d430830a7cb7fe85e0749bdecf0ddac  release/kernels-base/colwalk-p1k/ops.txt
-5587b1ee235fcf37a8c063ef8b1692e55ced3df93721cd02ce36ebf12706c3db  release/kernels-base/colwalk-p2k/kernel.bin
-95b933742d173d763b8d0823c780473d40fee3e7ae531ba56bfbd5d6fa6e54fa  release/kernels-base/colwalk-p2k/kernel.s
+a0602a19d4e78cd97d3059332b3741799a71218d25005abc9b3ef0abed5cb2c0  release/kernels-base/colwalk-p1k/ops.txt
+2178b6538611a59f434eb9513062de3360e3fb844ff71ae78a540a644325ebae  release/kernels-base/colwalk-p2k/kernel.bin
+047abbe0e74618eec96af047ab080429487fbde079c954debde2a39ee2332812  release/kernels-base/colwalk-p2k/kernel.s
 0b4fb5e4849aa0c5296790284a51424d8b9203dc7b06ddf16bd36885ba9abeba  release/kernels-base/colwalk-p2k/launch.txt
-45d8342fa2a5cc6b81a59f3d677dbf8da065ee520c29563f9b0b1877ca99c49f  release/kernels-base/colwalk-p2k/ops.txt
-3ca173df234a455b019696594914f8eee4ad80888e1e2df7a01d2bb2654248a7  release/kernels-base/colwalk-p32k/kernel.bin
-b9c7fcc9d7d027a3c466e7bf6a515bb4d4e7bf6d1b871366d85f19bd9759e16e  release/kernels-base/colwalk-p32k/kernel.s
+1c35018561901cda5aa837962348fa6e5000cf76034fb9142fde05f4337c310f  release/kernels-base/colwalk-p2k/ops.txt
+2d064bdd8f2a2b8d1fa0f06cf54458009cc12758c694650d3fcec324eead8eb3  release/kernels-base/colwalk-p32k/kernel.bin
+b8a8f84c1fd207d8f9871000df2b4e1d37a502978ddbe40f2896676eb1d92055  release/kernels-base/colwalk-p32k/kernel.s
 03a3df721e4583b3c52b3add859c727dc2025dbe2d7d71030df9ebb790791a87  release/kernels-base/colwalk-p32k/launch.txt
-16f73a3c2347510fda6f6c5665ee0fc9745ba7255e3805cf8bd984dbfd96c7fd  release/kernels-base/colwalk-p32k/ops.txt
-e37cc502b9fc9e93d115f224bab6168cc2fc4a44b92b94dea7754289edfb3b0e  release/kernels-base/colwalk-p4k/kernel.bin
-d74babdb71b3556797bd1df8a74c9ce7f55aa1cf0199e4dfd7c5b447cbf0c53d  release/kernels-base/colwalk-p4k/kernel.s
+176ca6343be0a4d3103cf95b5b62660d904bb101753eb049b7a129fa011b91e3  release/kernels-base/colwalk-p32k/ops.txt
+ee29d6256a407ba825dd62bfd6f28c782c06346376bfd1c72161969a42848668  release/kernels-base/colwalk-p4k/kernel.bin
+425567e93534def3ca2ae9008a0e2cc8897a410370acba5457b51d6db29a0bc5  release/kernels-base/colwalk-p4k/kernel.s
 ffc67054020bf0837d0fc178dcf08e1b65c9f5d719db11be444a2022bb3fb5b7  release/kernels-base/colwalk-p4k/launch.txt
-064fee8d337059069aba5b5e983b3cb2874ed3bf59d2bd55457f73bcbdbaa562  release/kernels-base/colwalk-p4k/ops.txt
-07c6a817a93a3c718babd994453f5693a432a43aaf1bbc14f0969ff6dbdc3b30  release/kernels-base/colwalk-p8k/kernel.bin
-47cc68ea6f46b51aadf2cbba270c62937be1042c010962723536b4a1c320f9d5  release/kernels-base/colwalk-p8k/kernel.s
+e80496ea255e61e6ee43bdda91fccee6ed65cfc54cf591744705891ae60be3eb  release/kernels-base/colwalk-p4k/ops.txt
+d23781ff3aee140b799a50637976539175a216216d541877d62a25ac06eed333  release/kernels-base/colwalk-p8k/kernel.bin
+2ac91c4288caf92216a78815f96091f0bf4c24a7518324de98bc9611f73d1d27  release/kernels-base/colwalk-p8k/kernel.s
 548d3b361de1af184230674ee210e3aadb780c5406822b2788b798bb93d2176c  release/kernels-base/colwalk-p8k/launch.txt
-1b2d61497c982a08ccdffefe11484220280e66da452231eab0fe6b2761337656  release/kernels-base/colwalk-p8k/ops.txt
+48241b5bc4752f90dbc9fe0ea1831d5944c597c1ac85293e5f32aaeca077e0e4  release/kernels-base/colwalk-p8k/ops.txt
 d584ca102a553ee5a3452ebdf1951274a449183b47274927d2da3706fa49a372  release/kernels-base/coremark-derived-pl-fault/fault.txt
 c177f4c25f352c89be4ae42d56273f7fbfec9f296f826c7add1f819d0bc5236d  release/kernels-base/coremark-derived-pl-fault/kernel.bin
 2caa7d2ddc329c6c0a3a492b1057a8c4946d1e0f0bc940db49709be615aa943d  release/kernels-base/coremark-derived-pl-fault/kernel.s
@@ -383,7 +383,7 @@ d0ac32ad8cb7b458df7cf262b81c63adcb4bf19ea679b2c3c49eacbc481c60cb  release/kernel
 a6773d366e4027c5e3ab4cd2769899bee34304598174d1b21dbcb9330a3978c2  release/kernels-occ/pathtrace-grid/kernel.bin
 671478ecbf12aadd9797b2c0d0e1927a065e4e3c9d208071bc5581e73ad6d9ba  release/kernels-occ/pathtrace-grid/kernel.s
 5b5b71063458b12a0c294607e1d07debfbbf6fff7d87feba3dab6f6db1a0173c  release/kernels-occ/pathtrace-grid/launch.txt
-4663629dc6836897b1d24b803f606c7d27126ab446d1e286ff0764982239c6e0  release/kernels-occ/pathtrace-grid/ops.txt
+9fe57cada636a79f2702703f043d2779aa53c553816babca4bc582d571470aec  release/kernels-occ/pathtrace-grid/ops.txt
 35204b2ce9b225ed0e62e2903ec9071d6d1ac14ddfa3d61ea6e9a598ca139ada  release/kernels-occ/pathtrace-grid/scene.bin
 44d988bf3cee4dd133bfc7a3a023706a979cb4dd9009de312c06830d64e03118  release/kernels-occ/sgemm-n256/A.bin
 ff8079c3355f182d7109b769ae763fa9a1ee3e70db9a7d8f6680926af70aa82d  release/kernels-occ/sgemm-n256/B.bin
@@ -469,35 +469,35 @@ e5f905155168d19487611a533829f19260d2149a54b3317a89f7a34a5bf3d617  release/kernel
 66dd47d45b6cd32453bc16094d90e1925d1146af36743239e5db4f0e15c6661c  release/kernels/colwalk-p128b/launch.txt
 9ab08c9d9a8ca4431686141931fc6bdab77278be5bb12560951353c722eb67d3  release/kernels/colwalk-p128b/ops.txt
 2f5cf2c91f7afaef993fd0e897b2dca79c78a8f31613abf552ba7d82c7a0795e  release/kernels/colwalk-p16k/in.bin
-e5561cb198a731b9ec7973db8f2076bc42425a07fc4ac1f598c0d3aa95f0b011  release/kernels/colwalk-p16k/kernel.bin
-37ebbec5a14913f2c02094de3d94abf694ea8c6ca68982791f8fad6369227aff  release/kernels/colwalk-p16k/kernel.s
+90122f1e990942e06fe5d17a4730ee6333abdea3e0c77d3c5d5b7e72400e4873  release/kernels/colwalk-p16k/kernel.bin
+f9c6394e0f190335dffdf02a478d3c5b46518a8e4f223fec1e42c452a9c26668  release/kernels/colwalk-p16k/kernel.s
 24d71b910966a85e26eecde2a7b63e3bbb525283ecd869a2ffa41d1fc9a5fcab  release/kernels/colwalk-p16k/launch.txt
-5dbc9f8f97530f6953bc4f9f6baa13437e637ea10036334155e911e33902e120  release/kernels/colwalk-p16k/ops.txt
+ee7970a11c01c61b087852fe81d074bfa6e5bf4f95e416ad4115f7a283f4cd8b  release/kernels/colwalk-p16k/ops.txt
 1e8907b47eaa5625ce77f35833528c518ba5333ba0452e2ff80c2c5dbddcb352  release/kernels/colwalk-p1k/in.bin
-34ccd2d9f9fdb51563150534f1c415b8e90f93f6f4a5b774bae7a7a30c5e4e42  release/kernels/colwalk-p1k/kernel.bin
-131b24a1965851eea4443576d108f646d8d70a0bd4ddadc207cde0020b4f5ccf  release/kernels/colwalk-p1k/kernel.s
+8548f760c7f9c368b21bb00b41e2c5c7dc590890626908bed88ba6d317229b42  release/kernels/colwalk-p1k/kernel.bin
+a859a7383a45531a46ee005a66c6972dc5d3be14ec3bdf99400d9a7b896c2817  release/kernels/colwalk-p1k/kernel.s
 b54569993cb9334eba542c7384fb6ad93792f8caac22c383ce13ca4952d28acf  release/kernels/colwalk-p1k/launch.txt
-aa45c8fd9e8eec3728ab0daa3fa5be91c0fa6ca9907d079fa66e6fabb7aedf82  release/kernels/colwalk-p1k/ops.txt
+dbb0b4f69966d7b1c5318f488147cdd7b72f3d491df44488184ed8ae021e2a70  release/kernels/colwalk-p1k/ops.txt
 4543e30ea3a26a9656a0d5fb9a06e9f8a80971ce31d2fba4ec4953983fe68395  release/kernels/colwalk-p2k/in.bin
-ddcb17c45cd477304d237a9ee21d74c9d8b2b532d4f95055a24e9d97ca9455cd  release/kernels/colwalk-p2k/kernel.bin
-0d99da09d33f9354dd23e2485122176fac4c91dce0e6d3bddb5e56a152667744  release/kernels/colwalk-p2k/kernel.s
+d40bb13deb49c5a47d0db12170c2b2d177ddbe7c12000dce748f53c41848bfa7  release/kernels/colwalk-p2k/kernel.bin
+122bbe4c500dda84eeed6328f589ef0d8e8fc686a7505e3169f12fcc3254f4b6  release/kernels/colwalk-p2k/kernel.s
 0b4fb5e4849aa0c5296790284a51424d8b9203dc7b06ddf16bd36885ba9abeba  release/kernels/colwalk-p2k/launch.txt
-16363688a28d9548785091f01fbd2f313f00ecfbf1efc9be3f6ec6d340fa11b3  release/kernels/colwalk-p2k/ops.txt
+fdf29f83c882de0202f8d62fa7edfeb29f92f6ec153126d48ff7ccca39ef5fad  release/kernels/colwalk-p2k/ops.txt
 b053881397525a06a3d26b03d3e59c27e35dbd3e30cf28a0b4871bdb5f73cdfa  release/kernels/colwalk-p32k/in.bin
-151ce6419aca6ea48bf4bc0cbdd5f2766a66c99429140d37f88f33cad266aeef  release/kernels/colwalk-p32k/kernel.bin
-9a4a567ce25ac3ad6976c74bebd0cdb4aec06a9bb187849a49a3eaef72c6323d  release/kernels/colwalk-p32k/kernel.s
+7f8d2945ea0edc77050589d8a3b25378b7319a77e07d2b827bbed63970c0015e  release/kernels/colwalk-p32k/kernel.bin
+e7da6c7d11e46390364120aee1a15b7aa3220fc79baa1cd4bf34c294bed46ecd  release/kernels/colwalk-p32k/kernel.s
 03a3df721e4583b3c52b3add859c727dc2025dbe2d7d71030df9ebb790791a87  release/kernels/colwalk-p32k/launch.txt
-d4472ba8f13e97d867863efa2b019860f45290260920383c861baebe242d0e7b  release/kernels/colwalk-p32k/ops.txt
+939b6be30d586711f58c25677c4829274ff9edde8211a70a325e72b2475e335a  release/kernels/colwalk-p32k/ops.txt
 6bf19d6138b5dee4c2f11340f8a39555cbaf6bc0654c6ad3646d86a5dc47dc68  release/kernels/colwalk-p4k/in.bin
-c0afcb44b9d41a90287f655404278bcead0fc3a73d486502e5134a7d429dff6d  release/kernels/colwalk-p4k/kernel.bin
-ea2b8c50125b9a08e7df7bf187f3c550f64804df83948ac9251f52aa05379670  release/kernels/colwalk-p4k/kernel.s
+b13e6732c32e453c0e2e28a30b56fe5d64c1a37d2fbda36b7d3d91a008202f4f  release/kernels/colwalk-p4k/kernel.bin
+cefee6da50ad70e6b17f68d0165690888fed4a10b0b6abb1711e1a69e389c6f3  release/kernels/colwalk-p4k/kernel.s
 ffc67054020bf0837d0fc178dcf08e1b65c9f5d719db11be444a2022bb3fb5b7  release/kernels/colwalk-p4k/launch.txt
-0d33d44c9fce9ab296ec7fb9980d8afe2bea6e561dbc89a19b5c2bf6421b94cb  release/kernels/colwalk-p4k/ops.txt
+c5b4acf83f5566574ecf070030840393529375d105757f73fc15798a3b1bb76d  release/kernels/colwalk-p4k/ops.txt
 ce9d4724dd0dc1c56c1628b42878d192dd725e068ee58fde5d0c2af2cb227dad  release/kernels/colwalk-p8k/in.bin
-d1c92614203b536d71b38943770a41b007b2d8ec03f8441169203f69025bd835  release/kernels/colwalk-p8k/kernel.bin
-bc83a5771f6426aa296e656971f5632406b3d0d9e0f70dbb7406a88a6f36f102  release/kernels/colwalk-p8k/kernel.s
+7bacf48b832c3412c172f23937f85577dc2c6269c6aee897189370baa65e0bea  release/kernels/colwalk-p8k/kernel.bin
+565ac876fde30174c644cf42d5821f0e8be4b27b416554fab66ed99d1055d19a  release/kernels/colwalk-p8k/kernel.s
 548d3b361de1af184230674ee210e3aadb780c5406822b2788b798bb93d2176c  release/kernels/colwalk-p8k/launch.txt
-94cf938b2b4cdb312990d07e6385e3944b99d42be5f27eeb0d7833e123be3202  release/kernels/colwalk-p8k/ops.txt
+dbc8911876a7e330983b27bafc4987f45a5d5d1629cb99b1ae2c9998b7291472  release/kernels/colwalk-p8k/ops.txt
 2a30d23a186941b51a93a0e466b16d0e2687304af1f31f5c24d08df279ddad06  release/kernels/coremark-derived-pl-fault/fault.txt
 c85ead1029086361286449ebc053ca5850802d338a272d535f6ef6fb3ce98483  release/kernels/coremark-derived-pl-fault/kernel.bin
 9004f853fd1a64fbb1d5dc07234adec130a930a129d757144a868a4ad4e8a1ae  release/kernels/coremark-derived-pl-fault/kernel.s
@@ -686,5 +686,5 @@ c8d8090adf764c21827d11f7303633e760250cac0003dfd387b6b6e802d1a156  release/kernel
 12c2195af34661eabcd050c6caa7216565cc3b04132a4ba43ef709adb46384b1  release/kernels/vadd16_loop-128/kernel.s
 5c9eaa725d9a2e93f8cd9ccf92498f24faa030da7df9e45018f0eb029a34b57c  release/kernels/vadd16_loop-128/launch.txt
 b0448db479d4bd92734cf69ccf63ad05f9e289f9610d0b03c2363a5e42bdf09d  release/kernels/vadd16_loop-128/ops.txt
-f2dc56dde693f13ce1306317e136e15db62d6a3627534ccc9f1bf7e65033d1a3  release/verify.log
+aa2090f342a6e9fbcf40d6e6207c2615c41e540b6dddd6acd1c5610f8cc33441  release/verify.log
 ```

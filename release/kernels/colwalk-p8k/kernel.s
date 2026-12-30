@@ -7,56 +7,48 @@
         LD_GLOBAL        R2, R1, 48   # 0x000a
         SETP_LT_NPI      P0, R0, R2, 1   # 0x000e
         C_SHLI           R0, 2   # 0x0012
-        BRA_PRED         0, L00ce   # 0x0014
+        BRA_PRED         0, L00b2   # 0x0014
         ADD              R4, R3, R0, R0   # 0x0018
         MOVI             R3, 0   # 0x001c
-        MOVI             R12, 0   # 0x0020
+        MOVI             R8, 0   # 0x0020
         ADDI48           R4, R4, 57344   # 0x0024
-        MOVI48           R5, 4294909952   # 0x002a
-        MOVI48           R6, 4294918144   # 0x0030
-        MOVI48           R7, 4294926336   # 0x0036
-        MOVI48           R8, 4294934528   # 0x003c
-        MOVI48           R9, 4294942720   # 0x0042
-        MOVI48           R10, 4294950912   # 0x0048
-        MOVI48           R11, 4294959104   # 0x004e
-L0054:  MOVI48           R13, 4294967288   # 0x0054
-        MOVI             R14, 0   # 0x005a
-        C_MOV            R15, R4   # 0x005e
-L0060:  ADD              R1, R15, R5, R0   # 0x0060
-        LD_GLOBAL_SLOT   R1, 1, R1, 0, 0   # 0x0064
-        C_FADD           R1, R12   # 0x0068
-        ADD              R12, R15, R6, R0   # 0x006a
-        LD_GLOBAL_SLOT   R12, 1, R12, 0, 0   # 0x006e
-        C_FADD           R12, R1   # 0x0072
-        ADD              R1, R15, R7, R0   # 0x0074
-        LD_GLOBAL_SLOT   R1, 1, R1, 0, 0   # 0x0078
-        C_FADD           R1, R12   # 0x007c
-        ADD              R12, R15, R8, R0   # 0x007e
-        LD_GLOBAL_SLOT   R12, 1, R12, 0, 0   # 0x0082
-        C_FADD           R12, R1   # 0x0086
-        ADD              R1, R15, R9, R0   # 0x0088
-        LD_GLOBAL_SLOT   R1, 1, R1, 0, 0   # 0x008c
-        C_FADD           R1, R12   # 0x0090
-        ADD              R12, R15, R10, R0   # 0x0092
-        LD_GLOBAL_SLOT   R12, 1, R12, 0, 0   # 0x0096
-        C_FADD           R12, R1   # 0x009a
-        ADD              R1, R15, R11, R0   # 0x009c
-        LD_GLOBAL_SLOT   R1, 1, R1, 0, 0   # 0x00a0
-        C_FADD           R1, R12   # 0x00a4
-        LD_GLOBAL_SLOT   R12, 1, R15, 0, 0   # 0x00a6
-        C_FADD           R12, R1   # 0x00aa
-        ADDI48           R14, R14, 16384   # 0x00ac
-        ADDI48           R15, R15, 65536   # 0x00b2
-        C_ADDI           R13, 8   # 0x00b8
-        SETP_LT_U_NPI    P0, R0, R13, 56   # 0x00ba
-        BRA_PRED         0, L0060   # 0x00be
-        C_ADDI           R3, 1   # 0x00c2
-        SETP_EQ_NP       P0, R0, R3, R2   # 0x00c4
-        BRA_PRED         4, L0054   # 0x00c8
-        C_BRA            L00d2   # 0x00cc
-L00ce:  MOVI             R12, 0   # 0x00ce
-L00d2:  MOVI             R1, 2   # 0x00d2
-        LD_GLOBAL        R1, R1, 36   # 0x00d6
-        C_ADD            R0, R1   # 0x00da
-        ST_GLOBAL_SLOT   R12, 0, R0, 0, 0   # 0x00dc
-        C_EXIT           0   # 0x00e0
+L002a:  MOVI48           R5, 4294967288   # 0x002a
+        MOVI             R6, 0   # 0x0030
+        C_MOV            R7, R4   # 0x0034
+L0036:  ADDI48           R9, R7, -57344   # 0x0036
+        LD_GLOBAL_SLOT   R9, 1, R9, 0, 0   # 0x003c
+        C_FADD           R9, R8   # 0x0040
+        ADDI48           R8, R7, -49152   # 0x0042
+        LD_GLOBAL_SLOT   R8, 1, R8, 0, 0   # 0x0048
+        C_FADD           R8, R9   # 0x004c
+        ADDI48           R9, R7, -40960   # 0x004e
+        LD_GLOBAL_SLOT   R9, 1, R9, 0, 0   # 0x0054
+        C_FADD           R9, R8   # 0x0058
+        ADDI48           R8, R7, -32768   # 0x005a
+        LD_GLOBAL_SLOT   R8, 1, R8, 0, 0   # 0x0060
+        C_FADD           R8, R9   # 0x0064
+        ADDI48           R9, R7, -24576   # 0x0066
+        LD_GLOBAL_SLOT   R9, 1, R9, 0, 0   # 0x006c
+        C_FADD           R9, R8   # 0x0070
+        ADDI48           R8, R7, -16384   # 0x0072
+        LD_GLOBAL_SLOT   R8, 1, R8, 0, 0   # 0x0078
+        C_FADD           R8, R9   # 0x007c
+        ADDI48           R9, R7, -8192   # 0x007e
+        LD_GLOBAL_SLOT   R9, 1, R9, 0, 0   # 0x0084
+        C_FADD           R9, R8   # 0x0088
+        LD_GLOBAL_SLOT   R8, 1, R7, 0, 0   # 0x008a
+        C_FADD           R8, R9   # 0x008e
+        ADDI48           R6, R6, 16384   # 0x0090
+        ADDI48           R7, R7, 65536   # 0x0096
+        C_ADDI           R5, 8   # 0x009c
+        SETP_LT_U_NPI    P0, R0, R5, 56   # 0x009e
+        BRA_PRED         0, L0036   # 0x00a2
+        C_ADDI           R3, 1   # 0x00a6
+        SETP_EQ_NP       P0, R0, R3, R2   # 0x00a8
+        BRA_PRED         4, L002a   # 0x00ac
+        C_BRA            L00b6   # 0x00b0
+L00b2:  MOVI             R8, 0   # 0x00b2
+L00b6:  LD_GLOBAL        R1, R1, 36   # 0x00b6
+        C_ADD            R0, R1   # 0x00ba
+        ST_GLOBAL_SLOT   R8, 0, R0, 0, 0   # 0x00bc
+        C_EXIT           0   # 0x00c0

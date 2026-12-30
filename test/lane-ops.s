@@ -14,10 +14,11 @@
 #   0x9001c packi slot 2 of an 8-bit 0xAB into 0x11223344: 0x11AB3344
 #   0x90020 packi.z slot 1: 0x0000AB00
 #   0x90024 packi.z slot 7 of a 4-bit 0xB: 0xB0000000
-#   0x90028 packi slot 5 of an 8-bit value is past the ratio: rd unchanged
+#   0x90028 packi slot 5 of an 8-bit value into 32 bits is slot 5 mod 4 = 1
+#           (O-111): 0x1122AB44 (rd unchanged, 0x11223344, under the control)
 #   0x9002c unpacki slot 1 at 8 bits of 0x11223344: 0x33
 #   0x90030 unpacki slot 1 at 16 bits: 0x1122
-#   0x90034 unpacki slot 4 at 8 bits is past the ratio: 0
+#   0x90034 unpacki slot 4 at 8 bits is slot 0 (O-111): 0x44 (0 under the control)
 # Integer dot products, X = 0xFF02FF01, Y = 0x01FE0203, addend 100:
 #   0x90038 dp4.ss  0x9003c dp4.su  0x90040 dp4.us  0x90044 dp4.uu
 #   0x90048 dp8.ss  0x9004c dp8.su  0x90050 dp8.us  0x90054 dp8.uu
@@ -26,6 +27,11 @@
 #   0x9005c selector 0xABCDF8C0, bits 31:16 ignored: nibble 0 picks byte 0
 #           (0x11), C the sign of byte 4 0x55 (0x00), 8 the sign of byte 0
 #           (0x00), F the sign of byte 7 0x88 (0xFF): 0xFF000011
+# O-111 (DA rev 193), the slot modulo the width ratio:
+#   0x90060 packi.z slot 3 at equal widths (ratio 1) names the whole lane:
+#           0x12345678 (0 under -ccv-test-packi-nowrap: slot 3 past 32 bits)
+#   0x90064 packi.z slot 6 of a 4-bit 0xB into a 16-bit rd: ratio 4, slot 2,
+#           0x0B00 (0 under the control: bits 27:24 lie past rd's element)
         MOVI48     R9, 9               # the result window, 0x90000
         MOVI       R1, 0
         MOVI       R2, 0
@@ -131,4 +137,15 @@
         MOVI48     R12, 2882402496     # 0xABCDF8C0
         PRMT       R13, R14, R15, R12
         ST_GLOBAL  R13, R9, 92
+        MOVI48     R3, 305419896       # 0x12345678, 32 bits
+        MOVI48     R5, 4294967295
+        PACKI_Z    R5, R3, 3
+        ST_GLOBAL  R5, R9, 96
+        MOVI48     R6, 11
+        C_CHWIDTH  R6, 3
+        MOVI48     R5, 4294967295
+        C_CHWIDTH  R5, 1
+        PACKI_Z    R5, R6, 6
+        C_CHWIDTH  R5, 0
+        ST_GLOBAL  R5, R9, 100
         C_EXIT     0

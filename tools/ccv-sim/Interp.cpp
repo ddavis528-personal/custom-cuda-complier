@@ -880,7 +880,10 @@ static uint32_t cvtSfuLane(unsigned Op, uint32_t X) {
     if (X == 0)
       return 0xFFFFFFFFu;                    // udiv by zero is poison anyway
     uint64_t Exact = std::min<uint64_t>((1ull << 32) / X, 0xFFFFFFFFull);
-    return uint32_t((Exact * ((1u << 16) - 1)) >> 16);   // exact*(1 - 2^-16)
+    // The least integer at or above exact*(1 - 2^-16), the contract's lower
+    // bound: the floor fell one below it whenever exact is not a multiple of
+    // 2^16 (rs = 2^31 gave 1 where only 2 is allowed; IS-39 (a)).
+    return uint32_t((Exact * ((1u << 16) - 1) + ((1u << 16) - 1)) >> 16);
   }
   case CCV::RCP_F32:   return sfu::evalWithin(sfu::Rcp, X, nfp::SfuErrorUlps);
   case CCV::RSQRT_F32: return sfu::evalWithin(sfu::Rsqrt, X, nfp::SfuErrorUlps);
@@ -901,9 +904,24 @@ static uint32_t cvtSfuLane(unsigned Op, uint32_t X) {
 /// here zero- or sign-extended to 32, so a 64-bit product is exact at every w.
 /// writeElem keeps the w bits. -ccv-test-mulhi-wide shifts by 32 at every
 /// width, as before O-104, the control.
-static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned HiW = 32) {
-  if (nfp::TestMulHiWide)
-    HiW = 32;
+// Wd is the operating width w. mul.hi takes bits 2w-1:w of the product (O-104).
+// A shift's count Y is unsigned (a register count read at w, O-110; an
+// immediate's whole value, O-113): a count of w or more gives 0 for shl and
+// shr and w copies of the sign for sra, whose X arrives sign-extended from bit
+// w-1 (DA revs 193-194). -ccv-test-shift-mod32 takes the count modulo 32.
+static uint32_t shiftRR(unsigned Op, uint32_t X, uint32_t Y, unsigned Wd) {
+  const bool Sra = Op == CCV::SRA || Op == CCV::C_SRA;
+  if (nfp::TestShiftMod32)
+    Y &= 31;
+  else if (Y >= Wd)
+    return Sra ? uint32_t(int32_t(X) >> 31) : 0;
+  if (Sra)
+    return uint32_t(int32_t(X) >> Y);
+  return (Op == CCV::SHL || Op == CCV::C_SHL) ? X << Y : X >> Y;
+}
+
+static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned Wd = 32) {
+  const unsigned HiW = nfp::TestMulHiWide ? 32 : Wd;
   switch (Op) {
   case CCV::ADD:   case CCV::C_ADD:    return X + Y;
   case CCV::SUB:   case CCV::C_SUB:    return X - Y;
@@ -911,9 +929,9 @@ static uint32_t aluRR(unsigned Op, uint32_t X, uint32_t Y, unsigned HiW = 32) {
   case CCV::OR:    case CCV::C_OR:     return X | Y;
   case CCV::XOR:   case CCV::C_XOR:    return X ^ Y;
   case CCV::ANDN:  case CCV::C_ANDN:   return X & ~Y;
-  case CCV::SHL:   case CCV::C_SHL:    return X << (Y & 31);
-  case CCV::SHR:   case CCV::C_SHR:    return X >> (Y & 31);
-  case CCV::SRA:   case CCV::C_SRA:    return uint32_t(int32_t(X) >> (Y & 31));
+  case CCV::SHL:   case CCV::C_SHL:
+  case CCV::SHR:   case CCV::C_SHR:
+  case CCV::SRA:   case CCV::C_SRA:    return shiftRR(Op, X, Y, Wd);
   case CCV::MIN_S: case CCV::C_MIN_S:  return std::min(int32_t(X), int32_t(Y));
   case CCV::MIN_U: case CCV::C_MIN_U:  return std::min(X, Y);
   case CCV::MAX_S: case CCV::C_MAX_S:  return std::max(int32_t(X), int32_t(Y));
@@ -1164,7 +1182,8 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // Decode, whole instruction, independent of the predicate, and ahead of
   // F-BARRIER: barrier IDs 16-63 are reserved (O-59), as are bar.wait's
   // [15:14] and fence scopes 3-7 (O-73), and Format K's spare bits (O-100):
-  // bar.arrive [15:14], ret [11:8], fence [15:13], exit [15:8].
+  // bar.arrive [15:14], ret [11:8], fence [15:13], exit [15:8]; and packi's
+  // and unpacki's immediate above the slot's bits [2:0] (O-111).
   // -ccv-test-reserved-legal lets them through, as before.
   if (!TestReservedLegal) {
     bool Illegal = false;
@@ -1193,6 +1212,12 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       Illegal = (P & 7) >= 3 || (P >> 5) != 0;
       break;
     }
+    case CCV::PACKI:                        // slot bits above [2:0] (O-111)
+      Illegal = (unsigned(MI.getOperand(3).getImm()) >> 3) != 0;
+      break;
+    case CCV::PACKI_Z: case CCV::UNPACKI:
+      Illegal = (unsigned(MI.getOperand(2).getImm()) >> 3) != 0;
+      break;
     case CCV::C_EXIT:                       // [15:8] spare (O-100); main.cpp's
       Illegal = MI.getOperand(0).getImm() != 0; // unread mask catches it first
       break;
@@ -1249,7 +1274,27 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   case CCV::LD_GLOBAL_SLOT: case CCV::ST_GLOBAL_SLOT: case CCV::LD_SHARED:
   case CCV::ST_SHARED: case CCV::LD_SHARED_IDX: case CCV::ST_SHARED_IDX:
   case CCV::LD_GLOBAL_P: case CCV::LD_LOCAL: case CCV::ST_LOCAL:
-    if (MI.getOperand(0).isReg()) {
+  // IS-39 (ISA 1.10 §12.3): Format K points 26-27 and Formats M and M' too.
+  case CCV::C_LD_SHARED: case CCV::C_ST_SHARED:
+  case CCV::ATOM_ADD_G:   case CCV::ATOM_ADD_S:   case CCV::ATOM_MIN_S_G:
+  case CCV::ATOM_MIN_S_S: case CCV::ATOM_MIN_U_G: case CCV::ATOM_MIN_U_S:
+  case CCV::ATOM_MAX_S_G: case CCV::ATOM_MAX_S_S: case CCV::ATOM_MAX_U_G:
+  case CCV::ATOM_MAX_U_S: case CCV::ATOM_AND_G:   case CCV::ATOM_AND_S:
+  case CCV::ATOM_OR_G:    case CCV::ATOM_OR_S:    case CCV::ATOM_XOR_G:
+  case CCV::ATOM_XOR_S:   case CCV::ATOM_EXCH_G:  case CCV::ATOM_EXCH_S:
+  case CCV::ATOM_ADD_F_G: case CCV::ATOM_ADD_F_S: case CCV::CAS_G:
+  case CCV::CAS_S:
+    // -ccv-test-width-gaps-legal lets IS-39's additions through, as before.
+    if (MI.getOperand(0).isReg() &&
+        !(nfp::TestWidthGapsLegal &&
+          !(Op == CCV::LD_GLOBAL || Op == CCV::ST_GLOBAL ||
+            Op == CCV::C_LD_GLOBAL || Op == CCV::C_ST_GLOBAL ||
+            Op == CCV::LD_GLOBAL_IDX || Op == CCV::ST_GLOBAL_IDX ||
+            Op == CCV::LD_GLOBAL_SLOT || Op == CCV::ST_GLOBAL_SLOT ||
+            Op == CCV::LD_SHARED || Op == CCV::ST_SHARED ||
+            Op == CCV::LD_SHARED_IDX || Op == CCV::ST_SHARED_IDX ||
+            Op == CCV::LD_GLOBAL_P || Op == CCV::LD_LOCAL ||
+            Op == CCV::ST_LOCAL))) {
       unsigned D = regOf(MI, 0);
       if (D < kGPRs && W.ChWidth[D] == 3) {
         Result F{Result::Fault, 0};
@@ -1459,7 +1504,9 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
         return;
       }
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
-      uint32_t Y = Signed ? opndS(W.GPR[B][L], WB, WD) : opnd(W.GPR[B][L], WB, WD);
+      // sra's count is unsigned like every shift's (O-110, O-67 at AR 709).
+      uint32_t Y = Signed && Op != CCV::SRA ? opndS(W.GPR[B][L], WB, WD)
+                                            : opnd(W.GPR[B][L], WB, WD);
       W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y, widthBits(WD)), WD);
     });
     break;
@@ -1482,15 +1529,20 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   // ---- packi / packi.z / unpacki (Format B 20-22; LI-41) -----------------
   // The element width is the narrow operand's chwidth (rs for packi, rd for
   // unpacki), and slot s is bits [s*w+w-1 : s*w] of the wide operand's lane.
-  // A slot past the width ratio is a compiler-contract violation with a
-  // deterministic result: packi writes nothing there (packi.z leaves only
-  // zeros), and unpacki reads zero.
+  // The slot is the immediate's bits [2:0] (its upper bits are reserved and
+  // fault F-ILLEGAL at dispatch) taken modulo the ratio of the wide operand's
+  // width to the narrow one's, at least 1, so at equal widths every index
+  // names the whole lane (O-111, DA rev 193). The control restores the old
+  // rule: a slot past 32 bits writes nothing and unpacki reads zero.
   case CCV::PACKI: case CCV::PACKI_Z: {
     unsigned D = regOf(MI, 0);
     unsigned S = regOf(MI, Op == CCV::PACKI ? 2 : 1);
     unsigned Slot = unsigned(MI.getOperand(Op == CCV::PACKI ? 3 : 2).getImm());
     uint8_t WS = W.ChWidth[S], WD = W.ChWidth[D];
-    unsigned EW = widthBits(WS), Sh = Slot * EW;
+    unsigned EW = widthBits(WS);
+    if (!nfp::TestPackiNoWrap)
+      Slot = (Slot & 7) % std::max(1u, widthBits(WD) / EW);
+    unsigned Sh = Slot * EW;
     uint32_t M = Sh < 32 ? (((EW >= 32) ? ~0u : (1u << EW) - 1) << Sh) : 0;
     forEachLane([&](unsigned L) {
       uint32_t Old = Op == CCV::PACKI ? narrow(W.GPR[D][L], WD) : 0;
@@ -1503,6 +1555,8 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     unsigned D = regOf(MI, 0), S = regOf(MI, 1);
     unsigned Slot = unsigned(MI.getOperand(2).getImm());
     uint8_t WS = W.ChWidth[S], WD = W.ChWidth[D];
+    if (!nfp::TestPackiNoWrap)
+      Slot = (Slot & 7) % std::max(1u, widthBits(WS) / widthBits(WD));
     unsigned Sh = Slot * widthBits(WD);
     forEachLane([&](unsigned L) {
       uint32_t E = Sh < 32 ? narrow(W.GPR[S][L], WS) >> Sh : 0;
@@ -1750,7 +1804,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     const bool Signed = B == CCV::SRA;
     forEachLane([&](unsigned L) {
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(B, X, Imm), WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(B, X, Imm, widthBits(WD)), WD);
     });
     break;
   }
@@ -1784,7 +1838,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
       if (!((G >> L) & 1))
         return;
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(B, X, Imm), WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(B, X, Imm, widthBits(WD)), WD);
     });
     break;
   }
@@ -1793,6 +1847,10 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   case CCV::ADDI48: {
     unsigned D = regOf(MI, 0), A = regOf(MI, 1);
     int32_t Imm = int32_t(MI.getOperand(2).getImm());
+    // B48's immediate is signed, its MSB at bit 47 (IS-39); the decoder
+    // sign-extends it. The control reads the 29 bits unsigned.
+    if (nfp::TestB48Unsigned && Op == CCV::ADDI48)
+      Imm = int32_t(uint32_t(Imm) & ((1u << 29) - 1));
     uint8_t WA = W.ChWidth[A], WD = W.ChWidth[D];
     forEachLane([&](unsigned L) {
       W.GPR[D][L] = writeElem(W.GPR[D][L],
@@ -1946,9 +2004,15 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
   case CCV::ST_PRED_G: {
     unsigned PMask = unsigned(MI.getOperand(0).getImm()) & 0xf;
     unsigned Base = regOf(MI, 1);
-    // O-83: interleaved, the lane term is 0 and lane d's rbase forms it.
-    const bool Ilv = privDecide(W, Base, Mask);
-    const unsigned D0 = Ilv ? unsigned(llvm::countr_zero(Mask)) : 0;
+    // O-109 (ISA 1.10): lane 0's rbase decides interleaving and forms the
+    // address in both forms, the lane term 0, whether or not lane 0 issues.
+    // -ccv-test-pred-lane-d decides and forms it on the lowest issuing lane,
+    // as O-83's ordinary accesses do and ccv-sim did before.
+    const unsigned D0 =
+        nfp::TestPredLaneD && Mask ? unsigned(llvm::countr_zero(Mask)) : 0;
+    const bool Ilv = Mask && (uint64_t(addrReg(W, Base, D0)) >>
+                              llvm::countr_zero(PrivWindows)) ==
+                                 (PrivRun >> llvm::countr_zero(PrivWindows));
     const int64_t POff = MI.getOperand(2).getImm();
     // Word P's address, formed where it is used, so an interleaved refusal
     // (one-shot) reaches its own access.
@@ -2301,8 +2365,9 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     bool Signed = Op == CCV::C_MIN_S || Op == CCV::C_MAX_S || Op == CCV::C_SRA;
     forEachLane([&](unsigned L) {
       uint32_t X = Signed ? sextTo32(W.GPR[D][L], WD) : narrow(W.GPR[D][L], WD);
-      uint32_t Y = Signed ? opndS(W.GPR[Sx][L], WS, WD) : opnd(W.GPR[Sx][L], WS, WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y), WD);
+      uint32_t Y = Signed && Op != CCV::C_SRA ? opndS(W.GPR[Sx][L], WS, WD)
+                                              : opnd(W.GPR[Sx][L], WS, WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Op, X, Y, widthBits(WD)), WD);
     });
     break;
   }
@@ -2342,7 +2407,7 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
     forEachLane([&](unsigned L) {
       bool S = RR == CCV::C_SRA || RR == CCV::C_MIN_S || RR == CCV::C_MAX_S;
       uint32_t X = S ? sextTo32(W.GPR[D][L], WD) : narrow(W.GPR[D][L], WD);
-      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(RR, X, Imm), WD);
+      W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(RR, X, Imm, widthBits(WD)), WD);
     });
     break;
   }
@@ -2592,7 +2657,8 @@ Interp::Result Interp::step(Warp &W, const MCInst &MI, uint32_t Mask,
         return;
       }
       uint32_t X = Signed ? opndS(W.GPR[A][L], WA, WD) : opnd(W.GPR[A][L], WA, WD);
-      uint32_t Y = Signed ? opndS(W.GPR[Bx][L], WB, WD) : opnd(W.GPR[Bx][L], WB, WD);
+      uint32_t Y = Signed && Base != CCV::SRA ? opndS(W.GPR[Bx][L], WB, WD)
+                                              : opnd(W.GPR[Bx][L], WB, WD);
       W.GPR[D][L] = writeElem(W.GPR[D][L], aluRR(Base, X, Y, widthBits(WD)), WD);
     });
     break;

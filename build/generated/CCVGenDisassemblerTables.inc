@@ -1655,7 +1655,7 @@ static DecodeStatus decodeToMCInst(DecodeStatus S, unsigned Idx, InsnType insn, 
     tmp = fieldFromInstruction(insn, 15, 4);
     if (!Check(S, DecodeGPRRegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
     tmp = fieldFromInstruction(insn, 19, 29);
-    MI.addOperand(MCOperand::createImm(tmp));
+    if (!Check(S, decodeSImm<29>(MI, tmp, Address, Decoder))) { return MCDisassembler::Fail; }
     return S;
   case 44:
     tmp = fieldFromInstruction(insn, 11, 4);
