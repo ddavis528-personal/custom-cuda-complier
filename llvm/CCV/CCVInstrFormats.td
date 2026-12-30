@@ -1,6 +1,6 @@
 //===-- CCVInstrFormats.td - CCV instruction formats --------*- tablegen -*-===//
 //
-// One class per format in docs/isa-v1.7-operation-map-and-encoding.md §3.
+// One class per format in docs/isa-operation-map-and-encoding.md §3.
 // Bit assignments below are transcribed directly from that section's tables and
 // are the mechanical check on them: TableGen rejects any double-assigned bit,
 // and tools/check-encoding.py rejects any gap. Field positions are load-bearing
@@ -123,7 +123,9 @@ class FormatApp<bits<5> opc, dag outs, dag ins, string asm>
 
 // ---------------------------------------------------------------------------
 // Formats B / B' / B" -- ALU register-immediate. §3.
-// Immediate is contiguous with its MSB always at bit 31.
+// B's immediate is contiguous with its MSB at bit 31; B′ splits its field
+// around the qualifier and keeps the MSB at 31; B″'s MSB is at 26, as C′'s.
+// Every 48-bit sibling's MSB is at 47 (ISA 1.10 §3).
 // ---------------------------------------------------------------------------
 class FormatB<bits<5> opc, dag outs, dag ins, string asm>
     : CCVInst32<0b0011, outs, ins, asm> {

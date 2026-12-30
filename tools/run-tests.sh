@@ -391,6 +391,36 @@ open(sys.argv[2],'wb').write(d)" "$TMP/fk.bin" "$TMP/fkp.bin" "$off" "${m#*|}"
   [ $ok = 1 ] && echo "  PASS  the eleven Format K points decode, disassemble and simulate (F-223; controls: signed imm4, $n patched words F-ILLEGAL)"
   [ $ok = 1 ]
 }
+# --- O-112: every undefined opcode point is F-ILLEGAL at decode ---------------
+run_undefined_points() {
+  # Each template's opcode field ([10:6], or Format K's [7:2]) swept over its
+  # range; the points that do not fault F-ILLEGAL must be exactly the defined
+  # ones, so the defined points decoding is the sweep's other side.
+  local t ok=1 n=0 got want r v
+  for t in "ADDI R1, R2, 0|B|31|0 1 2 7 8 9 10 11 12 13 20 21 22" \
+           "ADDI_P R5, 1, R5, 1|B|31|0 1 2 7 8 9 10 11 12 13" \
+           "SETP_EQ_NPI P0, R9, R2, 1|B|31|0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" \
+           "MOVI R3, 1|B|31|0" "LD_GLOBAL_P R4, 0, R3, 0|B|31|0" \
+           "C_EXIT 0|K|47|0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 32 33 34 35 36 37 38 39 40 41 42"; do
+    IFS='|' read -r ins kind hi want <<< "$t"
+    printf '        %s\n        C_EXIT       0\n' "$ins" > "$TMP/up.s"
+    python3 "$AS" "$JSON" "$TMP/up.s" "$TMP/up.bin" >/dev/null || return 1
+    python3 -c "
+import sys; d=open(sys.argv[1],'rb').read(); k=sys.argv[2]
+for v in range(int(sys.argv[3]) + 1):
+    w=int.from_bytes(d[0:2],'little')
+    w=(w & ~(0x1f<<6)) | (v<<6) if k=='B' else (w & ~(0x3f<<2)) | (v<<2)
+    open('%s.%d' % (sys.argv[1], v),'wb').write(w.to_bytes(2,'little') + d[2:])" "$TMP/up.bin" "$kind" "$hi"
+    got=""
+    for v in $(seq 0 "$hi"); do
+      r=$("$SIM" "$TMP/up.bin.$v" 2>&1 | grep -oP 'FAULT \K\S+'); [ "$r" = F-ILLEGAL ] || got="$got $v"
+      n=$((n + 1))
+    done
+    [ "${got# }" = "$want" ] || { echo "  FAIL  undefined-points: '$ins' decodes at '${got# }', want '$want'"; ok=0; }
+  done
+  [ $ok = 1 ] && echo "  PASS  every undefined point of Formats B, B', C, F, D' and K is F-ILLEGAL at decode, and every defined one decodes ($n words; O-112)"
+  [ $ok = 1 ]
+}
 run_reserved_illegal() {
   # FA-28 (2), §12.3: barrier IDs 16-63 (O-59), bar.wait's [15:14] and fence
   # scopes 3-7 (O-73) are F-ILLEGAL at decode, ahead of F-BARRIER; legal
@@ -401,7 +431,9 @@ run_reserved_illegal() {
              "C_BAR_WAIT 64|F-ILLEGAL|none" "C_BAR_WAIT 128|F-ILLEGAL|none" \
              "BAR_INIT 16, 32|F-ILLEGAL|F-BARRIER" "BAR_WAIT_PHASE 1, 16, 1|F-ILLEGAL|F-BARRIER" \
              "C_FENCE 3|F-ILLEGAL|none" "C_FENCE 7|F-ILLEGAL|none" \
-             "C_FENCE 2|none|none" "C_BAR_WAIT 15|F-BARRIER|F-BARRIER" "C_BAR_ARRIVE 3|none|none"; do
+             "C_FENCE 2|none|none" "C_BAR_WAIT 15|F-BARRIER|F-BARRIER" "C_BAR_ARRIVE 3|none|none" \
+             "PACKI R1, R2, 8|F-ILLEGAL|none" "PACKI_Z R1, R2, 4095|F-ILLEGAL|none" \
+             "UNPACKI R1, R2, 9|F-ILLEGAL|none" "UNPACKI R1, R2, 7|none|none"; do
     i=$((i + 1))
     printf '        %s\n        C_EXIT 0\n' "${ins%%|*}" > "$TMP/ri.s"
     python3 "$AS" "$JSON" "$TMP/ri.s" "$TMP/ri.bin" >/dev/null || return 1
@@ -414,7 +446,7 @@ run_reserved_illegal() {
     [ "$got" != "$ctl" ] && ctlbad=$((ctlbad + 1))
   done
   [ $bad = 0 ] || return 1
-  echo "  PASS  reserved barrier IDs, bar.wait [15:14] and fence scopes 3-7 are F-ILLEGAL ahead of F-BARRIER, $n cases (FA-28 (2); control differs in $ctlbad)"
+  echo "  PASS  reserved barrier IDs, bar.wait [15:14], fence scopes 3-7 and packi/unpacki immediate bits above [2:0] are F-ILLEGAL, ahead of F-BARRIER, $n cases (FA-28 (2), O-111; control differs in $ctlbad)"
 }
 run_unread_illegal() {
   # O-100, FA-29 (1): a nonzero field the instruction never reads is
@@ -505,6 +537,7 @@ run_barwait_unarrived || fail=1
 run_bar_epochs || fail=1
 run_syu_sa23 || fail=1
 run_reserved_illegal || fail=1
+run_undefined_points || fail=1
 run_unread_illegal || fail=1
 
 # --- one warp of a CTA of several (TI-29) ----------------------------------
@@ -677,6 +710,36 @@ run_addr_narrow() {
     echo "  FAIL  addr-narrow: got '$got', want 17 (control: '$ctl', want 34)"; return 1
   fi
 }
+# --- F-WIDTH on ld/st.shared (Format K) and the atomics (IS-39) --------------
+run_width_gaps() {
+  local v got="" ctl=""
+  for v in 'C_LD_SHARED  R4, R3' 'C_ST_SHARED  R4, R3' \
+           'ATOM_ADD_S R4, R3, R0, 0, 0, R1' 'ATOM_EXCH_G R4, R3, R0, 0, 0, R1' \
+           'CAS_G R4, P1, 3, R3, R0, 0, 0, R1, R1' 'CAS_S R4, P1, 3, R3, R0, 0, 0, R1, R1'; do
+    sed "s/^\(        \).*# GAP\$/\1$v/" test/faults/width-gaps.s > "$TMP/wg.s"
+    python3 "$AS" "$JSON" "$TMP/wg.s" "$TMP/wg.bin" >/dev/null || return 1
+    got="$got $("$SIM" "$TMP/wg.bin" 2>&1 | grep -c 'FAULT F-WIDTH')"
+    # The control: these execute at 4 bits, as before IS-39.
+    ctl="$ctl $("$SIM" "$TMP/wg.bin" -ccv-test-width-gaps-legal 2>&1 | grep -c 'FAULT F-WIDTH')"
+  done
+  if [ "$got" = " 1 1 1 1 1 1" ] && [ "$ctl" = " 0 0 0 0 0 0" ]; then
+    echo "  PASS  F-WIDTH at 4 bits on ld/st.shared (Format K) and the atomics and CAS (Formats M, M'; IS-39)"
+  else
+    echo "  FAIL  width-gaps: got '$got', want 1 each (control '$ctl', want 0 each)"; return 1
+  fi
+}
+run_addi48_sign() {
+  python3 "$AS" "$JSON" test/addi48-sign.s "$TMP/a48.bin" >/dev/null || return 1
+  local args="-peek 0x90000 -peek 0x90004 -peek 0x90008" got ctl
+  got=$("$SIM" "$TMP/a48.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: the 29 bits read unsigned, as the .td had them.
+  ctl=$("$SIM" "$TMP/a48.bin" $args -ccv-test-b48-unsigned 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "4026531940 268435555 95" ] && [ "$ctl" = "268435556 268435555 536871007" ]; then
+    echo "  PASS  add's 48-bit immediate is signed at bit 47 (IS-39)"
+  else
+    echo "  FAIL  addi48-sign: got '$got' (control '$ctl')"; return 1
+  fi
+}
 # --- sized loads and stores (O-80) ------------------------------------------
 run_sized() {
   python3 "$AS" "$JSON" test/sized.s "$TMP/sz.bin" >/dev/null || return 1
@@ -713,6 +776,20 @@ run_load_dump() {
   fi
 }
 # --- interleaved per-thread memory (O-83) ----------------------------------
+# --- ld.pred / st.pred on lane 0's rbase (O-109) ------------------------------
+run_pred_lane0() {
+  python3 "$AS" "$JSON" test/pred-lane0.s "$TMP/pl0.bin" >/dev/null || return 1
+  local a="-lane-contexts 1024 -poke 0x20018=256 -peek 0xD010280 -peek 0xA0014 -peek 0x90000"
+  local got ctl
+  got=$("$SIM" "$TMP/pl0.bin" $a 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: decided on the lowest issuing lane, as before O-109.
+  ctl=$("$SIM" "$TMP/pl0.bin" $a -ccv-test-pred-lane-d 2>&1 | grep -c 'FAULT F-ADDR')
+  if [ "$got" = "30 0 30" ] && [ "$ctl" = 1 ]; then
+    echo "  PASS  ld.pred/st.pred decide interleaving and address on lane 0's rbase, issuing or not (O-109)"
+  else
+    echo "  FAIL  pred-lane0: got '$got', want '30 0 30' (lane-d control F-ADDR $ctl, want 1)"; return 1
+  fi
+}
 run_priv() {
   python3 "$AS" "$JSON" test/priv.s "$TMP/pv.bin" >/dev/null || return 1
   python3 "$AS" "$JSON" test/faults/priv-addr.s "$TMP/pva.bin" >/dev/null || return 1
@@ -796,16 +873,20 @@ run_lane_ops() {
   python3 "$AS" "$JSON" test/lane-ops.s "$TMP/lo.bin" >/dev/null || return 1
   python3 "$AS" "$JSON" test/faults/prmt-width.s "$TMP/pw.bin" >/dev/null || return 1
   local args="" k got ctl fault
-  for k in $(seq 0 4 92); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
-  local want="8 128 251 5 8 240 128 296432452 43776 2952790016 287454020 51 4386 0 96 608 864 1376 96 128 144 176 1432778632 4278190097"
+  for k in $(seq 0 4 100); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
+  local want="8 128 251 5 8 240 128 296432452 43776 2952790016 287484740 51 4386 68 96 608 864 1376 96 128 144 176 1432778632 4278190097 305419896 2816"
+  # O-111's control: a slot past 32 bits writes nothing and unpacki reads 0.
+  local wpk="8 128 251 5 8 240 128 296432452 43776 2952790016 287454020 51 4386 0 96 608 864 1376 96 128 144 176 1432778632 4278190097 0 0"
+  local pk
   got=$("$SIM" "$TMP/lo.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
   # The control: the one-source ops at all 32 bits, as before LI-41.
   ctl=$("$SIM" "$TMP/lo.bin" $args -ccv-test-unary-wide 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  pk=$("$SIM" "$TMP/lo.bin" $args -ccv-test-packi-nowrap 2>&1 | grep -oP '\] = \K\d+' | xargs)
   fault=$("$SIM" "$TMP/pw.bin" 2>&1 | grep -c 'FAULT F-WIDTH')
-  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ] && [ "$fault" = 1 ]; then
-    echo "  PASS  neg/abs/not/popc/clz/brev at the destination's width, packi/packi.z/unpacki, dp4/dp8 at every signedness, prmt, and F-WIDTH for a narrow prmt (LI-41, O-107; control works at 32 bits)"
+  if [ "$got" = "$want" ] && [ "$ctl" != "$want" ] && [ "$pk" = "$wpk" ] && [ "$fault" = 1 ]; then
+    echo "  PASS  neg/abs/not/popc/clz/brev at the destination's width, packi/packi.z/unpacki with the slot modulo the width ratio, dp4/dp8 at every signedness, prmt, and F-WIDTH for a narrow prmt (LI-41, O-107, O-111; controls work at 32 bits and drop a slot past the ratio)"
   else
-    echo "  FAIL  lane-ops: got '$got', want '$want' (control '$ctl', F-WIDTH $fault)"; return 1
+    echo "  FAIL  lane-ops: got '$got', want '$want' (control '$ctl'; no-wrap '$pk', want '$wpk'; F-WIDTH $fault)"; return 1
   fi
 }
 # The rest of LI-41's list at a narrow width (rev 86): register shifts and
@@ -823,6 +904,22 @@ run_lane_ops_narrow() {
     echo "  PASS  shifts and andn by register, the _P forms, sel, mov.p, mad.lo, dp4, srd and immediate compares, Format K min.s/max.s at 4 bits, at a narrow width (LI-41 rev 86, LI-43, O-67, O-15; control reads all 32 bits raw)"
   else
     echo "  FAIL  lane-ops-narrow: got '$got', want '$want' (control '$ctl', want '$wctl')"; return 1
+  fi
+}
+# O-110 and O-113 (DA revs 193-194): an unsigned count, at w or above clamped.
+run_shift_clamp() {
+  python3 "$AS" "$JSON" test/shift-clamp.s "$TMP/sc.bin" >/dev/null || return 1
+  local args="" k got ctl
+  for k in $(seq 0 4 44); do args="$args -peek $(printf 0x%x $((0x90000 + k)))"; done
+  local want="0 0 4294967295 0 255 0 0 4294967295 0 0 15 1"
+  local wctl="129 1073741824 4286578688 32 192 2 258 4286578688 3 16384 15 1"
+  got=$("$SIM" "$TMP/sc.bin" $args 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  # The control: the count modulo 32, as before O-110 and O-113.
+  ctl=$("$SIM" "$TMP/sc.bin" $args -ccv-test-shift-mod32 2>&1 | grep -oP '\] = \K\d+' | xargs)
+  if [ "$got" = "$want" ] && [ "$ctl" = "$wctl" ]; then
+    echo "  PASS  shl/shr/sra by register (A, A', K) and immediate (B, B', K) take an unsigned count, and a count at or above w gives 0 or the sign (O-110, O-113; control takes the count modulo 32)"
+  else
+    echo "  FAIL  shift-clamp: got '$got', want '$want' (control '$ctl', want '$wctl')"; return 1
   fi
 }
 run_reserved_app() {
@@ -978,6 +1075,8 @@ echo "  --- the mixed-width rule (O-67) ---"
 run_mixed_width || fail=1
 run_addr_narrow || fail=1
 run_sized || fail=1
+run_width_gaps || fail=1
+run_addi48_sign || fail=1
 run_diverged_chwidth || fail=1
 run_mov_width || fail=1
 run_pred_alu_width || fail=1
@@ -986,8 +1085,10 @@ run_madhi_width || fail=1
 run_lane_ops || fail=1
 run_reserved_app || fail=1
 run_lane_ops_narrow || fail=1
+run_shift_clamp || fail=1
 run_op_classes || fail=1
 run_priv || fail=1
+run_pred_lane0 || fail=1
 run_load_dump || fail=1
 
 # --- the fault model (ISA v1.9 section 12, O-57/O-58) ------------------------

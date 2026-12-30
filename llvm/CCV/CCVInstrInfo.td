@@ -1,6 +1,6 @@
 //===-- CCVInstrInfo.td - CCV instruction definitions -------*- tablegen -*-===//
 //
-// Instruction set for docs/isa-v1.7-operation-map-and-encoding.md.
+// Instruction set for docs/isa-operation-map-and-encoding.md (ISA 1.10).
 // Coverage goal for Step 1 is one instruction per format plus everything the
 // worked prologue in §5.5 needs -- not full opcode-map coverage. Opcode values
 // are taken from §3 and §4; where the spec lists a range without fixing points,
@@ -22,6 +22,8 @@ def simm10  : SImm<10>;
 def simm8   : SImm<8>;
 def simm9   : SImm<9>;
 def simm16  : SImm<16>;
+// B48's 29 bits, sign at Inst[47] (§3 wide-immediate siblings; IS-39).
+def simm29  : SImm<29>;
 def simm4   : SImm<4>;    // Format M's displacement (O-72)
 def simm11  : SImm<11>;   // CAS's displacement (O-72); signed, as F-155 found
 def simm21  : SImm<21>;
@@ -36,7 +38,6 @@ def uimm8   : Operand<i32>;
 def uimm10  : Operand<i32>;
 def uimm16  : Operand<i32>;
 def uimm17  : Operand<i32>;
-def uimm29  : Operand<i32>;
 def uimm32  : Operand<i32>;
 def uimm33  : Operand<i32>;
 // 2-bit predicate address + negate (§1). Printed as @p1 / @!p1 rather than as
@@ -553,7 +554,7 @@ def SEL : FormatAp<aluOpc.SEL, (outs GPR:$rd),
 // ---------------------------------------------------------------------------
 def ADDI   : FormatB<0,  (outs GPR:$rd), (ins GPR:$rs0, simm13:$imm),
                      "add $rd, $rs0, $imm">;
-def ADDI48 : FormatB48<0, (outs GPR:$rd), (ins GPR:$rs0, uimm29:$imm),
+def ADDI48 : FormatB48<0, (outs GPR:$rd), (ins GPR:$rs0, simm29:$imm),
                        "add $rd, $rs0, $imm">;
 def ADDI_P : FormatBp<0, (outs GPR:$rd), (ins pqual:$pq, GPR:$rs0, simm10:$imm),
                       "@$pq add $rd, $rs0, $imm">;
@@ -565,7 +566,10 @@ def ADDI_P : FormatBp<0, (outs GPR:$rd), (ins pqual:$pq, GPR:$rs0, simm10:$imm),
 // already this, applied unaided.
 //
 // Shift amounts are `uimm5`: a 13-bit signed field would encode shifts nobody
-// can name, and §4's shifts take their count modulo 32 anyway.
+// can name. The ISA does not take a count modulo 32 (O-110, O-113, ISA 1.10):
+// a count is unsigned, an immediate count is the field's whole value, and a
+// count >= the width gives 0 for shl/shr and the sign for sra. uimm5 only
+// says what the compiler selects; the encoder and ccv-sim take any value.
 // The two tiers take DIFFERENT immediate widths and the multiclass has to say
 // so: B has a contiguous 13 bits at `[31:19]`, but B′ splits its field around
 // the predicate qualifier at `[29:27]` and keeps only 10 (`[26:19]` ++

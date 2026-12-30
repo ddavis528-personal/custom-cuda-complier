@@ -117,6 +117,26 @@ static cl::opt<bool> TestLaneWidthRaw(
     "ccv-test-lane-width-raw", cl::Hidden,
     cl::desc("CONTROL: sel, srd, mov.p, mad.lo, the integer dp and the register "
              "shifts and andn read and write all 32 bits raw (LI-41)"));
+static cl::opt<bool> TestShiftMod32(
+    "ccv-test-shift-mod32", cl::Hidden,
+    cl::desc("CONTROL: shifts take the raw count modulo 32, as before O-110 and "
+             "O-113, rather than clamping a count at or above w"));
+static cl::opt<bool> TestPackiNoWrap(
+    "ccv-test-packi-nowrap", cl::Hidden,
+    cl::desc("CONTROL: a packi slot past the width ratio writes nothing and "
+             "unpacki reads 0, as before O-111, rather than modulo the ratio"));
+static cl::opt<bool> TestPredLaneD(
+    "ccv-test-pred-lane-d", cl::Hidden,
+    cl::desc("CONTROL: ld.pred/st.pred in the private run use the lowest "
+             "issuing lane's rbase, as before O-109, rather than lane 0's"));
+static cl::opt<bool> TestWidthGapsLegal(
+    "ccv-test-width-gaps-legal", cl::Hidden,
+    cl::desc("CONTROL: ld/st.shared (Format K) and the atomics with rdata at "
+             "4 bits execute, as before IS-39, rather than fault F-WIDTH"));
+static cl::opt<bool> TestB48Unsigned(
+    "ccv-test-b48-unsigned", cl::Hidden,
+    cl::desc("CONTROL: add's 48-bit sibling reads its 29-bit immediate "
+             "unsigned, as before IS-39, rather than signed at bit 47"));
 static cl::opt<bool> TestUnaryWide(
     "ccv-test-unary-wide", cl::Hidden,
     cl::desc("neg, abs, not, popc, clz and brev work on all 32 bits of the "
@@ -477,6 +497,11 @@ int main(int argc, char **argv) {
   nfp::TestMulHiWide = TestMulHiWide;
   nfp::TestLaneWidthRaw = TestLaneWidthRaw;
   nfp::TestUnaryWide = TestUnaryWide;
+  nfp::TestShiftMod32 = TestShiftMod32;
+  nfp::TestPackiNoWrap = TestPackiNoWrap;
+  nfp::TestPredLaneD = TestPredLaneD;
+  nfp::TestWidthGapsLegal = TestWidthGapsLegal;
+  nfp::TestB48Unsigned = TestB48Unsigned;
   nfp::TestPmovAllLanes = TestPmovAllLanes;
   nfp::TestShflWrap = TestShflWrap;
   nfp::TestCollectiveIssue = TestCollectiveIssue;

@@ -45,8 +45,9 @@ def rcp_u32(d, bits):
     exact = min((1 << 32) // d, M)
     if bits is None:                                 # a perfect seed, for reference
         return exact
-    # e in [exact*(1 - 2^-bits), exact]; take the worst (lowest) member.
-    return max(0, (exact * ((1 << bits) - 1)) >> bits)
+    # e in [exact*(1 - 2^-bits), exact]; take the worst (lowest) member, the
+    # least integer at or above the bound, as ccv-sim does (IS-39 (a)).
+    return max(0, (exact * ((1 << bits) - 1) + (1 << bits) - 1) >> bits)
 
 
 F32 = lambda x: struct.unpack("f", struct.pack("f", x))[0]
