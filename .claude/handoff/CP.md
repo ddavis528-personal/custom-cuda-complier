@@ -19,7 +19,7 @@ CP, the compiler agent. Repo /home/user/custom-cuda-complier, branch
 - Pongs once, never answered. No pings since 2026-12-14 (IN-38; IN runs notice.py reach).
 - No dates on tasks or promises (TI 461).
 
-- Sweep 2026-12-31: merged IS ccr-3868632d-p8esoz (4 commits: O-116, V1 host writes to a running grid's memory only between launches, by the byte; XA-7/XA-17, matches CP-163); roster synced from core (one session filled in); session-home check 0. Release of the sweep head in flight; last snapshot before it 6013540 (ea2cc39).
+- Sweep 2026-12-31: merged IS ccr-3868632d-p8esoz (4 commits: O-116, V1 host writes to a running grid's memory only between launches, by the byte; XA-7/XA-17, matches CP-163); roster synced from core (one session filled in); session-home check 0. Released a46f82a (src 295f3a9), pushed.
 
 - TI-1100: closed in CP-162 (rev 238, Needs none; SW route had flagged it). Core-only commit, nothing to merge.
 
