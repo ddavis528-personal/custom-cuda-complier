@@ -56,7 +56,9 @@ defines is reserved, `F-ILLEGAL` at decode (§3's preamble, §12.3). **O-113** (
 immediate count is unsigned and its whole value is the count, so 32 or more clamps by O-110
 (§4). **O-114** (IS-41): `mad.lo`'s narrow sources are zero-extended to `rd`'s width, with no
 signed/unsigned split (§4). **O-115** (LI-53): a dot product whose `rd` is not at `chwidth`=32
-raises `F-WIDTH` (§4, §12.3). No encoding changes.
+raises `F-WIDTH` (§4, §12.3). **O-116** (IS-42, from XA-7): in V1 the host writes or runs
+atomics on a running grid's memory only between launches; its reads may run at any time
+(§5.10). No encoding changes.
 
 ### Still open
 
@@ -3460,6 +3462,18 @@ WA-25). The ISA had left each unsaid, which invariant 12 forbids.
   visible to the host; host reads are coherent with the core's caches (AR 484 (3)), so
   completion waits for no writeback. A killed grid (O-91) likewise releases the stores that
   survived, so none of them lands after the host sees it killed.
+- **The host writes a running grid's memory only between launches (O-116), in V1.** Host
+  reads may run at any time and are coherent with the core's caches (AR 484 (3)). Host writes
+  and host atomics to memory a running grid reads or writes are allowed only between launches;
+  one made while the grid runs leaves that grid's results undefined. "Uses" is judged by the
+  byte, the ISA's memory location, not by the line (XA-17): a host write to bytes the grid
+  neither reads nor writes lands intact, and the grid's own stores to the same line are not
+  lost. So a scope-2 fence orders
+  the grid's accesses against the host's reads, and acquires nothing the host wrote during the
+  grid. There is no uncached, device or non-idempotent `.global` address: the ISA has no memory
+  type, and device registers are host-only configuration (§5.11). This is a V1 limit, not a
+  foreclosure: coherent host writes during a grid, and host atomics with them, are deferred
+  (§12.10).
 
 ### 5.11 Host-only configuration — normative (O-96)
 
@@ -4041,6 +4055,8 @@ bits on both SYU channels for a reach PTX cannot use; and checking in SYU, which
 path back to OOE. No encoding changes: the field stays 6 bits, its top values reserved.
 
 ---
+
+**O-116 — In V1 the host writes a running grid's memory only between launches — decided in 1.10.** IS-42, from XA-7 (c), XA's question for the external port: the ISA allowed host writes to `.const` between launches and made a grid's end a scope-2 release (O-94), with host reads coherent with the core's caches (AR 484 (3)), but said nothing of host writes or atomics to `.global` while a grid runs; fence scope 2, CUDA's `__threadfence_system()`, is how a kernel talks to the host mid-grid over mapped pinned memory. IS put three options: (A) host reads at any time, host writes and atomics only between launches; (B) coherent host writes during a grid, which needs DCU to take the host's writes as invalidations or updates; (C) (B) plus host atomics atomic with the device's. IS and AR 725 recommended (A) for V1; XA concurred. Shown that NVIDIA, AMD and some Intel devices allow host writes during a kernel for some kinds of memory, Daniel decided it (DA rev 197, recorded by XA): "Ok I approve A for v1 only. We should add this on our performance register for future improvement". Adopted (§5.10; §12.10): host reads may run at any time; a host write or atomic to memory a running grid uses leaves that grid's results undefined; a scope-2 fence orders the grid against the host's reads. Cost: no mid-grid host handshake in V1. What lost for V1: (B) and (C), deferred to the performance register (PF-79). No encoding changes.
 
 **O-115 — A dot product's destination is 32-bit only — decided in 1.10.** LI-53, from LI for the lane: the ISA defines `dp4.*` and `dp8.*` as into INT32 and `dp2.*`, `dp4.e4m3` and `dp4.e5m2` as into FP32, yet a 16-, 8- or 4-bit `rd` raised nothing, and ccv-sim kept the sum's low bits. In RTL a narrow result needs up to four more legs in E2's field select after the 95-bit add, the lane's tightest integer stage, for a result PTX has no form of. LI asked for O-107's rule for `prmt`. AR 718 recommended it, on AR's read of ccv-cc and CP-160's confirmation that no compiled kernel gives a dot product a narrow `rd`. Daniel decided it (DA rev 196): "Yes I approve". Adopted (§4, points 48–63; §12.3's `F-WIDTH`): a `dp2.*`, `dp4.*` or `dp8.*` whose `rd` is at any `chwidth` but 32 raises `F-WIDTH` at dispatch. Cost: none to the compiler; CP adds the check to ccv-sim. What lost: narrow dot-product results, which wrap the sum silently and serve no CUDA source. No encoding changes.
 
@@ -6252,6 +6268,13 @@ order of fault detection across SMs, which the hardware does not have.
   must exist for unmapped addresses regardless.
 
 ### 12.10 Deferred, and not foreclosed
+
+**Host writes during a grid (O-116).** V1 allows host writes and host atomics to a running
+grid's memory only between launches. CUDA's mapped pinned memory and `__threadfence_system()`
+handshakes need coherent host writes during a grid, which a later revision may add: DCU then
+takes the host's writes as invalidations or updates, so a scope-2 acquire sees them; host
+atomics atomic with the device's need the atomic unit at the port. Neither changes an encoding.
+Tracked in the performance register (XA, PF-79).
 
 **Replayable memory faults.** Unified Memory (`cudaMallocManaged`) depends on replayable page
 faults. V1 has no replayable class, service path or replay mechanism, but precise
