@@ -1,7 +1,7 @@
-# Snapshot snapshot-2027-01-01-f695a27
+# Snapshot snapshot-2027-01-01-a52a10d
 
 **A generated, read-only snapshot. Do not edit or merge it.** The source
-is `ccr-ea1c4e17-tem30u` at `f695a27c217d1469fd09fc2695e357125d4b1fc6`; this branch is rebuilt from source by
+is `ccr-ea1c4e17-tem30u` at `a52a10d1aba0a490a7cd46dbec89b4f1bdd79d7a`; this branch is rebuilt from source by
 `tools/make-release.sh`, and nothing here flows back.
 
 Beyond the source tree at that commit:
@@ -84,7 +84,7 @@ Beyond the source tree at that commit:
 
 | | |
 |---|---|
-| Source | `ccr-ea1c4e17-tem30u` @ `f695a27c217d1469fd09fc2695e357125d4b1fc6` |
+| Source | `ccr-ea1c4e17-tem30u` @ `a52a10d1aba0a490a7cd46dbec89b4f1bdd79d7a` |
 | Built | 2027-01-01 (UTC) |
 | Gate | `tools/verify.sh`: VERIFY: PASS |
 | clang | Ubuntu clang version 18.1.3 (1ubuntu1) |
@@ -144,7 +144,7 @@ c080470905b9beac1d77af56f45a59f061add29196be99d9bc5694b7976b2a4a  release/bench/
 d4d94f4529c303582c787a2b043f852e54c6fb5c69ec0cdd66879e0fd7d2ba84  release/bench/sweep-frames.txt
 74e283cf15688b3b2f0ee10ab7f057e01a0e019569c7bedadeaf110894378903  release/bench/sweep-tiles.txt
 4e94c34afcfdddbe7dd90a0b5793b72ce24b7c126320c718b745ee18784c943f  release/bin/ccv-sim
-9a930842ef8ed6b9e7e958e78980e2c62cb50ab322ea9a83de83c3092dd2fc8e  release/bin/ccv-sim.txt
+fb18efd50ffec53be10b8c0ba2925aa50a503a84c1ccfa06d75cd097c6fa48bb  release/bin/ccv-sim.txt
 ad9fd86b290d62af1669e17e58dd65ad8951bc3bc9049c227a955c25277ade4b  release/kernels-base/README.md
 d301b4f165621672dacbd944c50404b3ec7e659b7499d3339b5dc50c40cec1b0  release/kernels-base/barphase/kernel.bin
 c3c6b2af895795ee191608d115e7883673a5a73d1d5194549da9c85df92cc7e4  release/kernels-base/barphase/kernel.s
