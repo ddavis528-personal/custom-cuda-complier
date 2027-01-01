@@ -1125,13 +1125,27 @@ def occ_cta_reduce(ncta=8):
 # and O-83 regions, which end below 1 GiB at local_base 256. sgemm-n768's
 # working set, 6.75 MiB, falls between the two recipes' MLC (2 and 8 MiB):
 # every row band rereads all of B, 2.25 MiB.
+# Their inputs would take release/ past its cap, so each is a tile of OCC_TILE
+# words (a prime, so no stride of the arrays' shapes lines up with it, and
+# scrambled, so no shorter period sits inside it) repeated over the array:
+# launch.txt's 'tile' lines, ccv-sim -tile.
 BA, BB, BC = 0x4000, 0x5000, 0x6000
+OCC_TILE = 4093
+
+
+def occ_tiled(n, mod, off):
+    """The tile and the n words it fills: q8 of a quadratic scramble of k mod
+    OCC_TILE, so small multiples of 1/8, exact in every sum here."""
+    tile = array.array("f", (q8((k * k + 3 * k) % OCC_TILE, mod, off)
+                             for k in range(OCC_TILE)))
+    full = (tile * (n // OCC_TILE + 1))[:n]
+    return tile, full
 
 
 def occ_triad_big(ncta=256, chunk=12288):
     T, s, n = 128, 3.0, ncta * chunk
-    b = array.array("f", (q8(i, 23, 7) for i in range(n)))
-    c = array.array("f", (q8(i, 29, 3) for i in range(n)))
+    bt, b = occ_tiled(n, 23, 7)
+    ct, c = occ_tiled(n, 29, 3)
     ctas = []
     for k in range(ncta):
         L = Launch(T)
@@ -1139,14 +1153,14 @@ def occ_triad_big(ncta=256, chunk=12288):
         r = range(k * chunk, (k + 1) * chunk)
         ctas.append((L, (BC << 16) + 4 * k * chunk, [f2u(b[i] + s * c[i]) for i in r]))
     mib = 3 * n * 4 >> 20
-    return T, {"b.bin": (BA, b), "c.bin": (BB, c)}, ctas, \
+    return T, {"b.bin": (BA, bt, 4 * n), "c.bin": (BB, ct, 4 * n)}, ctas, \
         f"triad.cu, a = b + 3 c over {n} floats, {mib} MiB in all (AR 753): CTA c the " \
         f"{chunk} from c * {chunk}"
 
 
 def occ_transpose_big(n=2048):
     T, TILE = 128, 32
-    a = array.array("f", (q8(i, 17, 4) for i in range(n * n)))
+    at, a = occ_tiled(n * n, 17, 4)
     tiles = n // TILE
     ctas = []
     for cta in range(tiles * tiles):
@@ -1159,7 +1173,7 @@ def occ_transpose_big(n=2048):
             segs.append(((BC << 16) + 4 * o,
                          [f2u(a[(by * TILE + t) * n + bx * TILE + r]) for t in range(TILE)]))
         ctas.append((L, segs))
-    return T, {"in.bin": (BA, a)}, ctas, \
+    return T, {"in.bin": (BA, at, 4 * n * n)}, ctas, \
         f"transpose32.cu -DROWS=4, n {n}: {n * n * 4 >> 20} MiB in and out (AR 753); " \
         f"CTA c the tile (c mod {tiles}, c / {tiles}), each checked on its 32 x 32 tile"
 
@@ -1168,8 +1182,8 @@ def occ_sgemm_full(N=768, BX=16, BY=8):
     import numpy as np
     T, TM, TN = BX * BY, 2, 2
     bpr = N // (BX * TN)
-    A = array.array("f", (q8(i, 11, 2) for i in range(N * N)))
-    B = array.array("f", (q8(i, 13, 5) for i in range(N * N)))
+    At, A = occ_tiled(N * N, 11, 2)
+    Bt, B = occ_tiled(N * N, 13, 5)
     C = (np.array(A, dtype=np.float64).reshape(N, N) @
          np.array(B, dtype=np.float64).reshape(N, N)).astype(np.float32)
     Cw = C.view(np.uint32)
@@ -1183,7 +1197,7 @@ def occ_sgemm_full(N=768, BX=16, BY=8):
                 for r in range(brow * BY * TM, (brow + 1) * BY * TM)]
         ctas.append((L, segs))
     mib = 3 * N * N * 4 / (1 << 20)
-    return T, {"A.bin": (WA, A), "B.bin": (WB, B)}, ctas, \
+    return T, {"A.bin": (WA, At, 4 * N * N), "B.bin": (WB, Bt, 4 * N * N)}, ctas, \
         f"sgemm.cu, N {N}, {BX} x {BY} threads a CTA, the whole grid: A, B and C are " \
         f"{N * N * 4 / (1 << 20):g} MiB each, {mib:g} MiB in all, and every row band " \
         f"rereads all of B (AR 753: between a loaded core's 2 MiB of MLC and a lone core's 8)"
@@ -1243,10 +1257,12 @@ def export_occ(out, tmp):
             "# -code-base; entry at offset 0.\n" + dis)
         open(f"{d}/kernel.bin", "wb").write(image)
         loads = []
-        for fname, (win, data) in files.items():
+        # (window, words) loads the file; (window, tile, bytes) repeats it (AR 753)
+        for fname, (win, data, *fill) in files.items():
             with open(f"{d}/{fname}", "wb") as f:
                 data.tofile(f)
-            loads += ["-load", f"{win << 16:#x}={d}/{fname}"]
+            loads += (["-tile", f"{win << 16:#x}={d}/{fname},{fill[0]}"] if fill else
+                      ["-load", f"{win << 16:#x}={d}/{fname}"])
         ops, issued, wrong = collections.Counter(), 0, []
         classes = collections.Counter()
         for cta, e in enumerate(ctas):
@@ -1305,13 +1321,17 @@ def export_occ(out, tmp):
                     f"{OCC_RESIDENT // warps}) * {warps} + w. Each CTA alone is\n"
                     f"# ccv-sim kernel.bin -threads {T}{' -cta' if warps > 1 else ''} -ctaid <cta> "
                     "-context <its warp 0's>, the 'load' lines as\n"
-                    "# -load=<addr>=<file> (files of little-endian words, in this directory), then\n"
+                    "# -load=<addr>=<file> (files of little-endian words, in this directory)"
+                    + (" and\n# the 'tile' lines as -tile=<addr>=<file>,<bytes> (the file's words "
+                       "repeated over\n# <bytes>)" if any(len(v) == 3 for v in files.values())
+                       else "") + ", then\n"
                     "# that CTA's pokes. Results are checked bit for bit (export-kernels.py\n"
                     "# --occ), and without its inputs each CTA fails.\n")
             f.write(f"threads {T}\n" + (f"warps {warps}\n" if warps > 1 else "") +
                     f"resident {OCC_RESIDENT // warps}\nctas {len(ctas)}\n" + frame_line())
-            for fname, (win, data) in files.items():
-                f.write(f"load {win << 16:#x} {fname} {len(data) * 4}\n")
+            for fname, (win, data, *fill) in files.items():
+                f.write(f"tile {win << 16:#x} {fname} {fill[0]}\n" if fill else
+                        f"load {win << 16:#x} {fname} {len(data) * 4}\n")
             for cta, e in enumerate(ctas):
                 f.write(f"cta {cta}\n")
                 f.writelines(f"-poke {a:#x}={v}\n" for a, v in e[0].pokes)

@@ -357,6 +357,12 @@ static cl::list<std::string> Pokes("poke", cl::desc("addr=value, before run"),
 static cl::list<std::string> Loads("load",
     cl::desc("addr=file: the file's little-endian words, before the run"),
     cl::ZeroOrMore);
+// AR 753's occupancy benches stream tens of megabytes, more than a release
+// carries; their inputs are a short file of words repeated over a range.
+static cl::list<std::string> Tiles("tile",
+    cl::desc("addr=file,bytes: the file's little-endian words, repeated to fill "
+             "bytes from addr, before the run (after -load, before -poke)"),
+    cl::ZeroOrMore);
 static cl::list<std::string> Dumps("dump",
     cl::desc("addr,bytes,file: write that range of .global after the run"),
     cl::ZeroOrMore);
@@ -662,7 +668,7 @@ int main(int argc, char **argv) {
   if (NoopWidthPCs)
     I.NoopWidthPCs = &NoopPCs;
 
-  // Address and word, in order: the image, -load's files, then -poke's.
+  // Address and word, in order: the image, -load's and -tile's files, then -poke's.
   std::vector<std::pair<uint64_t, uint32_t>> AllPokes;
   if (!DataImage.empty()) {
     auto Img = MemoryBuffer::getFile(DataImage);
@@ -700,6 +706,24 @@ int main(int argc, char **argv) {
     StringRef B = (*Buf)->getBuffer();
     for (size_t I = 0; I != B.size(); I += 4)
       AllPokes.push_back({Base + I, support::endian::read32le(B.data() + I)});
+  }
+  for (const auto &L : Tiles) {
+    auto [A, Rest] = StringRef(L).split('=');
+    auto [F, N] = Rest.rsplit(',');
+    uint64_t Base, Bytes;
+    if (A.getAsInteger(0, Base) || (Base & 3) || F.empty() ||
+        N.getAsInteger(0, Bytes) || (Bytes & 3)) {
+      errs() << "error: bad -tile '" << L << "' (addr=file,bytes, word-aligned)\n";
+      return 1;
+    }
+    auto Buf = MemoryBuffer::getFile(F);
+    if (!Buf || (*Buf)->getBufferSize() % 4 || !(*Buf)->getBufferSize()) {
+      errs() << "error: -tile " << F << ": unreadable, empty, or not whole words\n";
+      return 1;
+    }
+    StringRef B = (*Buf)->getBuffer();
+    for (uint64_t I = 0; I != Bytes; I += 4)
+      AllPokes.push_back({Base + I, support::endian::read32le(B.data() + I % B.size())});
   }
   for (const auto &P : Pokes) {
     auto [A, V] = StringRef(P).split('=');
