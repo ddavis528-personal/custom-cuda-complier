@@ -838,9 +838,9 @@ def export128(out, tmp):
                     + (", or to a relative 1e-5 for its transcendentals" if any(t for _, _, t in ctas) else "")
                     + " (export-kernels.py).\n")
             f.write(f"threads {T4}\nwarps {T4 // 32}\nctas {len(ctas)}\n" + frame_line())
-            for cta, (L, _, _) in enumerate(ctas):
+            for cta, e in enumerate(ctas):
                 f.write(f"cta {cta}\n")
-                f.writelines(f"-poke {a:#x}={v}\n" for a, v in L.pokes)
+                f.writelines(f"-poke {a:#x}={v}\n" for a, v in e[0].pokes)
         with open(f"{d}/ops.txt", "w") as f:
             f.write(f"# {name}: opcodes issued over the launch's {len(ctas)} CTAs of four warps, "
                     f"by ccv-sim's names; {issued} issue groups\n")
@@ -1118,6 +1118,91 @@ def occ_cta_reduce(ncta=8):
         f"into out[128 c ...] (TI-1058: one launch block for the grid)"
 
 
+# AR 753 (DA rev 199): MLC is 8 MiB, shared by up to four cores, and a core's
+# share when four are loaded is 2 MiB. The bandwidth workloads below touch at
+# least 32 MiB (four MLCs' worth), so no recipe holds them, and their arrays
+# sit from 1 GiB up (windows 0x4000, 0x5000, 0x6000), clear of .local's spill
+# and O-83 regions, which end below 1 GiB at local_base 256. sgemm-n768's
+# working set, 6.75 MiB, falls between the two recipes' MLC (2 and 8 MiB):
+# every row band rereads all of B, 2.25 MiB.
+# Their inputs would take release/ past its cap, so each is a tile of OCC_TILE
+# words (a prime, so no stride of the arrays' shapes lines up with it, and
+# scrambled, so no shorter period sits inside it) repeated over the array:
+# launch.txt's 'tile' lines, ccv-sim -tile.
+BA, BB, BC = 0x4000, 0x5000, 0x6000
+OCC_TILE = 4093
+
+
+def occ_tiled(n, mod, off):
+    """The tile and the n words it fills: q8 of a quadratic scramble of k mod
+    OCC_TILE, so small multiples of 1/8, exact in every sum here."""
+    tile = array.array("f", (q8((k * k + 3 * k) % OCC_TILE, mod, off)
+                             for k in range(OCC_TILE)))
+    full = (tile * (n // OCC_TILE + 1))[:n]
+    return tile, full
+
+
+def occ_triad_big(ncta=256, chunk=12288):
+    T, s, n = 128, 3.0, ncta * chunk
+    bt, b = occ_tiled(n, 23, 7)
+    ct, c = occ_tiled(n, 29, 3)
+    ctas = []
+    for k in range(ncta):
+        L = Launch(T)
+        L.ptr(32, BC); L.ptr(40, BA); L.ptr(48, BB); L.word(56, f2u(s)); L.word(60, chunk)
+        r = range(k * chunk, (k + 1) * chunk)
+        ctas.append((L, (BC << 16) + 4 * k * chunk, [f2u(b[i] + s * c[i]) for i in r]))
+    mib = 3 * n * 4 >> 20
+    return T, {"b.bin": (BA, bt, 4 * n), "c.bin": (BB, ct, 4 * n)}, ctas, \
+        f"triad.cu, a = b + 3 c over {n} floats, {mib} MiB in all (AR 753): CTA c the " \
+        f"{chunk} from c * {chunk}"
+
+
+def occ_transpose_big(n=2048):
+    T, TILE = 128, 32
+    at, a = occ_tiled(n * n, 17, 4)
+    tiles = n // TILE
+    ctas = []
+    for cta in range(tiles * tiles):
+        bx, by = cta % tiles, cta // tiles
+        L = Launch(T)
+        L.ptr(32, BC); L.ptr(40, BA); L.word(48, n)
+        segs = []
+        for r in range(TILE):        # out row bx*32 + r, columns by*32 ...: in's column
+            o = (bx * TILE + r) * n + by * TILE
+            segs.append(((BC << 16) + 4 * o,
+                         [f2u(a[(by * TILE + t) * n + bx * TILE + r]) for t in range(TILE)]))
+        ctas.append((L, segs))
+    return T, {"in.bin": (BA, at, 4 * n * n)}, ctas, \
+        f"transpose32.cu -DROWS=4, n {n}: {n * n * 4 >> 20} MiB in and out (AR 753); " \
+        f"CTA c the tile (c mod {tiles}, c / {tiles}), each checked on its 32 x 32 tile"
+
+
+def occ_sgemm_full(N=768, BX=16, BY=8):
+    import numpy as np
+    T, TM, TN = BX * BY, 2, 2
+    bpr = N // (BX * TN)
+    At, A = occ_tiled(N * N, 11, 2)
+    Bt, B = occ_tiled(N * N, 13, 5)
+    C = (np.array(A, dtype=np.float64).reshape(N, N) @
+         np.array(B, dtype=np.float64).reshape(N, N)).astype(np.float32)
+    Cw = C.view(np.uint32)
+    ctas = []
+    for cta in range((N // (BY * TM)) * bpr):
+        brow, bcol = cta // bpr, cta % bpr
+        L = Launch(T)
+        L.ptr(32, WC); L.ptr(40, WA); L.ptr(48, WB); L.word(56, N); L.word(60, bpr)
+        c0 = bcol * BX * TN
+        segs = [((WC << 16) + 4 * (r * N + c0), [int(v) for v in Cw[r, c0:c0 + BX * TN]])
+                for r in range(brow * BY * TM, (brow + 1) * BY * TM)]
+        ctas.append((L, segs))
+    mib = 3 * N * N * 4 / (1 << 20)
+    return T, {"A.bin": (WA, At, 4 * N * N), "B.bin": (WB, Bt, 4 * N * N)}, ctas, \
+        f"sgemm.cu, N {N}, {BX} x {BY} threads a CTA, the whole grid: A, B and C are " \
+        f"{N * N * 4 / (1 << 20):g} MiB each, {mib:g} MiB in all, and every row band " \
+        f"rereads all of B (AR 753: between a loaded core's 2 MiB of MLC and a lone core's 8)"
+
+
 # name: (source, flags, argument layout, generator)
 KERNELS_OCC = {
     "sgemm-n256":     ("test/cuda/sgemm.cu", "-DBX=16 -DBY=8", "p32,p40,p48,s56,s60",
@@ -1128,6 +1213,11 @@ KERNELS_OCC = {
     "stencil":        ("test/bench/stencil.cu", "", "p32,p40,s48,s52", occ_stencil),
     "triad":          ("test/bench/triad.cu", "", "p32,p40,p48,s56,s60", occ_triad),
     "histogram":      ("test/bench/histogram.cu", "", "p32,p40,s48", occ_histogram),
+    "triad-36mib":    ("test/bench/triad.cu", "", "p32,p40,p48,s56,s60", occ_triad_big),
+    "transpose-n2048": ("test/cuda/transpose32.cu", "-DROWS=4", "p32,p40,s48",
+                        occ_transpose_big),
+    "sgemm-n768":     ("test/cuda/sgemm.cu", "-DBX=16 -DBY=8", "p32,p40,p48,s56,s60",
+                       occ_sgemm_full),
 }
 OCC_CLASSES = ("thread-instrs", "int-ops", "fp32-ops", "fp16-ops", "bf16-ops", "fp8-ops",
                "fp64-ops", "fp-other", "sfu")
@@ -1167,21 +1257,26 @@ def export_occ(out, tmp):
             "# -code-base; entry at offset 0.\n" + dis)
         open(f"{d}/kernel.bin", "wb").write(image)
         loads = []
-        for fname, (win, data) in files.items():
+        # (window, words) loads the file; (window, tile, bytes) repeats it (AR 753)
+        for fname, (win, data, *fill) in files.items():
             with open(f"{d}/{fname}", "wb") as f:
                 data.tofile(f)
-            loads += ["-load", f"{win << 16:#x}={d}/{fname}"]
+            loads += (["-tile", f"{win << 16:#x}={d}/{fname},{fill[0]}"] if fill else
+                      ["-load", f"{win << 16:#x}={d}/{fname}"])
         ops, issued, wrong = collections.Counter(), 0, []
         classes = collections.Counter()
-        for cta, (L, at, want) in enumerate(ctas):
-            def go(full, oracle):
+        for cta, e in enumerate(ctas):
+            # (L, at, want), one range, or (L, [(at, want), ...]), several
+            L, segs = (e[0], [(e[1], e[2])]) if len(e) == 3 else e
+            def go(full, count):
                 args = [SIM, f"{d}/kernel.bin", "-threads", str(T), "-ctaid", str(cta),
-                        "-context", str(occ_context(cta, warps)), "-max-steps", "200000000",
-                        "-dump", f"{at:#x},{4 * len(want)},{tmp}/dump.bin"]
+                        "-context", str(occ_context(cta, warps)), "-max-steps", "200000000"]
+                for j, (at, want) in enumerate(segs):
+                    args += ["-dump", f"{at:#x},{4 * len(want)},{tmp}/dump.{j}.bin"]
                 if warps > 1:
                     args.append("-cta")
-                if oracle:
-                    args += ["-oracle", oracle, f"-op-classes={tmp}/classes.txt"]
+                if count:
+                    args += [f"-op-classes={tmp}/classes.txt", f"-op-counts={tmp}/counts.txt"]
                 if full:
                     args += loads
                 for a, v in L.pokes:
@@ -1190,25 +1285,33 @@ def export_occ(out, tmp):
                 r = subprocess.run(args, capture_output=True, text=True)
                 if r.returncode:
                     return None
-                got = array.array("I")
-                with open(f"{tmp}/dump.bin", "rb") as f:
-                    got.fromfile(f, len(want))
-                return got
-            got = go(True, f"{tmp}/occ.jsonl")
-            if got is None:
+                gots = []
+                for j, (_, want) in enumerate(segs):
+                    got = array.array("I")
+                    with open(f"{tmp}/dump.{j}.bin", "rb") as f:
+                        got.fromfile(f, len(want))
+                    gots.append(got)
+                return gots
+            gots = go(True, True)
+            if gots is None:
                 wrong.append(f"CTA {cta} did not run"); continue
             occ_classes(f"{tmp}/classes.txt", classes)
-            for w in range(warps):
-                for line in open(f"{tmp}/occ.jsonl" if w == 0 else f"{tmp}/occ.{w}.jsonl"):
-                    if line.startswith('{"seq"'):
-                        issued += 1
-                        ops[json.loads(line)["op"]] += 1
-            bad_at = next((i for i, v in enumerate(want) if v is not None and got[i] != v), None)
-            if bad_at is not None:
-                wrong.append(f"CTA {cta} [{at + 4 * bad_at:#x}] = {got[bad_at]:#x}, "
-                             f"want {want[bad_at]:#x}")
-            got0 = go(False, None)
-            if got0 is not None and all(v is None or got0[i] == v for i, v in enumerate(want)):
+            for line in open(f"{tmp}/counts.txt"):   # ccv-sim -op-counts (AR 753)
+                w = line.split()
+                if w[0] == "issue-groups":
+                    issued += int(w[1])
+                else:
+                    ops[w[1]] += int(w[2])
+            for (at, want), got in zip(segs, gots):
+                bad_at = next((i for i, v in enumerate(want) if v is not None and got[i] != v),
+                              None)
+                if bad_at is not None:
+                    wrong.append(f"CTA {cta} [{at + 4 * bad_at:#x}] = {got[bad_at]:#x}, "
+                                 f"want {want[bad_at]:#x}")
+                    break
+            gots0 = go(False, False)
+            if gots0 is not None and all(v is None or g0[i] == v for (_, want), g0 in
+                                         zip(segs, gots0) for i, v in enumerate(want)):
                 wrong.append(f"control: CTA {cta} without its inputs still matched")
         with open(f"{d}/launch.txt", "w") as f:
             f.write(f"# {name}: {what}.\n"
@@ -1218,16 +1321,20 @@ def export_occ(out, tmp):
                     f"{OCC_RESIDENT // warps}) * {warps} + w. Each CTA alone is\n"
                     f"# ccv-sim kernel.bin -threads {T}{' -cta' if warps > 1 else ''} -ctaid <cta> "
                     "-context <its warp 0's>, the 'load' lines as\n"
-                    "# -load=<addr>=<file> (files of little-endian words, in this directory), then\n"
+                    "# -load=<addr>=<file> (files of little-endian words, in this directory)"
+                    + (" and\n# the 'tile' lines as -tile=<addr>=<file>,<bytes> (the file's words "
+                       "repeated over\n# <bytes>)" if any(len(v) == 3 for v in files.values())
+                       else "") + ", then\n"
                     "# that CTA's pokes. Results are checked bit for bit (export-kernels.py\n"
                     "# --occ), and without its inputs each CTA fails.\n")
             f.write(f"threads {T}\n" + (f"warps {warps}\n" if warps > 1 else "") +
                     f"resident {OCC_RESIDENT // warps}\nctas {len(ctas)}\n" + frame_line())
-            for fname, (win, data) in files.items():
-                f.write(f"load {win << 16:#x} {fname} {len(data) * 4}\n")
-            for cta, (L, _, _) in enumerate(ctas):
+            for fname, (win, data, *fill) in files.items():
+                f.write(f"tile {win << 16:#x} {fname} {fill[0]}\n" if fill else
+                        f"load {win << 16:#x} {fname} {len(data) * 4}\n")
+            for cta, e in enumerate(ctas):
                 f.write(f"cta {cta}\n")
-                f.writelines(f"-poke {a:#x}={v}\n" for a, v in L.pokes)
+                f.writelines(f"-poke {a:#x}={v}\n" for a, v in e[0].pokes)
         occ_ops_txt(d, name, len(ctas), warps, issued, ops, classes)
         if wrong:
             bad = 1

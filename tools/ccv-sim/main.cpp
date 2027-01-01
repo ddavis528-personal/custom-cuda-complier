@@ -311,6 +311,11 @@ static cl::opt<std::string> OpClassFile(
     "op-classes", cl::init(""),
     cl::desc("write thread-instructions and operations by class to a file "
              "(CP-146)"));
+// AR 753's occupancy benches load tens of megabytes, which the oracle's init
+// record would list word by word; their opcode counts come from here instead.
+static cl::opt<std::string> OpCountFile(
+    "op-counts", cl::init(""),
+    cl::desc("write issue groups and issues by opcode to a file (AR 753)"));
 static cl::opt<unsigned> MaxSteps("max-steps", cl::init(100000),
                                   cl::desc("issue-group limit"));
 // O-61: a module's data image, loaded at -data-window << 16 with its data
@@ -351,6 +356,12 @@ static cl::list<std::string> Pokes("poke", cl::desc("addr=value, before run"),
 // them as it lists pokes; -dump writes a range back out after the run.
 static cl::list<std::string> Loads("load",
     cl::desc("addr=file: the file's little-endian words, before the run"),
+    cl::ZeroOrMore);
+// AR 753's occupancy benches stream tens of megabytes, more than a release
+// carries; their inputs are a short file of words repeated over a range.
+static cl::list<std::string> Tiles("tile",
+    cl::desc("addr=file,bytes: the file's little-endian words, repeated to fill "
+             "bytes from addr, before the run (after -load, before -poke)"),
     cl::ZeroOrMore);
 static cl::list<std::string> Dumps("dump",
     cl::desc("addr,bytes,file: write that range of .global after the run"),
@@ -657,7 +668,8 @@ int main(int argc, char **argv) {
   if (NoopWidthPCs)
     I.NoopWidthPCs = &NoopPCs;
 
-  std::vector<std::string> AllPokes;
+  // Address and word, in order: the image, -load's and -tile's files, then -poke's.
+  std::vector<std::pair<uint64_t, uint32_t>> AllPokes;
   if (!DataImage.empty()) {
     auto Img = MemoryBuffer::getFile(DataImage);
     if (!Img) { errs() << "error: cannot read " << DataImage << "\n"; return 1; }
@@ -676,9 +688,8 @@ int main(int argc, char **argv) {
       }
     }
     for (size_t I = 0; I != D.size(); I += 4)
-      AllPokes.push_back(utostr(Base + I) + "=" +
-                         utostr(support::endian::read32le(&D[I])));
-    AllPokes.push_back(utostr(launchBlockBase() + 28) + "=" + utostr(DataWindow));
+      AllPokes.push_back({Base + I, support::endian::read32le(&D[I])});
+    AllPokes.push_back({launchBlockBase() + 28, uint32_t(DataWindow)});
   }
   for (const auto &L : Loads) {
     auto [A, F] = StringRef(L).split('=');
@@ -694,10 +705,34 @@ int main(int argc, char **argv) {
     }
     StringRef B = (*Buf)->getBuffer();
     for (size_t I = 0; I != B.size(); I += 4)
-      AllPokes.push_back(utostr(Base + I) + "=" +
-                         utostr(support::endian::read32le(B.data() + I)));
+      AllPokes.push_back({Base + I, support::endian::read32le(B.data() + I)});
   }
-  AllPokes.insert(AllPokes.end(), Pokes.begin(), Pokes.end());
+  for (const auto &L : Tiles) {
+    auto [A, Rest] = StringRef(L).split('=');
+    auto [F, N] = Rest.rsplit(',');
+    uint64_t Base, Bytes;
+    if (A.getAsInteger(0, Base) || (Base & 3) || F.empty() ||
+        N.getAsInteger(0, Bytes) || (Bytes & 3)) {
+      errs() << "error: bad -tile '" << L << "' (addr=file,bytes, word-aligned)\n";
+      return 1;
+    }
+    auto Buf = MemoryBuffer::getFile(F);
+    if (!Buf || (*Buf)->getBufferSize() % 4 || !(*Buf)->getBufferSize()) {
+      errs() << "error: -tile " << F << ": unreadable, empty, or not whole words\n";
+      return 1;
+    }
+    StringRef B = (*Buf)->getBuffer();
+    for (uint64_t I = 0; I != Bytes; I += 4)
+      AllPokes.push_back({Base + I, support::endian::read32le(B.data() + I % B.size())});
+  }
+  for (const auto &P : Pokes) {
+    auto [A, V] = StringRef(P).split('=');
+    uint64_t Addr; uint32_t Val;
+    if (A.getAsInteger(0, Addr) || V.getAsInteger(0, Val)) {
+      errs() << "error: bad -poke '" << P << "'\n"; return 1;
+    }
+    AllPokes.push_back({Addr, Val});
+  }
 
   // F-RO's .const range: the image's constant part, or -const-range.
   if (!DataInfo.empty()) {
@@ -716,14 +751,8 @@ int main(int argc, char **argv) {
     }
   }
 
-  for (const auto &P : AllPokes) {
-    auto [A, V] = StringRef(P).split('=');
-    uint64_t Addr; uint32_t Val;
-    if (A.getAsInteger(0, Addr) || V.getAsInteger(0, Val)) {
-      errs() << "error: bad -poke '" << P << "'\n"; return 1;
-    }
+  for (const auto &[Addr, Val] : AllPokes)
     I.Mem.write32(Addr, Val);
-  }
 
   // One record file per warp (CP-30): -oracle's for warp 0, and with -cta
   // oracle.<w>.jsonl beside it for warp w, as the skeleton's loader reads a
@@ -764,10 +793,7 @@ int main(int argc, char **argv) {
     for (unsigned char Ch : Code) std::fprintf(OF, "%02x", Ch);
     std::fprintf(OF, "\",\"mem\":[");
     bool First = true;
-    for (const auto &P : AllPokes) {
-      auto [A, V] = StringRef(P).split('=');
-      uint64_t Addr; uint32_t Val;
-      A.getAsInteger(0, Addr); V.getAsInteger(0, Val);
+    for (const auto &[Addr, Val] : AllPokes) {
       std::fprintf(OF, First ? "[%llu,%u]" : ",[%llu,%u]",
                    (unsigned long long)Addr, Val);
       First = false;
@@ -884,6 +910,7 @@ int main(int argc, char **argv) {
   std::vector<uint64_t> Seqs(NumWarps, 0);     // each file's own sequence
 
   Counters C;
+  std::vector<uint64_t> OpIssues(MII->getNumOpcodes());
 
   // O-60 fairness state, FET's, per warp: picks since lane r's group last
   // issued, and the rotating lane pointer r.
@@ -1248,6 +1275,7 @@ int main(int argc, char **argv) {
 
     // --- counters -------------------------------------------------------
     ++C.IssueGroups;
+    ++OpIssues[MI.getOpcode()];
     C.LaneInstrs += llvm::popcount(Mask);
     // Lanes that actually switched, after predication (O-33).
     // A predicate-file operation does not activate a GPR lane.
@@ -1488,6 +1516,16 @@ int main(int argc, char **argv) {
       std::fputs(T.c_str(), Out);
       std::fclose(Out);
     }
+  }
+  if (!OpCountFile.empty()) {
+    std::FILE *Out = std::fopen(OpCountFile.c_str(), "w");
+    if (!Out) { errs() << "error: cannot write " << OpCountFile << "\n"; return 1; }
+    std::fprintf(Out, "issue-groups %llu\n", (unsigned long long)C.IssueGroups);
+    for (unsigned Op = 0; Op != OpIssues.size(); ++Op)
+      if (OpIssues[Op])
+        std::fprintf(Out, "op %s %llu\n", MII->getName(Op).str().c_str(),
+                     (unsigned long long)OpIssues[Op]);
+    std::fclose(Out);
   }
   for (const auto &P : Peeks) {
     uint64_t Addr;

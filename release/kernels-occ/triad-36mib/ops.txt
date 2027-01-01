@@ -1,0 +1,28 @@
+# triad-36mib: opcodes issued over the launch's 256 CTAs of 4 warps, by ccv-sim's names; 1388544 issue groups
+BRA_PRED           99328
+C_ADD              393216
+C_ADDI             1024
+C_EXIT             1024
+C_LD_GLOBAL        1024
+C_MUL_LO           1024
+FFMA_ACC_F0        98304
+LD_GLOBAL          296960
+LD_GLOBAL_SLOT     196608
+MAD_ACC            1024
+MOVI               1024
+SETP_LE_NP         1024
+SETP_LT_NP         98304
+SHLI               98304
+SRD                2048
+ST_GLOBAL_SLOT     98304
+# Operations by class over the launch (CP-146, ccv-sim -op-classes): lanes
+# after predication; fma and mad 2, dp2 4, dp4 8; see the release README.
+class thread-instrs  44433408
+class int-ops        19038208
+class fp32-ops       6291456
+class fp16-ops       0
+class bf16-ops       0
+class fp8-ops        0
+class fp64-ops       0
+class fp-other       0
+class sfu            0
